@@ -198,3 +198,64 @@ New findings:
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Schematic delta re-review #1 (HW-008) | R01 / HW-007 working tree (uncommitted, base a28a313) | ERC 0/0, full netlist diff vs a28a313, PNG p1/p4, BOM draft, logo geometry, LCSC C21189/C49257 | PASS (no CRITICAL/MAJOR; open MINOR HW002-F05/F06 before PCB placement, HW005-F02 before G1). Design must be committed before the PASS is recorded. |
+
+## HW-011 Delta re-review #1 (R01, HW-010)
+
+Reviewer #1, delta scope only (Designer update HW-010, working tree uncommitted, base 5167dd0; netlist compared against 967f3d5).
+
+Checks run (private scratch folder): `kicad-cli sch erc --severity-all` on `Hardware/ASELGATE_4021-R01.kicad_sch` -> 0 errors / 0 warnings (same 4 project-ignored checks); netlist of 967f3d5 (`git archive`) vs working tree, compared part by part and net by net; all pads of the 5 new project footprints listed from the `.kicad_mod` files and compared with the XUNPU drawing `Hardware-Library/datasheets/local-cache/C19077347.pdf` (rendered and zoomed, side view + recommended PCB layout), the EATS drawing `C55232906.pdf`, and the KiCad stock `DSUB-15_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm...` footprint (numbering convention); PNG p1, p3, p4; BOM draft rows F1/J1-J4; catalog `Hardware-Library/catalog/components.csv`.
+
+Netlist vs 967f3d5: all nets identical (node sets). Only part fields changed: F1 (new primary EATS 5X20 BLX-A C55232906, alternates XFCN C41371862 / JDT C55141822, new footprint), J1 (new project footprint, notes), J2/J3 (values "SuperMini RIGHT row (5V..IO0)" / "LEFT row (IO5..IO21)", symbols renamed ESP32C3_SuperMini_5VRow / _IORow, new footprints), J4 (new footprint, Robotistan 12028 note). No other change.
+
+Footprint checks:
+- J1 `DSUB-15_Male_Horizontal_XUNPU_D-SUB-DR-15PCG-AB`: pads 1-8 at y=0, x=0..19.39 step 2.77; pads 9-15 at y=2.84, x=1.385..18.005; drill 1.10 (drawing 1.09), pad 1.6; SH 2x drill 3.20 / pad 4.0 at x=-6.965 and 26.355 (33.32 apart, centred), y=1.42 (between rows, as drawn); flange/board edge line at y=10.92 = row 9-15 + 8.08 (drawing side view: 8.08+-0.30 flange to nearer pin row; layout view: 8.08 from flange line to the 7-pin row) -> OK. Body Fab 39.14 wide centred. Numbering identical to KiCad stock DSUB-15_Pins (pin 1 at left seen into the male mating face, rows 1-8 back / 9-15 front). SH pads net CHASSIS_GND in netlist -> OK.
+- F1 `Fuseholder_5x20mm_EATS_BLX-A_P22.30mm`: pads at 0 and 22.30 (drawing 22.30), body Fab 28.14 x 9.80 centred on the pins (drawing 28.14 / 9.80, pins centred, 4.90 to the side), height note 13.3; drill 1.5 / pad 2.6 is an assumption because the drawing does not size the pin section -> acceptable; check the hole on the received part or the EATS 3D/sample before ordering.
+- J2 `ESP32-C3_SuperMini_Socket_5V-Row_Outline` + J3 `ESP32-C3_SuperMini_Socket_IO-Row`: 1x8, 2.54 mm, drill 1.0; J2 pad 1 = 5V at the USB end (y=0) down to pad 8 = IO0, J3 pad 1 = IO5 down to IO21 -> matches the symbols and the README OPEN-02 photo description (USB-C up, component side: 5V row RIGHT, IO row LEFT). Module outline 22.52 x 18.00 with both rows 1.38 mm from the long edges (rows 15.24 apart) and 2.37 mm end margins (lengthwise position assumed symmetric). Antenna keep-out zone F.Cu+B.Cu, no tracks/vias/pour, from y=15.0 to 25.15 (5 mm beyond the module end); it covers pads 7-8 of both rows, which are all unconnected -> no conflict.
+- J4 `GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED`: pads 1-4 = VCC/RX/TX/GND = symbol order; 25 x 35 placeholder outline, marked UNVERIFIED.
+- Sheet 3: titles/values now "USB-C up: J3 left, J2 right" and note 7 matches the footprints. Title block v1.57 compact, Designed and Checked "TA2DOU - Dogu", DOU logo, no overlap on p1/p3/p4. F-401: no "F-401" text found in the design or Project-README; I did not read other reviewers' sections, so I cannot tie it to a specific change; on p4 the CHASSIS_GND label now sits left of the symbol without overlap.
+- BOM/catalog: F1 primary JLC stock 450 (>= several x 5 pcs), J1-J4 rows match the netlist fields; catalog rows for J1/F1 say "drawing-verified footprint (HW-010)" with review evidence pending -> consistent with this review.
+
+Status of earlier findings: HW002-F05 VERIFIED for J1 and F1 (footprints now from manufacturer drawings; F1 hole size assumed, INFO). HW002-F06 OPEN (row spacing 15.24 and lengthwise position from sources only; GY-NEO6MV2 outline placeholder; confirm on received modules - blocks final placement as recorded). HW005-F02 OPEN (L1/F1 alternates; F1 XFCN/JDT still unverified). HW005-F01, HW008-F01/F02 unchanged INFO.
+
+New findings:
+
+| Finding ID | Severity | Stage / revision / location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW011-F01 | MINOR | PCB prep / J2+J3 footprints | The SuperMini is split into two footprints; the 15.24 mm row spacing and same-Y alignment depend on manual placement (J3 at J2 pad1 x-15.24, same rotation). A 0.1-0.3 mm error will stress or prevent the module fit. Fab circles in J2 mark the J3 positions, which helps. | In layout, place J3 by exact coordinates (or group/lock J2+J3); PCB review checks pad-to-pad 15.24 mm. | OPEN |
+| HW011-F02 | INFO | Project-README REQ-10, sheet 1 general note 4 | GPS patch antenna is now off-board on its cable (J4 note, PCB notes), but REQ-10 still asks for an on-board NEO-6M patch keep-out at the board edge and sheet 1 note 4 still lists "GNSS patch". | Manager/Designer: align REQ-10 wording and the sheet note with the off-board antenna decision (record the user decision). | OPEN |
+| HW011-F03 | INFO | F1 footprint | Drill 1.5 mm chosen without a dimensioned pin section (flat kinked leads). | Confirm lead size on the EATS part or sample before G1. | OPEN |
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic/footprint delta re-review #1 (HW-011) | R01 / HW-010 working tree (uncommitted, base 5167dd0) | ERC 0/0; netlist vs 967f3d5 nets identical; footprint pads vs XUNPU DR15M and EATS BLX-A drawings, KiCad stock DSUB numbering; PNG p1/p3/p4; BOM/catalog | PASS (no CRITICAL/MAJOR). HW002-F06 (module measurements) still blocks final J2/J3/J4 placement; HW011-F01 checked in PCB review; HW005-F02 before G1. Design must be committed before the PASS is recorded. |
+
+## HW-012 Delta re-review #2 (R01, HW-010)
+
+Reviewer 2 of 2 (High), working tree after Designer update HW-010 (base 5167dd0, uncommitted, content compared with 967f3d5). Verdict: **PASS** (no CRITICAL/MAJOR). Layout still gated by OPEN-02 for J2/J3/J4 dimensions (see F-501).
+
+Checks run: kicad-cli 10.0.8 ERC (0 errors, 0 warnings); netlists exported from 967f3d5 (git archive) and the working tree and diffed (components, all fields, all nets by pin set); the two manufacturer drawings rendered and measured (C19077347 XUNPU DR15M, C55232906 EATS BLX-A) and compared with the .kicad_mod pads and outlines; the four module/connector footprints read; sheet PNGs p3 and p4 viewed; BOM draft and catalog rows read; LCSC data for C55232906; row spacing 0.6 in confirmed by a web search (protosupplies listing).
+
+Netlist: **no net changed**, no component added or removed. Only footprint, library-name, description, MPN/LCSC/Stock/Alt and Notes fields changed (F1 primary now EATS C55232906 with XFCN/JDT as alternates; J1/J2/J3/J4 project footprints). Symbol library: J2 symbol renamed "5VRow" (RIGHT row), J3 "IO row" (LEFT row), pin names/numbers unchanged.
+
+Footprint check:
+- J1 XUNPU DSUB-15 vs drawing DR15M: pitch 2.77, row spacing 2.84, 8-pin row pads 0..19.39, 7-pin row offset 1.385, board-locks 2x 3.2 mm at 33.32 mm span (centred on the pin rows, y mid-row 1.42), flange-to-nearer-row 8.08 mm (the 7-pin row 9-15 is nearer the edge, matches drawing), contact holes 1.09 -> drill 1.1 / pad 1.6. All match. SH pads (both) go to CHASSIS_GND. Courtyard, fab body and board-edge line present.
+- F1 EATS BLX-A: pitch 22.30, body 28.14 x 9.80, pins centred, height 13.3 on fab layer: match the drawing. Pin cross-section is not dimensioned (drill 1.5 / pad 2.6 are assumptions, stated in the footprint and BOM). The drawing's bottom view shows four dashed rectangles near the body ends that the footprint does not model.
+- J2/J3 SuperMini: 1x8 2.54 mm each, J3 at x = -15.24 (0.6 in) from J2, outline 22.52 x 18.00, USB-C end at pin 1, antenna end opposite. 5V row = RIGHT (J2: 5V, GND, 3V3, IO4..IO0), IO row = LEFT (J3: IO5..IO10, IO20, IO21), consistent with the symbols and the OPEN-02 listing photo. Antenna keep-out rule area (tracks, vias and pours blocked on F.Cu and B.Cu, pads allowed) covers y = 15..25.15 over both rows plus margin, about 5 mm beyond the 15 mm module line; the only pads inside it are unused IO pins. Schematic sheet 3 text now says J3 LEFT / J2 RIGHT, USB-C up.
+- J4 GY-NEO6MV2: 1x4 VCC, RX, TX, GND matches symbol; outline 25 x 35 is an explicit UNVERIFIED placeholder, patch antenna off-board.
+- Title block (v1.57): Designed and Checked "TA2DOU - Dogu", code ASELGATE_4021, logo inside the block top right, nothing overlapping on p3/p4. F-401 fixed (CHASSIS_GND text moved left of the symbol).
+- BOM draft and catalog: J1/F1/J2/J3/J4 rows consistent with footprints and LCSC (C55232906 stock 450, pitch 22.3); catalog has 4 rows.
+
+| Finding ID | Severity | Stage / revision / location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| F-501 | MINOR | J2/J3/J4 footprints, OPEN-02 | SuperMini outline 22.52 x 18.00 and row spacing come from listings only (spacing 0.6 in confirmed; 22.52 mm length appears on a SuperMini Plus page, other sources differ); antenna zone, socket height and GY-NEO6MV2 25x35 outline are unmeasured. README correctly keeps OPEN-02 as "blocks layout". | Measure the received modules before placing connectors/outline; update footprints. | OPEN (gate to layout) |
+| F-502 | MINOR | J1 footprint pin-1 side | The XUNPU drawing carries no pin numbers. Footprint numbering (pin 1 at x=0 left, 8-pin row far from the board edge) is identical to KiCad's stock male DA-15 footprint, but by my recollection of male D-sub face views pin 1 is on the right when seen from the mating face, which is the mirror of the plan layout. A mirror would swap 2/7 and 9/15 (13.2 V vs RS232). Not proven wrong. | Confirm on the bought connector (pin-1 marking / continuity of pins 1, 2, 7, 15 vs pads) before ordering the PCB; record in catalog. | OPEN |
+| F-503 | MINOR | F1 footprint / catalog status | Catalog says "drawing-verified", but pin cross-section is not on the drawing (drill 1.5 assumed) and the four dashed rectangles in the bottom view are unexplained. | Mark status "pitch/body verified; pin section pending"; check pin size on the received holder (alternates XFCN/JDT unverified). | OPEN |
+| F-504 | MINOR | J2/J3 placement | The two socket rows are separate footprints; the 15.24 mm offset relies on manual placement. | PCB review must check J3 is exactly 15.24 mm left of J2 pin 1 (same Y); consider locking in layout. | OPEN (PCB review) |
+| F-505 | INFO | title block | "Checked" shows the user's name per SCH-14; the reviews themselves are independent AI reviews recorded here. | None. | ACCEPTED |
+| F-401 | MINOR | sheet 4 CHASSIS_GND text | Text moved left of the symbol, no overlap in p4. | - | VERIFIED |
+
+Earlier #2 findings: no change in electrical content; F-201..F-212, F-301..F-303, F-402..F-404 statuses as in earlier sections, except F-303 (F1/J1 drawings) now closed for pitch/body/locks by this review, with F-502/F-503 remaining.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic delta re-review #2 (HW-012) | R01 / HW-010 working tree | ERC 0/0, netlist unchanged vs 967f3d5, J1/F1 footprints vs drawings, SuperMini/GY-NEO footprints vs sources, title block v1.57, BOM/catalog; F-501..F-505 | PASS (no CRITICAL/MAJOR) |

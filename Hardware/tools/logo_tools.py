@@ -151,7 +151,7 @@ def pcb_logo_fp(svg_path, out_mod, name, w_mm=6.0, h_mm=2.2):
     return len(out)
 
 
-def wks_logo(svg_path, wks_in, wks_out, png_out, width_mm=15.0, pos=(10.0, 34.0)):
+def wks_logo(svg_path, wks_in, wks_out, png_out, width_mm=11.0, pos=(8.0, 22.5)):
     import pymupdf
     doc = pymupdf.open(svg_path)
     page = doc[0]

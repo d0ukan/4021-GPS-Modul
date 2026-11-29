@@ -4,7 +4,7 @@
 SP="$(cd "$(dirname "$0")" && pwd)"
 H="$(cd "$SP/.." && pwd)"; REPO="$(cd "$H/.." && pwd)"; R="$REPO/Review/R01"; mkdir -p "$R"
 P="ASELGATE_4021-R01"; K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
-cd "$SP" && python build.py "$H" >/dev/null && python logo_tools.py "$REPO" "$H" "$P" >/dev/null && cd "$H" && \
+cd "$SP" && python build.py "$H" >/dev/null && python footprints.py "$H/$P.pretty" >/dev/null && python logo_tools.py "$REPO" "$H" "$P" >/dev/null && cd "$H" && \
 "$K" sch erc --severity-all -o erc.rpt "$P.kicad_sch" >/dev/null && grep "ERC messages" erc.rpt && \
 "$K" sch export pdf -o "$R/${P}_SCH-draft.pdf" "$P.kicad_sch" >/dev/null && \
 "$K" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY},${DNP},MPN,Manufacturer,LCSC,JLC_Type,Alt_MPN,Alt_LCSC,Alt_DropIn,Lifecycle,Stock,Checked,Datasheet,Notes' \

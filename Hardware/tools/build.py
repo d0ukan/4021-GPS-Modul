@@ -51,7 +51,7 @@ SOCK8 = P("Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical", "PM2.54-
           dropin="drop-in (1x8 2.54 mm socket, 8.5 mm)")
 
 TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-11-30", rev="R01", company="",
-          comments=["ASELGATE_4021", "Full / A / B by module fitting", "TA2DOU - Dogu", "See REVIEW_LOG.md"])
+          comments=["ASELGATE_4021", "Full / A / B by module fitting", "TA2DOU - Dogu", "TA2DOU - Dogu"])
 
 root = Sheet("Cover", PROJECT + ".kicad_sch", 1)
 root.is_root = True
@@ -73,12 +73,13 @@ s.add(PROJECT + ":BOM_Item", "FC1", "Fuse 500mA F", 24, 29, dnp=True, ref_at=(17
                notes="HAND-INSERTED into F1 after PCBA (not placeable): order C3123 with the LCSC parts or locally; "
                      "DNP for PCBA, not in PnP", dropin="no alternate checked"))
 F1 = s.add("Device:Fuse", "F1", "BLX-A 5x20 holder", 24, 40, 90, ref_at=(24, 36.5, "center"), val_at=(24, 43.5, "center"),
-           fields=P(PROJECT + ":Fuseholder_5x20mm_BLX-A_P22.30mm", "BLX-A-B", "XFCN", "C41371862", "Extended",
-                    "JFH-BLX-A (Shenzhen JDT Fuse)", "C55141822", "JLC 8248",
-                    "5x20 PCB fuse clip holder, pitch 22.3 mm (LCSC attribute P=22.3mm), THT",
-                    notes="Holds fuse cartridge FC1. Footprint pitch 22.3 mm from LCSC attribute; hole/outline derived "
-                          "from KiCad PTF78 - drawing check BLOCKED (datasheet PDF not readable), verify before layout",
-                    dropin="not drop-in verified (no drawing)"))
+           fields=P(PROJECT + ":Fuseholder_5x20mm_EATS_BLX-A_P22.30mm", "5X20 BLX-A", "EATS", "C55232906", "Extended",
+                    "BLX-A-B (XFCN) C41371862; JFH-BLX-A (JDT) C55141822", "C41371862", "JLC 450",
+                    "5x20 PCB fuse holder with cover, pitch 22.30 mm, body 28.14x9.80x13.30 mm, THT (EATS drawing)",
+                    notes="Holds fuse cartridge FC1. Footprint per EATS drawing C55232906 (pitch 22.30, pins centred, "
+                          "pin section not dimensioned -> drill 1.5 mm)",
+                    dropin="XFCN C41371862: drop-in likely (P=22.3 per LCSC, no drawing, unverified); "
+                           "JDT C55141822: not drop-in verified (drawing pitch 22.0+-0.5, body 9.5 wide)"))
 D1 = s.add("Device:D_Schottky", "D1", "SS34", 36, 40, 180, ref_at=(36, 36.5, "center"), val_at=(36, 43.5, "center"),
            fields=dict(SS34, Notes="Reverse-polarity series diode, 0.2A typ input -> ~0.35V drop"))
 s.wire(F1.pin(2), D1.pin("A"))
@@ -182,7 +183,7 @@ s.text(
 s = it
 s.text("RS232 TRANSCEIVER - SP3232E (MAX3232 pin-compatible) @ 3.3 V", 84, 22, 2, True)
 s.text("GPS MODULE SOCKET (GY-NEO6MV2, user-supplied)", 12, 39.5, 1.5, True)
-s.text("ESP32-C3 SUPERMINI SOCKETS (user-supplied, J2+J3)", 12, 85.5, 1.5, True)
+s.text("ESP32-C3 SUPERMINI SOCKETS (user-supplied; USB-C up: J3 left, J2 right)", 12, 85.5, 1.5, True)
 U2 = s.add("Interface_UART:MAX3232", "U2", "SP3232EEY-L/TR", 110, 60, ref_at=(112, 35, "left"), val_at=(112, 87, "left"),
            fields=P("Package_SO:TSSOP-16_4.4x5mm_P0.65mm", "SP3232EEY-L/TR", "MaxLinear", "C13482", "Basic",
                     "MAX3232ECPWR (TI)", "C11317", "JLC 199998",
@@ -234,10 +235,11 @@ s.label("ESP_RX2", 86, 74)
 # GPS socket
 J4 = s.add(PROJECT + ":GY-NEO6MV2_Socket", "J4", "GY-NEO6MV2 socket", 24, 58, ref_at=(18, 54.5, "left"),
            val_at=(18, 70, "left"),
-           fields=P("Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical", "2.54-1*4PFemale", "BOOMELE",
+           fields=P(PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED", "2.54-1*4PFemale", "BOOMELE",
                     "C2718488", "Extended", "PM2.54-1x4PZZ-H8.5 (SHOU HAN)", "C54876726", "JLC 142840",
                     "Female header 1x4 2.54mm THT for GY-NEO6MV2 (VCC RX TX GND)",
-                    notes="Pin order per GY-NEO6MV2 silkscreen VCC-RX-TX-GND; confirm on bought module",
+                    notes="Robotistan 12028 GY-NEO6MV2, VCC-RX-TX-GND; module outline 25x35 placeholder UNVERIFIED; "
+                          "25x25 patch antenna off-board on its cable",
                     dropin="drop-in (1x4 2.54 mm socket)"))
 assert J4.pin(3) == (28, 62), J4.pin(3)
 s.wire(J4.pin(1), (34, 58), (34, 46))
@@ -271,10 +273,14 @@ s.add("Connector:TestPoint", "TP4", "GPS_TX", 88, 62, ref_at=(89.5, 57, "left"),
       in_bom=False, fields={"Footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm",
                             "Description": "SMD probe pad 1.5x1.5 mm (no BOM part)"})
 # ESP32 sockets
-J3 = s.add(PROJECT + ":ESP32C3_SuperMini_R", "J3", "SuperMini right row", 24, 92, ref_at=(18, 88.5, "left"),
-           val_at=(18, 109.5, "left"), fields=dict(SOCK8, Notes=SOCK8["Notes"] + "; row with IO5..IO21 (UNVERIFIED order)"))
-J2 = s.add(PROJECT + ":ESP32C3_SuperMini_L", "J2", "SuperMini left row", 24, 116, ref_at=(18, 112.5, "left"),
-           val_at=(18, 133.5, "left"), fields=dict(SOCK8, Notes=SOCK8["Notes"] + "; row with 5V/GND/3V3 (UNVERIFIED order)"))
+J3 = s.add(PROJECT + ":ESP32C3_SuperMini_IORow", "J3", "SuperMini LEFT row (IO5..IO21)", 24, 92, ref_at=(18, 88.5, "left"),
+           val_at=(18, 109.5, "left"), fields=dict(SOCK8, Footprint=PROJECT + ":ESP32-C3_SuperMini_Socket_IO-Row",
+                                                    Notes=SOCK8["Notes"] + "; LEFT row (USB-C up, component side), 15.24 mm from J2 "
+                                                          "per sources - confirm on received part"))
+J2 = s.add(PROJECT + ":ESP32C3_SuperMini_5VRow", "J2", "SuperMini RIGHT row (5V..IO0)", 24, 116, ref_at=(18, 112.5, "left"),
+           val_at=(18, 133.5, "left"), fields=dict(SOCK8, Footprint=PROJECT + ":ESP32-C3_SuperMini_Socket_5V-Row_Outline",
+                                                    Notes=SOCK8["Notes"] + "; RIGHT row (USB-C up, component side); footprint "
+                                                          "carries module outline 22.52x18.00 + antenna keep-out"))
 assert J3.pin(1) == (28, 92), J3.pin(1)
 s.wire(U2.pin("R1OUT"), (60, 70), (60, 92), J3.pin(1))
 s.label("ESP_RX", 62, 70)
@@ -322,7 +328,8 @@ s.text(
     "5. ESP32-C3 SuperMini is fed on its 3V3 pin from this board's buck; its 5V pin is NOT connected.\n"
     "   Do not power the radio side while USB-C is plugged in (dual supply). Antenna end of module at board edge.\n"
     "6. C13/C14 decouple the GPS socket supply (HW002-F04); C11/C12 the ESP32 socket supply.\n"
-    "7. Module socket pin order from common AliExpress listings - UNVERIFIED until measured (OPEN-02).",
+    "7. SuperMini (local shop A0755) seen from component side, USB-C up: J2 5V..IO0 = RIGHT row, J3 IO5..IO21 = LEFT\n"
+    "   row, 15.24 mm apart (per sources, confirm on received part); antenna end opposite USB-C. GPS: Robotistan 12028.",
     84, 96, 1.27)
 
 # ======================= CONNECTOR SHEET =======================
@@ -333,13 +340,13 @@ s.text("MECHANICAL / USER-SUPPLIED MODULES", 86, 76, 1.5, True)
 s.text("RS232 PORT 2 - J5 (REQ-11)", 12, 97, 1.5, True)
 J1 = s.add("Connector:DA15_Pins_MountingHoles", "J1", "DA-15 male R/A", 60, 70, ref_at=(58, 46, "left"),
            val_at=(58, 48, "left"),
-           fields=P("Connector_Dsub:DSUB-15_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm",
+           fields=P(PROJECT + ":DSUB-15_Male_Horizontal_XUNPU_D-SUB-DR-15PCG-AB",
                     "D-SUB-DR-15PCG-AB", "XUNPU", "C19077347", "Extended", "D15P33E4GV00LF (Amphenol ICC)", "C3139986",
                     "JLC 3182", "D-Sub DA-15 male, right angle, PCB THT, 2 rows",
                     notes="Radio manual p.1-6: 1 GND, 2 SW 13.2V (1A max), 7 RS232 TX out, 15 RS232 RX in. "
-                          "Footprint = KiCad generic 2.77x2.84 / 7.70 mm edge offset; XUNPU drawing check BLOCKED "
-                          "(PDF image-only), UNVERIFIED",
-                    dropin="not drop-in verified (no drawing)"))
+                          "Footprint per XUNPU drawing DR15M: 2.77/2.84, hole 1.09, board-locks 3.20 at 33.32 (SH = CHASSIS_GND), "
+                          "8.08 flange-to-row",
+                    dropin="not drop-in verified (Amphenol drawing not available)"))
 assert J1.pin(1) == (54, 84), J1.pin(1)
 s.wire(J1.pin(1), (44, 84))
 s.pwr("GND", 44, 84)
@@ -354,7 +361,7 @@ s.wire(J1.pin(15), (48, 58), (48, 54), (24, 54))
 s.glabel("RADIO_RX_232", 24, 54, 180, "input")
 s.wire(J1.pin("SH"), (60, 90), (74, 90))
 s.wire((60, 90), (60, 92))
-s.pwr("CHASSIS_GND", 60, 92)
+s.pwr("CHASSIS_GND", 60, 92, va=(53, 93.5, "center"))
 R6 = s.add("Device:R", "R6", "0R", 68, 93, ref_at=(70, 92, "left"), val_at=(70, 94, "left"),
            fields=P(FP_R, "0603WAF0000T5E", "UNI-ROYAL", "C21189", "Basic", "RC0603JR-070RL (YAGEO)", "C95177",
                     "JLC 14046044", "Resistor 0 ohm jumper 0603",
@@ -473,7 +480,9 @@ s.text("REVISION HISTORY\n"
        "                 FC1 fuse line, F1 BLX-A footprint, cosmetics\n"
        "R01  2026-11-30  HW-007 (G0.5 PCB-1): code ASELGATE_4021,\n"
        "                 CHASSIS_GND (J1 SH, H1-H4) + R6 0R bond,\n"
-       "                 title block TA2DOU + logo, notes F-301/302",
+       "                 title block TA2DOU + logo, notes F-301/302\n"
+       "R01  2026-11-30  HW-010: J1/F1/J2-J4 footprints from drawings,\n"
+       "                 F1 -> EATS BLX-A, v1.57 title block",
        140, 88, 1.27)
 
 # ======================= WRITE =======================
@@ -487,18 +496,7 @@ with open(os.path.join(OUT, PROJECT + ".kicad_sym"), "w", encoding="utf8", newli
 with open(os.path.join(OUT, "sym-lib-table"), "w", encoding="utf8", newline="\n") as fh:
     fh.write('(sym_lib_table\n  (version 7)\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.kicad_sym")(options "")(descr "4021 project symbols"))\n)\n'
              % (PROJECT, PROJECT))
-# project footprint library: BLX-A holder derived from KiCad PTF78 with pitch 22.3 mm (LCSC attribute)
-pretty = os.path.join(OUT, PROJECT + ".pretty")
-os.makedirs(pretty, exist_ok=True)
-src = open(KICAD_FP + "Fuse.pretty/Fuseholder_Cylinder-5x20mm_Stelvio-Kontek_PTF78_Horizontal_Open.kicad_mod",
-           encoding="utf8").read()
-fp = src.replace("Fuseholder_Cylinder-5x20mm_Stelvio-Kontek_PTF78_Horizontal_Open", "Fuseholder_5x20mm_BLX-A_P22.30mm")
-fp = fp.replace("22.6", "22.3")
-import re
-fp = re.sub(r'\(descr "[^"]*"\)', '(descr "XFCN BLX-A 5x20 fuse clip holder, pitch 22.3 mm per LCSC C41371862 attribute; '
-            'pads/outline derived from KiCad PTF78 (UNVERIFIED vs XFCN drawing)")', fp, count=1)
-with open(os.path.join(pretty, "Fuseholder_5x20mm_BLX-A_P22.30mm.kicad_mod"), "w", encoding="utf8", newline="\n") as fh:
-    fh.write(fp)
+# project footprints are written by footprints.py (run from export.sh)
 with open(os.path.join(OUT, "fp-lib-table"), "w", encoding="utf8", newline="\n") as fh:
     fh.write('(fp_lib_table\n  (version 7)\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.pretty")(options "")(descr "ASELGATE_4021 project footprints"))\n)\n'
              % (PROJECT, PROJECT))

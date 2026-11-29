@@ -65,15 +65,15 @@ NEO = ["VCC", "RX", "TX", "GND"]
 
 def build():
     syms = {
-        "ESP32C3_SuperMini_L": header_sym("ESP32C3_SuperMini_L", ESP_L,
-                                          "ESP32-C3 SuperMini socket, left row (USB-C up, top view). Pin order UNVERIFIED - check bought product",
-                                          "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"),
-        "ESP32C3_SuperMini_R": header_sym("ESP32C3_SuperMini_R", ESP_R,
-                                          "ESP32-C3 SuperMini socket, right row (USB-C up, top view). Pin order UNVERIFIED - check bought product",
-                                          "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"),
+        "ESP32C3_SuperMini_5VRow": header_sym("ESP32C3_SuperMini_5VRow", ESP_L,
+                                          "ESP32-C3 SuperMini socket, 5V/G/3.3/4..0 row = RIGHT row seen from component side with USB-C up (local shop A0755 listing photo)",
+                                          PROJECT + ":ESP32-C3_SuperMini_Socket_5V-Row_Outline"),
+        "ESP32C3_SuperMini_IORow": header_sym("ESP32C3_SuperMini_IORow", ESP_R,
+                                          "ESP32-C3 SuperMini socket, 5..21 row = LEFT row seen from component side with USB-C up, 15.24 mm from the 5V row (per sources, confirm on received part)",
+                                          PROJECT + ":ESP32-C3_SuperMini_Socket_IO-Row"),
         "GY-NEO6MV2_Socket": header_sym("GY-NEO6MV2_Socket", NEO,
                                         "GY-NEO6MV2 GPS module socket 1x4 2.54 mm (VCC RX TX GND)",
-                                        "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"),
+                                        PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"),
         "Module_UserSupplied": module_sym(),
         "VIN": vin_sym(),
         "CHASSIS_GND": vin_sym("CHASSIS_GND", "Power symbol creates a global label with name \"CHASSIS_GND\" (J1 shell, M3 holes, perimeter ring)", "Earth_Protective"),

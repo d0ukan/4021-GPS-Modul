@@ -2,7 +2,7 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "ccc81e83-bac5-4547-bd55-55c9b3a466a8")
+	(uuid "5165db94-6bfe-4779-853c-85863c451a5e")
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
@@ -12,7 +12,7 @@
 		(comment 1 "ASELGATE_4021")
 		(comment 2 "Full / A / B by module fitting")
 		(comment 3 "TA2DOU - Dogu")
-		(comment 4 "See REVIEW_LOG.md")
+		(comment 4 "TA2DOU - Dogu")
 	)
 	(lib_symbols)
 	(text "ASELGATE_4021-R01 GPS Modul - AselGate APRS iGate carrier for ASELSAN 4021 radio (DB15 option port)"
@@ -25,7 +25,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "690caff0-0f00-4106-8df3-1edc3ac3d131")
+		(uuid "028ced45-7660-41b0-b145-0fc24c793192")
 	)
 	(text "BLOCK DIAGRAM (sheet symbols = blocks; inter-sheet nets via global labels / power symbols)"
 		(exclude_from_sim no)
@@ -37,7 +37,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "903a4385-9bfa-4362-808a-86b00b0620ab")
+		(uuid "e1af14c3-9f08-4512-a557-2f0a5fe2f353")
 	)
 	(text "J1 DA-15 male, J5 RS232 port 2,\nCHASSIS_GND (R6 bond), H1-H4,\nRADIO_TX/RX_232, RS232_TX2/RX2, TPs"
 		(exclude_from_sim no)
@@ -48,7 +48,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "79e3acee-54bc-4e7a-a21d-7dbaa48cd22e")
+		(uuid "077a446b-c089-4478-9d43-9cc45ab1622a")
 	)
 	(text "F1+FC1 -> D1 -> VIN -> LM2596S-3.3\n-> +3V3 (<=0.5 A), PWR LED"
 		(exclude_from_sim no)
@@ -59,7 +59,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "71d080b7-47d2-4cd7-bb81-f1a43d68a665")
+		(uuid "ff655b02-4714-4e56-ae90-6d8a34a2fbb9")
 	)
 	(text "SP3232E ch1: GPS TX -> radio RX,\nradio TX -> ESP32 GPIO5; ch2: GPIO6/7\n<-> J5; NEO-6M + ESP32 sockets, LEDs"
 		(exclude_from_sim no)
@@ -70,7 +70,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c26cacb5-16c0-4f98-b539-9a1908b32948")
+		(uuid "d795aa76-a011-4b01-af8a-21560729c61d")
 	)
 	(text "--VIN_RAW-->"
 		(exclude_from_sim no)
@@ -81,7 +81,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "016c9f32-374d-4123-b081-4e0d9cbd11f6")
+		(uuid "a72027e8-cc0f-40d7-ba7c-494b400055d5")
 	)
 	(text "--+3V3-->"
 		(exclude_from_sim no)
@@ -92,7 +92,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "09e9a5fd-6db7-4bdb-9bb0-8f80e8000fd4")
+		(uuid "e083af39-faed-4c16-af69-f35d13eee4fb")
 	)
 	(text "<--RADIO_TX/RX_232, RS232_TX2/RX2-- (RS232 to/from J1, J5; global labels)"
 		(exclude_from_sim no)
@@ -103,7 +103,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "b38c27cd-7455-4297-9100-bf2b61077bf7")
+		(uuid "8bb913d7-2e00-4d40-a092-512c3b0f42a3")
 	)
 	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1/FC1 500 mA -> D1 SS34 -> VIN (10.6-14.6 V), D2 SMAJ18A TVS\nVIN -> U1 LM2596S-3.3 (3 A rated), L1 100 uH, Cout 2x220 uF (0.18 ohm) -> +3V3, ripple 34 mVpp calc,\n       DC +-4 % + ripple -> 3.151..3.449 V within REQ-02 +-5 %; no sequencing needed\n+3V3 loads: ESP32-C3 SuperMini <= 350 mA peak (Wi-Fi TX), NEO-6M module ~50 mA (via module LDO),\n            SP3232E ~1 mA + RS232 loads 2 x ~1.5 mA (radio + port 2), LEDs 3 x 0.6 mA -> ~0.41 A peak, ~0.15 A avg\nMargin: regulator 3 A, L1 Isat 0.95 A vs 0.51 A peak incl. ripple. Input ~0.2 A peak at 11 V (eta ~80 %)."
 		(exclude_from_sim no)
@@ -114,7 +114,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c2df22f0-8777-4827-a88c-b74853132f0b")
+		(uuid "9bef130e-29a7-4c57-8b60-b7bc007de4c2")
 	)
 	(text "VARIANTS (same PCB, same PCBA BOM; modules user-supplied, DNP)\nFull  ASELGATE_4021-R01     : M1 ESP32-C3 + M2 NEO-6M fitted (GPS -> radio, radio -> iGate, RS232 port 2 on J5)\nA     ASELGATE_4021-AV-R01  : only M2 NEO-6M fitted (J2/J3 empty; port 2 idle at mark via R5)\nB     ASELGATE_4021-BV-R01  : only M1 ESP32-C3 fitted (J4 empty; R2 holds T1IN high; port 2 active)"
 		(exclude_from_sim no)
@@ -125,7 +125,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7219ca6e-7176-4db6-bf45-57c05b64bc08")
+		(uuid "752d9499-1361-4f23-90d3-39a170b1d2b2")
 	)
 	(text "GENERAL NOTES\n1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n2. Fields: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Alt_DropIn, Lifecycle, Stock, Checked, Datasheet.\n3. No programming header: ESP32-C3 programmed via its own USB-C (radio power off while USB in use).\n4. RF: module antennas only (GNSS patch, 2.4 GHz PCB antenna) - see PCB notes for keep-out."
 		(exclude_from_sim no)
@@ -136,9 +136,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "56558c22-f7a8-4ce5-a5ca-b26178cda17b")
+		(uuid "2198b551-40f5-4773-b15d-31811606eede")
 	)
-	(text "REVISION HISTORY\nR01  2026-11-30  First schematic (HW-001), G0 REQ-1\nR01  2026-11-30  D2 TVS fitted; U1 alt TI (user)\nR01  2026-11-30  Rework HW-004 (G0 REQ-2): REQ-11 port 2\n                 (J5, R5), L1 100uH + C3/C4 low-Z ripple fix,\n                 C15 VIN ceramic, C13/C14 GPS decoupling,\n                 FC1 fuse line, F1 BLX-A footprint, cosmetics\nR01  2026-11-30  HW-007 (G0.5 PCB-1): code ASELGATE_4021,\n                 CHASSIS_GND (J1 SH, H1-H4) + R6 0R bond,\n                 title block TA2DOU + logo, notes F-301/302"
+	(text "REVISION HISTORY\nR01  2026-11-30  First schematic (HW-001), G0 REQ-1\nR01  2026-11-30  D2 TVS fitted; U1 alt TI (user)\nR01  2026-11-30  Rework HW-004 (G0 REQ-2): REQ-11 port 2\n                 (J5, R5), L1 100uH + C3/C4 low-Z ripple fix,\n                 C15 VIN ceramic, C13/C14 GPS decoupling,\n                 FC1 fuse line, F1 BLX-A footprint, cosmetics\nR01  2026-11-30  HW-007 (G0.5 PCB-1): code ASELGATE_4021,\n                 CHASSIS_GND (J1 SH, H1-H4) + R6 0R bond,\n                 title block TA2DOU + logo, notes F-301/302\nR01  2026-11-30  HW-010: J1/F1/J2-J4 footprints from drawings,\n                 F1 -> EATS BLX-A, v1.57 title block"
 		(exclude_from_sim no)
 		(at 177.8 111.76 0)
 		(effects
@@ -147,7 +147,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c8d7a5c9-4bc5-43b3-ab99-aa270538a84c")
+		(uuid "ea01afcf-4b14-4f55-890f-60e5b9897176")
 	)
 	(sheet
 		(at 17.78 43.18)
@@ -164,7 +164,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "5a04e136-61fe-43f5-a27c-0546aa87163a")
+		(uuid "cd05b3f7-3c98-43c2-b2ac-3f150214bd29")
 		(property "Sheetname" "Connector & Test"
 			(at 17.78 42.48 0)
 			(effects
@@ -185,7 +185,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8"
+				(path "/5165db94-6bfe-4779-853c-85863c451a5e"
 					(page "4")
 				)
 			)
@@ -206,7 +206,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "81aa81a5-380a-4825-a866-5d59c8fab53d")
+		(uuid "b711b508-95e2-4835-b364-353b9ed5bc05")
 		(property "Sheetname" "Power"
 			(at 81.28 42.48 0)
 			(effects
@@ -227,7 +227,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8"
+				(path "/5165db94-6bfe-4779-853c-85863c451a5e"
 					(page "2")
 				)
 			)
@@ -248,7 +248,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "c98f111b-ffdb-4f43-af43-a5cea9cb7b24")
+		(uuid "23315992-e992-42a7-b2ed-bb2dcc34fc8c")
 		(property "Sheetname" "RS232 & Modules"
 			(at 144.78 42.48 0)
 			(effects
@@ -269,7 +269,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8"
+				(path "/5165db94-6bfe-4779-853c-85863c451a5e"
 					(page "3")
 				)
 			)
