@@ -3,7 +3,7 @@ import math, uuid, copy
 from sexp import *
 
 U = 1.27  # grid unit, mm
-PROJECT = "4021-R01"
+PROJECT = "ASELGATE_4021-R01"
 
 
 def uid():
@@ -158,11 +158,13 @@ class Sheet:
     def pwr(self, kind, x, y, rot=0, hide_val=False, va=None):
         PWR.n += 1
         va_o = va
-        lib = {"GND": "power:GND", "+3V3": "power:+3V3", "VIN": PROJECT + ":VIN", "VIN_RAW": PROJECT + ":VIN_RAW",
+        lib = {"GND": "power:GND", "+3V3": "power:+3V3", "VIN": PROJECT + ":VIN", "VIN_RAW": PROJECT + ":VIN_RAW", "CHASSIS_GND": PROJECT + ":CHASSIS_GND",
                "PWR_FLAG": "power:PWR_FLAG"}[kind]
         ref = ("#FLG%02d" if kind == "PWR_FLAG" else "#PWR%02d") % PWR.n
         if kind == "GND":
             va = (x, y + 3.2, "center")
+        elif kind == "CHASSIS_GND":
+            va = (x, y + 5, "center")
         elif kind == "PWR_FLAG":
             va = (x, y - 3.2, "center")
         else:

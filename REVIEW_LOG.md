@@ -140,3 +140,61 @@ Result summary: no new design errors in the changed areas; REQ-11 behaves safely
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Schematic delta re-review #2 (HW-006) | R01 / HW-004 working tree | ERC 0/0, netlist net-by-net, L1/C3/C4/C15 calcs and LCSC data, REQ-11 variant analysis, BOM draft check; F-201..F-212 status and F-301..F-303 | PASS (no CRITICAL/MAJOR) |
+
+## HW-009 Delta re-review #2 (R01, HW-007)
+
+Reviewer 2 of 2 (High), working tree after Designer update HW-007 (project renamed ASELGATE_4021-R01, G0.5 inputs, CHASSIS_GND, title block, logo), uncommitted, compared with a28a313 by netlist. Verdict: **PASS** (no CRITICAL/MAJOR).
+
+Checks run: kicad-cli 10.0.8 ERC on ASELGATE_4021-R01.kicad_sch (0 errors, 0 warnings, ignore list unchanged); netlists exported from a28a313 (git archive, old project) and from the working tree, then diffed programmatically (components, values, footprints, all fields, all nets by pin set); regenerated sheets p1 and p4 viewed (title block, logo, CHASSIS_GND); logo footprint polygons rasterised at 200 px/mm and measured; BOM draft read (25 lines, 26 rows with header); LCSC data for C21189; `projectctl.py check-layout` run read-only.
+
+Netlist delta (complete): only change in connectivity is the split of old GND: new net CHASSIS_GND = {J1.SH, H1.1, H2.1, H3.1, H4.1, R6.1}; GND lost J1.SH and gained R6.2. New part R6 (0R 0603, C21189). No other net, value or LCSC/MPN field changed. Footprint changes: H1-H4 now MountingHole_3.2mm_M3_Pad_Via (pad 1 PTH, matches netlist pin "1"); F1 footprint library prefix renamed to ASELGATE_4021-R01 (same footprint); J5 MPN text aligned to LCSC "2.54-1*3P". CHASSIS_GND has a power symbol and PWR_FLAG; ERC clean. Single bond GND-CHASSIS_GND via R6 matches the G0.5 record; J1 pin 1 (radio GND) stays on GND, shell/mount holes isolated except through R6.
+
+Other checks:
+- R6: LCSC C21189 UNI-ROYAL 0603WAF0000T5E, 0 ohm 100 mW, stock 4.4M, alternate C95177 listed; BOM line complete (Basic).
+- Title block: code ASELGATE_4021, designer "TA2DOU - Dogu", logo sits at the top right of the title block, no overlap with title or fields on p1 and p4. Sheet 1 text, variants (ASELGATE_4021-AV-R01 / -BV-R01), revision history updated; fp/sym lib tables point to the new names; no stale "4021-R01" library references remain.
+- Logo footprint DOU-02_Logo_6.0x2.2mm: 3 filled F.SilkS polygons, attr board_only + exclude_from_bom + exclude_from_pos_files, no pads. Rendered result is a filled plate with cut-out letters. Measured: smallest silk web ~0.21 mm (corner/tip region), unprinted letter gaps 0.31 mm, letter height ~1.3 mm - all above JLC silkscreen limits (about 0.15 mm line, 1 mm text height). The plate polygon reaches the letter cut-outs through zero-width slits.
+- F-301 fixed (power note now states TI gives only a qualitative ESR limit); F-302 fixed (null-modem note on sheet 4, MPN aligned). HW005-F03: its text is not available to me (other reviewer's section not read), so I did not assess it.
+- Earlier F-201..F-212 status unchanged from HW-006 (netlist unchanged there).
+
+| Finding ID | Severity | Stage / revision / location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| F-401 | MINOR | sheet 4 (connector), CHASSIS_GND symbol near J1 | The text "CHASSIS_GND" of the power symbol at J1.SH touches/overlaps the symbol circle in the exported p4 PNG (SCH-11 readable text). | Move the symbol value field. | OPEN |
+| F-402 | MINOR | process / README open items | Project-README still lists OPEN-02/F-206 (module pin order, row spacing, outline) and F-303 (F1 and J1 footprints vs drawings) as "before G0.5", while G0.5 is recorded approved. Footprints for J2/J3/J4, F1, J1 cannot be finalised for layout until closed. | Manager to record an explicit decision (measure modules / drawings now, or user-approved risk) before layout starts. | OPEN |
+| F-403 | INFO | logo footprint | Zero-width slits in the solid polygon are fine in KiCad but could leave hairline gaps in Gerber processing. | Check the silk Gerber in a viewer / JLC preview at the CAM step. | OPEN |
+| F-404 | INFO | gate state | `check-layout` is BLOCKED because the design files changed after a28a313 (expected); reviews must be recorded against the new revision. | Manager records both schematic reviews after commit. | OPEN |
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic delta re-review #2 (HW-009) | R01 / HW-007 working tree | ERC 0/0, netlist diff vs a28a313 (only CHASSIS_GND split + R6), logo measurement, title block, BOM; F-401..F-404 | PASS (no CRITICAL/MAJOR) |
+
+## HW-008 Delta re-review #1 (R01, HW-007)
+
+Reviewer #1, delta scope only (Designer update HW-007, working tree uncommitted, base a28a313; project renamed to `Hardware/ASELGATE_4021-R01.*`).
+
+Checks run: `kicad-cli sch erc --severity-all` on `ASELGATE_4021-R01.kicad_sch` -> 0 errors / 0 warnings (same 4 project-ignored checks); netlist of a28a313 (from `git archive`) and of the working tree exported with kicad-cli and compared component by component and net by net (node sets); PNG p1 and p4 (`Review/R01/ASELGATE_4021-R01_SCH-*`), BOM draft `Review/R01/ASELGATE_4021-R01_BOM-draft.csv`; logo footprint polygon coordinates measured; LCSC C21189 (UNI-ROYAL 0603WAF0000T5E, 0 ohm 0603) and C49257 (BOOMELE 2.54-1*3P, 1x3 male header).
+
+Netlist delta vs a28a313 (complete list; nothing else changed):
+- New net CHASSIS_GND = J1.SH + H1.1..H4.1 + R6.1; J1.SH removed from GND; GND gains R6.2. PWR_FLAG on CHASSIS_GND.
+- New R6 0R 0603 (C21189, Basic, alt C95177): single bond GND-CHASSIS_GND drawn at J1, note "removable". Matches G0.5 (ring, M3 holes and J1 shell on CHASSIS_GND, one 0 ohm bond next to J1).
+- H1-H4 footprint MountingHole_3.2mm_M3 -> MountingHole_3.2mm_M3_Pad_Via (plated, symbol MountingHole_Pad) per G0.5.
+- Library nickname 4021-R01 -> ASELGATE_4021-R01 (F1 footprint, FC1/J2/J3/J4/M1/M2 symbols); J5 MPN text "2.54-1*3PPin" -> "2.54-1*3P" (now equals LCSC C49257).
+- All other components, values, footprints, fields and nets identical.
+
+Other checks:
+- Title block: code ASELGATE_4021, designer "TA2DOU - Dogu", checked "See REVIEW_LOG.md", sheet x/4 on all sheets; DOU bitmap (wks) sits in the top-right of the title row, no overlap with title text or borders (p1, p4).
+- Logo footprint `DOU-02_Logo_6.0x2.2mm`: F.SilkS filled plate 6.00 x 2.20 mm with cut-out letters, attr board_only/exclude_from_bom/pos. Measured: thinnest silk web 0.20 mm (D-O gap x -1.133..-0.933) and 0.233 mm (O-U); letter strokes (silk-free) 0.333 mm; letter height 1.33 mm; outer webs >= 0.43 mm. JLC silkscreen min line width ~0.15 mm and min character height ~1.0 mm -> OK. Cosmetic: top-left plate corner is a straight chamfer (closing segment), other 3 corners rounded. Logo is a board-only footprint, not in the schematic netlist: must be placed directly in the PCB (PCB review item).
+- Notes: power note 3 now states "pin 1 = K on VIN" (closes HW005-F03); power note 5 replaces the unverified "0.05-0.2 ohm" citation with the qualitative TI statement; connector note 5 / J5 text adds the null-modem hint (F-302). Note content is consistent with the netlist.
+- BOM: R6 line added, quantities match netlist (49 schematic refs incl. TP/H, BOM groups consistent), all fitted lines Active with stock and 2026-11-30 check date.
+
+Status of earlier findings: HW002-F05 OPEN (F1 pad/drill still not from XFCN drawing, J1 generic footprint - pre-PCB placement), HW002-F06 OPEN (OPEN-02), HW005-F01 OPEN INFO (labels ESP_TX2/RX2), HW005-F02 OPEN MINOR (L1/F1 alternates, before G1), HW005-F03 VERIFIED (note added).
+
+New findings:
+
+| Finding ID | Severity | Stage / revision / location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW008-F01 | INFO | SCH R01 HW-007 / sheet 4 R6 | Radio option-port pin 1 (GND) and the DB15 shell are normally bonded inside the radio, so removing R6 does not isolate CHASSIS_GND from GND; the 0R only defines the on-board bond point. 0603 jumper rating not stated on LCSC (100 mW); fine for ESD/bond use, it carries no supply current. | None required; keep "removable" expectation realistic in PCB notes. | OPEN |
+| HW008-F02 | INFO | Logo footprint | Top-left corner of the plate is chamfered while other corners are rounded (asymmetric outline). Logo must be added manually on the PCB (board-only, not in netlist). | Optional cosmetic fix; PCB review checks placement away from antennas (PCB-17). | OPEN |
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic delta re-review #1 (HW-008) | R01 / HW-007 working tree (uncommitted, base a28a313) | ERC 0/0, full netlist diff vs a28a313, PNG p1/p4, BOM draft, logo geometry, LCSC C21189/C49257 | PASS (no CRITICAL/MAJOR; open MINOR HW002-F05/F06 before PCB placement, HW005-F02 before G1). Design must be committed before the PASS is recorded. |

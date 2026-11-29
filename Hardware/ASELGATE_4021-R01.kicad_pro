@@ -1,6 +1,6 @@
 {
   "meta": {
-    "filename": "4021-R01.kicad_pro",
+    "filename": "ASELGATE_4021-R01.kicad_pro",
     "version": 3
   },
   "schematic": {
@@ -11,19 +11,19 @@
   },
   "sheets": [
     [
-      "14f8ecda-ef53-4a52-a7eb-3df4bed5e897",
+      "ccc81e83-bac5-4547-bd55-55c9b3a466a8",
       "Root"
     ],
     [
-      "a23a6229-5c15-4f6c-a08f-75d42c805fb5",
+      "81aa81a5-380a-4825-a866-5d59c8fab53d",
       "Power"
     ],
     [
-      "bbc01f2f-bf0a-4be6-a793-1cc04604f2d9",
+      "c98f111b-ffdb-4f43-af43-a5cea9cb7b24",
       "RS232 & Modules"
     ],
     [
-      "8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7",
+      "5a04e136-61fe-43f5-a27c-0546aa87163a",
       "Connector & Test"
     ]
   ],

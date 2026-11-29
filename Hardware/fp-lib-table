@@ -1,4 +1,4 @@
 (fp_lib_table
   (version 7)
-  (lib (name "4021-R01")(type "KiCad")(uri "${KIPRJMOD}/4021-R01.pretty")(options "")(descr "4021 project footprints"))
+  (lib (name "ASELGATE_4021-R01")(type "KiCad")(uri "${KIPRJMOD}/ASELGATE_4021-R01.pretty")(options "")(descr "ASELGATE_4021 project footprints"))
 )

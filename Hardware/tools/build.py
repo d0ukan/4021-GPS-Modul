@@ -51,7 +51,7 @@ SOCK8 = P("Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical", "PM2.54-
           dropin="drop-in (1x8 2.54 mm socket, 8.5 mm)")
 
 TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-11-30", rev="R01", company="",
-          comments=["4021", "Full / A / B by module fitting", "AI Designer (HW-001/004)", "See REVIEW_LOG.md"])
+          comments=["ASELGATE_4021", "Full / A / B by module fitting", "TA2DOU - Dogu", "See REVIEW_LOG.md"])
 
 root = Sheet("Cover", PROJECT + ".kicad_sch", 1)
 root.is_root = True
@@ -162,13 +162,14 @@ s.text(
     "   below radio DB15-2 limit 1 A. Inrush 100uF/15V I2t ~0.02 A2s << fuse 0.68 A2s. FC1 is hand-inserted after PCBA.\n"
     "2. D1 series Schottky = cheapest reverse-polarity protection (1 basic part, same as D3).\n"
     "   Drop ~0.35 V is irrelevant: LM2596 needs ~4.5 V min, input is 11 V min. P-MOSFET would need 3 parts.\n"
-    "3. D2 SMAJ18A input TVS fitted (user decision 2026-11-30). After D1, so reverse polarity is blocked by D1.\n"
+    "3. D2 SMAJ18A input TVS fitted (user decision 2026-11-30), pin 1 = K on VIN. After D1 (reverse polarity blocked).\n"
     "   18 V standoff > 15 V max, 29.2 V clamp < LM2596 40 V max.\n"
     "4. Buck per LM2596 datasheet application: Cin C1 100uF + C15 10uF/50V ceramic + C2 100nF at VIN, D3 SS34 catch,\n"
     "   L1 100uH, Cout C3+C4 2x220uF/10V low-impedance electrolytic (ESR 0.36 ohm max each), FB at Cout node, ON/OFF = GND.\n"
     "5. 3V3 RIPPLE vs REQ-02 (+-5 % = 3.135..3.465 V), worst case at VIN 14.6 V, f 150 kHz, VF 0.5 V:\n"
     "   D = (3.3+0.5)/(14.6+0.5) = 0.252;  dI = (14.6-3.3) x 0.252 / (150k x 100u) = 0.19 App\n"
-    "   ESR = 0.36/2 = 0.18 ohm (inside LM2596 output-cap ESR window ~0.05-0.2 ohm, TI SNVS124G) -> ripple 34 mVpp (+-17 mV)\n"
+    "   ESR = 0.36/2 = 0.18 ohm (datasheet max @100 kHz) -> ripple 34 mVpp (+-17 mV). TI SNVS124G gives only a qualitative\n"
+    "   two-sided ESR limit (too low -> oscillation, too high -> ripple); 0.18 ohm is a normal low-ESR electrolytic value.\n"
     "   LM2596-3.3 DC tolerance +-4 % (3.168..3.432 V) +- 17 mV -> 3.151..3.449 V: PASS, 16 mV margin.\n"
     "   (47 uH would give 73 mVpp -> 3.132 V = fail.) At 0 C ESR ~1.5x -> 51 mVpp -> 3.142 V still PASS. Verify with scope.\n"
     "6. Accepted (Hobby): L1 may saturate at start-up / output short at LM2596 current limit (F-202, HW002-F09).\n"
@@ -351,8 +352,17 @@ s.wire(J1.pin(7), (24, 60))
 s.glabel("RADIO_TX_232", 24, 60, 180, "output")
 s.wire(J1.pin(15), (48, 58), (48, 54), (24, 54))
 s.glabel("RADIO_RX_232", 24, 54, 180, "input")
-s.wire(J1.pin("SH"), (60, 92))
-s.pwr("GND", 60, 92)
+s.wire(J1.pin("SH"), (60, 90), (74, 90))
+s.wire((60, 90), (60, 92))
+s.pwr("CHASSIS_GND", 60, 92)
+R6 = s.add("Device:R", "R6", "0R", 68, 93, ref_at=(70, 92, "left"), val_at=(70, 94, "left"),
+           fields=P(FP_R, "0603WAF0000T5E", "UNI-ROYAL", "C21189", "Basic", "RC0603JR-070RL (YAGEO)", "C95177",
+                    "JLC 14046044", "Resistor 0 ohm jumper 0603",
+                    notes="Single-point GND-CHASSIS_GND bond next to J1 (G0.5 PCB-1), removable"))
+s.pwr("GND", 68, 96)
+s.wire(R6.pin(2), (68, 96))
+s.pwr("PWR_FLAG", 74, 90)
+s.text("R6 = single-point GND-CHASSIS_GND bond near J1, removable", 71, 99, 1.27)
 for n in (3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14):
     s.nc(J1.pin(n))
 s.text("<- pin 2 = SW 13.2 V", 64, 79.3, 1.27)
@@ -376,7 +386,7 @@ s.add("Connector:TestPoint", "TP3", "GND", 130, 58, ref_at=(131.5, 53, "left"), 
 s.wire((130, 58), (130, 60))
 s.pwr("GND", 130, 60)
 J5 = s.add("Connector:Conn_01x03_Pin", "J5", "RS232 port 2", 36, 104, ref_at=(30, 100.2, "left"), val_at=(30, 109, "left"),
-           fields=P("Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "2.54-1*3PPin", "BOOMELE", "C49257",
+           fields=P("Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "2.54-1*3P", "BOOMELE", "C49257",
                     "Extended", "HX PZ2.54-1x3P ZZ (hanxia)", "C32713269", "JLC 412899",
                     "Pin header 1x3 2.54 mm male vertical THT: 1 TX (RS232 out), 2 RX (RS232 in), 3 GND",
                     dropin="drop-in (1x3 2.54 mm straight header)"))
@@ -387,21 +397,23 @@ s.wire(J5.pin(2), (56, 104))
 s.glabel("RS232_RX2", 56, 104, 0, "output")
 s.wire(J5.pin(3), (46, 106))
 s.pwr("GND", 46, 106)
-s.text("1 TX out / 2 RX in / 3 GND", 52, 107.5, 1.27)
+s.text("1 TX out / 2 RX in / 3 GND (board side;\nPC needs null-modem TX<->RX crossover)", 50, 107.5, 1.27)
 for i, x in enumerate((90, 102, 114, 126), 1):
-    s.add("Mechanical:MountingHole", "H%d" % i, "M3", x, 84, in_bom=False, ref_at=(x + 2, 83, "left"),
-          val_at=(x + 2, 85, "left"),
-          fields={"Footprint": "MountingHole:MountingHole_3.2mm_M3",
-                  "Description": "M3 mounting hole (count/position set at G0.5)"})
-s.add(PROJECT + ":Module_UserSupplied", "M1", "ESP32-C3 SuperMini", 96, 98, dnp=True, ref_at=(89, 94.5, "left"),
-      val_at=(96, 98, "center"),
+    h = s.add("Mechanical:MountingHole_Pad", "H%d" % i, "M3", x, 82, in_bom=False, ref_at=(x + 2, 81, "left"),
+          val_at=(x + 2, 83, "left"),
+          fields={"Footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+                  "Description": "M3 mounting hole, 3.2 mm PTH, on CHASSIS_GND (G0.5 PCB-1)"})
+    s.wire(h.pin(1), (x, 88))
+    s.pwr("CHASSIS_GND", x, 88, hide_val=True)
+s.add(PROJECT + ":Module_UserSupplied", "M1", "ESP32-C3 SuperMini", 96, 106, dnp=True, ref_at=(89, 102.5, "left"),
+      val_at=(96, 106, "center"),
       fields=dict(P("", "ESP32-C3 SuperMini (Nologo/generic)", "generic", "", "USER-SUPPLIED", "-", "",
                     "AliExpress", "ESP32-C3 SuperMini 22.5x18 mm, USB-C, 2x8 pins 2.54 mm, plugs into J2+J3",
                     ds="https://www.espboards.dev/esp32/esp32-c3-super-mini/",
                     notes="USER-SUPPLIED - hand assembly; DNP in PCBA BOM, not in PnP (DFM-16)", lifecycle="n/a",
                     dropin="-")))
-s.add(PROJECT + ":Module_UserSupplied", "M2", "GY-NEO6MV2", 126, 98, dnp=True, ref_at=(119, 94.5, "left"),
-      val_at=(126, 98, "center"),
+s.add(PROJECT + ":Module_UserSupplied", "M2", "GY-NEO6MV2", 126, 106, dnp=True, ref_at=(119, 102.5, "left"),
+      val_at=(126, 106, "center"),
       fields=dict(P("", "GY-NEO6MV2 (u-blox NEO-6M) + 25x25 patch antenna", "generic", "", "USER-SUPPLIED", "-", "",
                     "AliExpress", "GPS module, 1x4 2.54 mm header VCC RX TX GND, plugs into J4",
                     ds="https://www.u-blox.com/en/product/neo-6-series",
@@ -409,20 +421,21 @@ s.add(PROJECT + ":Module_UserSupplied", "M2", "GY-NEO6MV2", 126, 98, dnp=True, r
                     dropin="-")))
 s.text(
     "NOTES\n"
-    "1. J1 shell / mounting pins (SH) tied to GND (no CHASSIS_GND ring unless approved at G0.5).\n"
+    "1. J1 shell (SH) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1); R6 0R bonds it to GND at one point.\n"
     "2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n"
     "3. TP1-TP7: 1.5x1.5 mm SMD probe pads, top side, no BOM line. No probe pads on J5 lines (J5 pins are probe points).\n"
     "4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants Full/A/B).\n"
-    "5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (variant A).",
+    "5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (variant A). J5 TX/RX are board-side\n"
+    "   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302).",
     12, 116, 1.27)
 
 # ======================= COVER (ROOT) =======================
 s = root
-s.text("4021-R01 GPS Modul - AselGate APRS iGate carrier for ASELSAN 4021 radio (DB15 option port)", 12, 18, 2, True)
+s.text("ASELGATE_4021-R01 GPS Modul - AselGate APRS iGate carrier for ASELSAN 4021 radio (DB15 option port)", 12, 18, 2, True)
 s.text("BLOCK DIAGRAM (sheet symbols = blocks; inter-sheet nets via global labels / power symbols)", 12, 26, 1.5, True)
 extra = [sheet_symbol(cn, 14, 34, 34, 14, root_uuid), sheet_symbol(pw, 64, 34, 34, 14, root_uuid),
          sheet_symbol(it, 114, 34, 40, 14, root_uuid)]
-s.text("J1 DA-15 male, J5 RS232 port 2,\nVIN_RAW, RADIO_TX/RX_232,\nRS232_TX2/RX2, TPs, H1-H4, M1/M2", 15, 38.5, 1.27)
+s.text("J1 DA-15 male, J5 RS232 port 2,\nCHASSIS_GND (R6 bond), H1-H4,\nRADIO_TX/RX_232, RS232_TX2/RX2, TPs", 15, 38.5, 1.27)
 s.text("F1+FC1 -> D1 -> VIN -> LM2596S-3.3\n-> +3V3 (<=0.5 A), PWR LED", 65, 39, 1.27)
 s.text("SP3232E ch1: GPS TX -> radio RX,\nradio TX -> ESP32 GPIO5; ch2: GPIO6/7\n<-> J5; NEO-6M + ESP32 sockets, LEDs",
        115, 38.5, 1.27)
@@ -440,9 +453,9 @@ s.text(
     12, 58, 1.27)
 s.text(
     "VARIANTS (same PCB, same PCBA BOM; modules user-supplied, DNP)\n"
-    "Full  4021-R01     : M1 ESP32-C3 + M2 NEO-6M fitted (GPS -> radio, radio -> iGate, RS232 port 2 on J5)\n"
-    "A     4021-AV-R01  : only M2 NEO-6M fitted (J2/J3 empty; port 2 idle at mark via R5)\n"
-    "B     4021-BV-R01  : only M1 ESP32-C3 fitted (J4 empty; R2 holds T1IN high; port 2 active)",
+    "Full  ASELGATE_4021-R01     : M1 ESP32-C3 + M2 NEO-6M fitted (GPS -> radio, radio -> iGate, RS232 port 2 on J5)\n"
+    "A     ASELGATE_4021-AV-R01  : only M2 NEO-6M fitted (J2/J3 empty; port 2 idle at mark via R5)\n"
+    "B     ASELGATE_4021-BV-R01  : only M1 ESP32-C3 fitted (J4 empty; R2 holds T1IN high; port 2 active)",
     12, 88, 1.27)
 s.text(
     "GENERAL NOTES\n"
@@ -457,7 +470,10 @@ s.text("REVISION HISTORY\n"
        "R01  2026-11-30  Rework HW-004 (G0 REQ-2): REQ-11 port 2\n"
        "                 (J5, R5), L1 100uH + C3/C4 low-Z ripple fix,\n"
        "                 C15 VIN ceramic, C13/C14 GPS decoupling,\n"
-       "                 FC1 fuse line, F1 BLX-A footprint, cosmetics",
+       "                 FC1 fuse line, F1 BLX-A footprint, cosmetics\n"
+       "R01  2026-11-30  HW-007 (G0.5 PCB-1): code ASELGATE_4021,\n"
+       "                 CHASSIS_GND (J1 SH, H1-H4) + R6 0R bond,\n"
+       "                 title block TA2DOU + logo, notes F-301/302",
        140, 88, 1.27)
 
 # ======================= WRITE =======================
@@ -484,7 +500,7 @@ fp = re.sub(r'\(descr "[^"]*"\)', '(descr "XFCN BLX-A 5x20 fuse clip holder, pit
 with open(os.path.join(pretty, "Fuseholder_5x20mm_BLX-A_P22.30mm.kicad_mod"), "w", encoding="utf8", newline="\n") as fh:
     fh.write(fp)
 with open(os.path.join(OUT, "fp-lib-table"), "w", encoding="utf8", newline="\n") as fh:
-    fh.write('(fp_lib_table\n  (version 7)\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.pretty")(options "")(descr "4021 project footprints"))\n)\n'
+    fh.write('(fp_lib_table\n  (version 7)\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.pretty")(options "")(descr "ASELGATE_4021 project footprints"))\n)\n'
              % (PROJECT, PROJECT))
 pro = {"meta": {"filename": PROJECT + ".kicad_pro", "version": 3},
        "schematic": {"page_layout_descr_file": "hfa-title-block.kicad_wks",

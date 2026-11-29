@@ -40,8 +40,8 @@ def module_sym(name="Module_UserSupplied", dsc="User-supplied plug-in module (BO
             body, ["embedded_fonts", "no"]]
 
 
-def vin_sym(nm="VIN", dsc="Power symbol creates a global label with name \"VIN\" (protected 11-15 V input rail)"):
-    s = copy.deepcopy(getsym("power", "VCC"))
+def vin_sym(nm="VIN", dsc="Power symbol creates a global label with name \"VIN\" (protected 11-15 V input rail)", base="VCC"):
+    s = copy.deepcopy(getsym("power", base))
     s[1] = q(nm)
     out = []
     for e in s:
@@ -53,7 +53,7 @@ def vin_sym(nm="VIN", dsc="Power symbol creates a global label with name \"VIN\"
             e[2] = q(dsc)
         if isinstance(e, list) and e[0] == "symbol":
             e = copy.deepcopy(e)
-            e[1] = q(unq(e[1]).replace("VCC", nm, 1))
+            e[1] = q(unq(e[1]).replace(base, nm, 1))
         out.append(e)
     return out
 
@@ -76,6 +76,7 @@ def build():
                                         "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"),
         "Module_UserSupplied": module_sym(),
         "VIN": vin_sym(),
+        "CHASSIS_GND": vin_sym("CHASSIS_GND", "Power symbol creates a global label with name \"CHASSIS_GND\" (J1 shell, M3 holes, perimeter ring)", "Earth_Protective"),
         "VIN_RAW": vin_sym("VIN_RAW", "Power symbol creates a global label with name \"VIN_RAW\" (DB15-2 switched 13.2 V, before fuse)"),
         "BOM_Item": module_sym("BOM_Item", "BOM-only item without footprint (hand-inserted part)", "FC"),
     }

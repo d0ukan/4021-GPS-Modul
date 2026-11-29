@@ -2,16 +2,16 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "dfa7c4d9-995e-4c8a-be87-f9b495e586d1")
+	(uuid "96d8b3a6-3b0e-4c5c-8956-2eb6902d7912")
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
 		(date "2026-11-30")
 		(rev "R01")
 		(company "")
-		(comment 1 "4021")
+		(comment 1 "ASELGATE_4021")
 		(comment 2 "Full / A / B by module fitting")
-		(comment 3 "AI Designer (HW-001/004)")
+		(comment 3 "TA2DOU - Dogu")
 		(comment 4 "See REVIEW_LOG.md")
 	)
 	(lib_symbols
@@ -890,7 +890,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "4021-R01:VIN_RAW"
+		(symbol "ASELGATE_4021-R01:VIN_RAW"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1152,6 +1152,312 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "ASELGATE_4021-R01:CHASSIS_GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "CHASSIS_GND"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"CHASSIS_GND\" (J1 shell, M3 holes, perimeter ring)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global ground gnd clean"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "CHASSIS_GND_0_1"
+				(polyline
+					(pts
+						(xy -0.635 -4.445)
+						(xy 0.635 -4.445)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.127 -5.08)
+						(xy 0.127 -5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -3.81)
+						(xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -3.81)
+					(radius 2.54)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -3.81)
+						(xy -1.27 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "CHASSIS_GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:TestPoint"
 			(pin_numbers
 				(hide yes)
@@ -1275,7 +1581,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "4021-R01:VIN"
+		(symbol "ASELGATE_4021-R01:VIN"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1784,9 +2090,13 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Mechanical:MountingHole"
+		(symbol "Mechanical:MountingHole_Pad"
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
 				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom no)
@@ -1794,7 +2104,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "H"
-				(at 0 5.08 0)
+				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1803,8 +2113,8 @@
 					)
 				)
 			)
-			(property "Value" "MountingHole"
-				(at 0 3.175 0)
+			(property "Value" "MountingHole_Pad"
+				(at 0 4.445 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1835,7 +2145,7 @@
 					)
 				)
 			)
-			(property "Description" "Mounting Hole without connection"
+			(property "Description" "Mounting Hole with connection"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1857,7 +2167,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "MountingHole*"
+			(property "ki_fp_filters" "MountingHole*Pad*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1868,9 +2178,9 @@
 					)
 				)
 			)
-			(symbol "MountingHole_0_1"
+			(symbol "MountingHole_Pad_0_1"
 				(circle
-					(center 0 0)
+					(center 0 1.27)
 					(radius 1.27)
 					(stroke
 						(width 1.27)
@@ -1881,9 +2191,29 @@
 					)
 				)
 			)
+			(symbol "MountingHole_Pad_1_1"
+				(pin input line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
 			(embedded_fonts no)
 		)
-		(symbol "4021-R01:Module_UserSupplied"
+		(symbol "ASELGATE_4021-R01:Module_UserSupplied"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board no)
@@ -1951,63 +2281,81 @@
 		(at 53.34 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "fcfb9989-f7a1-4abb-af9e-7a39f39a1bfc")
+		(uuid "7e0512b7-ce3b-4228-a5c7-4a8510b31489")
 	)
 	(junction
 		(at 45.72 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9a605017-467f-46dd-b6fd-2b21533cf146")
+		(uuid "0a7b07cd-6824-4c68-a1ed-b1a8a79f6f5d")
 	)
 	(junction
 		(at 50.8 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a5dfa461-6ce8-49c5-8258-4917431d652d")
+		(uuid "58d690c9-77db-484d-859f-42faeb117735")
+	)
+	(junction
+		(at 76.2 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "761e81bf-f094-494b-9bb6-704688c7b04e")
+	)
+	(junction
+		(at 86.36 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "717e92d8-4d2b-48f8-9bc5-1a20c2f504cb")
+	)
+	(junction
+		(at 86.36 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "82438c2e-4689-44d0-a2aa-bcdb6ea190c1")
 	)
 	(no_connect
 		(at 68.58 96.52)
-		(uuid "5282864c-d8ad-4ebc-b2e8-38cdd4470135")
+		(uuid "390f85bb-e03b-45ab-8408-83bab0b30352")
 	)
 	(no_connect
 		(at 68.58 91.44)
-		(uuid "a1322713-1d37-47b3-8f76-eb3fef9f1929")
+		(uuid "1fdbfaca-35fc-43a6-9ad9-a4b6403131c0")
 	)
 	(no_connect
 		(at 68.58 86.36)
-		(uuid "29abd385-5de0-4366-a465-98043a92c449")
+		(uuid "f1b10e0f-0d6c-402c-988c-3b8508770742")
 	)
 	(no_connect
 		(at 68.58 81.28)
-		(uuid "738b59ac-cc38-473c-ad69-a044f4ffbad2")
+		(uuid "69b9e766-3fd1-4ce2-9193-bf70dd974f34")
 	)
 	(no_connect
 		(at 68.58 71.12)
-		(uuid "c43688e7-2199-421a-a17c-4ca25eb05cfc")
+		(uuid "7fdd6f6c-07e2-4451-b8b0-07c9f4c92047")
 	)
 	(no_connect
 		(at 68.58 104.14)
-		(uuid "984cb60b-3cb2-4524-8aa9-43126fe93094")
+		(uuid "e262c30c-877f-4f7d-b774-4e532615d523")
 	)
 	(no_connect
 		(at 68.58 99.06)
-		(uuid "e945c84a-7b7e-40eb-84c5-bb6dd5995cad")
+		(uuid "8935e351-3bf5-4fa7-be99-87fa3afb998e")
 	)
 	(no_connect
 		(at 68.58 93.98)
-		(uuid "fc489fde-19dc-41d6-8d06-9ab173621400")
+		(uuid "9b41d8c7-e6b7-4bfc-b60b-5d961f4d1af4")
 	)
 	(no_connect
 		(at 68.58 88.9)
-		(uuid "5538c216-bdc1-4ec3-8b43-adfdb0f1741b")
+		(uuid "02ae6f18-772a-4e96-bbc4-24fce8deca83")
 	)
 	(no_connect
 		(at 68.58 83.82)
-		(uuid "3bacd727-62a5-42de-93e6-89af0e4d9c41")
+		(uuid "02b35ee5-5505-46c1-8945-74110847ddd2")
 	)
 	(no_connect
 		(at 68.58 78.74)
-		(uuid "2bcbb970-2501-4412-9c63-891950447bad")
+		(uuid "d7a84e47-50b5-4539-8c64-b5d89f81985f")
 	)
 	(wire
 		(pts
@@ -2018,7 +2366,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7b3e3e31-0f64-457e-8539-0072b6db4cbe")
+		(uuid "372f8876-f46a-4e9a-a6f7-8e55084b3bdb")
 	)
 	(wire
 		(pts
@@ -2029,7 +2377,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e1fe95ef-51e0-43bf-a879-f74acb44e7e1")
+		(uuid "b33f7947-ffc6-4b30-a6ba-25129b324af9")
 	)
 	(wire
 		(pts
@@ -2040,7 +2388,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aa15ee85-454d-4033-864a-515b44438e3d")
+		(uuid "60f92108-e2cb-4229-9295-34f1ff48a446")
 	)
 	(wire
 		(pts
@@ -2051,7 +2399,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "926978b1-d093-4045-bc01-53923db69faf")
+		(uuid "c0d56ac2-fac5-4d2d-bdec-cb0158b81a7f")
 	)
 	(wire
 		(pts
@@ -2062,7 +2410,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c9c68d4e-501e-4d7b-8261-cf915611ccde")
+		(uuid "0c83a857-6826-44aa-858e-ea86732c276b")
 	)
 	(wire
 		(pts
@@ -2073,7 +2421,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f9563f8c-f1f7-48b8-9e50-93d77f0b4074")
+		(uuid "bd0c0ba7-d23d-4035-b5cb-8bb3380130e6")
 	)
 	(wire
 		(pts
@@ -2084,7 +2432,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cd5060c0-e822-4470-81e2-a65d8405ec47")
+		(uuid "3004be8d-2a9b-413e-8d03-e377543247f0")
 	)
 	(wire
 		(pts
@@ -2095,7 +2443,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "daa7ab36-6277-432e-acf8-d4ee1d0f5526")
+		(uuid "2a614dd7-b0a3-4a50-b1d8-b002e29c8e34")
 	)
 	(wire
 		(pts
@@ -2106,7 +2454,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "509064aa-b52d-4d53-953a-f2c9f653debb")
+		(uuid "925337a8-0744-45f3-83f3-23bfdbb0b40f")
 	)
 	(wire
 		(pts
@@ -2117,7 +2465,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dfc49df2-acd5-4b54-9472-b668c7903cd5")
+		(uuid "ae456b33-5a79-4a9b-a41f-35aa0c12bd88")
 	)
 	(wire
 		(pts
@@ -2128,18 +2476,62 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cfdd1111-baaa-42c0-82e4-473840c863d3")
+		(uuid "cca5312e-23c5-4c81-a8ea-a8c4030be8ac")
 	)
 	(wire
 		(pts
 			(xy 76.2 111.76)
+			(xy 76.2 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce705990-d719-47d9-b823-cc93889952b1")
+	)
+	(wire
+		(pts
+			(xy 76.2 114.3)
+			(xy 86.36 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb380072-5f31-43f0-b9da-24defdc0ddaf")
+	)
+	(wire
+		(pts
+			(xy 86.36 114.3)
+			(xy 93.98 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c03977f-06d9-47ae-aeb9-cf88f3669711")
+	)
+	(wire
+		(pts
+			(xy 76.2 114.3)
 			(xy 76.2 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bd40f04e-63ce-4ef2-af77-db89deaf4987")
+		(uuid "47b2384f-a757-4acf-a661-f96214a28889")
+	)
+	(wire
+		(pts
+			(xy 86.36 121.92)
+			(xy 86.36 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "572adc2a-d14c-4827-b503-646076c13231")
 	)
 	(wire
 		(pts
@@ -2150,7 +2542,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2df39162-310a-4f2d-9c6b-46689a0006f9")
+		(uuid "04554a21-3e00-423a-a9fe-17eb19c306fa")
 	)
 	(wire
 		(pts
@@ -2161,7 +2553,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "651983d3-4a01-494c-8f45-dd206605410d")
+		(uuid "376fb484-a774-492a-9d67-be7870b86819")
 	)
 	(wire
 		(pts
@@ -2172,7 +2564,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bf445011-3adf-4e24-a7c5-edf553bb5eb1")
+		(uuid "73fb10e0-6353-4c6f-ba6a-08d6cb342ca4")
 	)
 	(wire
 		(pts
@@ -2183,7 +2575,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e52faaea-e87a-4055-979a-637f269df5c1")
+		(uuid "d7fec16f-7265-4f20-a60e-dc2fc6c70f61")
 	)
 	(wire
 		(pts
@@ -2194,7 +2586,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f77c8b97-4ca2-4a55-8108-f2b4e62ba0e1")
+		(uuid "e0766587-7853-4347-a853-48857c2d9fbd")
 	)
 	(wire
 		(pts
@@ -2205,7 +2597,51 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6b18e889-b4d7-4a31-b374-6c16e84405ec")
+		(uuid "5ae579cd-d154-469d-a4ef-4ec7a8815927")
+	)
+	(wire
+		(pts
+			(xy 114.3 106.68)
+			(xy 114.3 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "daef29c9-ea0b-47e1-bc7c-f241c7f6c249")
+	)
+	(wire
+		(pts
+			(xy 129.54 106.68)
+			(xy 129.54 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ffa0ede-d692-461c-8f3e-c7d1a48f4ba3")
+	)
+	(wire
+		(pts
+			(xy 144.78 106.68)
+			(xy 144.78 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1c9518d-4020-4197-85a9-e5e20131a2af")
+	)
+	(wire
+		(pts
+			(xy 160.02 106.68)
+			(xy 160.02 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69705a2e-96e6-4168-9e93-c13630a6481f")
 	)
 	(global_label "RADIO_TX_232"
 		(shape output)
@@ -2217,7 +2653,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9495f9a2-fa74-4399-911c-09e8886c3e24")
+		(uuid "fbf35cfb-2ca2-42da-a4e9-56db9e7c87e4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.48 76.2 0)
 			(effects
@@ -2239,7 +2675,7 @@
 			)
 			(justify right)
 		)
-		(uuid "aa6ebdf9-2124-4c35-9109-ee83f7aaf94b")
+		(uuid "f7c1fcd9-a7f0-48c6-8e3e-e8663251f621")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.48 68.58 0)
 			(effects
@@ -2261,7 +2697,7 @@
 			)
 			(justify left)
 		)
-		(uuid "96327a70-a171-4b16-b922-9c0f6ad3355b")
+		(uuid "f621c316-910f-4283-abbe-96aa47f25915")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 71.12 129.54 0)
 			(effects
@@ -2283,7 +2719,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8992668a-11b1-46ef-bada-0f9d479bffe2")
+		(uuid "12fc6cda-99f3-4399-8f89-4d7fcabe5742")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 71.12 132.08 0)
 			(effects
@@ -2305,7 +2741,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4728be5d-b201-49e5-b879-5b6eff923bc4")
+		(uuid "336aa598-284f-4fb5-b220-e227d06fb502")
 	)
 	(text "TEST PADS"
 		(exclude_from_sim no)
@@ -2317,7 +2753,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a42edeba-2dd1-4a76-b4a6-fea43cf4bf6c")
+		(uuid "04c7b790-9ece-457f-9987-2004961943f4")
 	)
 	(text "MECHANICAL / USER-SUPPLIED MODULES"
 		(exclude_from_sim no)
@@ -2329,7 +2765,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "30d718b7-aa86-43e1-b4d7-fdc375479a5c")
+		(uuid "85e2fbac-426f-4906-b69a-f7b42540296d")
 	)
 	(text "RS232 PORT 2 - J5 (REQ-11)"
 		(exclude_from_sim no)
@@ -2341,7 +2777,18 @@
 			)
 			(justify left top)
 		)
-		(uuid "06a6c4e6-986c-4bfc-a3b2-5bafcb5b879d")
+		(uuid "784bfb2c-eedc-47ec-8725-0f850346da3f")
+	)
+	(text "R6 = single-point GND-CHASSIS_GND bond near J1, removable"
+		(exclude_from_sim no)
+		(at 90.17 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a189091e-c054-49fc-9669-43aba7952cce")
 	)
 	(text "<- pin 2 = SW 13.2 V"
 		(exclude_from_sim no)
@@ -2352,7 +2799,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9805930b-69e9-4a34-8f5a-d34c15093022")
+		(uuid "f30a3675-b0b5-460c-ad98-e2202f8f1f7f")
 	)
 	(text "<- pin 7 = RS232 TX from radio"
 		(exclude_from_sim no)
@@ -2363,7 +2810,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "2e1c4d23-730e-4810-9c8d-a577b0cc5a28")
+		(uuid "823a80e1-bc90-4d06-a30c-fff5ab983e69")
 	)
 	(text "<- pin 15 = RS232 RX into radio"
 		(exclude_from_sim no)
@@ -2374,20 +2821,20 @@
 			)
 			(justify left top)
 		)
-		(uuid "04a4192e-b49b-4fb8-8f19-ece6894ef201")
+		(uuid "967a4de5-7873-4e55-805d-1a09a6b3483a")
 	)
-	(text "1 TX out / 2 RX in / 3 GND"
+	(text "1 TX out / 2 RX in / 3 GND (board side;\nPC needs null-modem TX<->RX crossover)"
 		(exclude_from_sim no)
-		(at 66.04 136.525 0)
+		(at 63.5 136.525 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "d7476da8-a46b-461e-a585-3ded07f5d145")
+		(uuid "dacebdd5-b230-41a0-812b-51cfb3be4a91")
 	)
-	(text "NOTES\n1. J1 shell / mounting pins (SH) tied to GND (no CHASSIS_GND ring unless approved at G0.5).\n2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n3. TP1-TP7: 1.5x1.5 mm SMD probe pads, top side, no BOM line. No probe pads on J5 lines (J5 pins are probe points).\n4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants Full/A/B).\n5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (variant A)."
+	(text "NOTES\n1. J1 shell (SH) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1); R6 0R bonds it to GND at one point.\n2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n3. TP1-TP7: 1.5x1.5 mm SMD probe pads, top side, no BOM line. No probe pads on J5 lines (J5 pins are probe points).\n4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants Full/A/B).\n5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (variant A). J5 TX/RX are board-side\n   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302)."
 		(exclude_from_sim no)
 		(at 15.24 147.32 0)
 		(effects
@@ -2396,7 +2843,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "3f9c3c12-1588-47e9-8c5c-020fc560b1f0")
+		(uuid "0352c4d1-de54-40b7-86e0-0d6222310ab8")
 	)
 	(symbol
 		(lib_id "Connector:DA15_Pins_MountingHoles")
@@ -2406,7 +2853,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4b628c90-ef95-49bd-972e-bb0a6d0fa446")
+		(uuid "8e6e6557-155c-44da-a385-9eefab7c66c3")
 		(property "Reference" "J1"
 			(at 73.66 58.42 0)
 			(effects
@@ -2552,56 +2999,56 @@
 			)
 		)
 		(pin "1"
-			(uuid "87491b93-fa65-40b5-b7d4-0ddcfec7998d")
+			(uuid "4d13fd92-9951-4567-92f3-1dbc45d07a75")
 		)
 		(pin "2"
-			(uuid "769d61b1-8a82-41ae-b83f-ec9c0169264f")
+			(uuid "a3f1aabe-43f9-44fa-8578-4ffb2d8b311d")
 		)
 		(pin "3"
-			(uuid "2979f995-e6ea-4bc2-b735-e259e46635e4")
+			(uuid "e1066900-223d-4047-af38-7e482365197c")
 		)
 		(pin "4"
-			(uuid "316aad3f-f330-406c-9ba3-119a925265a6")
+			(uuid "4e76837a-c9c5-4ab9-bb31-4e7df290df49")
 		)
 		(pin "5"
-			(uuid "61d340b2-701d-435d-88a8-3974eb4702fd")
+			(uuid "3a27d3ff-37b1-4b64-874d-8b85e9887944")
 		)
 		(pin "6"
-			(uuid "e836242e-03e7-46af-aba3-f0c6ebc77626")
+			(uuid "975d385a-1b08-41c2-9096-50608c42756b")
 		)
 		(pin "7"
-			(uuid "ac15dfac-135e-4d2d-b68e-665ad2f139e0")
+			(uuid "2986f19e-2c7a-4550-9c7e-a6fca1d64e4d")
 		)
 		(pin "8"
-			(uuid "283255b6-3e0f-44b2-9ddc-a725ba2420f3")
+			(uuid "1022c396-c8c8-40c1-a82a-90b7313695c7")
 		)
 		(pin "9"
-			(uuid "3d2190aa-13d8-4e5d-beb9-d1e28ad47f55")
+			(uuid "7b41b278-ca1d-45e1-b9b0-074def03da35")
 		)
 		(pin "10"
-			(uuid "6d2e244b-919a-4f9f-b0f3-9a46b5ab8282")
+			(uuid "4b51bc74-e178-4a85-9a2c-b492c087816c")
 		)
 		(pin "11"
-			(uuid "e1322cb1-78ba-41b2-9202-634b3ac6ccb0")
+			(uuid "3b89d891-3cea-4366-91b3-11963f269411")
 		)
 		(pin "12"
-			(uuid "5db10bd3-2119-48c9-b144-94f8b497d044")
+			(uuid "bc73b9f8-fe2a-4d6c-8cf8-8827771256c6")
 		)
 		(pin "13"
-			(uuid "736e59ef-0efc-4806-a14e-10ce918d65ea")
+			(uuid "1c20dad2-f8dd-4708-b5da-a71aea0eccf6")
 		)
 		(pin "14"
-			(uuid "63f3d961-654b-44af-a4bb-7f6dba7afe72")
+			(uuid "39d9e9ae-1f2f-42cb-8b76-593bf54beef9")
 		)
 		(pin "15"
-			(uuid "45141a95-7821-45a4-8d28-ef72bc44b57c")
+			(uuid "08cf9842-1e0c-4dbc-b53f-ea6fa6d28fc0")
 		)
 		(pin "SH"
-			(uuid "5abd09e0-d083-46bd-acce-efaaea48364c")
+			(uuid "1bd4b64b-320e-43f1-96fc-e54b60e48aad")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "J1")
 					(unit 1)
 				)
@@ -2616,7 +3063,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c5932e81-a400-429f-b1fe-62a95727d10e")
+		(uuid "9cc48f87-e220-45c8-a036-cab9048e489b")
 		(property "Reference" "#PWR34"
 			(at 58.42 105.41 0)
 			(effects
@@ -2663,11 +3110,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e2424c6-035e-48f0-9df8-7323e22b8694")
+			(uuid "75457c7c-8053-481a-8895-b0946b546f28")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "#PWR34")
 					(unit 1)
 				)
@@ -2675,14 +3122,14 @@
 		)
 	)
 	(symbol
-		(lib_id "4021-R01:VIN_RAW")
+		(lib_id "ASELGATE_4021-R01:VIN_RAW")
 		(at 43.18 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5a5c06d1-9db2-4431-aa1c-475b2553c5ab")
+		(uuid "71609803-1370-4c2b-82e5-6a9fd2a77ab5")
 		(property "Reference" "#PWR35"
 			(at 45.72 95.25 0)
 			(effects
@@ -2729,11 +3176,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "180ce831-5577-479f-a676-428c4e0faefd")
+			(uuid "ecf79748-31e2-4e4e-9f47-f679106250f5")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "#PWR35")
 					(unit 1)
 				)
@@ -2748,7 +3195,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c5971006-b84a-48c9-8b05-f1c141621b49")
+		(uuid "14a73390-4ca5-4975-91b8-f912c79c183d")
 		(property "Reference" "#FLG36"
 			(at 55.88 95.25 0)
 			(effects
@@ -2795,11 +3242,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "20d7c657-96b3-44f7-82c9-86593f8be955")
+			(uuid "2ef76003-d7a3-461a-a834-4aab35f7bc38")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "#FLG36")
 					(unit 1)
 				)
@@ -2807,14 +3254,14 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
+		(lib_id "ASELGATE_4021-R01:CHASSIS_GND")
 		(at 76.2 116.84 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "362ea4ad-b39b-4603-8ed7-f5d12c86f759")
+		(uuid "04016c82-de47-4e1d-a526-9822d026f8ee")
 		(property "Reference" "#PWR37"
 			(at 78.74 115.57 0)
 			(effects
@@ -2825,8 +3272,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
-			(at 76.2 120.904 0)
+		(property "Value" "CHASSIS_GND"
+			(at 76.2 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2861,12 +3308,312 @@
 			)
 		)
 		(pin "1"
-			(uuid "47b1596c-cfd7-4f2b-97fd-6ede28ccd9c5")
+			(uuid "98b80f4e-b1cb-489b-b7c3-7ad75f62d4a0")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "#PWR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 86.36 118.11 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3f762e92-0588-4757-8532-ef608fd7c050")
+		(property "Reference" "R6"
+			(at 88.9 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R"
+			(at 88.9 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 0 ohm jumper 0603"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Basic"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "RC0603JR-070RL (YAGEO)"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C95177"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 14046044"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Single-point GND-CHASSIS_GND bond next to J1 (G0.5 PCB-1), removable"
+			(at 86.36 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a388711e-bf48-4774-acd3-4ec0ea28fdc0")
+		)
+		(pin "2"
+			(uuid "a107d799-48b4-4066-845f-fbc7a8d8667a")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 86.36 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a43726af-67ca-498d-9e48-5566ac880d92")
+		(property "Reference" "#PWR38"
+			(at 88.9 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 86.36 125.984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 86.36 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "daaf6abd-f393-46ed-81ee-4b83aecb35bf")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 93.98 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e198fa79-379b-4b9f-a670-09562ef89121")
+		(property "Reference" "#FLG39"
+			(at 96.52 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 93.98 110.236 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 93.98 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 93.98 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b4c5846e-6578-49de-a1d0-849c3b979dd0")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#FLG39")
 					(unit 1)
 				)
 			)
@@ -2880,7 +3627,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "bea2a1a1-94ea-4e2b-979b-1a57a649c756")
+		(uuid "29664381-0b33-439a-a652-751342c719f9")
 		(property "Reference" "TP5"
 			(at 52.705 62.23 0)
 			(effects
@@ -2927,11 +3674,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b4b867aa-6194-42d4-a64f-670c6d7074c8")
+			(uuid "ad66d3b3-65c8-492f-847c-edde52bc7f73")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "TP5")
 					(unit 1)
 				)
@@ -2946,7 +3693,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "6fe54f1a-e1b5-48b5-98b3-d752fac31ead")
+		(uuid "67b839eb-46a3-4ff0-a5ba-4a047fb7b526")
 		(property "Reference" "TP6"
 			(at 50.165 78.105 0)
 			(effects
@@ -2991,11 +3738,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "d503b4cd-1766-47dc-8c77-6320c2321b6f")
+			(uuid "f35bbe5d-7684-43cc-8c63-27393f5f6ef3")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "TP6")
 					(unit 1)
 				)
@@ -3003,15 +3750,15 @@
 		)
 	)
 	(symbol
-		(lib_id "4021-R01:VIN")
+		(lib_id "ASELGATE_4021-R01:VIN")
 		(at 129.54 68.58 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a79b77b7-17e9-4b4e-ab63-c9889fb0e5b1")
-		(property "Reference" "#PWR38"
+		(uuid "cc5311a1-74cc-4a74-a0e1-482c55105648")
+		(property "Reference" "#PWR40"
 			(at 132.08 67.31 0)
 			(effects
 				(font
@@ -3057,12 +3804,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "49c3b15f-e97f-4808-91cb-cd1c02906d9b")
+			(uuid "d13b542d-f7e8-4ba4-bdc3-ca7868d53db0")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
-					(reference "#PWR38")
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR40")
 					(unit 1)
 				)
 			)
@@ -3076,7 +3823,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "4c9c2d08-72cb-48e5-81c7-3cc756689e44")
+		(uuid "d26f8c25-4cc3-4d61-884e-4fd8a784763a")
 		(property "Reference" "TP1"
 			(at 133.35 75.565 0)
 			(effects
@@ -3121,11 +3868,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "bd3a662b-1643-4c72-b40f-34b63a760092")
+			(uuid "2c04c7e0-a87c-44c4-bbb0-74ea97e227d8")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "TP1")
 					(unit 1)
 				)
@@ -3140,8 +3887,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0ed18386-e27b-4118-afdc-ae1411042f6a")
-		(property "Reference" "#PWR39"
+		(uuid "004972c1-c766-4966-a5cf-a0d264cbef22")
+		(property "Reference" "#PWR41"
 			(at 149.86 67.31 0)
 			(effects
 				(font
@@ -3187,12 +3934,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c63088c-9c18-4d54-92f7-1ce03f8c2be3")
+			(uuid "25b645d5-bcc9-46ab-b2c9-a459fb41d906")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
-					(reference "#PWR39")
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR41")
 					(unit 1)
 				)
 			)
@@ -3206,7 +3953,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "c976a0dd-ec75-429f-841f-5be2c0c95408")
+		(uuid "8366b8cb-3559-474d-a5c1-32f1f3e6a5d4")
 		(property "Reference" "TP2"
 			(at 151.13 75.565 0)
 			(effects
@@ -3251,11 +3998,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "03d86562-659b-4de0-9188-b8c469906360")
+			(uuid "35994980-3f74-445d-9664-e49e85d41707")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "TP2")
 					(unit 1)
 				)
@@ -3270,7 +4017,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "ff534102-2e70-4004-bae1-7bed7200f68c")
+		(uuid "ffb62e2f-6761-480b-b8e9-07eaff2a186d")
 		(property "Reference" "TP3"
 			(at 167.005 67.31 0)
 			(effects
@@ -3317,11 +4064,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c838d12-bb88-408d-8db5-e73e03bb53f0")
+			(uuid "83e9b88e-3d89-4873-8ad5-f47505e50656")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "TP3")
 					(unit 1)
 				)
@@ -3336,8 +4083,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7bb8f152-a856-4365-8270-9e0bad9102da")
-		(property "Reference" "#PWR40"
+		(uuid "f49ca5ae-5df3-4cd1-a3ad-18464bd50856")
+		(property "Reference" "#PWR42"
 			(at 167.64 74.93 0)
 			(effects
 				(font
@@ -3383,12 +4130,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d6ad9b7a-ec5a-4619-9448-9f3b45c56d71")
+			(uuid "e85f4bd5-2bc1-4dc2-ab57-a9123c3611b6")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
-					(reference "#PWR40")
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR42")
 					(unit 1)
 				)
 			)
@@ -3402,7 +4149,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "dae2ae45-f463-4792-8589-00f581469666")
+		(uuid "4cf6be06-4d71-46dd-bb2b-b793bd364396")
 		(property "Reference" "J5"
 			(at 38.1 127.254 0)
 			(effects
@@ -3448,7 +4195,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "2.54-1*3PPin"
+		(property "MPN" "2.54-1*3P"
 			(at 45.72 132.08 0)
 			(effects
 				(font
@@ -3548,17 +4295,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "3cd4cbd5-2611-4155-896d-8cf6d3277325")
+			(uuid "6c8a0f1d-402e-4dc8-99fe-b12c45806db9")
 		)
 		(pin "2"
-			(uuid "899dd40c-56e8-4b0f-8bf2-44aaea9af6c8")
+			(uuid "ef516288-3ffa-4af3-b34e-b2c67e04daef")
 		)
 		(pin "3"
-			(uuid "340fb119-4052-4f28-92b7-c5b6d0c66abd")
+			(uuid "a40747f2-413a-45c1-8bb2-ad21abed7a48")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "J5")
 					(unit 1)
 				)
@@ -3573,8 +4320,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "420f2777-c578-478a-b390-b3b46882bb15")
-		(property "Reference" "#PWR41"
+		(uuid "ae68315f-efc0-4225-81e9-750f71b54fc8")
+		(property "Reference" "#PWR43"
 			(at 60.96 133.35 0)
 			(effects
 				(font
@@ -3620,27 +4367,36 @@
 			)
 		)
 		(pin "1"
-			(uuid "22213763-c288-40fe-a247-b86d095a66ae")
+			(uuid "5d6c7a02-4939-420d-be3d-e536813f8f29")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
-					(reference "#PWR41")
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR43")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 114.3 106.68 0)
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 114.3 104.14 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "a4f8a2f2-8965-4b5e-903f-76ceb87bc299")
+		(uuid "dda661cc-2a36-4974-8e44-9602d8de23e7")
 		(property "Reference" "H1"
+			(at 116.84 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M3"
 			(at 116.84 105.41 0)
 			(effects
 				(font
@@ -3649,17 +4405,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
-			(at 116.84 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 114.3 106.68 0)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+			(at 114.3 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3668,7 +4415,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 106.68 0)
+			(at 114.3 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3676,18 +4423,21 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "M3 mounting hole (count/position set at G0.5)"
-			(at 114.3 106.68 0)
+		(property "Description" "M3 mounting hole, 3.2 mm PTH, on CHASSIS_GND (G0.5 PCB-1)"
+			(at 114.3 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
+		)
+		(pin "1"
+			(uuid "fa929824-a9b2-450d-8da4-d1de32c81b24")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "H1")
 					(unit 1)
 				)
@@ -3695,15 +4445,91 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 129.54 106.68 0)
+		(lib_id "ASELGATE_4021-R01:CHASSIS_GND")
+		(at 114.3 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "70971ce5-1c03-4dc0-b88c-cd552473ae20")
+		(property "Reference" "#PWR44"
+			(at 116.84 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 114.3 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 114.3 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "16d8d46f-7003-47ef-9431-9ecbb6ac9d3d")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 129.54 104.14 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "15106f98-a26a-494a-92f9-3c10d18274fa")
+		(uuid "29f5e88e-8105-4f7b-8140-2944337b4b1f")
 		(property "Reference" "H2"
+			(at 132.08 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M3"
 			(at 132.08 105.41 0)
 			(effects
 				(font
@@ -3712,17 +4538,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
-			(at 132.08 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 129.54 106.68 0)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+			(at 129.54 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3731,7 +4548,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 106.68 0)
+			(at 129.54 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3739,18 +4556,21 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "M3 mounting hole (count/position set at G0.5)"
-			(at 129.54 106.68 0)
+		(property "Description" "M3 mounting hole, 3.2 mm PTH, on CHASSIS_GND (G0.5 PCB-1)"
+			(at 129.54 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
+		)
+		(pin "1"
+			(uuid "57475608-6ef7-4619-950c-71e2f95e68d2")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "H2")
 					(unit 1)
 				)
@@ -3758,15 +4578,91 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 144.78 106.68 0)
+		(lib_id "ASELGATE_4021-R01:CHASSIS_GND")
+		(at 129.54 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "df9e0eff-28b8-41be-a2eb-744c88ed1368")
+		(property "Reference" "#PWR45"
+			(at 132.08 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 129.54 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 129.54 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4444c788-416f-4ce1-8c13-4df64e805aea")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 144.78 104.14 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "f1a294b0-339d-4a07-bff9-de13cfd8651e")
+		(uuid "26dafc82-ba50-4e0a-a0ee-5cc52158323d")
 		(property "Reference" "H3"
+			(at 147.32 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M3"
 			(at 147.32 105.41 0)
 			(effects
 				(font
@@ -3775,17 +4671,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
-			(at 147.32 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 144.78 106.68 0)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+			(at 144.78 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3794,7 +4681,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 144.78 106.68 0)
+			(at 144.78 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3802,18 +4689,21 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "M3 mounting hole (count/position set at G0.5)"
-			(at 144.78 106.68 0)
+		(property "Description" "M3 mounting hole, 3.2 mm PTH, on CHASSIS_GND (G0.5 PCB-1)"
+			(at 144.78 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
+		)
+		(pin "1"
+			(uuid "bf998932-5d7d-4a38-a515-0300c8d3d101")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "H3")
 					(unit 1)
 				)
@@ -3821,15 +4711,91 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 160.02 106.68 0)
+		(lib_id "ASELGATE_4021-R01:CHASSIS_GND")
+		(at 144.78 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3911c7bb-799f-4665-a1c1-1d3898c948a7")
+		(property "Reference" "#PWR46"
+			(at 147.32 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 144.78 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c7d01989-9169-4ae0-8f8f-225f52cfbd73")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 160.02 104.14 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "0f1c3378-930d-457d-9b3e-d51d6e41ee4b")
+		(uuid "0a91dd97-19c1-4cbf-b940-681228bb79e5")
 		(property "Reference" "H4"
+			(at 162.56 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M3"
 			(at 162.56 105.41 0)
 			(effects
 				(font
@@ -3838,17 +4804,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
-			(at 162.56 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 160.02 106.68 0)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+			(at 160.02 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3857,7 +4814,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 106.68 0)
+			(at 160.02 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3865,18 +4822,21 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "M3 mounting hole (count/position set at G0.5)"
-			(at 160.02 106.68 0)
+		(property "Description" "M3 mounting hole, 3.2 mm PTH, on CHASSIS_GND (G0.5 PCB-1)"
+			(at 160.02 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
+		)
+		(pin "1"
+			(uuid "8c8d4674-f21a-401f-b088-27ba724fdae2")
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "H4")
 					(unit 1)
 				)
@@ -3884,16 +4844,83 @@
 		)
 	)
 	(symbol
-		(lib_id "4021-R01:Module_UserSupplied")
-		(at 121.92 124.46 0)
+		(lib_id "ASELGATE_4021-R01:CHASSIS_GND")
+		(at 160.02 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "50f089c5-36cd-47ed-8a56-841b9e8f67c6")
+		(property "Reference" "#PWR47"
+			(at 162.56 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 160.02 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0b699e69-8e42-4af9-ade6-63c462227d1d")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
+					(reference "#PWR47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ASELGATE_4021-R01:Module_UserSupplied")
+		(at 121.92 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "bdf4d16d-76d8-4857-8755-5f8bf03266af")
+		(uuid "12536465-9818-46e3-9b20-98262f507cb4")
 		(property "Reference" "M1"
-			(at 113.03 120.015 0)
+			(at 113.03 130.175 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3902,7 +4929,7 @@
 			)
 		)
 		(property "Value" "ESP32-C3 SuperMini"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3910,7 +4937,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3919,7 +4946,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.espboards.dev/esp32/esp32-c3-super-mini/"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3928,7 +4955,7 @@
 			)
 		)
 		(property "Description" "ESP32-C3 SuperMini 22.5x18 mm, USB-C, 2x8 pins 2.54 mm, plugs into J2+J3"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3937,7 +4964,7 @@
 			)
 		)
 		(property "MPN" "ESP32-C3 SuperMini (Nologo/generic)"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3946,7 +4973,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3955,7 +4982,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3964,7 +4991,7 @@
 			)
 		)
 		(property "JLC_Type" "USER-SUPPLIED"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3973,7 +5000,7 @@
 			)
 		)
 		(property "Alt_MPN" "-"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3982,7 +5009,7 @@
 			)
 		)
 		(property "Alt_LCSC" ""
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3991,7 +5018,7 @@
 			)
 		)
 		(property "Alt_DropIn" "-"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4000,7 +5027,7 @@
 			)
 		)
 		(property "Lifecycle" "n/a"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4009,7 +5036,7 @@
 			)
 		)
 		(property "Stock" "AliExpress"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4018,7 +5045,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4027,7 +5054,7 @@
 			)
 		)
 		(property "Notes" "USER-SUPPLIED - hand assembly; DNP in PCBA BOM, not in PnP (DFM-16)"
-			(at 121.92 124.46 0)
+			(at 121.92 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4036,8 +5063,8 @@
 			)
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "M1")
 					(unit 1)
 				)
@@ -4045,16 +5072,16 @@
 		)
 	)
 	(symbol
-		(lib_id "4021-R01:Module_UserSupplied")
-		(at 160.02 124.46 0)
+		(lib_id "ASELGATE_4021-R01:Module_UserSupplied")
+		(at 160.02 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "8c3edea9-9bc4-4923-a00d-97a410373b13")
+		(uuid "4a22d265-03e3-45e3-9fb9-f99840cc867a")
 		(property "Reference" "M2"
-			(at 151.13 120.015 0)
+			(at 151.13 130.175 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4063,7 +5090,7 @@
 			)
 		)
 		(property "Value" "GY-NEO6MV2"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4071,7 +5098,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4080,7 +5107,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.u-blox.com/en/product/neo-6-series"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4089,7 +5116,7 @@
 			)
 		)
 		(property "Description" "GPS module, 1x4 2.54 mm header VCC RX TX GND, plugs into J4"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4098,7 +5125,7 @@
 			)
 		)
 		(property "MPN" "GY-NEO6MV2 (u-blox NEO-6M) + 25x25 patch antenna"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4107,7 +5134,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4116,7 +5143,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4125,7 +5152,7 @@
 			)
 		)
 		(property "JLC_Type" "USER-SUPPLIED"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4134,7 +5161,7 @@
 			)
 		)
 		(property "Alt_MPN" "-"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4143,7 +5170,7 @@
 			)
 		)
 		(property "Alt_LCSC" ""
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4152,7 +5179,7 @@
 			)
 		)
 		(property "Alt_DropIn" "-"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4161,7 +5188,7 @@
 			)
 		)
 		(property "Lifecycle" "n/a"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4170,7 +5197,7 @@
 			)
 		)
 		(property "Stock" "AliExpress"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4179,7 +5206,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4188,7 +5215,7 @@
 			)
 		)
 		(property "Notes" "USER-SUPPLIED - hand assembly; DNP in PCBA BOM, not in PnP (DFM-16)"
-			(at 160.02 124.46 0)
+			(at 160.02 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4197,8 +5224,8 @@
 			)
 		)
 		(instances
-			(project "4021-R01"
-				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897/8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7"
+			(project "ASELGATE_4021-R01"
+				(path "/ccc81e83-bac5-4547-bd55-55c9b3a466a8/5a04e136-61fe-43f5-a27c-0546aa87163a"
 					(reference "M2")
 					(unit 1)
 				)
