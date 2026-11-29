@@ -28,33 +28,32 @@ def header_sym(name, pinnames, desc, fp, ref="J"):
     return s
 
 
-def module_sym():
-    name = "Module_UserSupplied"
+def module_sym(name="Module_UserSupplied", dsc="User-supplied plug-in module (BOM-only, DNP for PCBA)", ref="M"):
     body = ["symbol", q(name + "_0_1"),
             ["rectangle", ["start", "-7.62", "2.54"], ["end", "7.62", "-2.54"],
              ["stroke", ["width", "0.254"], ["type", "dash"]], ["fill", ["type", "none"]]]]
     return ["symbol", q(name), ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "no"],
-            prop("Reference", "M", -7.62, 3.81, justify="left"),
+            prop("Reference", ref, -7.62, 3.81, justify="left"),
             prop("Value", name, 0, 0),
             prop("Footprint", "", 0, 0, True), prop("Datasheet", "", 0, 0, True),
-            prop("Description", "User-supplied plug-in module (BOM-only, DNP for PCBA)", 0, 0, True),
+            prop("Description", dsc, 0, 0, True),
             body, ["embedded_fonts", "no"]]
 
 
-def vin_sym():
+def vin_sym(nm="VIN", dsc="Power symbol creates a global label with name \"VIN\" (protected 11-15 V input rail)"):
     s = copy.deepcopy(getsym("power", "VCC"))
-    s[1] = q("VIN")
+    s[1] = q(nm)
     out = []
     for e in s:
         if isinstance(e, list) and e[0] == "property" and unq(e[1]) == "Value":
             e = copy.deepcopy(e)
-            e[2] = q("VIN")
+            e[2] = q(nm)
         if isinstance(e, list) and e[0] == "property" and unq(e[1]) == "Description":
             e = copy.deepcopy(e)
-            e[2] = q("Power symbol creates a global label with name \"VIN\" (protected 11-15 V input rail)")
+            e[2] = q(dsc)
         if isinstance(e, list) and e[0] == "symbol":
             e = copy.deepcopy(e)
-            e[1] = q(unq(e[1]).replace("VCC", "VIN", 1))
+            e[1] = q(unq(e[1]).replace("VCC", nm, 1))
         out.append(e)
     return out
 
@@ -77,6 +76,8 @@ def build():
                                         "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"),
         "Module_UserSupplied": module_sym(),
         "VIN": vin_sym(),
+        "VIN_RAW": vin_sym("VIN_RAW", "Power symbol creates a global label with name \"VIN_RAW\" (DB15-2 switched 13.2 V, before fuse)"),
+        "BOM_Item": module_sym("BOM_Item", "BOM-only item without footprint (hand-inserted part)", "FC"),
     }
     for k, v in syms.items():
         LIBS.add_local(k, v)

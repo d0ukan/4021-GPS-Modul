@@ -57,6 +57,7 @@ Classify requirements as Mandatory / Preferred / Flexible / Unclear / N/A. Recor
 | REQ-08 | Probe pads: VIN, 3V3, GND, radio TX/RX, GPS TX, ESP RX | Preferred | User 2026-11-30 | Pads present |
 | REQ-09 | 2 layers, parts top side only, as small as possible, JLCPCB PCBA | Mandatory | User 2026-11-30 | DRC + JLC rules |
 | REQ-10 | Antenna keep-out: no copper under/near ESP32 PCB antenna and NEO-6M patch; antennas at board edge | Mandatory | RF-B module rule | Layout review |
+| REQ-11 | Second RS232 port from MAX3232 channel 2, bidirectional: ESP32 GPIO6 (TX) → T2IN → T2OUT → J5; J5 → R2IN → R2OUT → ESP32 GPIO7 (RX). J5 = 1x3 2.54 mm header (TX, RX, GND). T2IN pull-up for variant A | Mandatory | User 2026-11-30 (added after G0, REQ-2) | Loopback test on J5 |
 
 ## Project-specific extra rules
 
@@ -114,7 +115,7 @@ Evaluate flash, debug and field update requirements separately. Record standard 
 | Board code text: silk/copper, side, date — PCB-18 | TBD / Decide later |
 | Connector label: pin no / net name / both, side — PCB-19 | TBD / Decide later |
 | Designator: visible/hidden, size, inside/edge — PCB-20 | TBD / Decide later |
-| Signature / easter egg — PCB-21 | TBD / Decide later / None |
+| Signature / easter egg — PCB-21 | "DOU" (user name/handle, 2026-11-30); also use "DOU" as designer/signature in title blocks and output documents (REL-05) |
 
 If available, add references to the relevant mechanical files and verified manufacturer parameters. Do not rewrite unchanged inputs.
 
@@ -122,17 +123,18 @@ In a multi-PCB project, record each board's properties by board ID. For full ass
 
 ## PCB notes (SCH-16)
 
-R01 schematic (HW-001, `Hardware/4021-R01.kicad_sch`):
+R01 schematic (HW-001, rework HW-004 for REQ-2, `Hardware/4021-R01.kicad_sch`):
 
-- **Buck hot loop (critical):** U1 VIN pin – C2 100 nF – C1 100 µF – GND – D3 anode, and U1 OUT (SW) – D3 cathode – L1. Keep C2/C1, D3 and U1 GND within a few mm on top copper; short wide SW node (U1.2–D3.K–L1.1), small area; no signal traces under L1/SW. Solid GND pour on bottom under the buck, stitched vias around U1 tab.
-- **FB sense:** U1.4 FB is the 3V3 sense line; take it from the C3/C4 output node (Kelvin), route away from SW/L1.
-- **Thermal:** U1 TO-263 tab = GND, give ≥ 2 cm² copper on top + vias to bottom (load ≤ 0.5 A, dissipation < 0.5 W). D1 SS34 small pad copper is enough.
-- **Input:** J1 → F1 → D1 → C1 at board edge near J1; VIN 0.5 mm+ trace, 3V3 0.5 mm+ trace. F1 holder BLX-A footprint (P = 22.3 mm) must be redrawn from the XFCN drawing before layout (KiCad PTF78 P22.6 is only a placeholder).
-- **J1 DA-15 right-angle male** at a board edge, shell/mount pins to GND. Verify XUNPU D-SUB-DR-15PCG-AB footprint (edge offset, mounting holes) against its drawing; alternate Amphenol D15P33E4GV00LF may differ.
-- **U2 SP3232E:** C6–C10 within 3 mm of their pins (C10 at VCC pin 16). RS232 nets RADIO_TX_232/RADIO_RX_232 short to J1 pins 7/15; keep RS232 (±5.5 V) away from the ESP32 antenna.
-- **ESP32-C3 SuperMini (J2+J3):** module overhangs or sits so its **antenna end is at the board edge**, no copper (both layers) under/around the antenna area (≥ 5 mm keep-out), USB-C end accessible. C11/C12 next to J2 3V3/GND. Row spacing and pin order UNVERIFIED (OPEN-02) – fix footprint placement only after the bought module is measured.
-- **GY-NEO6MV2 (J4):** patch antenna must face the sky (top), away from the buck/L1 and the ESP32 antenna; no ground pour of this board under the patch; plan mechanical support (module holes Ø3 mm) – dimensions UNVERIFIED.
-- **LEDs D4–D6** and **TP1–TP7** (1.5×1.5 mm SMD, top) reachable with a probe; label TPs on silkscreen.
+- **Buck hot loop (critical):** U1 VIN pin – C2 100 nF – C15 10 µF/50 V – C1 100 µF – GND – D3 anode, and U1 OUT (SW) – D3 cathode – L1. C2 and C15 closest to U1 pin 1/tab; D3 and U1 GND within a few mm on top copper; short wide SW node (U1.2–D3.K–L1.1), small area; no signal traces under L1/SW. Solid GND pour on bottom under the buck, stitched vias around U1 tab.
+- **Output caps / FB:** C3, C4 (2×220 µF/10 V, 0.18 Ω combined) and C5 at L1 output; U1.4 FB taken from the C3/C4 node (Kelvin), routed away from SW/L1. Ripple target 34 mVpp calculated – check with scope at bring-up (REQ-02 ±5 %).
+- **Thermal:** U1 TO-263 tab = GND, give ≥ 2 cm² copper on top + vias to bottom (load ≤ 0.5 A, dissipation < 0.5 W). L1 100 µH DCR 0.43 Ω ≈ 70 mW. D1 SS34 small pad copper is enough.
+- **Input:** J1 → F1 (+FC1 cartridge, hand-inserted, keep finger access) → D1 → D2/C1 at board edge near J1; VIN_RAW/VIN 0.5 mm+ traces, 3V3 0.5 mm+. F1 uses project footprint `4021-R01:Fuseholder_5x20mm_BLX-A_P22.30mm` (pitch 22.3 mm from LCSC attribute; holes/outline from KiCad PTF78) – XFCN drawing check still BLOCKED, verify before layout.
+- **J1 DA-15 right-angle male** at a board edge, shell/mount pins to GND. KiCad generic footprint (2.77×2.84 mm, 7.70 mm edge offset); XUNPU D-SUB-DR-15PCG-AB drawing check BLOCKED (PDF image-only) – verify edge offset and mounting holes before layout; Amphenol alternate not drop-in verified.
+- **J5 RS232 port 2 (1×3 male, TX/RX/GND):** at a board edge, near U2 pins 7/8; label pins on silkscreen (1 TX, 2 RX, 3 GND). RS232 nets RADIO_TX_232/RADIO_RX_232 and RS232_TX2/RS232_RX2 short; keep RS232 (±5.5 V) away from the ESP32 antenna.
+- **U2 SP3232E:** C6–C10 within 3 mm of their pins (C10 at VCC pin 16). R2/R5 pull-ups near U2 T1IN/T2IN.
+- **ESP32-C3 SuperMini (J2+J3):** module **antenna end at the board edge**, no copper (both layers) under/around the antenna (≥ 5 mm keep-out), USB-C end accessible. C11/C12 next to J2 3V3/GND. Silkscreen warning near USB end: "Radio power OFF while USB connected" (F-205). Row spacing and pin order UNVERIFIED (OPEN-02) – fix footprint placement only after the bought module is measured.
+- **GY-NEO6MV2 (J4):** C13/C14 next to J4 VCC/GND. Patch antenna faces the sky (top), away from the buck/L1 and the ESP32 antenna; no ground pour of this board under the patch; plan mechanical support (module holes Ø3 mm) – dimensions UNVERIFIED.
+- **LEDs D4–D6** and **TP1–TP7** (1.5×1.5 mm SMD, top) reachable with a probe; label TPs on silkscreen. No TPs on J5 lines (J5 pins are probe points).
 - **No diff pairs, no controlled-impedance nets.** RF = module antennas only (RF-B keep-out).
 
 ## Architecture and design decisions
@@ -195,3 +197,9 @@ Decision 2026-11-30 (user + friend): single PCB with variants instead of two boa
 
 | ID | Open issue | Next step |
 | :--- | :--- | :--- |
+| OPEN-02 / F-206 / HW002-F06 | Exact ESP32-C3 SuperMini and GY-NEO6MV2 products: pin order, row spacing, outline, antenna position | User measures bought modules or gives product link — before G0.5 |
+| F-303 / HW002-F05 | F1 (XFCN BLX-A) and J1 (XUNPU DA-15) footprints not checked against manufacturer drawings (drawings unreadable) | User shares drawings, or pick parts with readable drawings — before G0.5 |
+| HW005-F02 | L1 and F1 alternates not verified drop-in (DFM-14) | Verify or mark "no alternate" — before G1 |
+| PCB-21 | Title block designer field to "DOU" and silkscreen "DOU" signature | Apply in the pre-layout design pass |
+
+Accepted review findings (Manager, 2026-11-30, Hobby profile): F-202/HW002-F09 L1 may saturate only during start-up/short-circuit current limit; F-203 U1 GR LM2596S-3.3 rated −20…+70 °C accepted (user chose GR, indoor use); F-205/HW002-F08 USB + DB15 dual supply handled by note and silkscreen warning; F-209 NEO-6M RX left open. Bring-up checks: 3V3 ripple (scope), start-up waveform.

@@ -3,17 +3,18 @@
   "project_name": "GPS Modül",
   "project_code": "4021",
   "review_depth": "High",
-  "requirements_revision": "REQ-1",
+  "requirements_revision": "REQ-2",
   "pcb_requirements_revision": null,
   "design_revision": "R01",
   "input_approval": {
     "status": "APPROVED",
-    "revision": "REQ-1",
-    "evidence": "User approved in chat 2026-11-30: requirements REQ-01..10, variants Full/A/B, fixed LM2596-3.3, reverse-polarity diode, T1IN pull-up; OPEN-02 module exact product still open",
+    "revision": "REQ-2",
+    "evidence": "User requested REQ-11 (second RS232 port, bidirectional, 3-pin header) in chat 2026-11-30",
     "recorded_on": "2026-11-29",
     "recorded_by": null,
-    "schematic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "design_sha256": "1a8d0e2f340f5c05802d7d222942e424e4e9b9ece3f16acb273b7b5c59a56317"
+    "commit": "b695385a01938a3744a8df6cee68f5d638d2bda2",
+    "schematic_sha256": "6639659688ed833f66459666c82bd7f05b08a42304c981f512f96f4c2e03d40a",
+    "design_sha256": "477f525a6a2832177292a1c61f1668324ffe310b521d8db60878fecce5996cd1"
   },
   "pcb_input_approval": {
     "status": "PENDING",
@@ -22,9 +23,14 @@
   },
   "reviews": {
     "schematic": {
-      "status": "PENDING",
-      "revision": null,
-      "evidence": null
+      "status": "REWORK",
+      "revision": "R01",
+      "evidence": "REVIEW_LOG.md#HW-002 (REWORK: REQ-11 missing + minors) and #HW-003 (PASS with 8 MINOR); combined result REWORK, fixes assigned as HW-004",
+      "recorded_on": "2026-11-29",
+      "recorded_by": null,
+      "commit": "b695385a01938a3744a8df6cee68f5d638d2bda2",
+      "schematic_sha256": "6639659688ed833f66459666c82bd7f05b08a42304c981f512f96f4c2e03d40a",
+      "design_sha256": "477f525a6a2832177292a1c61f1668324ffe310b521d8db60878fecce5996cd1"
     },
     "pcb": {
       "status": "PENDING",

@@ -155,9 +155,10 @@ class Sheet:
         self.comps.append(c)
         return c
 
-    def pwr(self, kind, x, y, rot=0, hide_val=False):
+    def pwr(self, kind, x, y, rot=0, hide_val=False, va=None):
         PWR.n += 1
-        lib = {"GND": "power:GND", "+3V3": "power:+3V3", "VIN": PROJECT + ":VIN",
+        va_o = va
+        lib = {"GND": "power:GND", "+3V3": "power:+3V3", "VIN": PROJECT + ":VIN", "VIN_RAW": PROJECT + ":VIN_RAW",
                "PWR_FLAG": "power:PWR_FLAG"}[kind]
         ref = ("#FLG%02d" if kind == "PWR_FLAG" else "#PWR%02d") % PWR.n
         if kind == "GND":
@@ -168,6 +169,8 @@ class Sheet:
             va = (x, y - 3, "center")
         if rot in (90, 270):
             va = (x - 5 if rot == 270 else x + 5, y, "center")
+        if va_o:
+            va = va_o
         c = self.add(lib, ref, kind, x, y, rot, val_at=va, hide_val=hide_val)
         return c
 

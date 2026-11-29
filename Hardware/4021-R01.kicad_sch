@@ -2,7 +2,7 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "3a5fc3a4-4d73-4b83-9b5e-445c78a50021")
+	(uuid "14f8ecda-ef53-4a52-a7eb-3df4bed5e897")
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
@@ -11,8 +11,8 @@
 		(company "")
 		(comment 1 "4021")
 		(comment 2 "Full / A / B by module fitting")
-		(comment 3 "AI Designer (HW-001)")
-		(comment 4 "Pending (High: 2 independent Reviewers)")
+		(comment 3 "AI Designer (HW-001/004)")
+		(comment 4 "See REVIEW_LOG.md")
 	)
 	(lib_symbols)
 	(text "4021-R01 GPS Modul - AselGate APRS iGate carrier for ASELSAN 4021 radio (DB15 option port)"
@@ -25,7 +25,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a517eee6-fe1d-4192-8c8b-dcc24a3399b2")
+		(uuid "c3effae9-fb7a-44f6-ae90-402768ac683a")
 	)
 	(text "BLOCK DIAGRAM (sheet symbols = blocks; inter-sheet nets via global labels / power symbols)"
 		(exclude_from_sim no)
@@ -37,20 +37,20 @@
 			)
 			(justify left top)
 		)
-		(uuid "5a4406bd-7d09-4e09-994e-70650deabfbf")
+		(uuid "cc5d4b59-ab4f-4599-b0b0-695a667da1bf")
 	)
-	(text "J1 DA-15 male\nVIN_RAW, RADIO_TX/RX_232,\nTP1-TP7, H1-H4, M1/M2"
+	(text "J1 DA-15 male, J5 RS232 port 2,\nVIN_RAW, RADIO_TX/RX_232,\nRS232_TX2/RX2, TPs, H1-H4, M1/M2"
 		(exclude_from_sim no)
-		(at 19.05 49.53 0)
+		(at 19.05 48.895 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "1ea2898e-6c00-4493-a40a-934b2fb9ae3b")
+		(uuid "42ce0fd2-0adb-429d-8f15-77e6ba2c4100")
 	)
-	(text "F1 -> D1 -> VIN -> LM2596S-3.3\n-> +3V3 (<=0.5 A), PWR LED"
+	(text "F1+FC1 -> D1 -> VIN -> LM2596S-3.3\n-> +3V3 (<=0.5 A), PWR LED"
 		(exclude_from_sim no)
 		(at 82.55 49.53 0)
 		(effects
@@ -59,18 +59,18 @@
 			)
 			(justify left top)
 		)
-		(uuid "58c9ca79-0138-4b81-aa6a-bde55779cfab")
+		(uuid "5cb6050b-ac2a-497f-82f9-26adea4ffab9")
 	)
-	(text "SP3232E: GPS TX -> radio RX,\nradio TX -> ESP32 GPIO5;\nNEO-6M + ESP32-C3 sockets, LEDs"
+	(text "SP3232E ch1: GPS TX -> radio RX,\nradio TX -> ESP32 GPIO5; ch2: GPIO6/7\n<-> J5; NEO-6M + ESP32 sockets, LEDs"
 		(exclude_from_sim no)
-		(at 146.05 49.53 0)
+		(at 146.05 48.895 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "e8c2d747-9cb5-4993-a293-094a9f760d0e")
+		(uuid "f453c933-e9c4-41de-aebf-e8da540f4db0")
 	)
 	(text "--VIN_RAW-->"
 		(exclude_from_sim no)
@@ -81,7 +81,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "bf64f1c2-8f09-4e53-9d8c-92519ab6b4fe")
+		(uuid "f681e739-7bf6-4009-8fce-5d1b1b4abd38")
 	)
 	(text "--+3V3-->"
 		(exclude_from_sim no)
@@ -92,9 +92,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "fb19e246-64d5-4c61-abe7-94df0b2abb22")
+		(uuid "31a1e4a2-3f4a-41c6-a1d9-7a5e18d3a30d")
 	)
-	(text "<--RADIO_TX/RX_232-- (RS232 to/from J1, carried by global labels)"
+	(text "<--RADIO_TX/RX_232, RS232_TX2/RX2-- (RS232 to/from J1, J5; global labels)"
 		(exclude_from_sim no)
 		(at 50.8 67.31 0)
 		(effects
@@ -103,9 +103,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "38e41430-6ac1-40fc-af90-ba1ad3cef635")
+		(uuid "4270508e-4b2e-4e12-80fb-acf4448a7732")
 	)
-	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1 500 mA -> D1 SS34 -> VIN (10.6-14.6 V)\nVIN -> U1 LM2596S-3.3 (3 A rated) -> +3V3, ripple target < 100 mVpp class, no sequencing needed\n+3V3 loads: ESP32-C3 SuperMini <= 350 mA peak (Wi-Fi TX), NEO-6M module ~50 mA (via module LDO),\n            SP3232E ~1 mA + RS232 load ~1.5 mA, LEDs 3 x 0.6 mA  ->  total ~0.41 A peak, ~0.15 A avg\nMargin: regulator 3 A / L1 Isat 1.6 A vs 0.41 A peak (>3x). Input ~0.2 A peak at 11 V (eta ~80 %)."
+	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1/FC1 500 mA -> D1 SS34 -> VIN (10.6-14.6 V), D2 SMAJ18A TVS\nVIN -> U1 LM2596S-3.3 (3 A rated), L1 100 uH, Cout 2x220 uF (0.18 ohm) -> +3V3, ripple 34 mVpp calc,\n       DC +-4 % + ripple -> 3.151..3.449 V within REQ-02 +-5 %; no sequencing needed\n+3V3 loads: ESP32-C3 SuperMini <= 350 mA peak (Wi-Fi TX), NEO-6M module ~50 mA (via module LDO),\n            SP3232E ~1 mA + RS232 loads 2 x ~1.5 mA (radio + port 2), LEDs 3 x 0.6 mA -> ~0.41 A peak, ~0.15 A avg\nMargin: regulator 3 A, L1 Isat 0.95 A vs 0.51 A peak incl. ripple. Input ~0.2 A peak at 11 V (eta ~80 %)."
 		(exclude_from_sim no)
 		(at 15.24 73.66 0)
 		(effects
@@ -114,40 +114,40 @@
 			)
 			(justify left top)
 		)
-		(uuid "abd156da-2691-435c-abd4-49ee69035a84")
+		(uuid "b92a71aa-e7c3-487f-82db-4bb4d4f74047")
 	)
-	(text "VARIANTS (same PCB, same PCBA BOM; modules user-supplied, DNP)\nFull  4021-R01     : M1 ESP32-C3 + M2 NEO-6M fitted (GPS -> radio, radio -> iGate)\nA     4021-AV-R01  : only M2 NEO-6M fitted (J2/J3 empty)\nB     4021-BV-R01  : only M1 ESP32-C3 fitted (J4 empty; R2 holds T1IN high)"
+	(text "VARIANTS (same PCB, same PCBA BOM; modules user-supplied, DNP)\nFull  4021-R01     : M1 ESP32-C3 + M2 NEO-6M fitted (GPS -> radio, radio -> iGate, RS232 port 2 on J5)\nA     4021-AV-R01  : only M2 NEO-6M fitted (J2/J3 empty; port 2 idle at mark via R5)\nB     4021-BV-R01  : only M1 ESP32-C3 fitted (J4 empty; R2 holds T1IN high; port 2 active)"
 		(exclude_from_sim no)
-		(at 15.24 109.22 0)
+		(at 15.24 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "341d3842-1397-4211-9d4a-1c3848773d5c")
+		(uuid "98803d1a-12da-40e6-a714-3666cde257d4")
 	)
-	(text "GENERAL NOTES\n1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n2. Fields per part: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Lifecycle, Stock, Checked.\n3. No programming header: ESP32-C3 programmed via its own USB-C (radio power off while USB in use).\n4. RF: module antennas only (GNSS patch, 2.4 GHz PCB antenna) - see PCB notes for keep-out."
+	(text "GENERAL NOTES\n1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n2. Fields: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Alt_DropIn, Lifecycle, Stock, Checked, Datasheet.\n3. No programming header: ESP32-C3 programmed via its own USB-C (radio power off while USB in use).\n4. RF: module antennas only (GNSS patch, 2.4 GHz PCB antenna) - see PCB notes for keep-out."
 		(exclude_from_sim no)
-		(at 15.24 137.16 0)
+		(at 15.24 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "a73e021b-34e3-439e-88cb-d490092fabe4")
+		(uuid "fcb22595-92bf-41ea-a6bc-a96756f04031")
 	)
-	(text "REVISION HISTORY\nR01  2026-11-30  First schematic (HW-001), G0 REQ-1"
+	(text "REVISION HISTORY\nR01  2026-11-30  First schematic (HW-001), G0 REQ-1\nR01  2026-11-30  D2 TVS fitted; U1 alt TI (user)\nR01  2026-11-30  Rework HW-004 (G0 REQ-2): REQ-11 port 2\n                 (J5, R5), L1 100uH + C3/C4 low-Z ripple fix,\n                 C15 VIN ceramic, C13/C14 GPS decoupling,\n                 FC1 fuse line, F1 BLX-A footprint, cosmetics"
 		(exclude_from_sim no)
-		(at 190.5 109.22 0)
+		(at 177.8 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "24ff1ffa-e724-4c51-a03f-bfc045167252")
+		(uuid "4e69f24b-9e45-4139-9196-abdc1d240911")
 	)
 	(sheet
 		(at 17.78 43.18)
@@ -164,7 +164,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "3c4890de-61d3-4361-b62a-36ab9065c03d")
+		(uuid "8ce0ce57-e29c-4f86-b0d0-c8b7c6e0cad7")
 		(property "Sheetname" "Connector & Test"
 			(at 17.78 42.48 0)
 			(effects
@@ -185,7 +185,7 @@
 		)
 		(instances
 			(project "4021-R01"
-				(path "/3a5fc3a4-4d73-4b83-9b5e-445c78a50021"
+				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897"
 					(page "4")
 				)
 			)
@@ -206,7 +206,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "5ad499f7-2b77-4b2b-85ae-a893fc8a7096")
+		(uuid "a23a6229-5c15-4f6c-a08f-75d42c805fb5")
 		(property "Sheetname" "Power"
 			(at 81.28 42.48 0)
 			(effects
@@ -227,7 +227,7 @@
 		)
 		(instances
 			(project "4021-R01"
-				(path "/3a5fc3a4-4d73-4b83-9b5e-445c78a50021"
+				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897"
 					(page "2")
 				)
 			)
@@ -248,7 +248,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "6b2b90e2-bf25-4f68-9d98-21ce57ee12c7")
+		(uuid "bbc01f2f-bf0a-4be6-a793-1cc04604f2d9")
 		(property "Sheetname" "RS232 & Modules"
 			(at 144.78 42.48 0)
 			(effects
@@ -269,7 +269,7 @@
 		)
 		(instances
 			(project "4021-R01"
-				(path "/3a5fc3a4-4d73-4b83-9b5e-445c78a50021"
+				(path "/14f8ecda-ef53-4a52-a7eb-3df4bed5e897"
 					(page "3")
 				)
 			)
