@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "filename": "4021-R01.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "page_layout_descr_file": "hfa-title-block.kicad_wks",
+    "drawing": {
+      "default_text_size": 50.0
+    }
+  },
+  "sheets": [
+    [
+      "3a5fc3a4-4d73-4b83-9b5e-445c78a50021",
+      "Root"
+    ],
+    [
+      "5ad499f7-2b77-4b2b-85ae-a893fc8a7096",
+      "Power"
+    ],
+    [
+      "6b2b90e2-bf25-4f68-9d98-21ce57ee12c7",
+      "RS232 & Modules"
+    ],
+    [
+      "3c4890de-61d3-4361-b62a-36ab9065c03d",
+      "Connector & Test"
+    ]
+  ],
+  "text_variables": {}
+}

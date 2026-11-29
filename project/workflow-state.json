@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "project_name": "GPS Modül",
+  "project_code": "4021",
+  "review_depth": "High",
+  "requirements_revision": "REQ-1",
+  "pcb_requirements_revision": null,
+  "design_revision": "R01",
+  "input_approval": {
+    "status": "APPROVED",
+    "revision": "REQ-1",
+    "evidence": "User approved in chat 2026-11-30: requirements REQ-01..10, variants Full/A/B, fixed LM2596-3.3, reverse-polarity diode, T1IN pull-up; OPEN-02 module exact product still open",
+    "recorded_on": "2026-11-29",
+    "recorded_by": null,
+    "schematic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "design_sha256": "1a8d0e2f340f5c05802d7d222942e424e4e9b9ece3f16acb273b7b5c59a56317"
+  },
+  "pcb_input_approval": {
+    "status": "PENDING",
+    "revision": null,
+    "evidence": null
+  },
+  "reviews": {
+    "schematic": {
+      "status": "PENDING",
+      "revision": null,
+      "evidence": null
+    },
+    "pcb": {
+      "status": "PENDING",
+      "revision": null,
+      "evidence": null
+    },
+    "manufacturing": {
+      "status": "PENDING",
+      "revision": null,
+      "evidence": null
+    }
+  },
+  "export_approval": {
+    "status": "PENDING",
+    "revision": null,
+    "evidence": null
+  },
+  "blocking_issues": []
+}

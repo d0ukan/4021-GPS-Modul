@@ -1,0 +1,88 @@
+import copy
+from sexp import *
+from schgen import f, eff, LIBS, PROJECT
+
+
+def prop(name, val, x=0, y=0, hide=False, justify=None):
+    return ["property", q(name), q(val), ["at", f(x), f(y), "0"], eff(justify=justify, hide=hide)]
+
+
+def header_sym(name, pinnames, desc, fp, ref="J"):
+    n = len(pinnames)
+    top = 2.54
+    bot = -2.54 * n
+    body = ["symbol", q(name + "_0_1"),
+            ["rectangle", ["start", "-7.62", f(top)], ["end", "2.54", f(bot)],
+             ["stroke", ["width", "0.254"], ["type", "default"]], ["fill", ["type", "background"]]]]
+    pins_ = ["symbol", q(name + "_1_1")]
+    for i, pn in enumerate(pinnames):
+        y = -2.54 * i
+        pins_.append(["pin", "passive", "line", ["at", "5.08", f(y), "180"], ["length", "2.54"],
+                      ["name", q(pn), eff()], ["number", q(str(i + 1)), eff()]])
+    s = ["symbol", q(name), ["pin_names", ["offset", "1.016"]], ["exclude_from_sim", "no"],
+         ["in_bom", "yes"], ["on_board", "yes"],
+         prop("Reference", ref, -7.62, 3.81, justify="left"),
+         prop("Value", name, -7.62, bot - 1.27, justify="left top"),
+         prop("Footprint", fp, 0, 0, True), prop("Datasheet", "", 0, 0, True),
+         prop("Description", desc, 0, 0, True), body, pins_, ["embedded_fonts", "no"]]
+    return s
+
+
+def module_sym():
+    name = "Module_UserSupplied"
+    body = ["symbol", q(name + "_0_1"),
+            ["rectangle", ["start", "-7.62", "2.54"], ["end", "7.62", "-2.54"],
+             ["stroke", ["width", "0.254"], ["type", "dash"]], ["fill", ["type", "none"]]]]
+    return ["symbol", q(name), ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "no"],
+            prop("Reference", "M", -7.62, 3.81, justify="left"),
+            prop("Value", name, 0, 0),
+            prop("Footprint", "", 0, 0, True), prop("Datasheet", "", 0, 0, True),
+            prop("Description", "User-supplied plug-in module (BOM-only, DNP for PCBA)", 0, 0, True),
+            body, ["embedded_fonts", "no"]]
+
+
+def vin_sym():
+    s = copy.deepcopy(getsym("power", "VCC"))
+    s[1] = q("VIN")
+    out = []
+    for e in s:
+        if isinstance(e, list) and e[0] == "property" and unq(e[1]) == "Value":
+            e = copy.deepcopy(e)
+            e[2] = q("VIN")
+        if isinstance(e, list) and e[0] == "property" and unq(e[1]) == "Description":
+            e = copy.deepcopy(e)
+            e[2] = q("Power symbol creates a global label with name \"VIN\" (protected 11-15 V input rail)")
+        if isinstance(e, list) and e[0] == "symbol":
+            e = copy.deepcopy(e)
+            e[1] = q(unq(e[1]).replace("VCC", "VIN", 1))
+        out.append(e)
+    return out
+
+
+ESP_L = ["5V", "GND", "3V3", "IO4", "IO3", "IO2", "IO1", "IO0"]
+ESP_R = ["IO5", "IO6", "IO7", "IO8", "IO9", "IO10", "IO20/RX", "IO21/TX"]
+NEO = ["VCC", "RX", "TX", "GND"]
+
+
+def build():
+    syms = {
+        "ESP32C3_SuperMini_L": header_sym("ESP32C3_SuperMini_L", ESP_L,
+                                          "ESP32-C3 SuperMini socket, left row (USB-C up, top view). Pin order UNVERIFIED - check bought product",
+                                          "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"),
+        "ESP32C3_SuperMini_R": header_sym("ESP32C3_SuperMini_R", ESP_R,
+                                          "ESP32-C3 SuperMini socket, right row (USB-C up, top view). Pin order UNVERIFIED - check bought product",
+                                          "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"),
+        "GY-NEO6MV2_Socket": header_sym("GY-NEO6MV2_Socket", NEO,
+                                        "GY-NEO6MV2 GPS module socket 1x4 2.54 mm (VCC RX TX GND)",
+                                        "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"),
+        "Module_UserSupplied": module_sym(),
+        "VIN": vin_sym(),
+    }
+    for k, v in syms.items():
+        LIBS.add_local(k, v)
+    return syms
+
+
+def lib_file(syms):
+    return dump(["kicad_symbol_lib", ["version", "20241209"], ["generator", q("kicad_symbol_editor")],
+                 ["generator_version", q("10.0")]] + list(syms.values()))

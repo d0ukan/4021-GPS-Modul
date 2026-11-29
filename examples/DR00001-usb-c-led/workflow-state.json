@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "project_name": "USB-C LED board (example)",
+  "project_code": "DR00001",
+  "review_depth": "Medium",
+  "requirements_revision": "REQ-1",
+  "pcb_requirements_revision": "PCB-1",
+  "design_revision": "R01",
+  "input_approval": {
+    "status": "APPROVED",
+    "revision": "REQ-1",
+    "evidence": "Example: user G0 approval",
+    "recorded_on": "2026-11-25",
+    "recorded_by": "example"
+  },
+  "pcb_input_approval": {
+    "status": "APPROVED",
+    "revision": "PCB-1",
+    "evidence": "Example: user G0.5 approval",
+    "recorded_on": "2026-11-25",
+    "recorded_by": "example"
+  },
+  "reviews": {
+    "schematic": {
+      "status": "PASS",
+      "revision": "R01",
+      "evidence": "Example: REVIEW_LOG.md, R01 schematic",
+      "recorded_on": "2026-11-25",
+      "recorded_by": "example"
+    },
+    "pcb": {
+      "status": "PASS",
+      "revision": "R01",
+      "evidence": "Example: REVIEW_LOG.md, R01 PCB",
+      "recorded_on": "2026-11-25",
+      "recorded_by": "example"
+    },
+    "manufacturing": {
+      "status": "PASS",
+      "revision": "R01",
+      "evidence": "Example: REVIEW_LOG.md, R01 manufacturing",
+      "recorded_on": "2026-11-25",
+      "recorded_by": "example",
+      "manifest_sha256": "93549f37d45f69ca84f7121a3fb801bca3fb27d691d71f749c07d08b24e49278"
+    }
+  },
+  "export_approval": {
+    "status": "APPROVED",
+    "revision": "R01",
+    "evidence": "Example: user G1 approval",
+    "recorded_on": "2026-11-25",
+    "recorded_by": "example"
+  },
+  "blocking_issues": [],
+  "deliverables": [
+    "BOM",
+    "PnP",
+    "FAB"
+  ]
+}

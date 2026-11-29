@@ -1,0 +1,87 @@
+# Normalize line endings: text files are stored and checked out with LF
+# on every OS, regardless of each user's core.autocrlf setting.
+* text=auto eol=lf
+
+# Windows-only scripts need CRLF to run correctly
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Documentation, code and config
+*.md    text linguist-detectable
+*.txt   text
+*.csv   text
+*.json  text
+*.toml  text
+*.yaml  text
+*.yml   text
+*.py    text diff=python
+
+# KiCad sources (text-based; keep LF for clean diffs across OSes)
+*.kicad_pro  text
+*.kicad_sch  text
+*.kicad_pcb  text
+*.kicad_sym  text
+*.kicad_mod  text
+*.kicad_dru  text
+*.kicad_wks  text
+fp-lib-table  text
+sym-lib-table text
+
+# Altium Designer: design files are binary (OLE); project/OutJob files are
+# INI-style text that Altium writes with CRLF
+*.SchDoc   binary
+*.PcbDoc   binary
+*.SchLib   binary
+*.PcbLib   binary
+*.IntLib   binary
+*.PrjPcb   text eol=crlf
+*.PrjPcbVariants text eol=crlf
+*.OutJob   text eol=crlf
+
+# EasyEDA Pro project archive
+*.epro     binary
+
+# Release folders: keep every byte as exported, or MANIFEST.sha256 would not match
+# on another computer (CRLF CSV/drill files from Windows EDA tools).
+**/Manufacturing/** -text
+
+# Manufacturing outputs (text, but never modify line endings)
+*.gbr  -text
+*.gb?  -text
+*.gt?  -text
+*.gm?  -text
+*.drl  -text
+*.xln  -text
+*.ipc  -text
+*.net  -text
+
+# Large files: when STEP models or zipped outputs grow (tens of MB), consider
+# Git LFS in your project copy, e.g.:
+#   git lfs install && git lfs track "*.step" "*.zip"
+# This template does not enable LFS by default.
+
+# Binary files: no line-ending conversion, no text diff
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.bmp   binary
+*.ico   binary
+*.svg   text
+*.zip   binary
+*.7z    binary
+*.gz    binary
+*.step  binary
+*.stp   binary
+*.wrl   binary
+*.stl   binary
+*.iges  binary
+*.igs   binary
+*.xlsx  binary
+*.docx  binary
+*.pptx  binary
+*.s2p   text
+*.s4p   text
+*.snp   text

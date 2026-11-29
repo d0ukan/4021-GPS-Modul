@@ -1,0 +1,7 @@
+Designator,Qty,Comment,Description,Footprint,MPN,Manufacturer,Alternate MPN,Alternate Manufacturer,LCSC Part #,Supplier,Supplier PN,Lifecycle,Stock,Checked,DNP,Notes
+J1,1,USB-C 2.0 receptacle,USB-C power input (VBUS/GND/CC only),USB-C 16P SMD,USB4105-GF-A,GCT,,,,,,Active,DigiKey >1000,2026-11-26,,no alternate: vendor-specific footprint
+R1 R2,2,5.1k,CC1/CC2 pull-down (sink),0402,RC0402FR-075K1L,Yageo,CRCW04025K10FKED,Vishay,,,,Active,LCSC >100k,2026-11-26,,
+R3,1,1.5k,LED current limit (~2 mA),0402,RC0402FR-071K5L,Yageo,CRCW04021K50FKED,Vishay,,,,Active,LCSC >100k,2026-11-26,,
+R4,1,0R,LED series link; remove to measure current (fitted),0402,RC0402JR-070RL,Yageo,CRCW04020000Z0ED,Vishay,,,,Active,LCSC >100k,2026-11-26,,
+C1,1,10uF,VBUS bulk option (SCH-07); fit for long cables,0805,GRM21BR61A106KE19L,Murata,CL21A106KPFNNNE,Samsung,,,,Active,LCSC >10k,2026-11-26,Yes,option footprint
+D1,1,Red,Power LED (red),0603,LTST-C191KRKT,Lite-On,150060RS75000,Würth Elektronik,,,,Active,LCSC >10k,2026-11-26,,
