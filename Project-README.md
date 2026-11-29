@@ -141,6 +141,22 @@ R01 schematic (HW-001, rework HW-004 for REQ-2, HW-007 pre-layout, `Hardware/ASE
 
 ## Architecture and design decisions
 
+Block diagram (MGR-18):
+
+```mermaid
+flowchart LR
+    J1["J1 DB15 male<br/>radio option port"] -->|"VIN 11–15 V"| PROT["F1 fuse · D1 SS34 · D2 TVS"] --> REG["U1 LM2596S-3.3"] -->|"+3V3"| RAIL(("3V3"))
+    J1 -->|"pin 7 radio TX (RS232)"| U2["U2 SP3232E"]
+    U2 -->|"pin 15 radio RX (RS232)"| J1
+    U2 -->|"R1OUT → GPIO5"| ESP["ESP32-C3 SuperMini<br/>Wi-Fi → APRS-IS"]
+    GPS["GY-NEO6MV2<br/>NMEA 9600"] -->|"TX → T1IN"| U2
+    ESP <-->|"GPIO6/7 ↔ ch2"| U2
+    U2 <-->|"port 2 RS232"| J5["J5 1x3 TX/RX/GND"]
+    J1 -.->|"shell"| CH["CHASSIS_GND ring · M3 holes"] -.->|"R6 0 Ω"| GND(("GND"))
+```
+
+Key parts: U1 LM2596S-3.3 (GR, C19631822; alt TI C7929) · U2 SP3232EEY-L (C13482, Basic; alt MAX3232ECPWR C11317) · J1 DA-15 male R/A (C19077347) · modules user-supplied. Full list: `Review/R01/ASELGATE_4021-R01_BOM-draft.csv`.
+
 | ID | Decision / requirement | Source or user approval |
 | :--- | :--- | :--- |
 

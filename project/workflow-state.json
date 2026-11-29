@@ -30,12 +30,12 @@
     "schematic": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-005 (PASS after HW-004 rework, commit a28a313); HW-002 REWORK closed; open before G0.5: OPEN-02, F-303",
+      "evidence": "REVIEW_LOG.md#HW-008 (PASS, commit 967f3d5)",
       "recorded_on": "2026-11-29",
-      "recorded_by": "Reviewer #1 (HW-002/HW-005, Opus, separate context)",
-      "commit": "a28a313dbed8f3fa3f686cb2e3c0e807e7d30904",
-      "schematic_sha256": "266334470cefdb07e2bd44da855f786853afc0f663096aeab3452994dddcda65",
-      "design_sha256": "bdf960e4b0e03da8d44b2db23092941d5fbba15adbdf09337f1f1aafbc640a97"
+      "recorded_by": "Reviewer #1 (HW-002/005/008, Opus, separate context)",
+      "commit": "967f3d5e16760633b6182e680ae93dff48bf34b1",
+      "schematic_sha256": "99380f218c0053187513dac8ef8883cd6731468ea205182044806dc980d82db1",
+      "design_sha256": "c72b994955370126d2879bbbfff6880cffeb75dac675a01aa54c6bad3ceb8899"
     },
     "pcb": {
       "status": "PENDING",
@@ -50,12 +50,12 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-006 (PASS, commit a28a313)",
+      "evidence": "REVIEW_LOG.md#HW-009 (PASS, commit 967f3d5)",
       "recorded_on": "2026-11-29",
-      "recorded_by": "Reviewer #2 (HW-003/HW-006, Sonnet, separate context)",
-      "commit": "a28a313dbed8f3fa3f686cb2e3c0e807e7d30904",
-      "schematic_sha256": "266334470cefdb07e2bd44da855f786853afc0f663096aeab3452994dddcda65",
-      "design_sha256": "bdf960e4b0e03da8d44b2db23092941d5fbba15adbdf09337f1f1aafbc640a97"
+      "recorded_by": "Reviewer #2 (HW-003/006/009, Sonnet, separate context)",
+      "commit": "967f3d5e16760633b6182e680ae93dff48bf34b1",
+      "schematic_sha256": "99380f218c0053187513dac8ef8883cd6731468ea205182044806dc980d82db1",
+      "design_sha256": "c72b994955370126d2879bbbfff6880cffeb75dac675a01aa54c6bad3ceb8899"
     }
   },
   "export_approval": {
