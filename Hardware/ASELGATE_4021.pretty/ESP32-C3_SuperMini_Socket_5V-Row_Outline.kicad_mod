@@ -68,7 +68,7 @@
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))
 	)
-	(model "${KIPRJMOD}/ASELGATE_4021-R01.3dshapes/ESP32-C3_SuperMini_Module.wrl"
+	(model "${KIPRJMOD}/ASELGATE_4021.3dshapes/ESP32-C3_SuperMini_Module.wrl"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

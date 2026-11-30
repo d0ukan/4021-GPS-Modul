@@ -63,7 +63,7 @@ def end(model=None, offset=(0, 0, 0), extra=()):
     return "\t(embedded_fonts no)\n" + m + ")\n"
 
 
-PRJ3D = "${KIPRJMOD}/ASELGATE_4021-R01.3dshapes/"   # simplified models from tools/models3d.py
+PRJ3D = "${KIPRJMOD}/ASELGATE_4021.3dshapes/"   # simplified models from tools/models3d.py
 
 
 # ------------------------------------------------------------------ J1 XUNPU D-SUB-DR-15PCG-AB
@@ -249,10 +249,45 @@ def supermini_io_row():
     return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step")  # 8.5 mm socket (LAY-34)
 
 
+def esp32c3_mini1():
+    """R02 (HW-045) U3 ESP32-C3-MINI-1. Pads = KiCad 10 stock RF_Module:ESP32-C6-MINI-1 (same Espressif MINI form
+    factor: 13.2 x 16.6 mm, 48 x 0.4 x 0.8 mm pads P0.8, 9 x 1.45 mm EPAD P1.975, 4 x 0.7 mm corner pads), checked
+    against ESP32-C3-MINI-1 datasheet v2.2 Fig. 11-1. The stock 43 x 20 mm courtyard / keep-out (antenna-beyond-edge
+    clearance) is replaced by: courtyard = module + 0.25 mm; copper keep-out (both layers) under the antenna area
+    (module y -11.0 .. -5.6) widened 2 mm each side and 5 mm beyond the antenna end (same rule as the SuperMini,
+    REQ-10 / X-01); the antenna end must face a board edge (Espressif HW design guidelines, module placement)."""
+    from sexp import parse, dump, find, unq
+    src = "C:/Program Files/KiCad/10.0/share/kicad/footprints/RF_Module.pretty/ESP32-C6-MINI-1.kicad_mod"
+    t = parse(open(src, encoding="utf8").read())
+    name = "ESP32-C3-MINI-1"
+    t[1] = '"%s"' % name
+    keep = []
+    for e in t:
+        if isinstance(e, list) and e and e[0] in ("zone", "model"):
+            continue
+        if isinstance(e, list) and e and e[0] in ("fp_line", "fp_rect") and any(
+                isinstance(x, list) and x[0] == "layer" and unq(x[1]) == "F.CrtYd" for x in e):
+            continue
+        if isinstance(e, list) and e and e[0] in ("descr", "tags"):
+            e = [e[0], '"%s"' % ("ESP32-C3-MINI-1 Wi-Fi/BLE module 13.2x16.6 mm, PCB antenna (pads = stock ESP32-C6-MINI-1, "
+                                 "same MINI land pattern, Espressif DS v2.2 Fig. 11-1); antenna end at a board edge"
+                                 if e[0] == "descr" else "ESP32-C3 MINI-1 Espressif module")]
+        if isinstance(e, list) and e and e[0] == "property" and unq(e[1]) == "Value":
+            e[2] = '"%s"' % name
+        if isinstance(e, list) and e and e[0] == "embedded_fonts":
+            continue
+        keep.append(e)
+    s = dump(keep)
+    s = s[:s.rstrip().rfind(")")]
+    s += "\n" + rect(-6.85, -11.25, 6.85, 5.85, "F.CrtYd", 0.05)
+    s += keepout("ESP32-C3 antenna keep-out", [(-8.6, -16.0), (8.6, -16.0), (8.6, -5.6), (-8.6, -5.6)], False)
+    return name, s + end("${KICAD10_3DMODEL_DIR}/RF_Module.3dshapes/ESP32-C6-MINI-1.step")
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    for fn in (dsub15_xunpu, blx_a_eats, supermini, supermini_io_row, neo6m):
+    for fn in (dsub15_xunpu, blx_a_eats, supermini, supermini_io_row, neo6m, esp32c3_mini1):
         n, s = fn()
         with open(os.path.join(out, n + ".kicad_mod"), "w", encoding="utf8", newline="\n") as fh:
             fh.write(s)

@@ -1,14 +1,26 @@
 #!/usr/bin/env bash
-# Regenerate ASELGATE_4021-R01 schematic, run ERC, export PDF/PNG and BOM draft to Review/R01.
-# Usage: bash export.sh [png_dpi]
+# Regenerate the ASELGATE_4021 schematic, run ERC, export PDF/PNG, netlists and BOM drafts (default variant
+# Full-module + every KiCad design variant) to Review/<rev>. HW-048: project files are revision-neutral
+# (ASELGATE_4021.*); output names use the projectctl prefix (ASELGATE_4021-<rev>).
+# Usage: bash export.sh [png_dpi] [rev]          (rev default R02)
 # After build.py ALWAYS re-run pcb_build.py (KiCad python): build.py rewrites the .kicad_pro board section.
+# footprints.py / logo_tools.py are NOT run here (they rewrite every footprint UUID); run them only after a
+# footprint change.
 SP="$(cd "$(dirname "$0")" && pwd)"
-H="$(cd "$SP/.." && pwd)"; REPO="$(cd "$H/.." && pwd)"; R="$REPO/Review/R01"; mkdir -p "$R"
-P="ASELGATE_4021-R01"; K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
-cd "$SP" && python build.py "$H" >/dev/null && python footprints.py "$H/$P.pretty" >/dev/null && python logo_tools.py "$REPO" "$H" "$P" >/dev/null && cd "$H" && \
+H="$(cd "$SP/.." && pwd)"; REPO="$(cd "$H/.." && pwd)"; REV="${2:-R02}"; R="$REPO/Review/$REV"; mkdir -p "$R"
+P="ASELGATE_4021"; O="ASELGATE_4021-$REV"; K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
+VARIANTS="ESP_ASM GPS_ASM ALL_ASM GPSONLY_MOD GPSONLY_ASM"
+F='Reference,Value,Footprint,${QUANTITY},${DNP},MPN,Manufacturer,LCSC,JLC_Type,Alt_MPN,Alt_LCSC,Alt_DropIn,Lifecycle,Stock,Checked,Datasheet,Notes'
+L='Reference,Value,Footprint,Qty,DNP,MPN,Manufacturer,LCSC,JLC_Type,Alt_MPN,Alt_LCSC,Alt_DropIn,Lifecycle,Stock,Checked,Datasheet,Notes'
+cd "$SP" && python build.py "$H" >/dev/null && cd "$H" && \
 "$K" sch erc --severity-all -o erc.rpt "$P.kicad_sch" >/dev/null && grep "ERC messages" erc.rpt && \
-"$K" sch export pdf -o "$R/${P}_SCH.pdf" "$P.kicad_sch" >/dev/null && \
-"$K" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY},${DNP},MPN,Manufacturer,LCSC,JLC_Type,Alt_MPN,Alt_LCSC,Alt_DropIn,Lifecycle,Stock,Checked,Datasheet,Notes' \
-  --labels 'Reference,Value,Footprint,Qty,DNP,MPN,Manufacturer,LCSC,JLC_Type,Alt_MPN,Alt_LCSC,Alt_DropIn,Lifecycle,Stock,Checked,Datasheet,Notes' \
-  --group-by 'Value,Footprint,MPN,${DNP}' -o "$R/${P}_BOM-draft.csv" "$P.kicad_sch" >/dev/null && \
-python "$SP/pdf_pages.py" "$R/${P}_SCH.pdf" "$R/${P}_SCH-draft.pdf" "$R/${P}_SCH-p%d.png" ${1:-110}
+"$K" sch export pdf -o "$R/${O}_SCH.pdf" "$P.kicad_sch" >/dev/null && \
+"$K" sch export netlist -o "$R/${O}_netlist.net" "$P.kicad_sch" >/dev/null && \
+"$K" sch export bom --fields "$F" --labels "$L" --group-by 'Value,Footprint,MPN,${DNP}' \
+  -o "$R/${O}_BOM-draft.csv" "$P.kicad_sch" >/dev/null && \
+for v in $VARIANTS; do
+  "$K" sch export bom --variant "$v" --fields "$F" --labels "$L" --group-by 'Value,Footprint,MPN,${DNP}' \
+    -o "$R/${O}_BOM-draft_${v}.csv" "$P.kicad_sch" >/dev/null || exit 1
+  "$K" sch export netlist --variant "$v" -o "$R/${O}_netlist_${v}.net" "$P.kicad_sch" >/dev/null || exit 1
+done && \
+python "$SP/pdf_pages.py" "$R/${O}_SCH.pdf" "$R/${O}_SCH-draft.pdf" "$R/${O}_SCH-p%d.png" ${1:-110}

@@ -2,15 +2,15 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "ddab42f0-3752-4085-a3cf-b13b460b6792")
+	(uuid "b656fb88-737b-44d0-a029-7350355abba0")
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
 		(date "2026-11-30")
-		(rev "R01")
+		(rev "R02")
 		(company "")
 		(comment 1 "ASELGATE_4021")
-		(comment 2 "Full / A / B by module fitting")
+		(comment 2 "Full-module (+5 PCBA variants)")
 		(comment 3 "TA2DOU - Dogu")
 		(comment 4 "TA2DOU - Dogu")
 	)
@@ -25,7 +25,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0477442d-ea49-4f8b-859e-61d5f025282e")
+		(uuid "a69e5f4b-052a-4033-a2da-77bb712a9c9f")
 	)
 	(polyline
 		(pts
@@ -36,7 +36,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "a7cec947-d616-4548-9c47-54cdc3785093")
+		(uuid "36e1d6e1-890e-4b47-8d57-b633ab3ffe7c")
 	)
 	(polyline
 		(pts
@@ -47,7 +47,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "b2d72b1a-9e2f-4b72-b3e5-a13e31d177f7")
+		(uuid "2597f1e1-cfd4-495b-bf5a-88ae2898de84")
 	)
 	(polyline
 		(pts
@@ -58,7 +58,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "d55725ad-7307-496f-a2f9-0b9660e0cdb2")
+		(uuid "6c0f572a-da64-4dfb-823c-0cdea5800ed5")
 	)
 	(polyline
 		(pts
@@ -69,7 +69,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "ac83bfe6-bcb5-411f-a6c0-775e267cc197")
+		(uuid "25cdc493-55fc-462d-b5a2-03f8d324a9d4")
 	)
 	(polyline
 		(pts
@@ -80,7 +80,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "11b7bf4a-a9d5-4132-983f-00db88a61b96")
+		(uuid "9ddbf969-c7d4-41bb-81b1-bd2df13ca8fc")
 	)
 	(polyline
 		(pts
@@ -91,7 +91,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "46703e57-fb68-4dff-ac41-983d978e154e")
+		(uuid "7efcec1d-ec79-49b2-8f0f-c7342e51f367")
 	)
 	(polyline
 		(pts
@@ -102,7 +102,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "00bca903-da17-4bd6-a8d7-31580e4d1532")
+		(uuid "7431e5c5-6cd0-4be1-bec3-956aa95889e3")
 	)
 	(polyline
 		(pts
@@ -113,51 +113,73 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "d143a531-f038-4daf-8b4f-f5e80c385d70")
+		(uuid "f8ed9301-8716-4aba-aaa1-59ccc55246a0")
+	)
+	(polyline
+		(pts
+			(xy 15 71)
+			(xy 282 71)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "8d7515ca-3971-43bc-ad9a-8b1f251d527b")
+	)
+	(polyline
+		(pts
+			(xy 15 77)
+			(xy 282 77)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "cf7be853-5312-4db1-bd17-6b8287e3170e")
 	)
 	(polyline
 		(pts
 			(xy 15 23)
-			(xy 15 65)
+			(xy 15 77)
 		)
 		(stroke
 			(width 0)
 			(type solid)
 		)
-		(uuid "40cbe8db-69c8-4b7c-bc16-e029964f9b9d")
+		(uuid "ca457816-62ca-49bb-a22f-f546be50f5f1")
 	)
 	(polyline
 		(pts
 			(xy 33 23)
-			(xy 33 65)
+			(xy 33 77)
 		)
 		(stroke
 			(width 0)
 			(type solid)
 		)
-		(uuid "03aa0512-b20e-4c7f-8c6b-35d9d93ed8e1")
+		(uuid "3e2ccf51-c27a-4e2e-a535-1e4e6fa45063")
 	)
 	(polyline
 		(pts
 			(xy 83 23)
-			(xy 83 65)
+			(xy 83 77)
 		)
 		(stroke
 			(width 0)
 			(type solid)
 		)
-		(uuid "a9f5c747-372f-45ad-ad01-ec4ab905ba8d")
+		(uuid "a24891b7-a3df-43c4-a9e6-4c1a76169c51")
 	)
 	(polyline
 		(pts
 			(xy 282 23)
-			(xy 282 65)
+			(xy 282 77)
 		)
 		(stroke
 			(width 0)
 			(type solid)
 		)
-		(uuid "410ac218-2f8a-4e50-a74e-8288f0bcb424")
+		(uuid "a6b40661-dc82-4369-87a0-b0570ec4c6ea")
 	)
 	(text "Sheet"
 		(exclude_from_sim no)
@@ -169,7 +191,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f8330309-462a-4977-a884-c82f152f3be9")
+		(uuid "b5a7f6fd-6ec0-4602-b933-258f5eb0dc6a")
 	)
 	(text "Sheet name"
 		(exclude_from_sim no)
@@ -181,7 +203,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3d2c4848-fb7f-4968-b007-6f9cddcfe69a")
+		(uuid "73470a8c-fc57-4a2c-90ee-aec02915c736")
 	)
 	(text "Content"
 		(exclude_from_sim no)
@@ -193,7 +215,7 @@
 			)
 			(justify left)
 		)
-		(uuid "fa699b1d-edd8-4cac-8881-535c4d0d1a08")
+		(uuid "81e9186a-a00e-42f7-abc9-08fca0fafb63")
 	)
 	(text "1"
 		(exclude_from_sim no)
@@ -204,7 +226,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9ccb8d31-c3d1-42c1-a674-f7218ed423ea")
+		(uuid "56698ad1-07c0-4855-afc2-f2e928b74c23")
 	)
 	(text "Cover"
 		(exclude_from_sim no)
@@ -215,7 +237,7 @@
 			)
 			(justify left)
 		)
-		(uuid "176f59f9-01ff-4b65-8d00-1cb41b6a96c9")
+		(uuid "eaf26e8e-0a49-475b-b0e3-7e59c56c959f")
 	)
 	(text "Logo, project name, code / revision / variant, designer, PCB 3D render (angled), revision history"
 		(exclude_from_sim no)
@@ -226,7 +248,7 @@
 			)
 			(justify left)
 		)
-		(uuid "632cf003-909f-4c3b-83fa-de885d4d4041")
+		(uuid "1b33143f-5719-4251-b02e-9169d75bb2c6")
 	)
 	(text "2"
 		(exclude_from_sim no)
@@ -237,7 +259,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d0f8c757-59a1-4aaa-81ab-c69dfd49ab88")
+		(uuid "bc11bbfd-9376-4682-97c5-d5d1bcbe8af1")
 	)
 	(text "Contents"
 		(exclude_from_sim no)
@@ -248,7 +270,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0344cdfc-6b73-41ad-a7d6-1db449e9a746")
+		(uuid "1477af33-2046-45ca-a789-944eb3c831eb")
 	)
 	(text "This sheet list, board description, general notes, assembly variants"
 		(exclude_from_sim no)
@@ -259,7 +281,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d76ef583-acf4-474e-a359-8e2b0dd1fe58")
+		(uuid "68e05eab-a5b4-4c80-96fb-3079d26e34ca")
 	)
 	(text "3"
 		(exclude_from_sim no)
@@ -270,7 +292,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a0e631a8-95c3-47ed-bb36-6851377ae48a")
+		(uuid "1ea3e4d8-e298-41c1-99e1-43a1388a1c29")
 	)
 	(text "TOP LEVEL"
 		(exclude_from_sim no)
@@ -281,7 +303,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ee14abb9-afad-42a5-82fa-bf0832c22373")
+		(uuid "07102ed8-199c-46bc-a089-e2b0a6f517a9")
 	)
 	(text "Block diagram: one sheet symbol per block, interface nets, power flow, power tree"
 		(exclude_from_sim no)
@@ -292,7 +314,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ad7e5ab1-d216-4e0e-b0a7-a504f0213695")
+		(uuid "0801682c-cb77-471f-9e41-9d95f1441296")
 	)
 	(text "4"
 		(exclude_from_sim no)
@@ -303,7 +325,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7a4547ea-2f98-43df-8e19-83472aa9f1d8")
+		(uuid "9d7d0750-4231-4c87-b548-4ef7725493fc")
 	)
 	(text "Power"
 		(exclude_from_sim no)
@@ -314,9 +336,9 @@
 			)
 			(justify left)
 		)
-		(uuid "47957f0d-df7d-4ac2-acf0-38da102c360d")
+		(uuid "bf8baa55-a273-4ed4-a079-fa2edf80ae48")
 	)
-	(text "Fuse F1/FC1, reverse diode D1, TVS D2, LMR51420 1.1 MHz buck U1 -> +3V3, power LED D4"
+	(text "F1/FC1, D1, TVS D2, LMR51420 buck U1 -> +3V3, LED D4; R02: USB D7/D8 + LDO U5"
 		(exclude_from_sim no)
 		(at 84.5 50 0)
 		(effects
@@ -325,7 +347,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c4e1286c-a493-4192-a0f8-d72f7ac84228")
+		(uuid "b07f6e74-a01e-4b57-9ba4-bad953587ffd")
 	)
 	(text "5"
 		(exclude_from_sim no)
@@ -336,7 +358,7 @@
 			)
 			(justify left)
 		)
-		(uuid "96cc1aad-2bc6-41e8-93d6-24e1ac0f00d9")
+		(uuid "7d295618-5955-4163-8288-7a31e75c709c")
 	)
 	(text "RS232 & Modules"
 		(exclude_from_sim no)
@@ -347,9 +369,9 @@
 			)
 			(justify left)
 		)
-		(uuid "8907c51f-b28e-4c22-8570-cd28c54e18fe")
+		(uuid "fc7c0e42-e5a3-475a-b5d8-8d353d182b51")
 	)
-	(text "SP3232E U2 (2 ch), GPS socket J4, ESP32-C3 sockets J2/J3, data LEDs D5/D6"
+	(text "SP3232E U2 (2 ch), GPS socket J4, SuperMini J2/J3, LEDs D5/D6, R20 GPS bypass"
 		(exclude_from_sim no)
 		(at 84.5 56 0)
 		(effects
@@ -358,7 +380,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c385392e-3007-43b0-9154-90ed99046caa")
+		(uuid "6a71d6bc-b3e8-40be-85e1-cab556c0d431")
 	)
 	(text "6"
 		(exclude_from_sim no)
@@ -369,7 +391,7 @@
 			)
 			(justify left)
 		)
-		(uuid "881e13ef-6b8c-419a-8997-15a8ac2d0153")
+		(uuid "f0ee930b-ff16-4ac2-8eb1-d866c61ca122")
 	)
 	(text "Connector & Test"
 		(exclude_from_sim no)
@@ -380,7 +402,7 @@
 			)
 			(justify left)
 		)
-		(uuid "29b2f4e9-a33d-4853-94e5-123615f5084e")
+		(uuid "1755e0d8-7ee9-4010-b097-68cc7b569271")
 	)
 	(text "J1 DA-15 radio, J5 RS232 port 2, CHASSIS_GND + R6 bond, H1-H4, test pads, M1/M2"
 		(exclude_from_sim no)
@@ -391,18 +413,84 @@
 			)
 			(justify left)
 		)
-		(uuid "38bf6407-5828-477e-ad41-00193ad42ea2")
+		(uuid "afe8b9e1-6b16-400a-8a13-a05dcbeddab5")
 	)
-	(text "BOARD\nASELGATE_4021-R01 GPS Modul - AselGate APRS iGate carrier for the ASELSAN 4021 radio (DB15 option port).\nNEO-6M GPS NMEA -> radio RS232 RX; radio RS232 TX -> ESP32-C3 SuperMini (APRS iGate); RS232 port 2 on J5.\n\nGENERAL NOTES\n1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n2. Fields: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Alt_DropIn, Lifecycle, Stock, Checked, Datasheet.\n3. No programming header: ESP32-C3 programmed via its own USB-C (radio power off while USB in use).\n4. RF: module antennas only (GNSS patch, 2.4 GHz PCB antenna) - see PCB notes for keep-out.\n5. Net names (SCH-09): one name per net. Power rails are power symbols (VIN_RAW, VIN, +3V3, GND, CHASSIS_GND).\n   Inter-sheet signals use hierarchical ports, named on TOP LEVEL: RADIO_TX_232, RADIO_RX_232, RS232_TX2, RS232_RX2.\n6. No differential pairs on this board (SCH-13 not applicable).\n7. Unlabelled ground symbols = net GND.\n\nVARIANTS (same PCB, same PCBA BOM; modules user-supplied, DNP)\nFull  ASELGATE_4021-R01     : M1 ESP32-C3 + M2 NEO-6M fitted (GPS -> radio, radio -> iGate, RS232 port 2 on J5)\nA     ASELGATE_4021-AV-R01  : only M2 NEO-6M fitted (J2/J3 empty; port 2 idle at mark via R5)\nB     ASELGATE_4021-BV-R01  : only M1 ESP32-C3 fitted (J4 empty; R2 holds T1IN high; port 2 active)"
+	(text "7"
 		(exclude_from_sim no)
-		(at 15 73 0)
+		(at 16.5 68 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "4b779601-303c-414a-8314-fa98e9f2f4c0")
+	)
+	(text "ESP32 (assembled)"
+		(exclude_from_sim no)
+		(at 34.5 68 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "90b86f55-7dda-48ca-80fe-196059beccf3")
+	)
+	(text "R02 option: U3 ESP32-C3-MINI-1, USB-C J6 + ESD U4, RESET/BOOT SW1/SW2 (LDO U5: p.4)"
+		(exclude_from_sim no)
+		(at 84.5 68 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "e4539556-5ad4-4a2f-8012-26e6a7496308")
+	)
+	(text "8"
+		(exclude_from_sim no)
+		(at 16.5 74 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "ac1156d1-d9f9-4ba6-8e07-19b70af0faea")
+	)
+	(text "GNSS (assembled)"
+		(exclude_from_sim no)
+		(at 34.5 74 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "f2fa7e92-c2f7-4059-8fad-0a5df45f0788")
+	)
+	(text "R02 option: U6 ATGM336H-5N, active-antenna bias R19/L2, pi match, u.FL J7"
+		(exclude_from_sim no)
+		(at 84.5 74 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "12020827-17aa-4684-b3da-a79b8b52bf16")
+	)
+	(text "BOARD\nASELGATE_4021-R02 GPS Modul - AselGate APRS iGate carrier for the ASELSAN 4021 radio (DB15 option port).\nR02 (REQ-16): GPS NMEA -> ESP32-C3 GPIO4; ESP32 GPIO3 -> radio RS232 RX; radio RS232 TX -> ESP32 GPIO5 (APRS\niGate); ESP32 GPIO10 -> GPS RX; RS232 port 2 on J5. ESP32 = SuperMini (sockets) or assembled ESP32-C3-MINI-1\n+ USB-C (p.7); GPS = GY-NEO6MV2 (socket) or assembled ATGM336H-5N + u.FL (p.8). Without ESP32: R20 bypass.\n\nGENERAL NOTES\n1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n2. Fields: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Alt_DropIn, Lifecycle, Stock, Checked, Datasheet.\n3. Programming: SuperMini via its own USB-C (radio power off while USB in use); assembled U3 via J6 USB-C\n   (native USB, BOOT/RESET buttons; USB and radio may be connected together, OR-ed supply on p.4).\n4. RF: module antennas (GNSS patch, 2.4 GHz PCB antennas) + assembled GNSS 50 ohm line to u.FL J7 (RF-B).\n5. Net names (SCH-09): one name per net. Power rails are power symbols (VIN_RAW, VIN, +3V3, GND, CHASSIS_GND).\n   Inter-sheet signals use hierarchical ports, named on TOP LEVEL: RADIO_TX_232, RADIO_RX_232, RS232_TX2, RS232_RX2;\n   R02: ESP_RX, ESP_TX2, ESP_RX2, ESP_TX, GPS_TX, GPS_RX keep RS232 & Modules sheet names (ports to p.7 / p.8).\n6. One differential pair: USB_D+/- -> USB_ESD_D+/- -> ESP_D+/-, USB 2.0 FS, 90 ohm nominal, net class USB (p.7);\n   RF: GNSS_ANT / GNSS_RF_IN net class RF, 50 ohm GCPW (p.8).\n7. Unlabelled ground symbols = net GND.\n\nPCBA VARIANTS (KiCad 10 design variants; default = Full-module = release target)\nFull-module (default): sockets J2/J3/J4 fitted, user plugs M1 SuperMini / M2 GY-NEO6MV2; p.7/p.8 parts + D7/C21/U5/C22 DNP\nESP_ASM : U3 ESP32-C3-MINI-1 + USB-C + LDO assembled, J2/J3 DNP; GPS module on the J4 socket\nGPS_ASM : U6 ATGM336H + u.FL assembled, J4 DNP; ESP32 SuperMini on the J2/J3 sockets\nALL_ASM : U3 + U6 assembled, J2/J3/J4 DNP\nGPSONLY_MOD : GY-NEO6MV2 on J4, no ESP32 (J2/J3 DNP), R20 GPS -> radio bypass FITTED\nGPSONLY_ASM : U6 ATGM336H assembled, no ESP32, J4 DNP, R20 FITTED. R20 is DNP in all variants with an ESP32.\nC25/C26 (RF pi shunts) and R21 (MAX-M10S VCC_IO) DNP in every variant. Full-module without a plugged\nSuperMini sends no GPS data to the radio unless R20 is fitted by hand. Never fit both options of one function."
+		(exclude_from_sim no)
+		(at 15 85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "941e6c69-82ed-4e48-9922-a66a431418ff")
+		(uuid "be4b995c-d380-4041-8ed6-2bda9a706bc1")
 	)
 	(embedded_fonts no)
 )

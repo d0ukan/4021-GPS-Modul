@@ -3,18 +3,18 @@
   "project_name": "GPS Modül",
   "project_code": "ASELGATE_4021",
   "review_depth": "High",
-  "requirements_revision": "REQ-3",
+  "requirements_revision": "REQ-5",
   "pcb_requirements_revision": "PCB-3",
-  "design_revision": "R01",
+  "design_revision": "R02",
   "input_approval": {
     "status": "APPROVED",
-    "revision": "REQ-3",
-    "evidence": "User 2026-11-30 in chat: replace LM2596S-3.3 with TI LMR51420 (REQ-02); all other requirements unchanged",
+    "revision": "REQ-5",
+    "evidence": "User 2026-11-30 in chat: REQ-16 GPS via ESP32 (GPIO4 RX / GPIO3 TX to T1IN / GPIO10 to GPS RX), DNP bypass bridge for no-ESP variants, D5 on GPS TX",
     "recorded_on": "2026-11-30",
     "recorded_by": null,
-    "commit": "caacb5ca0c0d7ec6c8c4a72199c7042f8d64971d",
-    "schematic_sha256": "ac72af9771eef6a477bd56fabc2a956d1725c1510f6560ea6dd36827d4d4ed3c",
-    "design_sha256": "c6c80d65cd567b788e7992d5899fa89ba2022bebc39cfeeea20f6129b2d2bec9"
+    "commit": "2170a4194360aa12b64af9186c360b3f9b30b2b8",
+    "schematic_sha256": "fbcfc77095220386e4463b253c4c1c5d34af93352b52a30932eb078250a19a05",
+    "design_sha256": "0854db9d474460bbdbf4fdb03e8e4e37ae63e6125f2e9c58590a9df65be08c50"
   },
   "pcb_input_approval": {
     "status": "APPROVED",
@@ -28,14 +28,14 @@
   },
   "reviews": {
     "schematic": {
-      "status": "PASS",
-      "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-042: reviewer verified the Hardware delta vs 36388b0 is documentation-only (cover image, contents text; netlist identical, board byte-identical, ERC 0); committed as 9151d23",
+      "status": "REWORK",
+      "revision": "R02",
+      "evidence": "REVIEW_LOG.md#HW-046 (PASS w/ 4 MINOR) and #HW-047 (REWORK: S2-01 MAJOR U6 pin 7 reserved); plus REQ-16 change -> HW-048",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #1 (HW-028/HW-037, Opus)",
-      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
-      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
-      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
+      "recorded_by": null,
+      "commit": "2170a4194360aa12b64af9186c360b3f9b30b2b8",
+      "schematic_sha256": "fbcfc77095220386e4463b253c4c1c5d34af93352b52a30932eb078250a19a05",
+      "design_sha256": "0854db9d474460bbdbf4fdb03e8e4e37ae63e6125f2e9c58590a9df65be08c50"
     },
     "pcb": {
       "status": "PASS",

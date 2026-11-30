@@ -3,7 +3,7 @@ import math, uuid, copy
 from sexp import *
 
 U = 1.27  # grid unit, mm
-PROJECT = "ASELGATE_4021-R01"
+PROJECT = "ASELGATE_4021"   # HW-048: revision-neutral project name (was ASELGATE_4021-R01)
 
 
 def uid():
@@ -60,7 +60,7 @@ def rot_pt(px, py, rot, mirror_x=False):
 
 class Comp:
     def __init__(self, sheet, lib_id, ref, value, x, y, rot=0, fields=None, dnp=False,
-                 in_bom=True, on_board=True, ref_at=None, val_at=None, unit=1, hide_val=False):
+                 in_bom=True, on_board=True, ref_at=None, val_at=None, unit=1, hide_val=False, variants=None):
         self.sheet = sheet
         self.lib_id = lib_id
         self.ref = ref
@@ -77,6 +77,7 @@ class Comp:
         self.ref_at = ref_at
         self.val_at = val_at
         self.hide_val = hide_val
+        self.variants = variants or {}   # R02 (HW-045): KiCad 10 design variants {name: dnp}
         self.uuid = uid()
 
     def pin(self, key):
@@ -124,9 +125,10 @@ class Comp:
             out.append(["property", q(k), q(v), ["at", f(self.x), f(self.y), "0"], eff(hide=True)])
         for p in self.pins:
             out.append(["pin", q(p["num"]), ["uuid", q(uid())]])
-        out.append(["instances", ["project", q(PROJECT),
-                                  ["path", q(self.sheet.path(root_uuid)), ["reference", q(self.ref)],
-                                   ["unit", str(self.unit)]]]])
+        path = ["path", q(self.sheet.path(root_uuid)), ["reference", q(self.ref)], ["unit", str(self.unit)]]
+        for vn, vdnp in self.variants.items():
+            path.append(["variant", ["name", q(vn)], ["dnp", "yes" if vdnp else "no"]])
+        out.append(["instances", ["project", q(PROJECT), path]])
         return out
 
 
@@ -159,7 +161,7 @@ class Sheet:
         PWR.n += 1
         va_o = va
         lib = {"GND": "power:GND", "+3V3": "power:+3V3", "VIN": PROJECT + ":VIN", "VIN_RAW": PROJECT + ":VIN_RAW", "CHASSIS_GND": PROJECT + ":CHASSIS_GND",
-               "PWR_FLAG": "power:PWR_FLAG"}[kind]
+               "PWR_FLAG": "power:PWR_FLAG", "VBUS": "power:VBUS"}[kind]
         ref = ("#FLG%02d" if kind == "PWR_FLAG" else "#PWR%02d") % PWR.n
         if kind == "GND":
             va = (x, y + 3.2, "center")

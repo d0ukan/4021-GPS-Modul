@@ -2,7 +2,7 @@
 and the two module bodies (kicad-cli --subst-models uses <name>.step next to <name>.wrl).
 Same boxes as models3d.py; STEP is in mm, footprint frame with +Y = footprint -Y, Z up from the board top.
 Run with FreeCAD's command line (FreeCAD 1.0):
-  "C:\\Program Files\\FreeCAD 1.0\\bin\\freecadcmd.exe" models3d_step.py   (writes into ../ASELGATE_4021-R01.3dshapes)
+  "C:\\Program Files\\FreeCAD 1.0\\bin\\freecadcmd.exe" models3d_step.py   (writes into ../ASELGATE_4021.3dshapes)
 """
 import os, sys
 
@@ -11,7 +11,7 @@ sys.path.insert(0, HERE)
 import FreeCAD, Part, Import  # noqa: E402
 import models3d  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(HERE), "ASELGATE_4021-R01.3dshapes")
+OUT = os.path.join(os.path.dirname(HERE), "ASELGATE_4021.3dshapes")
 _boxes = []
 
 

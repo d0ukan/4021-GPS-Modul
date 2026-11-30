@@ -54,8 +54,36 @@ SOCK8 = P("Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical", "PM2.54-
           "Female header 1x8 2.54mm 8.5mm THT", notes="PCBA THT; module plugs in",
           dropin="drop-in (1x8 2.54 mm socket, 8.5 mm)")
 
-TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-11-30", rev="R01", company="",
-          comments=["ASELGATE_4021", "Full / A / B by module fitting", "TA2DOU - Dogu", "TA2DOU - Dogu"])
+# ---------------- R02 (HW-045): assembled (JLC SMD) alternatives to the plug-in modules ----------------
+FP_R4 = "Resistor_SMD:R_0402_1005Metric"
+FP_C4 = "Capacitor_SMD:C_0402_1005Metric"
+C1U = P(FP_C, "CL10A105KB8NNNC", "Samsung", "C15849", "Basic", "GRM188R61H105KAALD (Murata)", "C77386",
+        "JLC 16190240", "MLCC 1uF 50V X5R 0603")
+R5K1 = P(FP_R, "0603WAF5101T5E", "UNI-ROYAL", "C23186", "Basic", "RC0603FR-075K1L (YAGEO)", "C105580",
+         "JLC 16756258", "Resistor 5.1k 1% 0603")
+R0R4 = P(FP_R4, "0402WGF0000TCE", "UNI-ROYAL", "C17168", "Basic", "RC0402FR-070RL (YAGEO)", "C106231",
+         "JLC 11427643", "Resistor 0 ohm jumper 0402")
+R10R4 = P(FP_R4, "0402WGF100JTCE", "UNI-ROYAL", "C25077", "Basic", "RC0402FR-0710RL (YAGEO)", "C138066",
+          "JLC 2924251", "Resistor 10 ohm 1% 0402")
+C100N4 = P(FP_C4, "CL05B104KO5NNNC", "Samsung", "C1525", "Basic", "0402B104K160NT (FH)", "C41851",
+           "JLC 26467565", "MLCC 100nF 16V X7R 0402")
+CDNP4 = P(FP_C4, "-", "-", "", "DNP", "-", "", "-", "Capacitor 0402 position, not fitted (RF pi-match shunt, tune on test)",
+          notes="RF-07 pi-match placeholder: value found with a VNA if needed; DNP in every variant", lifecycle="n/a",
+          dropin="-")
+SW_TACT = P("Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", "TS-1187A-B-A-B", "XKB Connection", "C318884", "Basic",
+            "TS-1187A-B-B-B (XKB)", "C528026", "JLC 578299", "Tactile switch SPST-NO 5.1x5.1 mm SMD, 1.5 mm stem, 1.6 N",
+            dropin="drop-in (same XKB TS-1187A body/pads, 1.6 mm stem)")
+VAR_NAMES = ("ESP_ASM", "GPS_ASM", "ALL_ASM", "GPSONLY_MOD", "GPSONLY_ASM")
+# default variant = Full-module (SuperMini + GY-NEO6MV2 on sockets, all assembled-option parts DNP; release target).
+# HW-048 (REQ-16): GPSONLY_MOD = GY-NEO6MV2 on J4, no ESP32; GPSONLY_ASM = U6 assembled, no ESP32; both fit R20.
+V_ESP = dict(dnp=True, variants={"ESP_ASM": False, "ALL_ASM": False})     # assembled ESP32 + USB-C option
+V_GPS = dict(dnp=True, variants={"GPS_ASM": False, "ALL_ASM": False, "GPSONLY_ASM": False})  # assembled GNSS
+V_ESP_SOCK = dict(variants={"ESP_ASM": True, "ALL_ASM": True, "GPSONLY_MOD": True, "GPSONLY_ASM": True})  # J2/J3
+V_GPS_SOCK = dict(variants={"GPS_ASM": True, "ALL_ASM": True, "GPSONLY_ASM": True})           # GY-NEO6MV2 socket J4
+
+TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-11-30", rev="R02", company="",
+          comments=["ASELGATE_4021", "Full-module (+5 PCBA variants)", "TA2DOU - Dogu",
+                    "TA2DOU - Dogu"])
 
 # Sheet order (SCH-15, v1.64): 1 Cover, 2 Contents, 3 TOP LEVEL, 4 Power, 5 RS232 & Modules, 6 Connector & Test.
 # KiCad: the root file is TOP LEVEL (page 3) and holds the sheet symbols; Cover and Contents are port-less
@@ -68,6 +96,8 @@ ct = Sheet("Contents", "contents.kicad_sch", 2)
 pw = Sheet("Power", "power.kicad_sch", 4)
 it = Sheet("RS232 & Modules", "interface.kicad_sch", 5)
 cn = Sheet("Connector & Test", "connector.kicad_sch", 6)
+es = Sheet("ESP32 (assembled)", "esp32.kicad_sch", 7)     # R02 (HW-045)
+gn = Sheet("GNSS (assembled)", "gnss.kicad_sch", 8)       # R02 (HW-045)
 
 # ======================= POWER SHEET =======================
 s = pw
@@ -171,8 +201,8 @@ for i, (ref, x) in enumerate((("C3", 144), ("C4", 155), ("C5", 166))):
     COUT.append(c)
 s.pwr("+3V3", 173, 38)
 s.wire((173, 38), (173, 42))
-s.pwr("PWR_FLAG", 180, 38)
-s.wire((180, 38), (180, 42))
+# R02 (HW-045): the +3V3 PWR_FLAG (R01) is removed - U5 AP2112K VOUT (power output) now drives +3V3 for ERC;
+# a PWR_FLAG on the same net would be a power-output conflict. U1 still supplies the rail through L1.
 R1 = s.add("Device:R", "R1", "2.2k", RAILX, 50, ref_at=(RAILX + 2, 49, "left"), val_at=(RAILX + 2, 51, "left"), fields=R2K2)
 s.wire((RAILX, 42), R1.pin(1))
 D4 = s.add("Device:LED", "D4", "RED PWR", RAILX, 59, 90, ref_at=(RAILX + 3.5, 58, "center"), val_at=(RAILX + 5, 60, "center"),
@@ -214,6 +244,81 @@ s.text(
     "   is connected. The module LDO output and this 3V3 rail are tied together (no OR-ing diode). Silkscreen warning at PCB.\n"
     "   With VIN = 0 the 3V3 rail back-feeds VIN through the U1 high-side body diode (~2.7 V < UVLO, U1 stays off).",
     12, 70, 1.27)
+
+# ---- R02 (HW-045, REQ-13): USB VBUS -> 3V3 LDO, source-only OR-ing with the buck (assembled ESP32 option)
+s.text("USB 5 V -> 3V3 LDO (assembled ESP32 option, REQ-13)", 118, 68, 1.5, True)
+s.pwr("VBUS", 122, 74)
+s.wire((122, 74), (122, 78), (127, 78))
+# HW047-S2-03: VBUS hot-plug clamp (cable L + ceramic C21 ringing vs AP2112 VIN abs max 6.5 V); place at J6
+D8 = s.add("Diode:SMF5V0A", "D8", "SMF5.0A", 122, 82, 270, ref_at=(124, 81.5, "left"), val_at=(124, 83.5, "left"),
+           fields=P("Diode_SMD:D_SOD-123F", "SMF5.0A", "MDD", "C193402", "Extended", "SMF5.0A (Jingdao)", "C169426",
+                    "JLC 413287", "TVS unidirectional 5 V standoff, 6.4-7.0 V breakdown, 9.2 V clamp, 200 W, SOD-123F",
+                    notes="VBUS hot-plug / ESD clamp at J6 (HW047-S2-03); pin 1 = K on VBUS",
+                    dropin="drop-in (SMF5.0A SOD-123FL, same pads)"), **V_ESP)
+s.wire((122, 78), D8.pin(1))
+s.wire(D8.pin(2), (122, 87))
+s.pwr("GND", 122, 87, hide_val=True)
+D7 = s.add("Device:D_Schottky", "D7", "SS34", 130, 78, 180, ref_at=(128, 75.5, "center"), val_at=(132.5, 75.5, "center"),
+           fields=dict(SS34, Notes="USB VBUS reverse-feed blocker: no current from +3V3 (LDO body diode) or the "
+                                    "radio supply back into the USB host (REQ-13)"), **V_ESP)
+s.wire(D7.pin("K"), (152, 78))
+s.label("VBUS_D", 135, 78)
+s.pwr("PWR_FLAG", 139, 74)
+s.wire((139, 74), (139, 78))
+C21 = s.add("Device:C", "C21", "10uF", 144, 81, ref_at=(146, 80, "left"), val_at=(146, 82, "left"),
+            fields=dict(C10U, Notes="U5 input cap (AP2112 >= 1 uF); total on VBUS < 10 uF (USB 2.0 inrush limit)"), **V_ESP)
+s.wire((144, 78), C21.pin(1))
+s.wire(C21.pin(2), (144, 87))
+s.pwr("GND", 144, 87, hide_val=True)
+U5 = s.add("Regulator_Linear:AP2112K-3.3", "U5", "AP2112K-3.3", 158, 80, ref_at=(152, 74.5, "left"), val_at=(156, 74.5, "left"),
+           fields=P("Package_TO_SOT_SMD:SOT-23-5", "AP2112K-3.3TRG1", "Diodes Inc.", "C51118", "Extended",
+                    "ME6211C33M5G-N (MICRONE)", "C82942", "JLC 36335",
+                    "LDO 3.3 V 600 mA, dropout 250 mV typ / 400 mV max at 600 mA, EN, SOT-23-5",
+                    ds="https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+                    dropin="drop-in (ME6211C33M5G-N: same SOT-23-5 pinout VIN/GND/EN/NC/VOUT, 500 mA >= 0.41 A peak)"),
+           **V_ESP)
+assert U5.pin("VIN") == (152, 78), U5.pin("VIN")
+s.wire(U5.pin("EN"), (150, 80), (150, 78))
+s.nc(U5.pin("NC"))
+s.wire(U5.pin("GND"), (158, 88))
+s.pwr("GND", 158, 88, hide_val=True)
+s.wire(U5.pin("VOUT"), (180, 78))
+C22 = s.add("Device:C", "C22", "1uF", 172, 81, ref_at=(174, 80, "left"), val_at=(174, 82, "left"),
+            fields=dict(C1U, Notes="U5 output cap at the LDO (AP2112 >= 1 uF); +3V3 rail bulk = C3-C5"), **V_ESP)
+s.wire((172, 78), C22.pin(1))
+s.wire(C22.pin(2), (172, 87))
+s.pwr("GND", 172, 87, hide_val=True)
+s.pwr("+3V3", 180, 74)
+s.wire((180, 74), (180, 78))
+s.text(
+    "NOTES (USB power path, REQ-13) - assembled ESP32 option only (DNP in Full-module)\n"
+    "11. Why not VBUS -> diode -> buck VIN: LMR51420 VIN UVLO rising is up to 4.5 V (SLUSEF6C 7.5); USB VBUS min\n"
+    "    4.75 V at the host (4.4 V at the device after cable drop) minus 0.3-0.45 V Schottky = 3.95-4.45 V -> buck\n"
+    "    would not start reliably. A separate LDO from VBUS is used instead.\n"
+    "12. Topology: two SOURCE-ONLY regulators in parallel on +3V3 (LMR51420 in PFM cannot sink; AP2112 cannot sink),\n"
+    "    each input isolated: D7 SS34 stops +3V3 / U5 body diode feeding the USB host; D1 stops VIN feeding the radio.\n"
+    "    USB only: U5 supplies +3V3; U1 back-feeds VIN through its HS body diode (~2.6 V < UVLO, U1 off, D1 blocks).\n"
+    "    Radio only: U1 supplies; +3V3 lifts VBUS_D to ~3.2 V through U5 in reverse (EN = VBUS_D stays high, U5 in\n"
+    "    reverse dropout, no regulation); D7 is reverse-biased -> toward J6 VBUS / a host only the SS34 reverse\n"
+    "    leakage flows (<= 0.5 mA at 25 C, more when hot): REQ-13 'no back-feed' holds to leakage level.\n"
+    "    Both: the higher regulator (3.25-3.35 V LDO vs 3.17-3.40 V buck) carries the load, the other idles; no\n"
+    "    current path between USB VBUS and DB15 in either direction. Switching either source causes no 3V3 gap.\n"
+    "13. U5 headroom: VIN = 4.4 V - 0.45 V (D7 at 0.4 A) = 3.95 V min; AP2112 dropout <= 0.4 V at 0.6 A -> 3.3 V OK at\n"
+    "    0.41 A peak (ESP32 TX + GNSS + SP3232E). Thermal (AP2112 DS: SOT-25 184 C/W): 0.41 A continuous at 4.65 V\n"
+    "    in = 0.55 W -> ~100 K rise (thermal shutdown 160 C) -> continuous USB-only load limit ~0.3 A at 25 C ambient;\n"
+    "    Wi-Fi TX peaks are short (avg ~0.15 A -> 0.2 W, +37 K). USB 2.0: 100 mA unconfigured / 500 mA configured;\n"
+    "    the ESP32-C3 USB-Serial-JTAG does not request 500 mA -> most hosts allow it, a strict host may limit it.\n"
+    "14. AP2112 foldback: 50 mA short current at VOUT = 0; a USB-only cold start must ramp +3V3 (C3-C5, C22 ~70 uF +\n"
+    "    module/U6 load) through the foldback region. Inrush at plug-in: +3V3 caps and, via the U1 body diode, the VIN\n"
+    "    caps (~0.6 mC total) exceed the USB 10 uF / 50 uC guideline; limited by the U5 current limit (hobby use).\n"
+    "15. D8 SMF5.0A clamps VBUS hot-plug ringing (cable L + C21 ceramic) toward AP2112 VIN abs max 6.5 V\n"
+    "    (D8 breakdown 6.4-7.0 V, then -0.3 V over D7); confirm on the scope. U4 VBUS pin is ESD only.\n"
+    "16. BRING-UP CHECKS (REQ-13): (a) USB-only cold start with the J4 GPS module and U6 fitted: +3V3 rises\n"
+    "    monotonic, ESP32 boots; (b) VBUS at U5 VIN on hot-plug (scope, < 6.5 V); (c) sustained Wi-Fi TX + GNSS on\n"
+    "    USB only: U5 case temperature, no thermal shutdown; (d) VBUS current at enumeration (host limit);\n"
+    "    (e) radio only, USB cable to an unpowered host: J6 VBUS voltage / current (D7 leakage, bleed R if needed).\n"
+    "17. Full-module variant (SuperMini): D7/D8/C21/U5/C22 DNP; SuperMini USB back-feed rule (note 10) still applies.",
+    118, 92, 1.27)
 
 # ======================= INTERFACE SHEET =======================
 s = it
@@ -269,7 +374,7 @@ s.label("ESP_TX2", 82, 66)
 s.wire(U2.pin("R2OUT"), (86, 74))
 s.label("ESP_RX2", 86, 74)
 # GPS socket
-J4 = s.add(PROJECT + ":GY-NEO6MV2_Socket", "J4", "GY-NEO6MV2 socket", 24, 58, ref_at=(18, 54.5, "left"),
+J4 = s.add(PROJECT + ":GY-NEO6MV2_Socket", "J4", "GY-NEO6MV2 socket", 24, 58, ref_at=(18, 54.5, "left"), **V_GPS_SOCK,
            val_at=(18, 70, "left"),
            fields=P(PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED", "2.54-1*4PFemale", "BOOMELE",
                     "C2718488", "Extended", "PM2.54-1x4PZZ-H8.5 (SHOU HAN)", "C54876726", "JLC 142840",
@@ -286,11 +391,27 @@ C14 = s.add("Device:C", "C14", "100nF", 48, 53, ref_at=(50, 52, "left"), val_at=
 for c in (C13, C14):
     s.pwr("GND", c.pin(2)[0], 58, hide_val=True)
     s.wire(c.pin(2), (c.pin(2)[0], 58))
-s.nc(J4.pin(2))
-s.wire(J4.pin(3), U2.pin("T1IN"))
+# R02 (HW-048, REQ-16): GPS data goes through the ESP32. GPS_TX (J4.3 / U6 TXD) -> ESP32 GPIO4; ESP32 GPIO3 -> ESP_TX
+# -> T1IN; ESP32 GPIO10 -> GPS_RX -> J4.2 / U6 RXD. R20 (DNP) bridges GPS_TX -> T1IN only in variants without ESP32.
+s.wire(J4.pin(2), (31, 60))
+s.label("GPS_RX", 31, 60)
+s.wire(J4.pin(3), (70, 62))
 s.wire(J4.pin(4), (34, 64))
 s.pwr("GND", 34, 64)
 s.label("GPS_TX", 40, 62)
+# R02 (HW-045): GPS_TX also driven by the assembled ATGM336H (sheet GNSS (assembled)); only one GNSS fitted
+s.wire((52, 62), (52, 66))
+s.hlabel("GPS_TX", 52, 66, 270, "input")
+R20 = s.add("Device:R", "R20", "0R DNP", 73, 62, 90, ref_at=(71.5, 60.2, "center"), val_at=(76.5, 60.2, "center"),
+            fields=dict(P(FP_R, "0603WAF0000T5E", "UNI-ROYAL", "C21189", "Basic", "RC0603JR-070RL (YAGEO)", "C95177",
+                          "JLC 14046044", "Resistor 0 ohm jumper 0603"), Notes="REQ-16 bypass GPS_TX -> T1IN (GPS straight to the radio). FIT ONLY in variants "
+                                    "WITHOUT an ESP32 (GPSONLY_MOD / GPSONLY_ASM); never with an ESP32 fitted "
+                                    "(GPIO3 and the GPS TX would drive T1IN together)"),
+            dnp=True, variants={"GPSONLY_MOD": False, "GPSONLY_ASM": False})
+s.wire(R20.pin(2), U2.pin("T1IN"))
+s.label("ESP_TX", 87, 62)
+s.wire((86, 62), (86, 57))
+s.hlabel("ESP_TX", 86, 57, 90, "input")
 # GPS LED (sinks from GPS_TX)
 s.pwr("+3V3", 66, 41)
 R3 = s.add("Device:R", "R3", "2.2k", 66, 46, ref_at=(68, 45, "left"), val_at=(68, 47, "left"), fields=R2K2)
@@ -302,18 +423,19 @@ s.wire(D5.pin("K"), (66, 62))
 # pull-up
 s.pwr("+3V3", 80, 52)
 R2 = s.add("Device:R", "R2", "10k", 80, 58, ref_at=(82, 57, "left"), val_at=(82, 59, "left"),
-           fields=dict(R10K, Notes="T1IN pull-up: radio sees idle mark when GPS not fitted (variant B)"))
+           fields=dict(R10K, Notes="T1IN (ESP_TX) pull-up: radio sees idle mark while the ESP32 boots (GPIO3 high-Z) "
+                                   "or is absent, and when no GPS feeds the R20 bypass (REQ-16)"))
 s.wire((80, 52), R2.pin(1))
 s.wire(R2.pin(2), (80, 62))
-s.add("Connector:TestPoint", "TP4", "GPS_TX", 88, 62, ref_at=(89.5, 57, "left"), val_at=(89.5, 59, "left"),
+s.add("Connector:TestPoint", "TP4", "GPS_TX", 58, 62, ref_at=(56.5, 57, "right"), val_at=(56.5, 59, "right"),
       in_bom=False, fields={"Footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm",
                             "Description": "SMD probe pad 1.5x1.5 mm (no BOM part)"})
 # ESP32 sockets
-J3 = s.add(PROJECT + ":ESP32C3_SuperMini_IORow", "J3", "SuperMini LEFT row (IO5..IO21)", 24, 92, ref_at=(18, 88.5, "left"),
+J3 = s.add(PROJECT + ":ESP32C3_SuperMini_IORow", "J3", "SuperMini LEFT row (IO5..IO21)", 24, 92, ref_at=(18, 88.5, "left"), **V_ESP_SOCK,
            val_at=(18, 109.5, "left"), fields=dict(SOCK8, Footprint=PROJECT + ":ESP32-C3_SuperMini_Socket_IO-Row",
                                                     Notes=SOCK8["Notes"] + "; LEFT row (USB-C up, component side), 15.24 mm from J2 "
                                                           "per sources - confirm on received part"))
-J2 = s.add(PROJECT + ":ESP32C3_SuperMini_5VRow", "J2", "SuperMini RIGHT row (5V..IO0)", 24, 116, ref_at=(18, 112.5, "left"),
+J2 = s.add(PROJECT + ":ESP32C3_SuperMini_5VRow", "J2", "SuperMini RIGHT row (5V..IO0)", 24, 116, ref_at=(18, 112.5, "left"), **V_ESP_SOCK,
            val_at=(18, 133.5, "left"), fields=dict(SOCK8, Footprint=PROJECT + ":ESP32-C3_SuperMini_Socket_5V-Row_Outline",
                                                     Notes=SOCK8["Notes"] + "; RIGHT row (USB-C up, component side); footprint "
                                                           "carries module outline 22.52x18.00 + antenna keep-out"))
@@ -322,10 +444,21 @@ s.wire(U2.pin("R1OUT"), (60, 70), (60, 92), J3.pin(1))
 s.label("ESP_RX", 62, 70)
 s.wire(J3.pin(2), (36, 94))
 s.label("ESP_TX2", 36, 94)
+# R02 (HW-045): ESP_RX / ESP_TX2 / ESP_RX2 shared with the assembled ESP32-C3-MINI-1 (sheet ESP32 (assembled))
+s.wire((36, 94), (48, 94))
+s.hlabel("ESP_TX2", 48, 94, 0, "input")
+s.wire((60, 76), (64, 76))
+s.hlabel("ESP_RX", 64, 76, 0, "output")
 s.wire(J3.pin(3), (36, 96))
 s.label("ESP_RX2", 36, 96)
-for n in range(4, 9):
+s.wire((36, 96), (48, 96))
+s.hlabel("ESP_RX2", 48, 96, 0, "output")
+for n in (4, 5, 7, 8):
     s.nc(J3.pin(n))
+# REQ-16: J3.6 = SuperMini IO10 -> GPS_RX (GPS configuration)
+s.wire(J3.pin(6), (46, 102))
+s.label("GPS_RX", 30, 102)
+s.hlabel("GPS_RX", 46, 102, 0, "output")
 s.pwr("+3V3", 40, 76)
 R4 = s.add("Device:R", "R4", "2.2k", 46, 80, 90, ref_at=(46, 77.5, "center"), val_at=(46, 82.5, "center"), fields=R2K2)
 D6 = s.add("Device:LED", "D6", "RED RADIO", 55, 80, 180, ref_at=(55, 77.5, "center"), val_at=(55, 83, "center"),
@@ -349,14 +482,23 @@ s.wire((58, 120), (60, 120))
 for c in (C11, C12):
     s.pwr("GND", c.pin(2)[0], 128, hide_val=True)
     s.wire(c.pin(2), (c.pin(2)[0], 128))
-for n in range(4, 9):
+for n in (6, 7, 8):
     s.nc(J2.pin(n))
+# REQ-16: J2.4 = SuperMini IO4 (UART RX from the GPS), J2.5 = IO3 (UART TX -> T1IN, radio RX)
+s.wire(J2.pin(4), (31, 122))
+s.label("GPS_TX", 31, 122)
+s.wire(J2.pin(5), (31, 124))
+s.label("ESP_TX", 31, 124)
 s.text(
     "NOTES (RS232 / modules)\n"
     "1. Channel 1 RX: DB15-7 radio TX (RS232) -> R1IN -> R1OUT (TTL) -> ESP32-C3 GPIO5 (UART RX).\n"
     "   R1IN has internal ~5k pull-down: with radio absent R1OUT idles high. With ESP32 absent R1OUT drives only D6.\n"
-    "2. Channel 1 TX: NEO-6M TX (NMEA 9600) -> T1IN -> T1OUT -> DB15-15 radio RX. NEO-6M RX open (F-209 accepted).\n"
-    "   R2 10k holds T1IN high = RS232 idle mark when the GPS module is not fitted.\n"
+    "2. Channel 1 TX (R02, REQ-16): GPS TX (NMEA 9600, J4.3 or U6) -> GPS_TX -> ESP32 GPIO4 (UART RX); ESP32 GPIO3\n"
+    "   (UART TX) -> ESP_TX -> T1IN -> T1OUT -> DB15-15 radio RX. ESP32 GPIO10 -> GPS_RX -> GPS RX (J4.2 / U6) for\n"
+    "   GPS configuration. R2 10k holds T1IN at idle mark while the ESP32 boots or is absent. R20 0R (DNP) bridges\n"
+    "   GPS_TX -> T1IN ONLY in variants without an ESP32 (GPSONLY_*); never fitted with an ESP32 (two drivers).\n"
+    "   Firmware: the ESP32-C3 has 2 HW UARTs; radio RX (GPIO5) + radio TX (GPIO3), GPS (GPIO4/10) and port 2\n"
+    "   (GPIO6/7) need 3 -> one link runs as a software UART at 9600 baud. GPIO20/21 (U0) stay free (boot log).\n"
     "3. Channel 2 = RS232 port 2 on J5 (REQ-11): ESP32 GPIO6 (UART TX) -> T2IN -> T2OUT -> J5-1 TX;\n"
     "   J5-2 RX -> R2IN -> R2OUT -> ESP32 GPIO7 (UART RX). R5 10k holds T2IN high (GPIO6 high-Z at reset, absent in\n"
     "   variant A) -> port 2 idles at mark. R2IN internal ~5k pull-down. C6-C9 = 0.1uF for 3.0-3.6 V VCC.\n"
@@ -479,14 +621,313 @@ s.text(
     "   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302).",
     12, 116, 1.27)
 
+# ======================= ESP32 (ASSEMBLED) SHEET - R02 (HW-045, REQ-12/13) =======================
+s = es
+s.text("ESP32-C3-MINI-1 (assembled option, alternative to the SuperMini sockets J2/J3 - fit ONE)", 12, 22, 2, True)
+s.text("USB-C (device, USB 2.0 FS) + ESD", 30, 40, 1.5, True)
+s.text("RESET / EN (RC 10k / 1uF)", 66, 28, 1.5, True)
+U3 = s.add(PROJECT + ":ESP32-C3-MINI-1", "U3", "ESP32-C3-MINI-1-N4", 120, 62, ref_at=(108, 39.5, "left"),
+           val_at=(132, 39.5, "right"),
+           fields=P(PROJECT + ":ESP32-C3-MINI-1", "ESP32-C3-MINI-1-N4", "Espressif Systems", "C2838502", "Extended",
+                    "ESP32-C3-MINI-1-H4 (Espressif, 105 C)", "C2934569", "JLC 21198",
+                    "ESP32-C3 Wi-Fi 4 / BLE 5 module, 4 MB flash, PCB antenna, 13.2x16.6x2.4 mm, 53 pads",
+                    ds="https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf",
+                    notes="Datasheet v2.2: Table 3-1 pins, 4 strapping, 9 peripheral schematic, 11.1 land pattern. "
+                          "Antenna end at a board edge, keep-out both layers (footprint zone); MSL 3",
+                    dropin="drop-in (ESP32-C3-MINI-1-H4: same module/pinout, -40..105 C)"), **V_ESP)
+assert U3.pin("3V3") == (120, 42) and U3.pin("EN") == (108, 46) and U3.pin("IO5") == (132, 46), U3.pin("EN")
+# 3V3 + decoupling (DS fig. 9-1: 10 uF + 0.1 uF at pin 3)
+s.pwr("+3V3", 120, 30)
+s.wire((120, 30), U3.pin("3V3"))
+s.wire((120, 34), (150, 34))
+C18 = s.add("Device:C", "C18", "10uF", 142, 37, ref_at=(144, 36, "left"), val_at=(144, 38, "left"),
+            fields=dict(C10U, Notes="U3 3V3 bulk (DS fig. 9-1 C1 10 uF), at pin 3"), **V_ESP)
+C19 = s.add("Device:C", "C19", "100nF", 150, 37, ref_at=(152, 36, "left"), val_at=(152, 38, "left"),
+            fields=dict(C100N, Notes="U3 3V3 HF decoupling (DS fig. 9-1 C2 0.1 uF), closest to pin 3"), **V_ESP)
+for c in (C18, C19):
+    s.wire(c.pin(2), (c.pin(1)[0], 42))
+    s.pwr("GND", c.pin(1)[0], 42, hide_val=True)
+s.wire(U3.pin("GND"), (120, 84))
+s.pwr("GND", 120, 84)
+# EN: R9 10k pull-up + C20 1 uF (DS 9: RC delay R = 10k, C = 1 uF) + SW1 RESET to GND
+s.wire(U3.pin("EN"), (75, 46))
+s.label("ESP_EN", 94, 46)
+s.pwr("+3V3", 90, 35)
+R9 = s.add("Device:R", "R9", "10k", 90, 41, ref_at=(92, 40, "left"), val_at=(92, 42, "left"),
+           fields=dict(R10K, Notes="EN pull-up of the RC delay (ESP32-C3-MINI-1 DS 9: R = 10k)"), **V_ESP)
+s.wire((90, 35), R9.pin(1))
+s.wire(R9.pin(2), (90, 46))
+C20 = s.add("Device:C", "C20", "1uF", 75, 50, ref_at=(76.5, 49, "left"), val_at=(76.5, 51, "left"),
+            fields=dict(C1U, Notes="EN delay cap (DS 9: C = 1 uF -> tau 10 ms > 3V3 rise)"), **V_ESP)
+s.wire((75, 46), C20.pin(1))
+s.wire(C20.pin(2), (75, 57))
+s.pwr("GND", 75, 57, hide_val=True)
+SW1 = s.add("Switch:SW_Push", "SW1", "RESET", 84, 50, ref_at=(81.5, 52.6, "center"), val_at=(85.5, 52.6, "center"),
+            fields=dict(SW_TACT, Notes="RESET: pulls EN low"), **V_ESP)
+assert SW1.pin(1) == (80, 50), SW1.pin(1)
+s.wire((80, 46), SW1.pin(1))
+s.wire(SW1.pin(2), (88, 54))
+s.pwr("GND", 88, 54, hide_val=True)
+# GPIO2 strap pull-up (DS Table 4-3 note 2: recommended high)
+R12 = s.add("Device:R", "R12", "10k", 100, 50, 90, ref_at=(100, 48, "center"), val_at=(100, 52.2, "center"),
+            fields=dict(R10K, Notes="GPIO2 strap pull-up (DS Table 4-3 note 2: pull up against glitches)"), **V_ESP)
+s.wire(R12.pin(2), U3.pin("IO2"))
+s.pwr("+3V3", 95, 50, 90, va=(91, 50, "center"))
+s.wire((95, 50), R12.pin(1))
+for nm in ("IO0", "IO1"):
+    s.nc(U3.pin(nm))
+# REQ-16 (HW-048): GPS through the ESP32 - same GPIOs as on the SuperMini sockets (J2 IO4/IO3, J3 IO10)
+for nm, net, shape in (("IO3", "ESP_TX", "output"), ("IO4", "GPS_TX", "input"), ("IO10", "GPS_RX", "output")):
+    pt = U3.pin(nm)
+    s.wire(pt, (100, pt[1]))
+    s.hlabel(net, 100, pt[1], 180, shape)
+# right side: shared UART / port-2 nets -> SP3232E (same nets as the SuperMini J3 pins 1..3)
+for nm, net, shape in (("IO5", "ESP_RX", "input"), ("IO6", "ESP_TX2", "output"), ("IO7", "ESP_RX2", "input")):
+    pt = U3.pin(nm)
+    s.wire(pt, (172, pt[1]))
+    s.hlabel(net, 172, pt[1], 0, shape)
+s.text("to SP3232E (shared with SuperMini J3\nIO5/IO6/IO7; one ESP32 option fitted)", 160, 52, 1.27)
+# U0TXD/U0RXD probe pads (boot log, UART download fallback)
+TPF2 = {"Footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm", "Description": "SMD probe pad 1.5x1.5 mm (no BOM part)"}
+s.wire(U3.pin("TXD0/IO21"), (140, 54))
+s.add("Connector:TestPoint", "TP10", "U0TX", 140, 54, 270, ref_at=(144, 54, "left"), val_at=(148, 54, "left"),
+      in_bom=False, fields=TPF2)
+s.wire(U3.pin("RXD0/IO20"), (140, 56))
+s.add("Connector:TestPoint", "TP11", "U0RX", 140, 56, 270, ref_at=(144, 56, "left"), val_at=(148, 56, "left"),
+      in_bom=False, fields=TPF2)
+# GPIO8 / GPIO9 strap pull-ups to a short +3V3 bus, BOOT button on GPIO9 (DS Table 4-3: download = IO8 1, IO9 0)
+R11 = s.add("Device:R", "R11", "10k", 141, 62, 90, ref_at=(141, 60, "center"), val_at=(141, 64.2, "center"),
+            fields=dict(R10K, Notes="GPIO8 strap pull-up (must be 1 for USB/UART download, DS Table 4-3)"), **V_ESP)
+R10 = s.add("Device:R", "R10", "10k", 141, 70, 90, ref_at=(141, 68, "center"), val_at=(141, 72.2, "center"),
+            fields=dict(R10K, Notes="GPIO9 BOOT strap pull-up (DS fig. 9-1 R8 10k): 1 = SPI boot"), **V_ESP)
+s.wire(U3.pin("IO8"), R11.pin(1))
+s.wire(U3.pin("IO9"), (136, 66), (136, 70), R10.pin(1))
+s.wire(R11.pin(2), (156, 62), (156, 70), R10.pin(2))
+s.pwr("+3V3", 156, 58)
+s.wire((156, 58), (156, 62))
+s.label("ESP_BOOT", 136, 68, 90)
+SW2 = s.add("Switch:SW_Push", "SW2", "BOOT", 136, 76, 90, ref_at=(139.5, 75, "center"), val_at=(139.5, 77.5, "center"),
+            fields=dict(SW_TACT, Notes="BOOT: hold low during reset -> joint download boot (USB-Serial-JTAG / UART0)"),
+            **V_ESP)
+s.wire((136, 70), SW2.pin(2))
+s.wire(SW2.pin(1), (136, 82))
+s.pwr("GND", 136, 82, hide_val=True)
+# USB-C receptacle J6 (device: CC1/CC2 5.1k Rd), ESD U4, series R15/R16 (DS fig. 9-1 R4/R6 = 0 ohm)
+J6 = s.add("Connector:USB_C_Receptacle_USB2.0_16P", "J6", "USB-C", 46, 68, ref_at=(38, 47, "left"), val_at=(38, 49, "left"),
+           fields=P("Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "TYPE-C-31-M-12", "Korean Hroparts Elec",
+                    "C165948", "Extended", "USB-TYPE-C-018 (DEALON)", "C2927038", "JLC 382071",
+                    "USB Type-C receptacle 16P, USB 2.0, SMD + 4 THT shell tabs, right angle, 7.35 mm",
+                    ds="https://www.lcsc.com/datasheet/C165948.pdf",
+                    notes="Shell (SH) on GND (HRO footprint: shell tab 0.27 mm from the GND pads < 0.5 mm Chassis "
+                          "clearance); keep the CHASSIS ring >= 0.5 mm from the shell tabs; VBUS powers the option",
+                    dropin="not drop-in verified (DEALON C2927038 footprint not compared)"), **V_ESP)
+assert J6.pin("A4") == (58, 56) and J6.pin("A7") == (58, 66) and J6.pin("B6") == (58, 72), J6.pin("A4")
+s.wire((58, 56), (58, 50), (72, 50))
+s.pwr("VBUS", 66, 46)
+s.wire((66, 46), (66, 50))
+s.pwr("PWR_FLAG", 62, 50, 180, va=(62, 54, "center"))
+R13 = s.add("Device:R", "R13", "5.1k", 63, 60, 90, ref_at=(61.5, 58.6, "center"), val_at=(65.5, 58.6, "center"),
+            fields=dict(R5K1, Notes="CC1 Rd 5.1k (USB Type-C device / sink)"), **V_ESP)
+R14 = s.add("Device:R", "R14", "5.1k", 64, 64, 90, ref_at=(62.5, 65.4, "center"), val_at=(66.5, 65.4, "center"),
+            fields=dict(R5K1, Notes="CC2 Rd 5.1k (own resistor per CC pin, Type-C spec)"), **V_ESP)
+s.wire(J6.pin("A5"), R13.pin(1))
+s.wire(J6.pin("B5"), (60, 62), (60, 64), R14.pin(1))
+s.wire(R13.pin(2), (69, 60), (69, 64), R14.pin(2))
+s.wire((69, 60), (69, 58))
+s.pwr("GND", 69, 58, 180, hide_val=True)
+s.wire(J6.pin("A7"), J6.pin("B7"))
+s.wire(J6.pin("A6"), J6.pin("B6"))
+s.nc(J6.pin("A8"))
+s.nc(J6.pin("B8"))
+s.wire(J6.pin("A1"), (46, 88))
+s.pwr("GND", 46, 88)
+s.wire(J6.pin("SH"), (40, 86), (46, 86))
+U4 = s.add("Power_Protection:USBLC6-2SC6", "U4", "USBLC6-2SC6", 72, 68, ref_at=(74, 62.5, "left"), val_at=(74, 76.5, "left"),
+           fields=P("Package_TO_SOT_SMD:SOT-23-6", "USBLC6-2SC6", "STMicroelectronics", "C7519", "Extended",
+                    "USBLC6-2SC6 (UMW)", "C2687116", "JLC 37651",
+                    "USB 2.0 ESD protection, 2 lines + VBUS, 3.5 pF, IEC 61000-4-2 8 kV contact, SOT-23-6",
+                    ds="https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+                    notes="Flow-through: I/O1 = D- (pins 1/6), I/O2 = D+ (pins 3/4); place at J6, before R15/R16",
+                    dropin="drop-in (UMW USBLC6-2SC6, same SOT-23-6 pinout)"), **V_ESP)
+s.wire((72, 50), U4.pin(5))
+s.wire(U4.pin(2), (72, 78))
+s.pwr("GND", 72, 78, hide_val=True)
+s.wire(J6.pin("B7"), U4.pin(1))
+s.wire(J6.pin("A6"), U4.pin(3))
+s.label("USB_D-", 60, 68)
+s.label("USB_D+", 60, 70)
+R15 = s.add("Device:R", "R15", "0R", 96, 66, 90, ref_at=(96, 64, "center"), val_at=(96, 64, "center"), hide_val=True,
+            fields=dict(R0R4, Notes="USB D- series position (DS fig. 9-1 R6 = 0 ohm); fit 22R if EMI requires"), **V_ESP)
+R16 = s.add("Device:R", "R16", "0R", 96, 70, 90, ref_at=(96, 72.3, "center"), val_at=(96, 72.3, "center"), hide_val=True,
+            fields=dict(R0R4, Notes="USB D+ series position (DS fig. 9-1 R4 = 0 ohm)"), **V_ESP)
+s.wire(U4.pin(6), (86, 68), (86, 66), R15.pin(1))
+s.wire(U4.pin(4), R16.pin(1))
+s.wire(R15.pin(2), U3.pin("IO18/USB_D-"))
+s.wire(R16.pin(2), U3.pin("IO19/USB_D+"))
+s.label("USB_ESD_D-", 77, 68)
+s.label("USB_ESD_D+", 77, 70)
+s.label("ESP_D-", 100, 66)
+s.label("ESP_D+", 100, 70)
+s.text("R15/R16 0R (D-/D+ series)", 88, 74.5, 1.27)
+s.text("USB D+/D- pair: USB 2.0 Full Speed 12 Mbit/s,\n90 ohm diff nominal, net class USB (DIF-08: FS,\n"
+       "< 50 mm -> coupled pair, no controlled impedance)", 50, 96, 1.27)
+s.text(
+    "NOTES (assembled ESP32, REQ-12/REQ-13) - ESP32-C3-MINI-1 datasheet v2.2 (Espressif)\n"
+    "1. Fit EITHER U3 (variants ESP_ASM / ALL_ASM) OR the SuperMini sockets J2/J3 (Full-module, GPS_ASM); no ESP32\n"
+    "   in GPSONLY_*. U3 uses the SuperMini GPIOs: GPIO5 = UART RX from R1OUT (ESP_RX), GPIO6/7 = port 2 TX2/RX2\n"
+    "   (REQ-11), GPIO4 = UART RX from the GPS (GPS_TX), GPIO3 = UART TX -> T1IN radio RX (ESP_TX), GPIO10 = GPS RX\n"
+    "   (GPS_RX, REQ-16). 3 serial links on 2 HW UARTs -> one is a software UART (9600). GPIO20/21 free (boot log).\n"
+    "   An unfitted option loads nothing: empty sockets / missing U3 pads; all U3-only parts sit on U3-only nets.\n"
+    "2. Strapping (DS 4, Table 4-3): GPIO9 R10 10k pull-up + SW2 BOOT to GND (0 = download); GPIO8 R11 10k pull-up\n"
+    "   (must be 1 for download); GPIO2 R12 10k pull-up (recommended). EN: R9 10k + C20 1 uF (DS 9) + SW1 RESET.\n"
+    "3. Programming / debug: native USB-Serial-JTAG on GPIO18 (D-) / GPIO19 (D+) via J6 USB-C; hold BOOT, tap RESET\n"
+    "   for download mode. U0TXD/U0RXD (boot log) on TP10/TP11. CC1/CC2 5.1k Rd each = USB device, 5 V only.\n"
+    "4. U4 USBLC6-2SC6 at the connector (ESD on D+/D-/VBUS); J6 shell on GND (shell tabs 0.27 mm from GND pads).\n"
+    "   USB pair segments USB_D+/-, USB_ESD_D+/-, ESP_D+/- = net class USB (diff pair, 90 ohm nominal).\n"
+    "5. VBUS powers the board through D7 + U5 LDO (+ D8 TVS) on the Power sheet (REQ-13, notes 11-16 there); radio\n"
+    "   and USB may be connected together (no back-feed beyond D7 leakage).\n"
+    "6. Antenna: U3 antenna end at a board edge, copper keep-out both layers (footprint zone), no parts/traces\n"
+    "   under the antenna; RS232 and buck away from the antenna (RF-B, PCB notes).",
+    12, 102, 1.27)
+
+# ======================= GNSS (ASSEMBLED) SHEET - R02 (HW-045, REQ-14) =======================
+s = gn
+s.text("ATGM336H-5N GNSS (assembled option, alternative to the GY-NEO6MV2 socket J4 - fit ONE)", 12, 22, 2, True)
+s.text("ACTIVE-ANTENNA BIAS + RF (50 ohm) -> u.FL", 110, 40, 1.5, True)
+U6 = s.add(PROJECT + ":ATGM336H-5N", "U6", "ATGM336H-5NR32", 100, 64, ref_at=(88, 46.5, "left"), val_at=(112, 46.5, "right"),
+           fields=P("RF_GPS:ublox_MAX", "ATGM336H-5NR32", "ZHONGKEWEI", "C5117921", "Extended",
+                    "ATGM336H-5N71 (ZHONGKEWEI) C2940946 / MAX-M10S-00B (u-blox) C4153167", "C2940946", "JLC 3415",
+                    "BDS/GPS/GLONASS/Galileo/QZSS GNSS module, UART NMEA 9600, VCC 3.3 V +-10 % <26 mA, VCC_RF active "
+                    "antenna supply with 50 mA short limit, LCC-18 10.1x9.7 mm",
+                    ds="https://www.lcsc.com/datasheet/C5117921.pdf",
+                    notes="ZKW user manual v1.0 2020-07-30: 2.4 pins, 2.5 ratings (Iant short 50 mA), 2.7.1 ref. "
+                          "circuit (47 nH VCC_RF -> RF_IN), 2.8 (LDO ripple < 50 mVpp, 50 ohm RF). u-blox MAX footprint",
+                    dropin="UNVERIFIED, needs bring-up: ATGM336H-5N71 (same ZKW LCC-18 family, pinout not checked on "
+                           "its datasheet); MAX-M10S (pin map from the KiCad symbol only; needs R21 fitted for VCC_IO "
+                           "and an external antenna current limiter - VCC_RF has none); L76K not checked"), **V_GPS)
+assert U6.pin("VCC") == (88, 54) and U6.pin("RF_IN") == (112, 72) and U6.pin("TXD") == (88, 72), U6.pin("TXD")
+s.pwr("+3V3", 80, 42)
+s.wire((80, 42), (80, 56))
+for nm in ("VCC", "VBAT"):
+    s.wire(U6.pin(nm), (80, U6.pin(nm)[1]))
+# HW047-S2-01: pin 7 is reserved (leave floating) on the ATGM336H; R21 (DNP) feeds VCC_IO only for a MAX-M10S
+R21 = s.add("Device:R", "R21", "0R DNP", 84, 60, 90, ref_at=(84, 58.6, "center"), val_at=(84, 61.5, "center"),
+            fields=dict(R0R4, Notes="Fit ONLY if a u-blox MAX-M10S replaces U6 (pin 7 = VCC_IO). ATGM336H: pin 7 reserved, "
+                                    "leave floating (ZKW manual 2.4) -> DNP in every variant"), dnp=True)
+s.wire((80, 56), (80, 60), R21.pin(1))
+s.wire(R21.pin(2), U6.pin(7))
+s.wire((80, 46), (66, 46))
+C23 = s.add("Device:C", "C23", "10uF", 66, 49, ref_at=(64, 48, "right"), val_at=(64, 50, "right"),
+            fields=dict(C10U, Notes="U6 VCC bulk (ZKW ref. 2.7.1: 10 uF)"), **V_GPS)
+C24 = s.add("Device:C", "C24", "100nF", 74, 49, ref_at=(72, 48, "right"), val_at=(72, 50, "right"),
+            fields=dict(C100N, Notes="U6 VCC HF decoupling, at pin 8"), **V_GPS)
+for c in (C23, C24):
+    s.wire(c.pin(2), (c.pin(1)[0], 54))
+    s.pwr("GND", c.pin(1)[0], 54, hide_val=True)
+R17 = s.add("Device:R", "R17", "10k", 78, 64, 90, ref_at=(78, 62.6, "center"), val_at=(78, 65.4, "center"),
+            fields=dict(R10K, Notes="ON/OFF pull-up: module always on (pin 5 active-low shutdown); EXTINT on MAX-M10S"),
+            **V_GPS)
+s.pwr("+3V3", 73, 64, 90, va=(69, 64, "center"))
+s.wire((73, 64), (75, 64))
+s.wire(R17.pin(2), U6.pin("ON/~{OFF}"))
+s.nc(U6.pin("~{RESET}"))
+# REQ-16: RXD driven by ESP32 GPIO10 (GPS_RX); R22 pull-up keeps it idle when the ESP32 boots or is absent (R1-07)
+s.wire(U6.pin("RXD"), (56, 68))
+s.hlabel("GPS_RX", 56, 68, 180, "input")
+R22 = s.add("Device:R", "R22", "10k", 60, 65, ref_at=(58, 64, "right"), val_at=(58, 66, "right"),
+            fields=dict(R10K, Notes="U6 RXD idle pull-up (GPIO10 high-Z at boot, no ESP32 in GPSONLY_ASM; ZKW manual "
+                                    "gives no internal pull-up)"), **V_GPS)
+s.pwr("+3V3", 60, 59)
+s.wire((60, 59), R22.pin(1))
+s.wire(R22.pin(2), (60, 68))
+s.wire(U6.pin("1PPS"), (80, 70))
+s.add("Connector:TestPoint", "TP12", "1PPS", 80, 70, 90, ref_at=(75.5, 70, "right"), val_at=(70, 70, "right"),
+      in_bom=False, fields=TPF2)
+s.wire(U6.pin("TXD"), (56, 72))
+s.hlabel("GPS_TX", 56, 72, 180, "output")
+s.text("NMEA 9600 -> ESP32 GPIO4 (REQ-16; R20 bypass to T1IN\nonly without ESP32); shared with J4 pin 3 / pin 2", 34, 75, 1.27)
+for pin in (13, 15, 16, 17, 18):
+    s.nc(U6.pin(pin))
+s.wire(U6.pin("GND"), (100, 80))
+s.pwr("GND", 100, 80)
+# active antenna bias: VCC_RF (module 3.3 V output, internal 50 mA short limit + open/short detection) -> R19 -> L2
+R19 = s.add("Device:R", "R19", "10R", 118, 54, 90, ref_at=(118, 51.8, "center"), val_at=(118, 56.2, "center"),
+            fields=dict(R10R4, Notes="Antenna bias enable (remove for a DC-shorted passive antenna) and bias-current sense "
+                                     "point (0.15 V at 15 mA). NOT a current limiter: the limit is the ATGM336H internal "
+                                     "50 mA VCC_RF limit; a MAX-M10S alternate would need an external limiter"), **V_GPS)
+s.wire(U6.pin("VCC_RF"), R19.pin(1))
+s.wire(R19.pin(2), (138, 54))
+s.label("ANT_BIAS", 124, 54)
+C27 = s.add("Device:C", "C27", "100nF", 130, 57, ref_at=(132, 56, "left"), val_at=(132, 58, "left"),
+            fields=dict(C100N4, Notes="RF choke cold-end bypass (ZKW ref. C2 0.1 uF on VCC_RF)"), **V_GPS)
+s.wire((130, 54), C27.pin(1))
+s.wire(C27.pin(2), (130, 62))
+s.pwr("GND", 130, 62, hide_val=True)
+L2 = s.add("Device:L", "L2", "27nH", 138, 63, ref_at=(140, 62, "left"), val_at=(140, 64, "left"),
+           fields=P("Inductor_SMD:L_0402_1005Metric", "LQG15HS27NJ02D", "Murata", "C12669", "Extended",
+                    "SDCL1005C27NJTDF (Sunlord)", "C18830", "JLC 53188",
+                    "RF inductor 27nH 5% 0402 multilayer, 350 mA, SRF >= 1.7 GHz",
+                    ds="https://www.murata.com/en-global/products/productdetail?partno=LQG15HS27NJ02%23",
+                    notes="RF bias-T choke (HW046-R1-01): 27 nH, SRF above 1575 MHz -> still inductive, ~270 ohm at "
+                          "L1 vs 50 ohm line (u-blox MAX-M10S IM uses 27 nH LQG15H); the ZKW reference 47 nH "
+                          "(SRF ~1 GHz) would be capacitive at L1",
+                    dropin="drop-in (Sunlord SDCL1005C27NJTDF 0402 27 nH, SRF 1.6 GHz, 300 mA)"), **V_GPS)
+s.wire((138, 54), L2.pin(1))
+s.wire(L2.pin(2), (138, 72))
+# RF line U6 RF_IN -> pi match (C26 DNP, R18 0R, C25 DNP) -> u.FL J7; bias joins on the antenna side
+s.wire(U6.pin("RF_IN"), (123, 72))
+s.label("GNSS_RF_IN", 113, 72)
+C26 = s.add("Device:C", "C26", "DNP", 120, 75, ref_at=(118, 76, "right"), val_at=(118, 78, "right"), fields=CDNP4, dnp=True)
+s.wire((120, 72), C26.pin(1))
+s.wire(C26.pin(2), (120, 80))
+s.pwr("GND", 120, 80, hide_val=True)
+R18 = s.add("Device:R", "R18", "0R", 126, 72, 90, ref_at=(126, 69.8, "center"), val_at=(126, 74.2, "center"),
+            fields=dict(R0R4, Notes="RF-07 pi-match series position (0R; DC must pass for the antenna bias)"), **V_GPS)
+s.wire(R18.pin(2), (146, 72))
+C25 = s.add("Device:C", "C25", "DNP", 132, 75, ref_at=(134, 76, "left"), val_at=(134, 78, "left"), fields=CDNP4, dnp=True)
+s.wire((132, 72), C25.pin(1))
+s.wire(C25.pin(2), (132, 80))
+s.pwr("GND", 132, 80, hide_val=True)
+s.label("GNSS_ANT", 139, 72)
+J7 = s.add("Connector:Conn_Coaxial", "J7", "u.FL", 150, 72, ref_at=(150, 67, "center"), val_at=(150, 69, "center"),
+           fields=P("Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical", "U.FL-R-SMT-1(80)", "Hirose", "C88374",
+                    "Extended", "GT-RF1125A-01G (G-Switch)", "C5299419", "JLC 432861",
+                    "U.FL (IPEX gen 1) receptacle 50 ohm, 6 GHz, SMD vertical",
+                    ds="https://www.hirose.com/product/document?clcode=CL0331-0471-0-80",
+                    notes="GNSS antenna (active 3.3 V or passive); RF-07 manufacturer footprint; centre pin carries "
+                          "the 3.3 V bias when R19 fitted",
+                    dropin="likely drop-in (IPEX gen-1 2.0x2.0 mm) - verify G-Switch drawing"), **V_GPS)
+assert J7.pin(1) == (146, 72), J7.pin(1)
+s.wire(J7.pin(2), (150, 80))
+s.pwr("GND", 150, 80, hide_val=True)
+s.text("50 ohm GCPW: 1.2 mm / 0.2 mm gap on 1.6 mm FR-4 (est.),\nas short as possible (< 10 mm), RF-03..07", 112, 84, 1.27)
+s.text(
+    "NOTES (assembled GNSS, REQ-14) - ZHONGKEWEI ATGM336H-5NR32 user manual v1.0 (2020-07-30)\n"
+    "1. Fit EITHER U6 (GPS_ASM / ALL_ASM / GPSONLY_ASM) OR the GY-NEO6MV2 on J4 (Full-module, ESP_ASM, GPSONLY_MOD).\n"
+    "   REQ-16: U6 TXD -> GPS_TX -> ESP32 GPIO4 (like J4 pin 3); ESP32 GPIO10 -> GPS_RX -> U6 RXD (like J4 pin 2),\n"
+    "   R22 idles RXD high. Without ESP32 (GPSONLY_*) R20 bridges GPS_TX to T1IN. Never two drivers on GPS_TX.\n"
+    "2. VCC 3V3 + C23 10 uF / C24 100 nF (ref. 2.7.1; ripple < 50 mVpp, 2.8: buck ripple < 10 mVpp OK).\n"
+    "   VBAT (pin 6) tied to VCC: no backup battery (REQ-14). Pin 7 reserved on the ATGM336H -> floating; R21 (DNP)\n"
+    "   would feed VCC_IO for an unverified u-blox MAX-M10S alternate only. VCC 3.3 V +-10 % (ZKW 2.4).\n"
+    "3. ON/OFF (pin 5, active-low shutdown) held high by R17; nRESET (pin 9) open (manual: leave floating if unused);\n"
+    "   1PPS on TP12. Pins 13/15/18 reserved, 16/17 = RXD1/TXD1 (2nd UART, unused) - all open.\n"
+    "4. Antenna bias: module VCC_RF (pin 14, 3.3 V) has an internal 50 mA short-circuit limit and open/short\n"
+    "   detection (GPTXT ANTENNA OK/OPEN/SHORT) - this is the REQ-14 limiter. R19 10R = bias enable / sense only\n"
+    "   -> C27 bypass -> L2 27 nH choke -> antenna side of the RF line -> J7 centre pin. Passive antennas also work\n"
+    "   (DC-open patch: no current; DC-shorted antenna: remove R19). RF_IN is DC-blocked inside the module (ref.\n"
+    "   2.7.1 feeds VCC_RF straight into RF_IN through 47 nH; L2 = 27 nH because 47 nH is above its SRF at L1).\n"
+    "5. RF-07 pi network C26 / R18 0R / C25 (shunts DNP) next to J7; 50 ohm GCPW from J7 to U6 pin 11, solid GND\n"
+    "   below, via fence; keep the buck (SW node, L1) and the ESP32 antenna away. RF not measured (RF-09).",
+    12, 96, 1.27)
+
 # Cover, Contents and TOP LEVEL (SCH-15) are drawn by docsheets.py
 import docsheets
 docsheets.cover(cv, TB, REPO, HERE)
 docsheets.contents(ct)
-extra = docsheets.top_level(root, cv, ct, pw, it, cn, root_uuid)
+extra = docsheets.top_level(root, cv, ct, pw, it, cn, root_uuid, es, gn)
 
 # ======================= WRITE =======================
-for sh in (cv, ct, pw, it, cn):
+for sh in (cv, ct, pw, it, cn, es, gn):
     with open(os.path.join(OUT, sh.filename), "w", encoding="utf8", newline="\n") as fh:
         fh.write(dump(sh.sexp(root_uuid, TB)) + "\n")
 with open(os.path.join(OUT, root.filename), "w", encoding="utf8", newline="\n") as fh:
@@ -506,7 +947,7 @@ pro = {"meta": {"filename": PROJECT + ".kicad_pro", "version": 3},
                      # one top-level sheet (the root = TOP LEVEL, HW-021); a second top-level sheet would rename
                      # every local net (/TOP LEVEL/...), so Cover/Contents are hierarchical sheets instead
                      "top_level_sheets": [{"filename": root.filename, "name": root.name, "uuid": root_uuid}]},
-       "sheets": [[root_uuid, "Root"]] + [[sh.uuid, sh.name] for sh in (cv, ct, pw, it, cn)],
+       "sheets": [[root_uuid, "Root"]] + [[sh.uuid, sh.name] for sh in (cv, ct, pw, it, cn, es, gn)],
        "text_variables": {}}
 with open(os.path.join(OUT, PROJECT + ".kicad_pro"), "w", encoding="utf8", newline="\n") as fh:
     json.dump(pro, fh, indent=2)

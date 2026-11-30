@@ -24,7 +24,7 @@
 		(effects (font (size 0.7 0.7) (thickness 0.1)))
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/ASELGATE_4021-R01.3dshapes/Fuseholder_5x20mm_EATS_BLX-A.wrl"
+	(model "${KIPRJMOD}/ASELGATE_4021.3dshapes/Fuseholder_5x20mm_EATS_BLX-A.wrl"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

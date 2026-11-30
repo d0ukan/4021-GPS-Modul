@@ -72,35 +72,35 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "pth_inside_courtyard|137130000|102750000|6e0454ee-0524-4a20-a9fa-df7ec31804af|1456b5a2-af67-4b95-820f-4c8a791ca590",
+          "pth_inside_courtyard|137130000|102750000|cfc6cf4f-a9ec-4062-bb07-b220b26a11de|6da1ec09-9229-4132-9762-9944f8fec712",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|105290000|acb6e4a0-b209-4d4a-9a18-bd19d6ae906e|1456b5a2-af67-4b95-820f-4c8a791ca590",
+          "pth_inside_courtyard|137130000|105290000|3b3245b4-13f0-4df0-b495-57e329aecdc9|6da1ec09-9229-4132-9762-9944f8fec712",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|107830000|65de21b1-9b76-4258-9d11-baa7cf4f2e54|1456b5a2-af67-4b95-820f-4c8a791ca590",
+          "pth_inside_courtyard|137130000|107830000|71221b77-1dea-46a4-9dbc-8278c1cc711a|6da1ec09-9229-4132-9762-9944f8fec712",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|110370000|b082e0fc-8188-4497-a5a3-9f1f7176de79|1456b5a2-af67-4b95-820f-4c8a791ca590",
+          "pth_inside_courtyard|137130000|110370000|a1447a0a-e6b2-481c-862c-c8687948a425|6da1ec09-9229-4132-9762-9944f8fec712",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|112910000|bc390ef2-6f05-4757-8400-17b5dbe221e5|1456b5a2-af67-4b95-820f-4c8a791ca590",
+          "pth_inside_courtyard|137130000|112910000|56571062-e77a-4939-81da-4980994f7791|6da1ec09-9229-4132-9762-9944f8fec712",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|115450000|d002cb69-d4b4-4784-9b71-fb2d75e3c488|1456b5a2-af67-4b95-820f-4c8a791ca590",
+          "pth_inside_courtyard|137130000|115450000|39010491-b529-48ea-b60b-88208f01d1a9|6da1ec09-9229-4132-9762-9944f8fec712",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|117990000|ed7e15c4-ba40-4fc1-8fa8-f09334a01fe9|1456b5a2-af67-4b95-820f-4c8a791ca590",
+          "pth_inside_courtyard|137130000|117990000|291c6380-1ae6-4a71-b1a4-016d89688f00|6da1ec09-9229-4132-9762-9944f8fec712",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|120530000|b261bdc2-7451-4034-9e61-2b797de4a6ea|1456b5a2-af67-4b95-820f-4c8a791ca590",
+          "pth_inside_courtyard|137130000|120530000|1139e080-7e48-4d31-be0e-c47967478644|6da1ec09-9229-4132-9762-9944f8fec712",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ]
       ],
@@ -300,7 +300,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "ASELGATE_4021-R01.kicad_pro",
+    "filename": "ASELGATE_4021.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -390,6 +390,25 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
+        "name": "RF",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "SW",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
@@ -398,6 +417,25 @@
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.3,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "USB",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -472,6 +510,38 @@
       {
         "netclass": "Chassis",
         "pattern": "CHASSIS_GND"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/ESP32 (assembled)/USB_D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/ESP32 (assembled)/USB_D-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/ESP32 (assembled)/USB_ESD_D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/ESP32 (assembled)/USB_ESD_D-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/ESP32 (assembled)/ESP_D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/ESP32 (assembled)/ESP_D-"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/GNSS (assembled)/GNSS_ANT"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/GNSS (assembled)/GNSS_RF_IN"
       }
     ]
   },
@@ -493,36 +563,44 @@
     },
     "top_level_sheets": [
       {
-        "filename": "ASELGATE_4021-R01.kicad_sch",
+        "filename": "ASELGATE_4021.kicad_sch",
         "name": "TOP LEVEL",
-        "uuid": "f2728bfe-44ec-4bf1-9082-df10716adafd"
+        "uuid": "e332749c-5f25-4eb9-aede-b8510127f322"
       }
     ]
   },
   "sheets": [
     [
-      "f2728bfe-44ec-4bf1-9082-df10716adafd",
+      "e332749c-5f25-4eb9-aede-b8510127f322",
       "Root"
     ],
     [
-      "890c633b-b98b-4374-bbc7-0b6edd626aa4",
+      "187f25a9-a249-4d76-8ccb-ba4f38de2bb1",
       "Cover"
     ],
     [
-      "1e8ba6c1-588a-4884-8b9e-a4f03675b3b1",
+      "024173c4-dc49-46f9-81b0-3ff4c70e601b",
       "Contents"
     ],
     [
-      "14d34eb4-375c-45f3-8eea-b12d584c204c",
+      "e2633746-36aa-45f0-bab9-0bdfa11e4b5b",
       "Power"
     ],
     [
-      "5e49eb1b-4e1d-4b98-ba55-8563848b7082",
+      "17646d61-1761-4a53-962c-9d43883852b8",
       "RS232 & Modules"
     ],
     [
-      "84c5e498-f96d-4b90-bfc1-b9f854439d9b",
+      "9f258f64-398e-491a-a186-86a833d71948",
       "Connector & Test"
+    ],
+    [
+      "d10b0237-8f3a-432a-afbb-b04cd858a95d",
+      "ESP32 (assembled)"
+    ],
+    [
+      "7b353f9e-9e20-44b2-89ee-82b664b07989",
+      "GNSS (assembled)"
     ]
   ],
   "text_variables": {},

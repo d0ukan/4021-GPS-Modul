@@ -74,7 +74,7 @@ All other pins are not connected.
 
 | Folder | Content |
 | :--- | :--- |
-| `Hardware/` | KiCad 10 project (`ASELGATE_4021-R01.kicad_pro`), schematic sheets, PCB, project footprints and 3D models |
+| `Hardware/` | KiCad 10 project (`ASELGATE_4021.kicad_pro`, revision-neutral since R02; R01 release outputs in `Manufacturing/R01`), schematic sheets, PCB, project footprints and 3D models |
 | `Hardware/tools/` | Python scripts that generate the schematic, footprints, PCB, BOM and exports |
 | `Hardware-Library/` | Logos, sheet template, DRC rules, part catalog |
 | `Manufacturing/` | Release outputs (added after release approval) |
