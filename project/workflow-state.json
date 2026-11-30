@@ -30,22 +30,22 @@
     "schematic": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-028 PASS; HW-031 confirmed HW-026 schematic changes text-only (netlist identical); commit bb1e624",
+      "evidence": "REVIEW_LOG.md#HW-028/HW-037 PASS; HW-040 (B) PASS: delta to 36388b0 is cover image/STEP shapes/tools only, netlist and board identical",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #1 (HW-028 + HW-031 schematic-delta check, Opus)",
-      "commit": "174310cb8cb0c3f0d47346b55681363675a089d0",
-      "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
-      "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
+      "recorded_by": "Reviewer #1 (Opus) + HW-040 doc-only delta check",
+      "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
+      "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
+      "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
     },
     "pcb": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-037 (PASS, commit bb1e624)",
+      "evidence": "REVIEW_LOG.md#HW-028/HW-037 PASS; HW-040 (B) PASS: delta to 36388b0 is cover image/STEP shapes/tools only, netlist and board identical",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #1 (HW-031/034/037, Opus, separate context)",
-      "commit": "bb1e62478433e6a3433d684070f1358cf7bd0a83",
-      "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
-      "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
+      "recorded_by": "Reviewer #1 (Opus) + HW-040 doc-only delta check",
+      "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
+      "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
+      "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
     },
     "manufacturing": {
       "status": "PENDING",
@@ -55,33 +55,33 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-029 PASS; HW-032 confirmed HW-026 schematic changes text-only (netlist identical); commit bb1e624",
+      "evidence": "REVIEW_LOG.md#HW-029/HW-038 PASS; HW-040 (B) PASS doc-only delta, commit 36388b0",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #2 (HW-029 + HW-032 schematic-delta check, Sonnet)",
-      "commit": "174310cb8cb0c3f0d47346b55681363675a089d0",
-      "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
-      "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
+      "recorded_by": "Reviewer #2 (Sonnet) + HW-040 doc-only delta check",
+      "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
+      "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
+      "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
     },
     "pcb_2": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-038 (PASS, commit bb1e624)",
+      "evidence": "REVIEW_LOG.md#HW-029/HW-038 PASS; HW-040 (B) PASS doc-only delta, commit 36388b0",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #2 (HW-032/035/038, Sonnet, separate context)",
-      "commit": "bb1e62478433e6a3433d684070f1358cf7bd0a83",
-      "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
-      "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
+      "recorded_by": "Reviewer #2 (Sonnet) + HW-040 doc-only delta check",
+      "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
+      "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
+      "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
     }
   },
   "export_approval": {
     "status": "APPROVED",
     "revision": "R01",
-    "evidence": "User approved G1 in chat 2026-11-30 after LAY-32 PCB visual check (renders shown); full output set, documents English + Turkish",
+    "evidence": "User G1 approval 2026-11-30 (chat); re-recorded on 36388b0 after doc-only delta (HW-040 B PASS)",
     "recorded_on": "2026-11-30",
     "recorded_by": null,
-    "commit": "0b3303785259859609e3501ce734089ab510b8c7",
-    "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
-    "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
+    "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
+    "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
+    "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
   },
   "blocking_issues": [],
   "deliverables": [

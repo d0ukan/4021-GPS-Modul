@@ -217,7 +217,7 @@
 		)
 		(uuid "176f59f9-01ff-4b65-8d00-1cb41b6a96c9")
 	)
-	(text "Logo, project name, code / revision / variant, designer, PCB top 3D render, revision history"
+	(text "Logo, project name, code / revision / variant, designer, PCB 3D render (angled), revision history"
 		(exclude_from_sim no)
 		(at 84.5 32 0)
 		(effects

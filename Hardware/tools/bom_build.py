@@ -33,7 +33,7 @@ DESC = {
     'C15': ('CAP_CER_10uF_50V_X5R_10%_1206', '1206'),
     'D1': ('DIODE_SCHOTTKY_40V_3A_SMA', 'SMA'),
     'D2': ('DIODE_TVS_18V_400W_UNI_SMA', 'SMA'),
-    'D4': ('LED_RED_0603', '0603'),
+    'D4': ('LED_RED_20mA_0603', '0603'),
     'F1': ('FUSEHOLDER_5x20mm_6.3A_250V_THT', 'THT P22.3'),
     'FC1': ('FUSE_GLASS_500mA_250V_FAST_5x20mm', '5x20mm'),
     'J1': ('CONN_DSUB_DA-15_MALE_RA_THT', 'THT'),
@@ -48,14 +48,22 @@ DESC = {
     'R6': ('RES_TF_0R_JUMPER_0.1W_0603', '0603'),
     'R7': ('RES_TF_120k_1%_0.1W_0603', '0603'),
     'R8': ('RES_TF_27k_1%_0.1W_0603', '0603'),
-    'U1': ('IC_BUCK_SYNC_3V3_2A_36V_SOT-23-6', 'SOT-23-6'),
+    'U1': ('IC_BUCK_SYNC_ADJ_2A_36V_SOT-23-6', 'SOT-23-6'),
     'U2': ('IC_RS232_TRANSCEIVER_2CH_3V3_TSSOP-16', 'TSSOP-16'),
 }
 VARIANTS = [('', 'Full (GPS + iGate)', set()), ('A', 'A (GPS only)', {'M1'}), ('B', 'B (iGate only)', {'M2'})]
 MODULE_NOTE = {
-    'M1': 'USER-SUPPLIED, hand-fitted on J2/J3. Shop code A0755, 202.28 TL',
-    'M2': 'USER-SUPPLIED, hand-fitted on J4. Robotistan 12028, 249.46 TL',
+    'M1': 'USER-SUPPLIED, hand-fitted on J2/J3 after PCBA',
+    'M2': 'USER-SUPPLIED, hand-fitted on J4 after PCBA',
 }
+# Supplier text for user-supplied parts (DFM-16: shop + country), identical in CSV / XLSX / PDF (HW-041, MFG40-05)
+SUPPLIER = {
+    'M1': ('USER-SUPPLIED \u2013 local shop, T\u00fcrkiye, product code A0755', 'A0755'),
+    'M2': ('USER-SUPPLIED \u2013 Robotistan, T\u00fcrkiye, product 12028', '12028'),
+}
+# MPN spelling as on the LCSC listing where the schematic field differs (HW-041, MFG40-06; schematic field to follow
+# on the next schematic change)
+MPN_FIX = {'C49257': '2.54-1*3PPin'}
 # Notes: one or two short lines (section 09 v1.65); reasoning lives in Project-README / REVIEW_LOG
 SHORT_NOTE = {
     'C1': 'VIN bulk',
@@ -76,7 +84,7 @@ SHORT_NOTE = {
     'R6': 'GND to CHASSIS_GND bond, removable',
     'R7': 'U1 FB divider top',
     'R8': 'U1 FB divider bottom',
-    'U1': 'Alt. LMR51430: use Isat >= 7 A inductor',
+    'U1': 'Vout set to 3.27 V by R7/R8. Alt. LMR51430: use Isat >= 7 A inductor',
 }
 
 
@@ -136,9 +144,9 @@ def load_parts(prices):
             note = MODULE_NOTE[first]
         out.append({
             'refs': refs, 'desc': DESC[dkey][0], 'pkg': DESC[dkey][1], 'qty': len(refs),
-            'mf1': mf, 'pn1': mpn, 'alt': alt_of(r), 'life': r['Lifecycle'] if r['Lifecycle'] != '-' else '',
+            'mf1': mf, 'pn1': MPN_FIX.get(lc, mpn), 'alt': alt_of(r), 'life': r['Lifecycle'] if r['Lifecycle'] != '-' else '',
             'stock': stock, 'unit': unit, 'lcsc': lc,
-            'link': f'LCSC {lc}' if lc.startswith('C') else 'Local shop (TR)',
+            'link': f'LCSC {lc}' if lc.startswith('C') else SUPPLIER[first][0],
             'url': f'https://www.lcsc.com/product-detail/{lc}.html' if lc.startswith('C') else None,
             'checked': r['Checked'], 'dnp': dnp, 'note': note.strip(), 'first': first,
             'value': r['Value'],
@@ -170,6 +178,16 @@ def header(ws, variant_desc, v, build_qty=True):
 
 
 FIRST, TPL_LAST = 10, 209
+
+
+def a4(ws, one_page=False):
+    """A4 landscape, identity header (rows 1-9) repeated on every printed page; page setup only, no restyle."""
+    ws.page_setup.paperSize = ws.PAPERSIZE_A4
+    ws.page_setup.orientation = 'landscape'
+    ws.print_title_rows = '1:9'
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 1 if one_page else 0
 
 
 def trim(ws, n):
@@ -225,7 +243,9 @@ def build(out_dir, prices):
         ws.auto_filter.ref = f'A9:R{last}'
         ws.print_area = f'A1:R{t + 1}'
         ws.cell(t + 1, 1, f'Prices: JLCPCB parts API {DATE}, price break for {BUILD_QTY} boards; excl. PCB, '
-                          'assembly and extended-part fees, shipping, VAT. Grey = DNP.')
+                          'assembly and extended-part fees, shipping, VAT. FC1 and the user-supplied modules M1/M2 (DNP) are '
+                          'excluded from the cost. Grey = DNP.')
+        a4(ws, one_page=True)
         wb.save(os.path.join(out_dir, f'{prefix}_BOM.xlsx'))
         with open(os.path.join(out_dir, f'{prefix}_BOM.csv'), 'w', newline='', encoding='utf-8') as f:
             w = csv.writer(f)
@@ -235,7 +255,7 @@ def build(out_dir, prices):
                         'Lifecycle', 'Stock', 'Checked', 'DNP', 'Notes'])
             for p, dnp, note in rows:
                 alt = p['alt'] or ('', '')
-                sup = ('LCSC', p['lcsc']) if p['lcsc'].startswith('C') else ('USER-SUPPLIED', '')
+                sup = ('LCSC', p['lcsc']) if p['lcsc'].startswith('C') else SUPPLIER[p['first']]
                 w.writerow([' '.join(p['refs']), p['qty'], jlc_comment(p), p['desc'], p['pkg'], p['pn1'], p['mf1'],
                             alt[1], alt[0], p['lcsc'], sup[0], sup[1], p['life'],
                             p['stock'] if p['stock'] is not None else '', p['checked'], 'Yes' if dnp else '', note])
@@ -255,6 +275,7 @@ def build(out_dir, prices):
         ws.cell(t, 5, f'=SUM(E{FIRST}:E{last})')
         ws.auto_filter.ref = f'A9:G{last}'
         ws.print_area = f'A1:G{t}'
+        a4(ws, one_page=True)
         wb.save(os.path.join(out_dir, f'{prefix}_BOM_Supplier.xlsx'))
         with open(os.path.join(out_dir, f'{prefix}_BOM_Supplier.csv'), 'w', newline='', encoding='utf-8') as f:
             w = csv.writer(f)

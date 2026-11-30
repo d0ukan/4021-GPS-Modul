@@ -87,4 +87,10 @@ Designed with the [hardware-for-anything](https://github.com/d0ukan/hardware-for
 
 ## License
 
-To be decided.
+Copyright TA2DOU - Dogu 2026.
+
+This hardware design is licensed under the **CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S v2)**, see [LICENSE](LICENSE).
+
+You may use, study, modify, make and distribute this design and products based on it, provided you keep the copyright and licence notices and publish your modified design files under the same licence. A closed (proprietary) derivative is not allowed. The design is distributed without any warranty (see sections 6–7 of the licence).
+
+SPDX-License-Identifier: CERN-OHL-S-2.0

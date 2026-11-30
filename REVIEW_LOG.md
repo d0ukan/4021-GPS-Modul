@@ -961,3 +961,32 @@ Verified OK:
 | :--- | :--- | :--- | :--- |
 | Manufacturing outputs (A) | R01, manifest `1c8c73c0…aad50a2f` | Fab data (Gerber, drill, BOM data, PnP, STEP) correct; document issues MFG40-02..05 | REWORK (minor, documents only) |
 | Post-review delta (B) | R01 working tree vs `0b33037` | Board/netlist identical, ERC 0, DRC unchanged; cover image/caption + erc date + STEP/tools only | PASS (doc-only); MFG40-01 process blocker open |
+
+## HW-042 Manufacturing re-check (R01)
+
+Reviewer (manufacturing), 2026-11-30. Scope: HW-041 fixes for MFG40-02..07, -09 in `Manufacturing/R01/` and the `Hardware/` working-tree delta vs HEAD `36388b0`. No files modified except this log. Reviewed manifest: `MANIFEST.sha256` sha256 `916a7d0ddf4804d4644a0c31748732d31c16741d44cf5828f6dd94bf6a209fa2` (36 entries, `sha256sum -c` all OK, folder list = manifest list).
+
+Checks run: `git archive 36388b0` → scratch + `cmp` of all `Hardware/*.kicad_*`, `.pretty`, `.3dshapes`; `kicad-cli` netlist HEAD vs working tree; ERC all severities; DRC all severities + parity; `projectctl.py check-bom` / `check-export`; PyMuPDF render + text of all 9 PDFs; SCH PDF vs fresh `kicad-cli sch export pdf`; openpyxl page setup + M1/M2 cells; CSV vs XLSX vs PDF compare.
+
+| Item | Result |
+| :--- | :--- |
+| Hardware delta vs `36388b0` | Board, functional sheets, `.kicad_pro/.dru/.sym`, `.pretty`, `.3dshapes` byte-identical; `contents.kicad_sch` = one text line ("PCB 3D render (angled)"); `cover.kicad_sch` = image data only; `erc.rpt` = date line; tools = output scripts. Netlist identical, ERC 0, DRC = 8 excluded + 3 board-less warnings, 0 unconnected (unchanged). **Documentation-only** |
+| MFG40-01 | **OPEN (process)**: `check-export` still BLOCKED (schematic/PCB reviews, second reviews, G1 "changed after commit 36388b0"); needs the user-approved commit and re-recorded records |
+| MFG40-02 ASSY | C13/C14 labels moved above the M2 outline with leader lines, C10 label outside the M2 hole circle with leader, U1 label left of the body; no text over outlines/holes found in the render. VERIFIED |
+| MFG40-03 BOM/PnP PDFs | All 6 PDFs now A4 landscape, 1 page each, identity header with logo on that page; XLSX paper A4, fit 1×1, print titles rows 1–9. VERIFIED |
+| MFG40-04 FAB | Drill table and note 5 (PDF) and `_FAB.md` rows: 0.80 × 45 = CHASSIS_GND ring stitching vias, mask OPEN; JLC order-form via covering "Tented" stated; EN + TR. VERIFIED (see INFO below) |
+| MFG40-05 M1/M2 supplier | CSV `Supplier` = XLSX `Supplier / link` (string-equal, all 3 variants), same text in PDF render; shop + country + product code given (M1 "local shop, Türkiye, product code A0755"). VERIFIED |
+| MFG40-06 BOM text | J5 MPN "2.54-1*3PPin" in BOM/Supplier/JLC CSV; U1 `IC_BUCK_SYNC_ADJ_2A_36V_SOT-23-6` + note "Vout set to 3.27 V by R7/R8"; LEDs `LED_RED_20mA_0603`; cost footnote names FC1 and M1/M2 as excluded; total 16.69 USD unchanged. VERIFIED |
+| MFG40-07 paper | A4 everywhere (decimal comma kept, cosmetic). VERIFIED |
+| MFG40-09 SCH | Cover render without the wireframe overlay; Contents text "PCB 3D render (angled)"; SCH PDF text = fresh export (all 6 pages, correct order). VERIFIED |
+| Unchanged outputs | `_Gerber.zip`, `.step` same files as HW-040 (board unchanged); `check-bom` BOM OK |
+
+| Finding ID | Severity | Stage / revision / location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| MFG42-01 | INFO | FAB note 5 / `_FAB.md` | The statement that JLC "Tented" keeps the ring vias open through Gerber mask openings was not verified against JLC's current order-form behaviour; worst case the 45 ring vias get covered (ring copper itself stays open, no functional impact) | Confirm on the JLC order screen / Gerber viewer at order time | OPEN |
+
+### Review results
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Manufacturing outputs re-check | R01, manifest `916a7d0d…6a209fa2` | MFG40-02..07, -09 verified; MFG42-01 INFO | PASS (outputs) |
+| Hardware delta vs `36388b0` | R01 working tree | Netlist identical, board byte-identical, ERC 0 | PASS (doc-only); MFG40-01 process blocker OPEN until commit + re-recorded reviews/G1 |

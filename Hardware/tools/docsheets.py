@@ -23,7 +23,7 @@ REV_HISTORY = [  # (rev, date, task, change) - newest last
 ]
 
 CONTENTS = [  # (page, sheet name, content)
-    ("1", "Cover", "Logo, project name, code / revision / variant, designer, PCB top 3D render, revision history"),
+    ("1", "Cover", "Logo, project name, code / revision / variant, designer, PCB 3D render (angled), revision history"),
     ("2", "Contents", "This sheet list, board description, general notes, assembly variants"),
     ("3", "TOP LEVEL", "Block diagram: one sheet symbol per block, interface nets, power flow, power tree"),
     ("4", "Power", "Fuse F1/FC1, reverse diode D1, TVS D2, LMR51420 1.1 MHz buck U1 -> +3V3, power LED D4"),

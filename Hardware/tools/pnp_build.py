@@ -9,7 +9,7 @@ import csv, os, sys
 from openpyxl import load_workbook
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bom_build import TPL, VARIANTS, CODE, REV, header, trim, nat_key, FIRST, expand  # noqa: E402
+from bom_build import TPL, VARIANTS, CODE, REV, header, trim, nat_key, FIRST, expand, a4  # noqa: E402
 
 
 def build(out_dir, pos_csv):
@@ -54,6 +54,7 @@ def build(out_dir, pos_csv):
         ws.cell(t, 1, 'Units mm, degrees (KiCad, CCW, top view); origin = Gerber origin. '
                       'Check JLC rotation offsets on the order preview. DNP / user-supplied parts not listed.')
         ws.print_area = f'A1:H{t}'
+        a4(ws, one_page=True)
         wb.save(os.path.join(out_dir, f'{prefix}_PnP.xlsx'))
         print(prefix, 'PnP rows', len(rows))
 

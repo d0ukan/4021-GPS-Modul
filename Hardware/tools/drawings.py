@@ -140,7 +140,10 @@ PLACED_BY_HAND = {'J1': (99.0, 146.5, 0), 'J2': (150.4, 113.0, 90), 'J3': (139.3
                   'J5': (121.3, 154.5, 0), 'F1': (122.6, 143.6, 0), 'H1': (104.0, 149.6, 0), 'H2': (158.3, 149.6, 0),
                   'H3': (104.0, 108.6, 0), 'H4': (158.3, 108.3, 0),
                   'D1': (137.1, 130.7, 0), 'D2': (133.3, 123.1, 90), 'D4': (160.9, 144.1, 0), 'D5': (160.9, 131.6, 0),
-                  'D6': (160.9, 137.85, 0)}
+                  'D6': (160.9, 137.85, 0),
+                  # HW-041 MFG40-02: clear of the M2 module outline / mounting-hole circles, with leader lines
+                  'C10': (113.9, 135.95, 0, 1.8, True), 'C13': (128.2, 101.55, 0, 1.8, True),
+                  'C14': (131.2, 101.55, 0, 1.8, True), 'U1': (119.4, 116.1, 0, 2.2, False)}
 NOT_PLACED = {'TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6', 'TP7', 'TP8', 'TP9', 'H1', 'H2', 'H3', 'H4', 'LOGO1'}
 POL_NOTE = {'D1': 'K', 'D2': 'K', 'D4': 'K', 'D5': 'K', 'D6': 'K', 'C1': '+'}
 
@@ -157,8 +160,13 @@ def assy():
         if ref.startswith('_') or ref == 'LOGO1':
             continue
         if ref in PLACED_BY_HAND:
-            x, y, rot = PLACED_BY_HAND[ref]
-            pg.text(P(x, y), ref, 2.6, BLACK, bold=True, rotate=rot, center=True)
+            x, y, rot, size, lead = (PLACED_BY_HAND[ref] + (2.6, False))[:5]
+            pg.text(P(x, y), ref, size, BLACK, bold=True, rotate=rot, center=True)
+            if lead:
+                bx0, by0, bx1, by1 = v['bbox']
+                tx, ty = min(max(x, bx0 + 0.3), bx1 - 0.3), by0 + 0.35 if y < by0 else by1 - 0.35
+                ly = y + 0.55 if y < by0 else y - 0.55
+                pg.line(P(x, ly), P(tx, ty), GREY, 0.12)
             continue
         x0, y0, x1, y1 = v['bbox']
         w, h = x1 - x0, y1 - y0
@@ -289,8 +297,19 @@ def fab(fab_rows, stack):
     y += 3.0
     for dia, n, kind in stack:
         y += 2.7
-        pg.text(Q(192, y), '%.2f mm   x %3d   %s' % (dia, n, {'ViaDrill': 'via (tented)', 'ComponentDrill': 'component',
-                                                            'MechanicalDrill': 'mechanical'}.get(kind, kind)), 2.0)
+        if kind == 'ViaDrill' and abs(dia - 0.8) < 1e-6:     # HW-041 MFG40-04: the 45 CHASSIS_GND ring vias
+            label = 'via, CHASSIS_GND ring stitching: solder mask OPEN (intended)'
+            tr = 'via, şase halkası dikişi: lehim maskesi AÇIK (bilerek)'
+        elif kind == 'ViaDrill':
+            label, tr = 'via, tented both sides', 'via, iki yüz kapalı (tented)'
+        elif abs(dia - 3.2) < 1e-6:
+            label, tr = '4x M3 mounting + 2x J1 board lock, plated', 'M3 montaj + J1 kilit, kaplamalı'
+        else:
+            label, tr = 'component hole (PTH)', 'komponent deliği (PTH)'
+        pg.text(Q(192, y), '%.2f mm  x %3d  %s' % (dia, n, label), 1.9)
+        if 'ring' in label:
+            y += 2.5
+            pg.text(Q(192, y), '                       %s' % tr, 1.9, BLUE)
     pg.save(os.path.join(OUT, PRE + '_FAB.pdf'))
     return y
 

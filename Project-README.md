@@ -31,7 +31,7 @@
 | Country / region (INT-56) | Türkiye (modules may come from China) |
 | Target quantity / cost | 5 pcs prototype (JLC minimum) / cost first, no fixed target |
 | Sourcing strategy | Asia / PCBA ecosystem (LCSC, JLCPCB Parts); modules from anywhere incl. China/AliExpress |
-| User-supplied parts: exact product, local source, mounting (DFM-16, INT-57) | TBD / N/A |
+| User-supplied parts: exact product, local source, mounting (DFM-16, INT-57) | M1 ESP32-C3 SuperMini: local shop in Türkiye (shop name not recorded), product code A0755, 202.28 TL incl. VAT (2026-11-30), plugged into J2/J3 sockets. M2 GY-NEO6MV2: Robotistan (Türkiye) product 12028, 249.46 TL incl. VAT, plugged into J4. FC1 fuse cartridge: LCSC C3123, hand-inserted into F1 |
 | Diff pairs: pair table in the review evidence (DIF-11) | TBD / N/A |
 | Reference layout source (LAY-08) | TBD / N/A |
 | Operating environment | Indoor home/station, 0…+70 °C commercial parts OK |
