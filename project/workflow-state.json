@@ -38,14 +38,14 @@
       "design_sha256": "e24ea2a407d282736c1bf7c4ec047faef92616207f6dd65a9c32790344ead059"
     },
     "pcb": {
-      "status": "REWORK",
+      "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-031 (REWORK: P1-01 MAJOR buck output-cap GND not joined on top per reviewer 1; P1-02..07) and #HW-032 (REWORK: silk PCB2-01/02, LED branch stubs PCB2-03). Manager decision on P1-01 disagreement (HW-032 says joined): fix to an unambiguous solid top-side GND join. Rework HW-033 incl. SnapEDA module geometry (OPEN-02).",
+      "evidence": "REVIEW_LOG.md#HW-037 (PASS, commit bb1e624)",
       "recorded_on": "2026-11-30",
-      "recorded_by": null,
-      "commit": "68c9275dcc00619ed95180dc6e838a0fc1e7b85f",
+      "recorded_by": "Reviewer #1 (HW-031/034/037, Opus, separate context)",
+      "commit": "bb1e62478433e6a3433d684070f1358cf7bd0a83",
       "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
-      "design_sha256": "a2d17c958170d8534752919543f8cda188ac193e4e654311119700a77c7401c2"
+      "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
     },
     "manufacturing": {
       "status": "PENDING",
@@ -61,6 +61,16 @@
       "commit": "d9e55dde6472b9eed5e33d7eb65497a5d585f980",
       "schematic_sha256": "65d2f35bc21556f7dff1f5fcae97632325d9bfb8fe5684452f76e7cfff9ab0e7",
       "design_sha256": "e24ea2a407d282736c1bf7c4ec047faef92616207f6dd65a9c32790344ead059"
+    },
+    "pcb_2": {
+      "status": "PASS",
+      "revision": "R01",
+      "evidence": "REVIEW_LOG.md#HW-038 (PASS, commit bb1e624)",
+      "recorded_on": "2026-11-30",
+      "recorded_by": "Reviewer #2 (HW-032/035/038, Sonnet, separate context)",
+      "commit": "bb1e62478433e6a3433d684070f1358cf7bd0a83",
+      "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
+      "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
     }
   },
   "export_approval": {
