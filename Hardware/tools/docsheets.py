@@ -44,10 +44,10 @@ def cover(cv, tb, repo, here):
     # 3D render box 160 x 73 mm, centred, y 75..148 (HW-026: clear of the 10-row revision table)
     bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 148
     g.append(mrect(bx1, by1, bx2, by2))
-    render = os.path.join(repo, "Review", "R01", "ASELGATE_4021-R01_PCB-3D-top.png")
+    render = os.path.join(repo, "Review", "R01", "ASELGATE_4021-R01_PCB-3D-cover.png")
     img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 156, 69)
     g.append(img)
-    g.append(mtext("PCB top 3D render (R01 layout)\nsource: Review/R01/\nASELGATE_4021-R01_PCB-3D-top.png\n\n"
+    g.append(mtext("PCB 3D render, angled view\n(R01 layout, perspective)\nsource: Review/R01/\nASELGATE_4021-R01_PCB-3D-cover.png\n\n"
                    "Update after the PCB review PASS\nand on every revision (SCH-15).", bx2 + 3, by1, 1.27))
     # revision history table, bottom left (left of the 100 x 25 mm title block)
     cols = [X0 + 5, X0 + 15, X0 + 37, X0 + 52, X0 + 173]

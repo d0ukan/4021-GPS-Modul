@@ -28,7 +28,7 @@ SIGN = 'TA2DOU - by Dogu'
 DESC = {
     'C1': ('CAP_ALU_100uF_35V_20%_6.3x7.7', 'SMD 6.3x7.7'),
     'C2': ('CAP_CER_100nF_50V_X7R_10%_0603', '0603'),
-    'C3': ('CAP_ALU_220uF_10V_20%_LOW-ESR_6.3x7.7', 'SMD 6.3x7.7'),
+    'C3': ('CAP_CER_22uF_25V_X5R_20%_0805', '0805'),
     'C11': ('CAP_CER_10uF_25V_X5R_10%_0805', '0805'),
     'C15': ('CAP_CER_10uF_50V_X5R_10%_1206', '1206'),
     'D1': ('DIODE_SCHOTTKY_40V_3A_SMA', 'SMA'),
@@ -40,13 +40,15 @@ DESC = {
     'J2': ('CONN_SOCKET_1x8_2.54mm_H8.5_THT', 'THT'),
     'J4': ('CONN_SOCKET_1x4_2.54mm_H8.5_THT', 'THT'),
     'J5': ('CONN_HEADER_1x3_2.54mm_THT', 'THT'),
-    'L1': ('IND_PWR_100uH_20%_0.95A_6045', 'SMD 6x6'),
+    'L1': ('IND_PWR_3.3uH_20%_6A_MOLDED_5.4x5.2', 'SMD 5.4x5.2'),
     'M1': ('MODULE_MCU_ESP32-C3_SUPERMINI', 'header 2x8'),
     'M2': ('MODULE_GPS_NEO-6M_GY-NEO6MV2', 'header 1x4'),
     'R1': ('RES_TF_2k2_1%_0.1W_0603', '0603'),
     'R2': ('RES_TF_10k_1%_0.1W_0603', '0603'),
     'R6': ('RES_TF_0R_JUMPER_0.1W_0603', '0603'),
-    'U1': ('IC_BUCK_3V3_3A_TO-263-5', 'TO-263-5'),
+    'R7': ('RES_TF_120k_1%_0.1W_0603', '0603'),
+    'R8': ('RES_TF_27k_1%_0.1W_0603', '0603'),
+    'U1': ('IC_BUCK_SYNC_3V3_2A_36V_SOT-23-6', 'SOT-23-6'),
     'U2': ('IC_RS232_TRANSCEIVER_2CH_3V3_TSSOP-16', 'TSSOP-16'),
 }
 VARIANTS = [('', 'Full (GPS + iGate)', set()), ('A', 'A (GPS only)', {'M1'}), ('B', 'B (iGate only)', {'M2'})]
@@ -57,22 +59,30 @@ MODULE_NOTE = {
 # Notes: one or two short lines (section 09 v1.65); reasoning lives in Project-README / REVIEW_LOG
 SHORT_NOTE = {
     'C1': 'VIN bulk',
-    'C3': 'LM2596 output, 2 in parallel (ESR window)',
-    'C15': 'LM2596 VIN ceramic',
-    'D1': 'D1 reverse polarity, D3 buck catch diode',
+    'C2': 'C2 U1 VIN HF, C17 U1 CBOOT, rest decoupling',
+    'C3': 'U1 output, 3 in parallel',
+    'C15': 'U1 VIN input ceramic',
+    'D1': 'Reverse-polarity series diode',
     'D2': 'Input TVS',
     'D4': 'Status LEDs: D4 PWR, D5 GPS, D6 RADIO',
-    'F1': 'Holds FC1. No verified drop-in alternate',
+    'F1': 'Holds FC1. No alternate (none verified drop-in)',
     'FC1': 'Hand-inserted into F1 (not placed by JLC)',
-    'J1': 'Radio option port. No verified drop-in alternate',
+    'J1': 'Radio option port. No alternate (none verified drop-in)',
     'J2': 'ESP32-C3 SuperMini sockets',
     'J4': 'GY-NEO6MV2 socket',
     'J5': 'RS232 port 2 (TX, RX, GND)',
-    'L1': 'No verified drop-in alternate',
+    'L1': 'U1 inductor, Isat 6 A',
     'R2': 'T1IN / T2IN pull-ups',
     'R6': 'GND to CHASSIS_GND bond, removable',
-    'U1': 'Alt. 2: HGSEMI LM2596S-3.3/TR (C194350)',
+    'R7': 'U1 FB divider top',
+    'R8': 'U1 FB divider bottom',
+    'U1': 'Alt. LMR51430: use Isat >= 7 A inductor',
 }
+
+
+def jlc_comment(p):
+    """Comment column: value for R/C, MPN for everything else (grouped LEDs/sockets have per-ref labels)."""
+    return p['value'] if p['first'][0] in 'RC' else p['pn1']
 
 
 def nat_key(ref):
@@ -131,21 +141,30 @@ def load_parts(prices):
             'link': f'LCSC {lc}' if lc.startswith('C') else 'Local shop (TR)',
             'url': f'https://www.lcsc.com/product-detail/{lc}.html' if lc.startswith('C') else None,
             'checked': r['Checked'], 'dnp': dnp, 'note': note.strip(), 'first': first,
+            'value': r['Value'],
         })
     out.sort(key=lambda x: (x['dnp'], nat_key(x['first'])))
     return out
 
 
-def header(ws, variant_desc, v):
+def header(ws, variant_desc, v, build_qty=True):
     """Fill the v1.65 template identity block; v = value column of the right block ('L' BOM, 'G' supplier)."""
     ws['D2'], ws['D3'], ws['D4'], ws['D5'], ws['D6'] = NAME, CODE, REV, variant_desc, DATE
     ws[f'{v}2'], ws[f'{v}3'], ws[f'{v}4'] = USER, USER, SIGN
     ws[f'{v}5'] = None
-    ws[f'{v}6'] = BUILD_QTY
+    if build_qty:
+        ws[f'{v}6'] = BUILD_QTY
     img = Image(LOGO)
     ratio = img.width / img.height
-    img.height = 70
-    img.width = int(70 * ratio)
+    # fit the logo into the merged A1:B7 box (column width in chars ~7 px each, 8 px margin)
+    box_w = sum((ws.column_dimensions[c].width or 8.43) * 7 for c in 'AB') - 8
+    img.height = min(70, int(box_w / ratio))
+    img.width = int(img.height * ratio)
+    if len(str(NAME)) * 1.05 > sum((ws.column_dimensions[c].width or 8.43) for c in 'DE') and ws['D2'].coordinate in ws.merged_cells:
+        # long project name in a narrow merged cell (pnp.xlsx): shrink to fit instead of a clipped 2-line wrap
+        from openpyxl.styles import Alignment
+        al = copy(ws['D2'].alignment)
+        ws['D2'].alignment = Alignment(horizontal=al.horizontal, vertical=al.vertical, wrap_text=False, shrink_to_fit=True)
     ws['A1'] = None
     ws.add_image(img, 'A2')
 
@@ -210,13 +229,16 @@ def build(out_dir, prices):
         wb.save(os.path.join(out_dir, f'{prefix}_BOM.xlsx'))
         with open(os.path.join(out_dir, f'{prefix}_BOM.csv'), 'w', newline='', encoding='utf-8') as f:
             w = csv.writer(f)
-            w.writerow(['Designator', 'Qty', 'Comment', 'Footprint', 'MPN', 'Manufacturer', 'Alternate MPN',
-                        'Alternate Manufacturer', 'LCSC Part #', 'Lifecycle', 'Stock', 'Checked', 'DNP', 'Notes'])
+            # column names exactly as Manufacturing/templates/bom.csv (section 09)
+            w.writerow(['Designator', 'Qty', 'Comment', 'Description', 'Footprint', 'MPN', 'Manufacturer',
+                        'Alternate MPN', 'Alternate Manufacturer', 'LCSC Part #', 'Supplier', 'Supplier PN',
+                        'Lifecycle', 'Stock', 'Checked', 'DNP', 'Notes'])
             for p, dnp, note in rows:
                 alt = p['alt'] or ('', '')
-                w.writerow([' '.join(p['refs']), p['qty'], p['desc'], p['pkg'], p['pn1'], p['mf1'], alt[1], alt[0],
-                            p['lcsc'], p['life'], p['stock'] if p['stock'] is not None else '', p['checked'],
-                            'Yes' if dnp else '', note])
+                sup = ('LCSC', p['lcsc']) if p['lcsc'].startswith('C') else ('USER-SUPPLIED', '')
+                w.writerow([' '.join(p['refs']), p['qty'], jlc_comment(p), p['desc'], p['pkg'], p['pn1'], p['mf1'],
+                            alt[1], alt[0], p['lcsc'], sup[0], sup[1], p['life'],
+                            p['stock'] if p['stock'] is not None else '', p['checked'], 'Yes' if dnp else '', note])
         # ---- supplier BOM: JLC-placed parts only ----
         wb = load_workbook(os.path.join(TPL, 'bom-supplier.xlsx'))
         ws = wb.active
@@ -240,6 +262,13 @@ def build(out_dir, prices):
             for i, p in enumerate(fitted):
                 alt = p['alt'] or ('N/A', 'N/A')
                 w.writerow([i + 1, ', '.join(p['refs']), p['mf1'], p['pn1'], p['qty'], alt[0], alt[1]])
+        # ---- JLCPCB BOM (section 09): fitted LCSC parts placed by JLC only ----
+        with open(os.path.join(out_dir, f'{prefix}_BOM_JLC.csv'), 'w', newline='', encoding='utf-8') as f:
+            w = csv.writer(f)
+            w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
+            for p in fitted:
+                if p['lcsc'].startswith('C'):
+                    w.writerow([jlc_comment(p), ','.join(p['refs']), p['pkg'], p['lcsc']])
         print(prefix, 'BOM lines', len(rows), 'supplier lines', len(fitted), 'parts', sum(p['qty'] for p in fitted))
 
 

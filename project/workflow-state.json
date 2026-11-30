@@ -74,9 +74,23 @@
     }
   },
   "export_approval": {
-    "status": "PENDING",
-    "revision": null,
-    "evidence": null
+    "status": "APPROVED",
+    "revision": "R01",
+    "evidence": "User approved G1 in chat 2026-11-30 after LAY-32 PCB visual check (renders shown); full output set, documents English + Turkish",
+    "recorded_on": "2026-11-30",
+    "recorded_by": null,
+    "commit": "0b3303785259859609e3501ce734089ab510b8c7",
+    "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
+    "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
   },
-  "blocking_issues": []
+  "blocking_issues": [],
+  "deliverables": [
+    "BOM",
+    "PnP",
+    "Gerber",
+    "SCH",
+    "ASSY",
+    "FAB",
+    "STEP"
+  ]
 }
