@@ -1,4 +1,4 @@
-"""ASELGATE_4021-R01 PCB generator (HW-013): placement, CHASSIS_GND ring, GND pours, routing, silkscreen.
+"""ASELGATE_4021-R01 PCB generator (HW-013, re-placed HW-026, HW-033 real module geometry 62.30 x 57.90): placement, CHASSIS_GND ring, pours, routing, silkscreen.
 
 Run with KiCad's Python:  "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" pcb_build.py
 Reads the schematic netlist (kicad-cli), writes Hardware/ASELGATE_4021-R01.kicad_pcb and the board/net-class
@@ -15,10 +15,22 @@ HW = os.path.dirname(HERE)
 PRJ = "ASELGATE_4021-R01"
 KCLI = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
 SYSFP = r"C:\Program Files\KiCad\10.0\share\kicad\footprints"
-OX, OY = 100.0, 100.0
-W, H, RC = 88.0, 62.5, 2.0          # board size, corner radius
-JY = H - 10.92                      # J1 pin-1 row (J1 flange line = bottom edge)
-SHY = JY + 1.42                     # J1 board-lock (SH) pads
+W, H, RC = 67.55, 57.9, 2.0         # right / bottom edge, corner radius (HW-033: +1.15 for the real GY-NEO6MV2 width)
+# HW-033 / OPEN-02 real module geometry (SnapEDA): GY-NEO6MV2 26.08 wide -> J4 courtyard 26.58 between the J1 body
+# (courtyard x 12.85) and the SuperMini courtyard needs 27.58 -> the ESP32 pair and everything right of it moved
+# DX = +1.15 (board 61.15 -> 62.30 wide). SuperMini pin 1 is 1.45 mm from the USB end (USB-C block 1.30 beyond):
+# J2/J3 pin 1 at y ESPY = 2.75 puts the USB-C receptacle face on the top board edge (flush).
+DX, ESPY = 1.15, 2.75
+DY = ESPY - 3.2                     # -0.45: J2/J3 pin rows moved up
+# HW-030 / X-12 (PCB-3): J1 flange overhangs the left edge. The layout frame keeps J1 and all parts in place; the
+# left board edge moved in to x = XL (board width W - XL). Limits: J1 front pin row (8.08 behind the flange, pad
+# 1.6) + 0.5 copper-to-edge -> 6.78; with the CHASSIS ring kept along the edge as a 0.5 mm neck -> 5.98; H3 >= 4 mm
+# from the edge AND >= 0.5 mm courtyard gap to the GY-NEO6MV2 module courtyard (J4, left side x 13.30 at HW-030, now
+# 13.36 with the real module, no holes under the module) -> 13.30 - 0.5 - 3.5 - 4.0 = 5.30 (governing). XL = 5.25: pin row 2.83 / pad 2.03 from the edge; the
+# ring runs there as a 0.9 mm neck on the ring centre line (copper 0.6..1.5 from the edge, 0.53 to the pads).
+XL = 5.25
+OX, OY = 100.0 - XL, 100.0          # board top-left corner stays at sheet (100, 100)
+J1Y = 19.255                        # J1 pin-1 Y (J1 on the LEFT edge, rot 270: flange line = x 0 = XL - overhang)
 DATE = "2026-11-30"
 ROUTE = "--noroute" not in sys.argv
 
@@ -33,58 +45,79 @@ def bxy(v):
     return (round(ToMM(v.x) - OX, 4), round(ToMM(v.y) - OY, 4))
 
 
-# ---------------------------------------------------------------- placement table: ref -> (x, y, rot)
-PLACE = {
-    # mechanical / connectors
-    "H1": (4.0, H - 4.0, 0), "H2": (84.0, H - 4.0, 0), "H3": (4.0, 4.0, 0), "H4": (84.0, 4.0, 0),
-    "J1": (49.4, H - 10.92, 0),            # flange line (footprint y+10.92) = bottom board edge
-    "F1": (34.4, H - 8.46, 180),           # courtyard 3.0 mm from the bottom edge (HW015-F02 / PR2-01)
-    "J4": (41.8, 17.6, 180),               # GY-NEO6MV2, header at right end of module
-    # ESP32-C3 SuperMini (X-04): USB-C at the top board edge (module edge 0.83 mm inside, USB-C block ~0.2 mm
-    # over the edge), antenna end facing into the board with the keep-out below it. J3 = J2 - 15.24, same Y.
-    "J2": (65.24, 3.2, 0),                 # 5V row (right row with USB-C up)
-    "J3": (50.0, 3.2, 0),                  # IO row (left row)
-    "J5": (84.5, 32.6, 0),
-    # buck
-    # HW-027 TEMPORARY buck placement (LMR51420): parts parked in the old LM2596 TO-263 area, buck nets mostly
-    # unrouted; the whole board is re-placed in HW-026 (shrink). C3-C5 are now 22 uF 0805 at the old C3/C4 node.
-    "U1": (12.0, 33.0, 0), "C17": (12.0, 29.6, 0), "R7": (7.6, 31.4, 90), "R8": (7.6, 35.4, 90),
-    "C16": (15.6, 37.8, 0), "L1": (33.15, 35.0, 0),
-    "C3": (42.1, 35.0, 0), "C4": (42.1, 43.6, 0), "C5": (42.1, 38.0, 0),
-    # input caps: VIN -> C15 (10u) -> C2 (100n) -> U1.1 : smallest value closest to the VIN pin (HW015-F03)
-    "C2": (20.3, 40.8, 0), "C15": (21.0, 43.8, 0), "D2": (12.6, 44.0, 270), "D1": (8.0, 44.0, 270),
-    "C1": (29.1, 44.0, 0),
-    # module decoupling: GPS at J4; ESP: C12 (100n) / C11 (10u) above the 3V3 feed line to J2.3 (HW-020)
-    "C13": (40.2, 28.65, 180), "C14": (44.5, 28.65, 0),
-    "C12": (70.0, 6.9, 90), "C11": (74.5, 6.4, 90),
-    # LAY-06 / X-11 (HW-025): bottom test row, one straight row at y 47.3, pitch 4.60, net label below each pad:
-    # power group TP1 VIN, TP2 3V3, TP3 GND | radio RS232 group TP6 RTX, TP5 RRX, TP9 GND
-    "TP1": (49.56, 47.3, 0), "TP2": (54.16, 47.3, 0), "TP3": (58.76, 47.3, 0), "TP6": (63.36, 47.3, 0),
-    "TP5": (67.96, 47.3, 0), "TP9": (72.56, 47.3, 0),
-    # HW-024 SP3232E cluster moved 12.5 mm down / 0.3 mm left (REQ-10, HW023 A-01): the radio RS232 lanes leave U2.13/14
-    # up to y 33.6 / 34.25 (>= 5.1 mm below the antenna keep-out) and run left/down to J1; logic pins 9..12 go
-    # straight up to the J2 gaps 9.55 / 12.09 / 14.63 / 17.17 (ESP_RX2, ESP_TX2, GPS_TX, ESP_RX); pins 7/8 to J5.
-    # Pocket left of U2: C10 (VCC, U2.16 row) and C6 (C1+/C1-, U2.1 row); C8 (V+) left-below, C7 / C9 below.
-    "U2": (74.55, 38.5, 90),
-    "C10": (69.0, 36.413, 90), "C6": (69.0, 40.587, 90),
-    "C7": (74.55, 44.2, 0), "C8": (70.4, 44.2, 180), "C9": (78.6, 44.2, 0),
-    "R5": (74.0, 10.82, 0), "R2": (69.9, 13.36, 180),
-    # LAY-06 / X-11: logic UART group TP4 GTX / TP7 ERX / TP8 GND in one column at x 73.65 (pitch 3.9), labels left
-    "TP4": (73.65, 15.9, 0), "TP7": (73.65, 19.8, 0), "TP8": (73.65, 23.7, 0),
-    "R6": (77.9, 47.3, 0),                 # right of C7 (designators apart); R6.1 drops into the J1 shell pad
-    # X-05: status LEDs in one column at the right edge between H4 and J5, top->bottom PWR, GPS, RADIO, 4.75 mm
-    # pitch; each row: series resistor (inboard) -> LED anode, cathode outboard (pad 3.08 mm from the edge).
-    # Designator above each part, inverse-contrast function label below each LED (X-07, X-08).
-    # HW-024 (HW022 F03): column 0.3 mm left -> LED courtyards 3.08 mm from the right edge
-    "R1": (79.3, 10.9, 0), "D4": (83.4, 10.9, 180),
-    "R3": (79.3, 15.65, 0), "D5": (83.4, 15.65, 180),
-    "R4": (79.3, 20.4, 0), "D6": (83.4, 20.4, 180),
+# ---------------------------------------------------------------- buck block (HW-026, SLUSEF6C 9.4)
+# Local frame: U1 at (0, 0) rot 0 (pins 1 GND / 2 SW / 3 VIN west, 4 FB / 5 EN / 6 CB east). L1 west of the SW pin,
+# input caps C2 (closest) / C16 / C15 stacked south (VIN pad west, GND pad east, GND back to U1.1 under the IC body),
+# CBOOT C17 north, FB divider R8/R7 east, output caps C3-C5 west of L1. The block is rotated BUCK_ROT about U1.
+BUCK_U, BUCK_ROT = (28.0, 16.3), 90
+# HW-033 (P1-01..05): C17 moved south-west next to L1.1 (CB reaches U1.6 through a short B.Cu hop) so U1.1 opens to
+# a local top GND plane on its west side; R7 west of R8 (FB sense arrives from the west, dedicated trace from C3.1).
+BUCK_LOCAL = {
+    "U1": (0.0, 0.0, 0), "L1": (-5.9, 0.0, 180), "C17": (-3.425, -4.15, 180),
+    "C2": (-0.3625, 3.05, 0), "C16": (-0.4, 5.525, 0), "C15": (-0.4, 8.415, 0),
+    "R8": (4.15, 0.95, 0), "R7": (3.325, -1.85, 270),
+    "C3": (-11.7, -2.6, 0), "C4": (-11.7, 0.0, 0), "C5": (-11.7, 2.6, 0),
 }
+
+
+def bk(x, y):
+    """local buck-block point -> board point"""
+    c, s_ = math.cos(math.radians(BUCK_ROT)), math.sin(math.radians(BUCK_ROT))
+    return (round(BUCK_U[0] + x * c + y * s_, 4), round(BUCK_U[1] - x * s_ + y * c, 4))
+
+
+# ---------------------------------------------------------------- placement table: ref -> (x, y, rot)
+# HW-026 shrink (88.0 x 62.5 -> 66.4 x 57.9): J1 on the LEFT edge, GY-NEO6MV2 (J4) top-left with its header at the
+# top, ESP32-C3 (J2/J3) top-right with USB-C at the top edge, fuse F1 below the GPS module. Low SMD parts (buck,
+# SP3232E cluster, TVS, pull-ups, decoupling) sit under the GPS module outline (8.5 mm socket height, X-rules:
+# no tall parts / TPs / LEDs / holes there). Right block (RB): D1, C1, LED rows, UART + power test groups.
+# Bottom strip below F1: radio test group, J5, board texts.
+LEDX, LEDY = 62.5 + DX, (31.6, 37.85, 44.1)    # HW-030 status LED column (D5 GPS, D6 RADIO, D4 PWR); HW-033 pitch 6.25
+# (designator above each LED, function label below it)
+TPP = 3.7                                # HW-033 test-point pitch (designators >= 1 mm apart)
+PLACE = {
+    "H1": (XL + 4.0, H - 4.0, 0), "H2": (W - 4.0, H - 4.0, 0), "H3": (XL + 4.0, 4.0, 0), "H4": (W - 4.0, 4.0, 0),
+    "J1": (10.92, J1Y, 270),               # flange line (footprint y+10.92) at x 0 = XL mm beyond the left edge (X-12)
+    # GY-NEO6MV2 header at the top (VCC right .. GND left); HW-033 real module 26.08 x 35.6: courtyard x 13.36..39.94
+    # (0.51 to J1, 0.56 to J2), y 3.64..39.74 (header 1.66 from the module edge)
+    "J4": (30.72, 5.55, 270),
+    "J2": (56.47 + DX, ESPY, 0),           # ESP32-C3 SuperMini 5V row (right row, USB-C face flush with the top edge)
+    "J3": (41.23 + DX, ESPY, 0),           # IO row, exactly 15.24 mm left of J2, same Y
+    "F1": (16.77, 45.7, 0),               # fuse holder below the GPS module (courtyard 0.52 below J4), F1.1 (VIN_RAW) left
+    # SP3232E: west column 9..16 faces J1 (radio pins 13/14 -> J1.7/J1.15), logic 9..12 go north to J3/J4,
+    # east column 1..8: charge pump caps (old proven cluster rotated +90 deg), 7/8 -> J5 (south)
+    "U2": (19.6, 32.15, 180),
+    "C10": (17.513, 37.7, 180), "C6": (21.687, 37.7, 180), "C7": (25.3, 32.15, 90), "C8": (25.3, 36.3, 270),
+    "C9": (21.0, 27.5, 0),
+    # GPS decoupling + GPS_TX pull-up next to the J4 header (north of the logic lanes)
+    "C13": (33.61, 4.8, 90), "C14": (36.11, 4.975, 90),
+    "R2": (62.825, 15.0, 0),               # GPS_TX pull-up on the right edge: R2.1 on the 3V3 riser, R2.2 on the GPS_TX lane
+    "R5": (35.0, 10.85, 0),                # ESP_TX2 pull-up (T2IN, variant A)
+    "D2": (35.4, 23.1, 270),               # input TVS on the VIN feed to the buck
+    "D1": (41.2 + DX, 35.45, 270),         # reverse-polarity diode right at F1.2
+    "C1": (47.1 + DX, 34.75, 270),         # VIN bulk 100 uF (7.7 mm tall: not under a module)
+    # ESP32 decoupling between the header rows at J2.2 (GND) / J2.3 (3V3)
+    "C11": (53.6 + DX, 5.74 + DY, 0), "C12": (53.0 + DX, 8.28 + DY, 180),
+    # X-05 status LEDs outermost at the right edge (HW-030, rows 5.5 mm): LED vertical (cathode north, anode south,
+    # courtyard 3.1 / pads 3.4 mm from the edge), its resistor right behind on the anode line, the UART test group
+    # (TP4 GTX / TP7 ERX / TP8 GND, pitch 5.5) inward on the cathode line; 3V3 feeds the resistors from x 53.6
+    "D5": (LEDX, LEDY[0], 270), "R3": (LEDX - 2.8, LEDY[0] + 0.7875, 0), "TP4": (LEDX - 6.15, LEDY[0] - 0.7875, 0),
+    "D6": (LEDX, LEDY[1], 270), "R4": (LEDX - 2.8, LEDY[1] + 0.7875, 0), "TP7": (LEDX - 6.15, LEDY[1] - 0.7875, 0),
+    "D4": (LEDX, LEDY[2], 270), "R1": (LEDX - 2.8, LEDY[2] + 0.7875, 0), "TP8": (LEDX - 6.15, LEDY[2] - 0.7875, 0),
+    # LAY-06 / X-11 power group (pitch TPP) below C1 (HW-033: lower row, clear of the UART group labels)
+    "TP1": (48.85 - TPP, 47.35, 0), "TP2": (48.85, 47.35, 0), "TP3": (48.85 + TPP, 47.35, 0),
+    # bottom strip: radio group TP9 GND / TP6 RTX / TP5 RRX (pitch TPP), J5 at the bottom edge
+    "TP9": (16.65, 53.3, 0), "TP6": (16.65 + TPP, 53.3, 0), "TP5": (16.65 + 2 * TPP, 53.3, 0),
+    "J5": (29.5, 54.5, 90),
+    "R6": (14.05, 53.37, 90),              # single GND-CHASSIS bond between H1 and the radio test group (R6.1 south)
+}
+for _r, (_x, _y, _a) in BUCK_LOCAL.items():
+    PLACE[_r] = bk(_x, _y) + ((_a + BUCK_ROT) % 360,)
 LOCKED = {"H1", "H2", "H3", "H4", "J1", "J2", "J3", "J4", "J5", "F1"}
-FULL_CONNECT = set()                    # HW-027: no TO-263 tab any more (U1 SOT-23-6)
-# high-current / hot-loop GND pads: solid zone connection (GND-06, HW015-F04 / PR2-04)
+FULL_CONNECT = set()
+# high-current / hot-loop GND pads: solid zone connection (GND-06)
 SOLID_PADS = {("U1", "1"), ("C16", "2"), ("C15", "2"), ("C2", "2"), ("C1", "2"), ("C3", "2"), ("C4", "2"), ("C5", "2"),
-              ("D2", "2"), ("J5", "3")}   # J5.3: only the pour below it remains after the J5 notch (A-04)
+              ("D2", "2"), ("C8", "2")}
 
 
 def netlist():
@@ -151,7 +184,7 @@ def build(path=None):
             fp.SetDNP(True)
         if "exclude_from_bom" in props:
             fp.SetExcludedFromBOM(True)
-        x, y, rot = PLACE[ref]
+        x, y, rot = PLACE.get(ref, (-30.0, -30.0, 0))
         board.Add(fp)
         fp.SetOrientationDegrees(rot)
         fp.SetPosition(V(x, y))
@@ -194,7 +227,19 @@ NECKS = [
     ("Neck U2.16 +3V3 0.3", "A.Type == 'track' && A.NetName == '+3V3' && A.intersectsCourtyard('U2')", 0.3),
     ("Neck U2.15 GND 0.3", "A.Type == 'track' && A.NetName == 'GND' && A.intersectsCourtyard('U2')", 0.3),
     ("Neck R6.1 CHASSIS_GND 0.5", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsCourtyard('R6')", 0.5),
+    # HW-026: U1.5 EN (on net VIN, 0.6 mm pad between FB and CB) -> VIN via; the neck is the only track in EN_NECK
+    ("Neck U1.5 EN VIN 0.5", "A.Type == 'track' && A.NetName == 'VIN' && A.Layer == 'F.Cu' && A.intersectsArea('EN_NECK')", 0.5),
+    # HW-030 / X-12: CHASSIS ring along the left edge between the J1 board locks (J1 front pin row 2.13 mm from edge)
+    ("Neck ring at J1 CHASSIS_GND 0.9", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK')", 0.9),
+    # HW-033: CHASSIS ring under the SuperMini USB end (J2/J3 pin-1 pads 1.9 mm from the edge, USB-C face flush)
+    ("Neck ring at USB end CHASSIS_GND 0.6", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_USB')", 0.6),
 ]
+RING_NECK_Y = (15.5, 42.2)          # full-width ring ends (round caps to 16.25 / 41.45); 0.9 mm neck in between
+# Low parts allowed under the module outlines (8.5 mm socket height; G0.5 / Manager HW-026: no tall parts, TPs, LEDs
+# or holes). The module courtyards (J4 GY-NEO6MV2 26.08 x 35.6, J2 SuperMini) may overlap these courtyards only.
+UNDER = {"J4": ["U1", "U2", "L1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C13", "C14", "C15", "C16",
+                "C17", "R5", "R7", "R8", "D2"],
+         "J2": ["C11", "C12"]}
 
 
 def class_of(net):
@@ -219,129 +264,169 @@ def write_dru():
     for nm, cond, w in NECKS:
         lines += ['', '(rule "%s"' % nm, '  (condition "%s")' % cond,
                   "  (constraint track_width (min %smm) (max %smm)))" % (w, w)]
+    lines += ['', '# PCB-23 Medium density (G0.5, user PCB-2): >= 0.5 mm between courtyards',
+              '(rule "Medium density courtyard gap"', '  (constraint courtyard_clearance (min 0.5mm)))']
+    for mod, refs in UNDER.items():
+        lst = " || ".join("B.Reference == '%s'" % r for r in refs)
+        lines += ['', '(rule "Low parts under %s module outline"' % mod, '  (severity ignore)',
+                  "  (condition \"A.Reference == '%s' && (%s)\")" % (mod, lst),
+                  '  (constraint courtyard_clearance (min 0mm)))']
     with open(os.path.join(HW, PRJ + ".kicad_dru"), "w", encoding="utf8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")
 
 
 # ---------------------------------------------------------------- routing (net, layer, width, points)
 # A point is (x, y) in board mm or "REF.PAD" (pad centre). Routes are listed per net; see the routing summary.
+# Lane grid (HW-026): SP3232E logic lanes leave the U2 west column, run north between J1 and the GPS module
+# (x 12.5 / 13.15 / 13.8 / 14.45) and east above the buck (y 7.2 / 7.9 / 8.6 / 9.3) to J3; GPS_TX and ESP_RX continue
+# between the J3/J2 rows and leave through the J2 gaps (9.55 / 12.09) down the right edge (63.25 / 62.5) to the
+# LED cathodes + UART test pads. 3V3 distribution line (y 10.1) above the buck; hops to B.Cu are listed in VIAS + B routes.
+# HW-033 (P1-03): SW copper = L1.1 pad outline + 0.9 mm neck to U1.2 + 0.9 mm link to C17.2 (board coordinates; the
+# C17 courtyard must stay >= 0.5 mm from the L1 courtyard, so the C17 link is 2.4 mm long)
+SW_POLY = [(23.85, 20.05), (26.75, 20.05), (26.75, 19.2), (27.55, 19.2), (27.55, 17.3), (28.45, 17.3), (28.45, 19.2),
+           (29.25, 19.2), (29.25, 21.1), (26.75, 21.1), (26.75, 20.95), (23.85, 20.95)]
+EN_NECK_AREA = [(27.72, 13.35), (28.28, 13.35), (28.28, 15.5), (27.72, 15.5)]
+# CHASSIS ring neck under the SuperMini USB end (HW-033): J2/J3 pin-1 pads 1.9 mm from the top edge -> 0.6 mm neck on
+# the ring centre line (copper 0.75..1.35, 0.55 to the pads) between x RING_USB[0] and RING_USB[1]
+RING_USB = (40.3, 59.7)
+E3 = (38.4, 28.95)                      # +3V3 east branch hop end (0.3 mm left of the antenna keep-out, x < 39.0)
+RISER = 62.0                            # +3V3 riser at the right edge, 1.0 mm right of the keep-out edge (x 61.0)
 ROUTES = [
-    # --- input: J1.2 -> F1 -> D1 -> VIN bus (D2 TVS, C15 10u, C2 100n, C1 bulk) -> U1.1
-    ("VIN_RAW", F, 0, ["J1.2", (52.17, H - 6.0), (36.86, H - 6.0), "F1.1"]),
-    ("/Power/VIN_F", F, 0, ["F1.2", (12.1, 52.6), (8.0, 48.5), "D1.2"]),
-    ("VIN", F, 0, ["D1.1", "D2.1", (14.4, 42.0), (16.2, 43.8), "C15.1"]),
-    ("VIN", F, 0, ["C15.1", "C2.1"]),                              # C15 -> C2 (HW-027: U1 feed unrouted)
-    ("VIN", F, 0, ["C15.1", (19.525, 46.3), (24.1, 46.3), "C1.1"]),  # -> C1.1 bulk
-    # LAY-06: VIN test pad TP1 in the bottom test row (below C1/C4, above the F1 holder)
-    ("VIN", F, 0, [(24.1, 46.3), (24.1, 47.6), (24.9, 48.4), (48.46, 48.4), "TP1.1"]),
-    # --- buck hot loop / switch node / output
-    ("GND", F, 0, ["C15.2", (22.475, 42.2), "C2.2"]),                # Cin GND (HW-027: U1 hot loop unrouted)
-    ("+3V3", F, 0, ["L1.2", "C3.1"]),
-    ("+3V3", F, 0, ["C3.1", "C5.1"]),                                # HW-027: C3 -> C5 (x 41.15)
-    ("+3V3", F, 0, ["C5.1", "C4.1"]),                                # C5 -> C4 (x 41.15)
-    # --- 3V3 distribution: C3 -> GPS (C13/C14/J4.1); C4 -> straight bus y 45.4 -> TP2 -> hop 1 under the radio lanes
-    ("+3V3", F, 0, [(41.15, 35.0), (41.15, 17.6), "J4.1"]),                    # C3.1 -> C13.1 -> J4.1 (GPS VCC)
-    ("+3V3", F, 0, ["C13.1", "C14.1"]),
-    ("+3V3", F, 0, ["C4.1", (39.8, 45.4), (65.37, 45.4)]),
-    ("+3V3", F, 0, ["TP2.1", (54.16, 45.4)]),
-    ("+3V3", B, 0, [(65.37, 45.4), (67.32, 45.4)]),                    # hop 1 (B.Cu 1.95) under RADIO_TX/RX
-    # riser into the U2 pocket -> C10.2 -> neck-down (0.3, inside the U2 courtyard) -> U2.16
-    ("+3V3", F, 0, [(67.32, 45.4), (67.32, 35.638), "C10.2", (71.42, 35.638)]),
-    ("+3V3", F, 0.3, [(71.42, 35.638), "U2.16"]),
-    # below the charge pump -> right -> hop 2 (B.Cu 2.15) under RS232_RX2/TX2 -> LED / ESP bus x 77.55
-    ("+3V3", F, 0, [(67.32, 45.4), (83.55, 45.4), (83.55, 39.3)]),
-    ("+3V3", B, 0, [(83.55, 39.3), (81.4, 39.3)]),
-    ("+3V3", F, 0, [(81.4, 39.3), (81.4, 37.35), (77.55, 33.5), (77.55, 8.28), "J2.3"]),
-    ("+3V3", F, 0, ["C12.1", (70.0, 8.28)]),
-    ("+3V3", F, 0, ["C11.1", (74.5, 8.28)]),
-    ("+3V3", F, 0, ["R1.1", (77.55, 10.9)]),
-    ("+3V3", F, 0, ["R3.1", (77.55, 15.65)]),
-    ("+3V3", F, 0, ["R4.1", (77.55, 20.4)]),
-    # hop 3 (B.Cu 4.5 mm) from the feed line down into the lane channels: R5 (ESP_TX2) and R2 (GPS_TX) pull-ups
-    ("+3V3", F, 0, [(71.95, 8.28), (71.95, 8.9)]),
-    ("+3V3", B, 0, [(71.95, 8.9), (71.95, 10.82), (71.95, 13.36)]),
-    ("+3V3", F, 0, [(71.95, 10.82), "R5.1"]),
-    ("+3V3", F, 0, [(71.95, 13.36), "R2.1"]),
-    # --- SP3232E: GND neck-down (0.3) to a via under the body, decoupling, charge pump
-    ("GND", F, 0.3, ["U2.15", (72.925, 36.875)]),
-    ("GND", F, 0, ["C10.1", (69.0, 38.5)]),
+    # --- input: J1.2 -> channel between the two J1 pin rows (x 9.5, 0.32 mm to the pads) -> F1.1; F1.2 -> D1 (VIN_F)
+    ("VIN_RAW", F, 0, ["J1.2", (9.5, 23.445), (9.5, 40.0), (12.2, 42.7), (13.77, 42.7), "F1.1"]),
+    ("/Power/VIN_F", F, 0, ["F1.2", (39.07, 40.73), "D1.2"]),
+    # --- VIN: D1.K -> up the buck feed (x 37.3) -> C15/C16/C2 -> U1.3; D2 TVS; C1; TP1
+    ("VIN", F, 0, ["D1.1", (38.1, 33.45), (37.3, 32.65), (37.3, 18.175), "C15.1", "C16.1", (31.7875, 18.175), "C2.1",
+                   "U1.3"]),
+    ("VIN", F, 0, ["D2.1", (37.3, 21.1)]),
+    ("VIN", F, 0, ["D1.1", (44.15, 33.45), (45.55, 32.05), "C1.1"]),
+    ("VIN", F, 0, [(44.15, 33.45), (44.15, PLACE["TP1"][1] - 1.0), "TP1.1"]),
+    # EN (U1.5) tied to VIN: 0.5 mm neck (EN_NECK) to a VIN via, B.Cu hop under U1 to the U1.3 - C2.1 VIN track
+    ("VIN", F, 0.5, ["U1.5", (28.0, 13.85)]),
+    ("VIN", B, 0, [(28.0, 13.85), (28.0, 15.4375), (30.0, 17.4375)]),
+    # --- buck GND (SLUSEF6C 9.4, fig 9-10): U1.1 -> C2.2 under the U1 body (input hot loop, top only); U1.1 also opens
+    # west into a local top GND plane (4 vias) that joins the C3-C5 / D2 output-side GND (under L1, west of C17)
+    ("GND", F, 0, ["U1.1", (27.05, 16.3), (30.6375, 16.3), "C2.2"]),
+    ("GND", F, 0, ["C2.2", (31.7125, 15.225), "C16.2", "C15.2"]),
+    ("GND", F, 0, ["U1.1", (26.05, 18.4375)]),
+    # CBOOT: U1.6 -> via west of the pin -> B.Cu 3.7 mm -> via north of C17.1 (keeps U1.1 open on top)
+    ("Net-(U1-CB)", F, 0, ["U1.6", (26.0, 15.1625)]),
+    ("Net-(U1-CB)", B, 0, [(26.0, 15.1625), (23.85, 17.3125), (23.85, 17.95)]),
+    ("Net-(U1-CB)", F, 0, [(23.85, 17.95), "C17.1"]),
+    # FB: U1.4 -> R8.1 pad centre -> R7.2 (R7 west of R8, away from SW)
+    ("/Power/FB", F, 0, ["U1.4", "R8.1"]),            # HW-036 / P1-05: ends on the R8.1 pad centre
+    ("/Power/FB", F, 0, ["R8.1", "R7.2"]),
+    # --- 3V3 output: L1.2 -> east of C5 -> output bus C3.1/C4.1/C5.1 (GND pads face L1 and stay one copper area)
+    ("+3V3", F, 0, ["L1.2", (31.2, 24.25), (32.0, 25.05), (32.0, 28.95)]),
+    ("+3V3", F, 0, ["C3.1", "C4.1", "C5.1", (32.0, 28.95), (36.1, 28.95)]),
+    ("GND", F, 0, ["C3.2", "C4.2", "C5.2"]),
+    # FB sense (P1-04): dedicated trace from the C3.1 output pad, west of C17 (>= 1.5 mm from SW, GND between), to R7.1
+    ("+3V3", F, 0, ["C3.1", (23.25, 28.95), (22.9, 28.6), (22.9, 26.3), (21.5, 24.9), (21.5, 13.7), (22.225, 12.975),
+                    "R7.1"]),
+    # south: hop under the J5 lanes, down x 26.7, under U2 (y 38.9) to C10 / U2.16 (0.3 mm neck at the pad)
+    ("+3V3", B, 0, [(26.7, 28.95), (26.7, 31.2)]),
+    ("+3V3", F, 0, [(26.7, 31.2), (26.7, 38.9), (16.738, 38.9), "C10.2"]),
+    ("+3V3", F, 0, ["C10.2", (16.738, 35.3)]),
+    ("+3V3", F, 0.3, [(16.738, 35.3), "U2.16"]),
+    # east: hop under the VIN feed, y 29.55 (0.25 below the antenna keep-out end) -> LED resistors / TP2, right edge
+    ("+3V3", B, 0, [(36.1, 28.95), E3]),
+    ("+3V3", F, 0, [E3, (39.0, 29.55), (54.75, 29.55), (RISER, 29.55), (RISER, 12.3)]),
+    ("+3V3", F, 0, [(54.75, 29.55), (54.75, LEDY[2] + 0.7875), (54.75, 45.3), (50.9, 45.3), "TP2.1"]),
+    ("+3V3", F, 0, [(54.75, LEDY[0] + 0.7875), "R3.1"]),
+    ("+3V3", F, 0, [(54.75, LEDY[1] + 0.7875), "R4.1"]),
+    ("+3V3", F, 0, [(54.75, LEDY[2] + 0.7875), "R1.1"]),
+    # north: riser beside the VIN feed (x 38.4, left of the keep-out) -> y 11.8 -> R5 pull-up, J4 VCC hop
+    ("+3V3", F, 0, [E3, (38.4, 12.7), (37.7, 12.0), (33.0, 12.0), (31.1, 10.1), (30.72, 10.1)]),
+    ("+3V3", F, 0, [(34.175, 12.0), "R5.1"]),
+    # right edge: hop under the GPS_TX / ESP_RX lanes into J2.3 (ESP32 3V3) and the decoupling between the rows
+    ("+3V3", B, 0, [(RISER, 12.3), (RISER, 8.45)]),
+    ("+3V3", F, 0, [(RISER, 8.45), (RISER - 0.62, 7.83), "J2.3", "C12.1"]),
+    ("+3V3", F, 0, ["C12.1", (53.8, 6.705), "C11.1"]),
+    ("GND", F, 0, ["C11.2", "J2.2"]),
+    # GPS module: VCC hop from the north +3V3 line, decoupling C13/C14, GPS_TX pull-up R2
+    ("+3V3", B, 0, [(30.72, 10.1), "J4.1"]),
+    ("+3V3", F, 0, ["J4.1", (30.92, 5.75), "C13.1", "C14.1"]),
+    ("/RS232 & Modules/GPS_TX", B, 0, [(24.37, 7.9), (24.37, 6.82), "J4.3"]),   # via between the GND / TX legends
+    ("GND", F, 0, ["C13.2", (35.76, 3.85), "C14.2"]),
+    # --- SP3232E charge pump (old proven cluster rotated +90 deg) + decoupling
     ("Net-(U2-C1+)", F, 0, ["U2.1", "C6.1"]),
-    ("Net-(U2-C1-)", F, 0, ["U2.3", (73.575, 39.812), "C6.2"]),
-    ("Net-(U2-VS+)", F, 0, ["U2.2", (72.925, 42.45), "C8.1"]),
-    ("Net-(U2-C2+)", F, 0, ["U2.4", (74.225, 43.4), (73.775, 43.85), "C7.1"]),
-    ("Net-(U2-C2-)", F, 0, ["U2.5", (74.875, 43.4), (75.325, 43.85), "C7.2"]),
-    ("Net-(U2-VS-)", F, 0, ["U2.6", (75.525, 42.9), (77.825, 42.9), "C9.1"]),
-    # --- RS232 port 2 (J5): TX2 under the U2 body, both lanes 0.65 mm apart up the left side of J5
-    ("RS232_TX2", F, 0, ["U2.7", (76.175, 40.0), (82.25, 40.0), (82.25, 32.6), "J5.1"]),
-    ("RS232_RX2", F, 0, ["U2.8", (82.9, 41.3625), (82.9, 35.14), "J5.2"]),
-    # --- radio RS232 (J1): up out of U2.13/14 to y 33.6 / 34.25 (>= 5.1 mm from the antenna keep-out), left,
-    # down to J1.7 / J1.15 as a 0.65 mm pair; RX jogs to the J1.15 column above J1
-    ("RADIO_TX_232", F, 0, ["U2.13", (74.225, 33.6), (66.02, 33.6), "J1.7"]),
-    ("RADIO_TX_232", F, 0, ["TP6.1", (66.02, 47.3)]),
-    ("RADIO_RX_232", F, 0, ["U2.14", (73.575, 34.25), (66.67, 34.25), (66.67, 49.0), (67.405, 49.735), "J1.15"]),
-    ("RADIO_RX_232", F, 0, [(66.67, 47.3), "TP5.1"]),
-    # --- logic lanes to the ESP32 (J3) and GPS (J4) through the J2/J3 header gaps above the keep-out
-    ("/RS232 & Modules/ESP_RX2", F, 0, ["U2.9", (76.825, 9.55), (51.6, 9.55), (50.33, 8.28), "J3.3"]),
-    ("/RS232 & Modules/ESP_TX2", F, 0, ["U2.10", (76.175, 12.09), (48.4, 12.09), (48.4, 5.74), "J3.2"]),
-    ("/RS232 & Modules/ESP_TX2", F, 0, ["R5.2", (74.825, 12.09)]),
-    ("/RS232 & Modules/GPS_TX", F, 0, ["U2.11", (75.525, 14.63), (45.6, 14.63), (43.49, 12.52), "J4.3"]),
-    ("/RS232 & Modules/GPS_TX", F, 0, ["R2.2", (69.075, 14.63)]),
-    ("/RS232 & Modules/GPS_TX", F, 0, ["TP4.1", (73.65, 14.63)]),
-    ("/RS232 & Modules/ESP_RX", F, 0, ["U2.12", (74.875, 17.17), (47.7, 17.17), (47.7, 15.9)]),
-    ("/RS232 & Modules/ESP_RX", B, 0, [(47.7, 15.9), (47.7, 13.36)]),          # hop under GPS_TX (2.5 mm)
-    ("/RS232 & Modules/ESP_RX", F, 0, [(47.7, 13.36), (47.7, 3.2), "J3.1"]),
-    ("/RS232 & Modules/ESP_RX", F, 0, ["TP7.1", (74.875, 19.8)]),
-    # --- status LEDs: short B.Cu hops under ESP_TX2 / ESP_RX2 / 3V3 bus, then F.Cu to the cathodes from below
-    ("/RS232 & Modules/GPS_TX", B, 0, [(75.525, 20.3), (77.825, 18.0), (78.45, 18.0)]),
-    ("/RS232 & Modules/GPS_TX", F, 0, [(78.45, 18.0), (84.1875, 18.0), "D5.1"]),
-    ("/RS232 & Modules/ESP_RX", B, 0, [(74.875, 21.6), (76.275, 23.0), (78.45, 23.0)]),
-    ("/RS232 & Modules/ESP_RX", F, 0, [(78.45, 23.0), (84.1875, 23.0), "D6.1"]),
-    ("Net-(D4-A)", F, 0, ["R1.2", "D4.2"]),
+    ("Net-(U2-C1-)", F, 0, ["U2.3", (20.912, 33.125), "C6.2"]),
+    ("Net-(U2-VS+)", F, 0, ["U2.2", (23.55, 33.775), "C8.1"]),
+    ("Net-(U2-C2+)", F, 0, ["U2.4", (24.5, 32.475), (24.95, 32.925), "C7.1"]),
+    ("Net-(U2-C2-)", F, 0, ["U2.5", (24.5, 31.825), (24.95, 31.375), "C7.2"]),
+    ("Net-(U2-VS-)", F, 0, ["U2.6", (21.2, 31.175), (21.2, 28.475), "C9.1"]),
+    ("GND", F, 0.3, ["U2.15", (17.975, 33.775)]),
+    ("GND", F, 0, ["C10.1", (18.288, 36.4)]),
+    ("GND", F, 0, ["C8.2", (25.3, 38.0)]),
+    ("GND", F, 0, ["C9.2", (21.775, 26.4)]),
+    # --- radio RS232 (J1): straight west from the U2 west column; TX hops under RX for its test-pad branch
+    # (HW-030: RX reaches J1.15 on B.Cu between J1.7 / J1.8, so TX and the VIN_RAW pin-row channel stay on F.Cu)
+    ("RADIO_TX_232", F, 0, ["U2.13", (12.6, 32.475), (12.6, 35.875), "J1.7"]),
+    ("RADIO_TX_232", F, 0, [(12.6, 35.875), (12.6, 40.3), (16.65 + TPP, 40.3), "TP6.1"]),
+    ("RADIO_RX_232", F, 0, ["U2.14", (13.4, 33.125), (13.4, 37.26)]),
+    ("RADIO_RX_232", B, 0, [(13.4, 37.26), "J1.15"]),
+    ("RADIO_RX_232", F, 0, [(13.4, 37.26), (13.4, 39.65), (16.65 + 2 * TPP, 39.65), "TP5.1"]),
+    # --- RS232 port 2 (J5 at the bottom edge)
+    ("RS232_TX2", F, 0, ["U2.7", (28.0, 30.525), (28.0, 53.0), "J5.1"]),
+    ("RS232_RX2", F, 0, ["U2.8", (28.65, 29.875), (28.65, 51.11), "J5.2"]),
+    # --- logic lanes to the ESP32 (J3) and GPS (J4 TX via the hop above); J3 pin n at y ESPY + (n - 1) * 2.54.
+    # ESP_RX2 enters J3.3 with one 45-degree segment (P1-10: no short kink)
+    ("/RS232 & Modules/ESP_RX2", F, 0, ["U2.9", (14.45, 29.875), (14.45, 9.3), (41.23 + DX - (9.3 - ESPY - 5.08), 9.3),
+                                        "J3.3"]),
+    ("/RS232 & Modules/ESP_TX2", F, 0, ["U2.10", (13.8, 30.525), (13.8, 8.6), (39.3 + DX, 8.6), (39.3 + DX, ESPY + 2.54),
+                                        "J3.2"]),
+    ("/RS232 & Modules/ESP_TX2", F, 0, ["R5.2", (35.825, 9.95)]),
+    ("/RS232 & Modules/ESP_TX2", B, 0, [(35.825, 9.95), (35.825, 8.6)]),
+    ("/RS232 & Modules/GPS_TX", F, 0, ["U2.11", (13.15, 31.175), (13.15, 7.9), (38.6 + DX, 7.9), (38.6 + DX, ESPY + 1.27),
+                                      (43.4 + DX, ESPY + 1.27), (43.4 + DX, ESPY + 8.89), (LEDX, ESPY + 8.89), "D5.1"]),
+    ("/RS232 & Modules/GPS_TX", F, 0, ["D5.1", "TP4.1"]),
+    ("/RS232 & Modules/ESP_RX", F, 0, ["U2.12", (12.5, 31.825), (12.5, 7.2), (37.9 + DX, 7.2), (37.9 + DX, ESPY), "J3.1"]),
+    # ESP_RX LED / test-pad branch: from J3.1 through the J3/J2 pin gap, down the right edge outside the LED column
+    # (east of D5, all F.Cu, HW-033: no B.Cu hop) into the D6 cathode, then on to TP7
+    ("/RS232 & Modules/ESP_RX", F, 0, ["J3.1", (44.05 + DX, ESPY), (44.05 + DX, ESPY + 6.35), (LEDX + 0.95, ESPY + 6.35),
+                                      (LEDX + 0.95, LEDY[1] - 0.7875), "D6.1"]),
+    ("/RS232 & Modules/ESP_RX", F, 0, ["D6.1", "TP7.1"]),
+    # --- status LEDs (R -> anode, cathode -> test pad of the same net)
     ("Net-(D5-A)", F, 0, ["R3.2", "D5.2"]),
     ("Net-(D6-A)", F, 0, ["R4.2", "D6.2"]),
-    # --- chassis bond: J1 shells -> ring; R6.1 (0603) entered with a 0.5 mm neck-down inside the R6 courtyard
-    ("CHASSIS_GND", B, 0, [(42.435, SHY), (42.435, H - 1.05)]),      # J1 shell -> ring (bottom, under VIN_RAW)
-    ("CHASSIS_GND", F, 0, [(75.755, SHY), (75.755, H - 1.05)]),
-    ("CHASSIS_GND", F, 0.5, ["R6.1", (77.075, 48.86)]),
-    ("CHASSIS_GND", F, 0, [(77.075, 48.86), (77.075, 52.2)]),     # ends inside the J1 shell pad (r 2.0)
-    # --- GND pad stubs to vias (vias right at the high-current pads)
-    ("GND", F, 0, ["C15.2", (23.6, 43.8)]),
-    ("GND", F, 0, ["C1.2", (34.2, 44.0)]),
-    ("GND", F, 0, ["C1.2", (31.8, 46.2)]),
-    ("GND", F, 0, ["D2.2", (14.3, 46.0)]),
-    ("GND", F, 0, ["C3.2", (47.6, 35.0)]),
-    ("GND", F, 0, ["C4.2", (47.6, 43.6)]),                           # via 0.25 mm clear of the pad (HW023 A-05)
-    ("GND", F, 0, ["C5.2", (44.6, 38.0)]),
-    ("GND", F, 0, ["D4.1", (85.0, 11.7125)]),
-    ("GND", F, 0, ["C13.2", (39.25, 27.1)]),
-    ("GND", F, 0, ["C14.2", (45.275, 27.1)]),
-    ("GND", F, 0, ["C12.2", (70.0, 4.7)]),
-    ("GND", F, 0, ["C11.2", (74.5, 3.9)]),
-    ("GND", F, 0, ["C8.2", (69.625, 42.9)]),
-    ("GND", F, 0, ["C9.2", (79.375, 42.9)]),
-    ("GND", F, 0, ["TP3.1", (58.76, 48.8)]),
-    ("GND", F, 0, ["TP9.1", (72.56, 48.8)]),
-    ("GND", F, 0, ["TP8.1", (73.65, 25.25)]),
-    ("GND", F, 0, ["R6.2", (80.1, 47.3)]),
+    ("Net-(D4-A)", F, 0, ["R1.2", "D4.2"]),
+    ("GND", F, 0, ["D4.1", (58.0 + DX, LEDY[2] - 0.7875), "TP8.1"]),
+    # --- chassis: J1 shell pads -> ring; single bond R6 (0.5 mm neck inside the R6 courtyard)
+    ("CHASSIS_GND", F, 0, [(9.5, 12.29), (XL + 1.05, 12.29)]),
+    ("CHASSIS_GND", F, 0, [(9.5, 45.61), (XL + 1.05, 45.61)]),
+    ("CHASSIS_GND", F, 0, [(14.05, H - 1.05), (14.05, 55.9)]),
+    ("CHASSIS_GND", F, 0.5, [(14.05, 55.9), "R6.1"]),
+    # --- GND pad stubs to vias
+    ("GND", F, 0, ["C12.2", (51.0 + DX, 8.28 + DY)]),
+    ("GND", F, 0, ["R8.2", (27.8, 11.325)]),
+    ("GND", F, 0, ["R6.2", (15.2, 52.775)]),
+    ("GND", F, 0, ["D2.2", (35.4, 27.1)]),
 ]
 VIAS = [  # (net, x, y, diameter, drill)
-    ("+3V3", 65.37, 45.4, 0.6, 0.3), ("+3V3", 67.32, 45.4, 0.6, 0.3), ("+3V3", 83.55, 39.3, 0.6, 0.3),
-    ("+3V3", 81.4, 39.3, 0.6, 0.3), ("+3V3", 71.95, 8.9, 0.6, 0.3), ("+3V3", 71.95, 10.82, 0.6, 0.3),
-    ("+3V3", 71.95, 13.36, 0.6, 0.3),
-    ("/RS232 & Modules/ESP_RX", 47.7, 15.9, 0.6, 0.3), ("/RS232 & Modules/ESP_RX", 47.7, 13.36, 0.6, 0.3),
-    ("/RS232 & Modules/ESP_RX", 74.875, 21.6, 0.6, 0.3), ("/RS232 & Modules/ESP_RX", 78.45, 23.0, 0.6, 0.3),
-    ("/RS232 & Modules/GPS_TX", 75.525, 20.3, 0.6, 0.3), ("/RS232 & Modules/GPS_TX", 78.45, 18.0, 0.6, 0.3),
-    ("CHASSIS_GND", 42.435, H - 1.05, 1.3, 0.8),
-    # hot-loop / output-cap GND vias right at the pads
-    ("GND", 23.6, 43.8, 0.8, 0.4), ("GND", 22.475, 42.2, 0.8, 0.4),
-    ("GND", 34.2, 44.0, 0.8, 0.4), ("GND", 31.8, 46.2, 0.8, 0.4), ("GND", 47.6, 35.0, 0.8, 0.4),
-    ("GND", 47.6, 43.6, 0.8, 0.4), ("GND", 44.6, 38.0, 0.8, 0.4),
+    ("VIN", 28.0, 13.85, 0.8, 0.4), ("VIN", 30.0, 17.4375, 0.8, 0.4),
+    ("Net-(U1-CB)", 26.0, 15.1625, 0.6, 0.3), ("Net-(U1-CB)", 23.85, 17.95, 0.6, 0.3),
+    ("+3V3", 26.7, 28.95, 0.6, 0.3), ("+3V3", 26.7, 31.2, 0.6, 0.3), ("+3V3", 36.1, 28.95, 0.6, 0.3),
+    ("+3V3", E3[0], E3[1], 0.6, 0.3), ("+3V3", RISER, 12.3, 0.6, 0.3), ("+3V3", RISER, 8.45, 0.6, 0.3),
+    ("+3V3", 30.72, 10.1, 0.6, 0.3),
+    ("/RS232 & Modules/GPS_TX", 24.37, 7.9, 0.6, 0.3),
+    ("/RS232 & Modules/ESP_TX2", 35.825, 9.95, 0.6, 0.3), ("/RS232 & Modules/ESP_TX2", 35.825, 8.6, 0.6, 0.3),
+    ("RADIO_RX_232", 13.4, 37.26, 0.6, 0.3),
+    # buck GND: U1.1 thermal / local plane (4 vias west of U1.1, 1 at the under-body exit), input-cap row, output caps,
+    # FB divider, TVS
+    ("GND", 26.05, 16.35, 0.6, 0.3), ("GND", 26.05, 18.4375, 0.6, 0.3), ("GND", 25.0, 17.55, 0.6, 0.3),
+    ("GND", 25.0, 18.65, 0.6, 0.3), ("GND", 29.95, 16.05, 0.6, 0.3),
+    ("GND", 32.0, 14.1, 0.8, 0.4), ("GND", 34.97, 15.225, 0.6, 0.3), ("GND", 36.4, 13.6, 0.6, 0.3),
+    ("GND", 26.7, 26.0, 0.8, 0.4), ("GND", 29.3, 26.0, 0.8, 0.4), ("GND", 27.8, 11.325, 0.6, 0.3),
+    ("GND", 35.4, 27.1, 0.8, 0.4),
     # other pad GND vias
-    ("GND", 14.3, 46.0, 0.8, 0.4), ("GND", 39.25, 27.1, 0.6, 0.3), ("GND", 45.275, 27.1, 0.6, 0.3),
-    ("GND", 70.0, 4.7, 0.6, 0.3), ("GND", 74.5, 3.9, 0.6, 0.3), ("GND", 72.925, 36.875, 0.6, 0.3),
-    ("GND", 69.0, 38.5, 0.6, 0.3), ("GND", 69.625, 42.9, 0.6, 0.3), ("GND", 79.375, 42.9, 0.6, 0.3),
-    ("GND", 44.0, 46.9, 0.6, 0.3),     # stitches the 1.8 mm pour strip between the 3V3 bus and the TP1 VIN feed (X-09)
-    ("GND", 85.0, 11.7125, 0.6, 0.3), ("GND", 58.76, 48.8, 0.6, 0.3), ("GND", 72.56, 48.8, 0.6, 0.3), ("GND", 73.65, 25.25, 0.6, 0.3), ("GND", 80.1, 47.3, 0.6, 0.3),
+    ("GND", 17.975, 33.775, 0.6, 0.3), ("GND", 18.288, 36.4, 0.6, 0.3), ("GND", 25.3, 38.0, 0.6, 0.3),
+    ("GND", 21.775, 26.4, 0.6, 0.3), ("GND", 51.0 + DX, 8.28 + DY, 0.6, 0.3), ("GND", 34.86, 3.85, 0.6, 0.3),
+    ("GND", 15.2, 52.775, 0.6, 0.3), ("GND", 58.0 + DX, LEDY[2] - 0.7875, 0.6, 0.3), ("GND", 49.2 + DX, 38.0, 0.8, 0.4),
+    # X-09: stitch pour pockets that would otherwise be removed (west of U2, between the LED rows)
+    ("GND", 14.6, 36.0, 0.6, 0.3), ("GND", 54.6 + DX, LEDY[0] + 2.3, 0.6, 0.3), ("GND", 54.6 + DX, LEDY[1] + 2.3, 0.6, 0.3),
+    # P1-08 (HW-033): second via on single-via GND pieces (west of U2, at C8, LED rows 1-2, above D1, J1 top, right of J2)
+    ("GND", 15.0, 38.6, 0.6, 0.3), ("GND", 24.0, 35.6, 0.6, 0.3), ("GND", 59.0, 35.3, 0.6, 0.3),
+    ("GND", 40.0, 31.0, 0.6, 0.3), ("GND", 9.5, 16.6, 0.6, 0.3), ("GND", 59.4, 4.0, 0.6, 0.3), ("GND", 59.6, 6.4, 0.6, 0.3), ("GND", 46.0, 30.9, 0.6, 0.3),
 ]
 
 
@@ -450,12 +535,13 @@ def poly_zone(board, pts, layers, net=None, rule=False):
 
 def outline_and_ring(board, fps, net):
     r = RC
+    L = XL                                                            # left edge (X-12)
     # Edge.Cuts: rectangle with R2 corners
-    for (a, b) in (((r, 0), (W - r, 0)), ((W, r), (W, H - r)), ((W - r, H), (r, H)), ((0, H - r), (0, r))):
+    for (a, b) in (((L + r, 0), (W - r, 0)), ((W, r), (W, H - r)), ((W - r, H), (L + r, H)), ((L, H - r), (L, r))):
         gshape(board, pcbnew.Edge_Cuts, 0.1, a, b)
     k = r * (1 - 1 / math.sqrt(2))
-    for c in (((0, r), (k, k), (r, 0)), ((W - r, 0), (W - k, k), (W, r)),
-              ((W, H - r), (W - k, H - k), (W - r, H)), ((r, H), (k, H - k), (0, H - r))):
+    for c in (((L, r), (L + k, k), (L + r, 0)), ((W - r, 0), (W - k, k), (W, r)),
+              ((W, H - r), (W - k, H - k), (W - r, H)), ((L + r, H), (L + k, H - k), (L, H - r))):
         gshape(board, pcbnew.Edge_Cuts, 0.1, c[0], mid=c[1], end=c[2])
     # CHASSIS_GND ring: 1.50 mm copper on both layers, centre line 1.05 mm from the edge, open mask
     c, w = 1.05, 1.5
@@ -464,12 +550,21 @@ def outline_and_ring(board, fps, net):
     # above the board on the sockets, so the ring stays continuous under it)
     rr = r - c
     m = rr / math.sqrt(2)
-    segs = [((r, c), (W - r, c)), ((W - c, r), (W - c, H - r)),
-            ((W - r, H - c), (r, H - c)), ((c, H - r), (c, r))]
+    # left edge (X-12): the J1 front pin row is 2.83 mm from the edge, so the ring runs there as a documented
+    # 0.9 mm neck on the ring centre line (copper 0.6..1.5 from the edge) between the two J1 board locks
+    n0, n1, nc = RING_NECK_Y[0], RING_NECK_Y[1], L + c
+    u0, u1 = RING_USB
+    segs = [((L + r, c), (u0, c)), ((u1, c), (W - r, c)), ((W - c, r), (W - c, H - r)),
+            ((W - r, H - c), (L + r, H - c)), ((L + c, H - r), (L + c, n1)), ((L + c, n0), (L + c, r))]
     kx0 = kx1 = None
-    arcs = [((c, r), (r - m, r - m), (r, c)), ((W - r, c), (W - r + m, r - m), (W - c, r)),
-            ((W - c, H - r), (W - r + m, H - r + m), (W - r, H - c)), ((r, H - c), (r - m, H - r + m), (c, H - r))]
+    arcs = [((L + c, r), (L + r - m, r - m), (L + r, c)), ((W - r, c), (W - r + m, r - m), (W - c, r)),
+            ((W - c, H - r), (W - r + m, H - r + m), (W - r, H - c)),
+            ((L + r, H - c), (L + r - m, H - r + m), (L + c, H - r))]
     for layer, mask in ((F, pcbnew.F_Mask), (B, pcbnew.B_Mask)):
+        add_track(board, ch, layer, 0.9, (nc, n0), (nc, n1))               # shares the full-width ring end points
+        gshape(board, mask, 0.9, (nc, n0), (nc, n1))
+        add_track(board, ch, layer, 0.6, (u0, c), (u1, c))                 # HW-033 USB-end neck
+        gshape(board, mask, 0.6, (u0, c), (u1, c))
         for a, b in segs:
             add_track(board, ch, layer, w, a, b)
             gshape(board, mask, w, a, b)
@@ -487,10 +582,12 @@ def outline_and_ring(board, fps, net):
             y = a[1] + (b[1] - a[1]) * i / n
             if min(math.hypot(x - hx, y - hy) for hx, hy in holes) < 4.3:
                 continue
+            if x < XL + 2 and RING_NECK_Y[0] - 1.0 < y < RING_NECK_Y[1] + 1.0:
+                continue                                              # no 1.3 mm vias on/near the neck
+            if y < 2 and RING_USB[0] - 1.0 < x < RING_USB[1] + 1.0:
+                continue                                              # nor on/near the USB-end neck
             if any(math.hypot(x - px, y - py) < 2.0 for px, py in placed):
                 continue
-            if abs(x - 42.435) < 1.0 and abs(y - (H - c)) < 0.1:
-                continue                                              # already a CHASSIS via there
             add_via(board, ch, x, y, 1.3, 0.8)
             placed.append((x, y))
     return kx0, kx1
@@ -499,8 +596,7 @@ def outline_and_ring(board, fps, net):
 def pours(board, net):
     g = net("GND")
     e = 2.3                                                           # 0.5 mm gap to the ring inner edge
-    # notch right of the J5 pin column (x > 84.9): no GND tooth fed by one J5.3 spoke (HW023 A-04, X-09)
-    rect = [(e, e), (W - e, e), (W - e, 31.3), (84.9, 31.3), (84.9, 38.9), (W - e, 38.9), (W - e, H - e), (e, H - e)]
+    rect = [(XL + e, e), (W - e, e), (W - e, H - e), (XL + e, H - e)]
     zf = poly_zone(board, rect, [F], g)
     zb = poly_zone(board, rect, [B], g)
     zf.SetAssignedPriority(0); zb.SetAssignedPriority(0)
@@ -509,6 +605,24 @@ def pours(board, net):
         hx, hy = PLACE[h][:2]
         poly_zone(board, [(hx + 3.5 * math.cos(2 * math.pi * i / 32), hy + 3.5 * math.sin(2 * math.pi * i / 32))
                           for i in range(32)], [F, B], rule=True)
+    # HW-026 buck SW node: one small solid copper shape U1.2 - L1.1 - C17.2 (SLUSEF6C 9.4.1.1), above the GND pour
+    sw = poly_zone(board, SW_POLY, [F], net("/Power/SW"))
+    sw.SetAssignedPriority(2); sw.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); sw.SetIslandRemovalMode(
+        pcbnew.ISLAND_REMOVAL_MODE_NEVER)
+    # DRC-only rule area for the documented EN neck (no keep-out restrictions)
+    en = poly_zone(board, EN_NECK_AREA, [F], rule=True)
+    en.SetDoNotAllowZoneFills(False); en.SetDoNotAllowVias(False); en.SetZoneName("EN_NECK")
+    # DRC-only rule area for the documented CHASSIS ring neck along the left edge at J1 (X-12)
+    rn = poly_zone(board, [(XL + 0.4, RING_NECK_Y[0] + 0.85), (XL + 1.2, RING_NECK_Y[0] + 0.85),
+                           (XL + 1.2, RING_NECK_Y[1] - 0.85), (XL + 0.4, RING_NECK_Y[1] - 0.85)], [F, B], rule=True)
+    rn.SetDoNotAllowZoneFills(False); rn.SetDoNotAllowVias(False); rn.SetZoneName("RING_NECK")
+    # HW-033: DRC-only rule area for the 0.6 mm ring neck under the SuperMini USB end (between the full-width caps)
+    ru = poly_zone(board, [(RING_USB[0] + 0.9, 0.85), (RING_USB[1] - 0.9, 0.85), (RING_USB[1] - 0.9, 1.25),
+                           (RING_USB[0] + 0.9, 1.25)], [F, B], rule=True)
+    ru.SetDoNotAllowZoneFills(False); ru.SetDoNotAllowVias(False); ru.SetZoneName("RING_NECK_USB")
+    # HW-036 / PCB3-04: no GND fill in the 1 mm2 via-less pocket below J4.3 / J4.4 (above the ESP_RX lane)
+    nf = poly_zone(board, [(23.35, 5.75), (25.05, 5.75), (25.05, 6.95), (23.35, 6.95)], [F], rule=True)
+    nf.SetDoNotAllowVias(False); nf.SetZoneName("NOFILL_J4")
 
 
 def design_rules(board):
@@ -522,7 +636,7 @@ def design_rules(board):
     ds.m_HoleToHoleMin = FromMM(0.5)
     ds.m_HoleClearance = FromMM(0.25)
     ds.m_SilkClearance = FromMM(0.15)
-    ds.m_MinSilkTextHeight = FromMM(0.8)
+    ds.m_MinSilkTextHeight = FromMM(1.0)              # X-07 / PCB2-01: 1.0 mm minimum
     ds.m_MinSilkTextThickness = FromMM(0.15)
     ds.m_SolderMaskExpansion = 0
     ds.m_SolderMaskMinWidth = FromMM(0.1)
@@ -621,26 +735,54 @@ PIN_BOX_ONLY = {"J2", "J3"}
 TXT_H, TXT_T, SILK_GAP = 1.0, 0.15, 0.25
 # board texts: (text, x, y, angle, justify -1 left / 0 centre / 1 right, knockout)
 TEXTS = [
-    # F-205 dual-supply warning + board ID, 0 deg, in the free block right below the ESP32 module (HW-020)
-    ("USB takiliyken", 56.0, 30.45, 0, 0, False), ("telsizi kapat", 56.0, 32.05, 0, 0, False),
-    ("ASELGATE-4021-R01", 56.0, 34.35, 0, 0, False), (DATE, 56.0, 35.95, 0, 0, False),
-    ("TA2DOU - by Dogu", 56.0, 37.55, 0, 0, False),
-    ("DB15 RADIO", 81.7, 48.9, 0, 0, False),      # right of the J1 shell (test row above J1)
-    # LAY-06 test groups: bottom row (power + radio RS232, label centred below each pad); logic UART column (labels left)
-    ("VIN", 49.56, 49.12, 0, 0, False), ("3V3", 54.16, 49.12, 0, 0, False), ("GND", 58.76, 49.12, 0, 0, False),
-    ("RTX", 63.36, 49.12, 0, 0, False), ("RRX", 67.96, 49.12, 0, 0, False), ("GND", 72.56, 49.12, 0, 0, False),
-    ("GTX", 72.3, 15.9, 0, 1, False), ("ERX", 72.3, 19.8, 0, 1, False), ("GND", 72.3, 23.7, 0, 1, False),
-    # J5 pin names, left of the pins
-    ("TX", 82.9, 32.6, 0, 1, False), ("RX", 82.9, 35.14, 0, 1, False), ("GND", 82.9, 37.68, 0, 1, False),
-    # X-08: inverse-contrast LED function labels right below each LED, and the group marking
-    ("PWR", 82.9, 12.6, 0, 0, True), ("GPS", 82.9, 17.35, 0, 0, True), ("RADIO", 82.9, 22.1, 0, 0, True),
-    ("DEBUG", 82.7, 24.75, 0, 0, True),
+    # X-10 / F-205 dual-supply warning, 0 deg, directly below the ESP32 module end (antenna keep-out: silk only)
+    ("USB takiliyken", 48.85 + DX, 25.2, 0, 0, False), ("telsizi kapat", 48.85 + DX, 27.0, 0, 0, False),
+    # PCB-18 / PCB-21 board code, date, signature (bottom strip, right of the logo)
+    ("ASELGATE-4021-R01", 51.6, 51.6, 0, 0, False), (DATE, 51.6, 53.2, 0, 0, False),
+    ("TA2DOU - by Dogu", 51.6, 54.8, 0, 0, False),
+    ("RADIO DB15", 13.4, 25.0, 90, 0, False),     # J1 label along the J1 body rear (no 0 deg spot left of the module)
+    # LAY-06 / X-11 test groups, net label centred below each pad
+    ("GND", PLACE["TP9"][0], 55.2, 0, 0, False), ("RTX", PLACE["TP6"][0], 55.2, 0, 0, False),
+    ("RRX", PLACE["TP5"][0], 55.2, 0, 0, False),
+    # UART group: label left of each pad (below is the LED designator / label line)
+    ("GTX", LEDX - 7.2, LEDY[0] - 0.7875, 0, 1, False), ("ERX", LEDX - 7.2, LEDY[1] - 0.7875, 0, 1, False),
+    ("GND", LEDX - 7.2, LEDY[2] - 0.7875, 0, 1, False),
+    ("VIN", PLACE["TP1"][0], 49.25, 0, 0, False), ("3V3", PLACE["TP2"][0], 49.25, 0, 0, False),
+    ("GND", PLACE["TP3"][0], 49.25, 0, 0, False),
+    # J5 pin names (PCB2-01: 1.0 / 0.15 mm) in one row above the pins; GND shifted 0.75 mm right (still over pin 3) and
+    # TX 0.15 left for >= 1 mm gaps between the words
+    ("TX", 29.35, 52.3, 0, 0, False), ("RX", 32.04, 52.3, 0, 0, False), ("GND", 35.38, 52.3, 0, 0, False),
+    # X-08: inverse-contrast LED function labels below each LED (right-aligned to the LED), and the group marking
+    ("GPS", LEDX + 0.75, LEDY[0] + 2.35, 0, 1, True), ("RADIO", LEDX + 0.75, LEDY[1] + 2.35, 0, 1, True),
+    ("PWR", LEDX + 0.75, LEDY[2] + 2.35, 0, 1, True), ("DEBUG", LEDX - 3.15, LEDY[2] + 4.2, 0, 1, True),   # HW-036: under D4 / PWR, shifted left (>= 1 mm from H2 ref)
 ]
-LOGO_POS = (56.0, 40.6, 0)
+LOGO_POS = (40.3, 53.2, 0)
 REF_REPORT = []
-# fixed designator spots (X-07 'above', checked by DRC): J1 above the left end of its body, because the space above the
-# J1 centre is the LAY-06 test-label row
-REF_FORCE = {"J1": (44.0, 49.12)}
+# fixed designator spots (X-07), each checked by DRC; all others are placed automatically (above -> below -> left)
+REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the resistor
+             # HW-036 / PCB3-01: LED ref below its own LED, in one row with (1 mm left of) its own function label, so
+             # ref + label sit together under the LED (above = previous LED label; right: no room before the ring)
+             **{d: (LEDX + 0.75 - w - 1.2 - 0.84, y + dy, "below, left of its own label")
+                for d, y, w, dy in zip(("D5", "D6", "D4"), LEDY, (2.95, 4.33, 3.09), (2.05, 2.05, 2.2))},
+             **{r: (LEDX - 2.8, y + 0.7875 - 1.29, "above") for r, y in zip(("R3", "R4", "R1"), LEDY)},
+             # test-point refs above the pads (radio group: in the strip between F1 and the pads); J5 ref above its
+             # pin-name row; H3 ref below H3 and J1 ref above the J1 board lock, stacked (no "H3J1" run-together)
+             **{t: (PLACE[t][0], 51.58, "above") for t in ("TP9", "TP6", "TP5")},
+             "J5": (27.31, 53.75, "left, 90 deg (above = pin names, below = board edge)"), "R8": (28.45, 10.05, "above (shifted left)"),
+             # buck (HW-033 re-placement): no silk over vias, >= 1 mm between neighbouring refs
+             "U1": (24.6, 14.25, "above (shifted left, between R7 and U1)"), "C17": (23.6, 21.95, "below"),
+             "C2": (30.6, 14.55, "above (shifted left)"), "L1": (31.85, 22.2, "right (above = U1, below = C3-C5, left = C17 ref)"), "C16": (34.0, 13.75, "above (shifted right)"),
+             "C15": (36.9, 12.1, "above (raised, staggered against C16)"),
+             # C7 / C8 (vertical, stacked): above/below would sit between the two caps, left is the U2 pin row
+             "C7": (27.2, 32.3, "right (above/below between C7 and C8, left = U2 pins)"),
+             "C8": (27.2, 36.3, "right (above/below between C7 and C8 / GND via, left = U2 pins)"),
+             "H3": (13.95, 4.0, "right (below = J1 ref, left/above = board edge)"), "J1": (9.6, 8.05, "above the J1 body"),
+             # R6: above, shifted left (clear of the TP9 designator by > 1 mm; its GND via sits right of R6.2)
+             "R6": (12.65, 51.15, "above-left (clear of F1 silk, R6.2 pad and the H1 pad)")}
+# J4 pin legends (footprint rotated 270, PCB2-02): 2.54 mm pitch leaves no 1 mm gap at 0 deg -> 90 deg (X-07), each
+# directly below its pin (inside the module outline, over the masked lanes, no via under them), reading upwards and
+# ending 0.2 mm below the pad (no room above: CHASSIS ring opening 1.8 mm from the edge)
+J4_LEGEND = {n: (PLACE["J4"][0] - 2.54 * i, PLACE["J4"][1] + 0.85) for i, n in enumerate(("VCC", "RX", "TX", "GND"))}
 
 
 def _box(item, grow=0.0):
@@ -659,9 +801,10 @@ def _hit(a, b):
 def silk(board, fps):
     """Board texts, DOU-02 logo and automatic designator placement (above -> below -> left)."""
     obst = []
-    for s, x, y, a, j, ko in TEXTS:
+    for s, x, y, a, j, ko, *sz in TEXTS:
         t = pcbnew.PCB_TEXT(board)
-        t.SetText(s); t.SetLayer(pcbnew.F_SilkS); t.SetTextSize(VECTOR2I(FromMM(TXT_H), FromMM(TXT_H)))
+        h = sz[0] if sz else TXT_H
+        t.SetText(s); t.SetLayer(pcbnew.F_SilkS); t.SetTextSize(VECTOR2I(FromMM(h), FromMM(h)))
         t.SetTextThickness(FromMM(TXT_T)); t.SetTextAngleDegrees(a); t.SetPosition(V(x, y))
         if j:
             t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if j < 0 else pcbnew.GR_TEXT_H_ALIGN_RIGHT)
@@ -678,6 +821,14 @@ def silk(board, fps):
     for g in logo.GraphicalItems():
         if g.GetLayer() == pcbnew.F_SilkS and g.GetClass() != "PCB_TEXT":
             obst.append(_box(g, 0.15))
+    for g in fps["J4"].GraphicalItems():
+        if g.GetClass() == "PCB_TEXT" and g.GetLayer() == pcbnew.F_SilkS:
+            g.SetKeepUpright(False)
+            if g.GetText() in J4_LEGEND:
+                g.SetTextAngleDegrees(90); g.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+                g.SetPosition(V(*J4_LEGEND[g.GetText()]))
+            else:
+                g.SetTextAngleDegrees(0)
     parts = {}
     for ref, fp in fps.items():
         pads = [_box(p) for p in fp.Pads()]
@@ -685,6 +836,8 @@ def silk(board, fps):
             obst.append(_box(p, 0.2))
         sil = []
         for g in fp.GraphicalItems():
+            if g.GetLayer() == pcbnew.F_SilkS and g.GetClass() == "PCB_TEXT" and g.IsVisible():
+                obst.append(_box(g, 0.15))                    # footprint silk legends (J2 5V/IO5, J4 VCC..GND)
             if g.GetLayer() != pcbnew.F_SilkS or g.GetClass() == "PCB_TEXT":
                 continue
             if g.GetClass() == "PCB_SHAPE" and g.GetShape() == pcbnew.SHAPE_T_SEGMENT:
@@ -709,8 +862,8 @@ def silk(board, fps):
         boxes = pads if ref in PIN_BOX_ONLY else pads + sil
         parts[ref] = (min(b[0] for b in boxes), min(b[1] for b in boxes),
                       max(b[2] for b in boxes), max(b[3] for b in boxes))
-    lim = (2.1, 2.1, W - 2.1, H - 2.1)
-    for ref in sorted(fps, key=lambda r: (parts[r][2] - parts[r][0]) * (parts[r][3] - parts[r][1])):
+    lim = (XL + 2.1, 2.1, W - 2.1, H - 2.1)
+    for ref in sorted(fps, key=lambda r: (r not in REF_FORCE, (parts[r][2] - parts[r][0]) * (parts[r][3] - parts[r][1]))):
         t = fps[ref].Reference()
         t.SetTextSize(VECTOR2I(FromMM(TXT_H), FromMM(TXT_H))); t.SetTextThickness(FromMM(TXT_T))
         t.SetVisible(True); t.SetKeepUpright(False); t.SetLayer(pcbnew.F_SilkS)
@@ -718,9 +871,9 @@ def silk(board, fps):
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         done = None
         if ref in REF_FORCE:
-            t.SetTextAngleDegrees(0); t.SetPosition(V(*REF_FORCE[ref]))
+            t.SetTextAngleDegrees(90 if "90 deg" in REF_FORCE[ref][2] else 0); t.SetPosition(V(*REF_FORCE[ref][:2]))
             obst.append(_box(t, 0.15))
-            REF_REPORT.append("%s: above (fixed spot)" % ref)
+            REF_REPORT.append("%s: %s (fixed spot)" % (ref, REF_FORCE[ref][2]))
             continue
         for ang in (0, 90):
             t.SetTextAngleDegrees(ang)
@@ -810,7 +963,7 @@ def stitch(board, step=3.5, d=0.6, drill=0.3):
         texts = [fp.Reference()] + [g for g in fp.GraphicalItems()
                                     if g.GetClass() == "PCB_TEXT" and g.GetLayer() == pcbnew.F_SilkS]
         for t in texts:
-            obst.append((t.GetEffectiveShape(), r + FromMM(0.2)))
+            obst.append((t.GetEffectiveShape(), r + FromMM(0.5)))       # HW-033: no via dot next to a word
         for z in fp.Zones():
             obst.append((z.Outline(), FromMM(0.8)))
     for t in board.GetTracks():
@@ -821,12 +974,12 @@ def stitch(board, step=3.5, d=0.6, drill=0.3):
             obst.append((t.GetEffectiveShape(t.GetLayer()), r + clr))
     for dr in board.GetDrawings():
         if dr.GetClass() == "PCB_TEXT":
-            obst.append((dr.GetEffectiveShape(), r + FromMM(0.2)))
+            obst.append((dr.GetEffectiveShape(), r + FromMM(0.5)))
     holes = [PLACE[h][:2] for h in ("H1", "H2", "H3", "H4")]
     cands = []
     y = 3.4
     while y < H - 3.0:
-        x = 3.4
+        x = XL + 3.4
         while x < W - 3.0:
             if min(math.hypot(x - hx, y - hy) for hx, hy in holes) > 4.3:
                 pt = V(x, y)

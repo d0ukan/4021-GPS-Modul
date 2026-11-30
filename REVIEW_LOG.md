@@ -685,3 +685,245 @@ No CRITICAL or MAJOR finding. v1.64 structure (Cover 1/6, Contents 2/6, TOP LEVE
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Schematic delta (LMR51420 + TP8/TP9), Reviewer #2 | R01 working tree on `caacb5c` | Netlist diff intended only; ERC 0 on all sheets; datasheet recalculation agrees; S2-01/02 MINOR, S2-03..05 INFO | PASS |
+
+## HW-031 PCB review #1 (R01 shrunk board)
+
+Reviewer #1 (depth High), 2026-11-30. Scope: full PCB of the HW-026 shrink + LMR51420 buck routing + HW-030 LEDs outermost + X-12 J1 overhang; REV-21, REV-22; HW-026 schematic text-only check. Revision: R01 working tree on `68c9275` (uncommitted). Design files not modified.
+
+### Checks run
+- `kicad-cli pcb drc --severity-all --schematic-parity`: 0 errors, 0 unconnected, parity 0; 8 excluded `pth_inside_courtyard` (J3 pads in J2 module courtyard, HW-010) + 3 `missing_footprint` warnings (FC1, M1, M2 = board-less BOM items). Silk overlap / silk-over-copper / starved thermal are set to error in `.kicad_pro`.
+- Netlist (kicadsexpr) of the working tree vs `git archive HEAD`: 55/55 parts, 49/49 nets, all node sets identical; only U1 `Alt_DropIn` / `Notes` field text changed. Power note 7 now says C11/C13 (closes S2-01); symbol default footprint `TSOT-23-6`, filter `TSOT?23*` (closes S2-03). Netlist unchanged.
+- pcbnew (KiCad 10.0.8 Python): outline 61.15 x 57.90 mm, R2 corners; every footprint position / courtyard / pad-to-edge; all courtyard pair gaps; every track segment per net (width, layer, length, junction angles, dangling ends); vias; zone fill polygons per layer with via/pad count; in-memory refill (areas unchanged, fill is current); CHASSIS ring graph per layer, stitch pitch, mask openings; silk text bboxes and designator ownership.
+- Renders: own SVG->PNG crops (F.Cu + silk + courtyard, B.Cu) of the whole board, buck, left/bottom-left, right LED/TP area, top strip; Review/R01 3D top / J1-overhang / USB-edge PNGs. XUNPU drawing C19077347 and TI SLUSEF6C 9.4.1, 9.4.1.1, 9.4.1.2, Fig. 9-10 read.
+
+### Mechanical / placement (all PASS)
+| Check | Measured |
+| :--- | :--- |
+| M3 holes >= 4 mm | H1..H4 centres exactly 4.00 mm from both edges; keep-outs 7 x 7 mm both layers |
+| SMD >= 3 mm from edge | min pad-to-edge: D4/D5/D6 3.425, C13 3.45, R6 3.78, C14 3.85, R2 4.10; TP 4.25 |
+| Medium courtyard >= 0.5 mm | min 0.51 (F1-J1, J1-J4, J2-J4); all others >= 0.60; overlaps only the documented low parts under J4 and C11/C12 under J2 |
+| Tall parts | C1 (7.7 mm) 1.11 mm outside the J2 courtyard; F1 (13.3 mm) 0.61 mm outside J4; no hole / TP / LED under a module outline |
+| J2/J3 | J3 x 135.98 = J2 x 151.22 - 15.24, same Y 103.20, both locked; 5V row (J2) on the right; module USB end at y 100.83 (0.83 mm inside the edge), USB-C model reaches the edge |
+| Antenna keep-out | J2 rule area F+B.Cu, tracks/vias/pour not allowed: x 132.6..154.6 (module +-2.0), y 117.5..128.35 (module end +5.0); DRC clean = no copper inside. Nearest RS232 (RS232_RX2 x 123.4) 9.05 mm away. VIN x 132.05 runs 0.15 mm outside the keep-out (2.15 mm from the module) - OK |
+| J1 overhang (X-12) | row 9-15 pads 2.03 mm inside the edge; SH 4.0/3.2 at x 104.25, y 112.29/145.61 (33.32 = drawing), 2.25 mm pad-to-edge; flange line 5.25 mm out (8.08 from row 9-15 per footprint), D-shell courtyard to x 88.205; ring neck 0.9 mm at x 100.35..101.25 (0.35 to edge, 0.78 to J1 pads); stock 3D model offset -0.38 aligns pin rows and holes (7.70+0.38 / 9.12+0.38) |
+| CHASSIS ring | B.Cu closed loop; F.Cu closed loop + spurs to J1 SH x2 and R6.1 (0.5 neck); 1.5 mm, open mask F/B incl. the 0.9 neck; 52 vias 0.8/1.3 at 3.00-3.01 mm pitch (top, bottom, right); left side has no vias over the 32.8 mm J1 neck (neck too narrow; F/B joined by the J1 SH THT pads) - INFO. R6 is the only footprint with both GND and CHASSIS_GND pads |
+| Test points (X-11) | power TP1/2/3 pitch 3.30; radio TP9/6/5 pitch 3.50; UART TP4/7/8 pitch 5.50; each group has a GND TP |
+| LEDs (X-05/X-08) | D5 GPS / D6 RADIO / D4 PWR at x 157.25, nothing between them and the ring; inverse labels GPS, RADIO, PWR, DEBUG |
+| 3D models | all BOM parts have a model and the files exist (stock STEP + 3 project WRL); H1-H4, TP, LOGO are board features without models (OK) |
+
+### Per-net width table (X-06 / LAY-15)
+| Net | Class | Widths found | Result |
+| :--- | :--- | :--- | :--- |
+| +3V3 | 3V3 0.6 | 0.6 F/B (177 mm); 0.3 x 0.88 mm at U2.16 | neck documented ("Neck U2.16"), extends 0.36 mm past the U2 courtyard (P1-11) |
+| GND | GND 0.5 | 0.5 (34 mm); 0.3 x 1.24 mm U2.15 -> via | documented ("Neck U2.15"); whole pad-to-via stub (P1-11) |
+| VIN | VIN 0.8 | 0.8 F/B; 0.5 x 1.31 mm U1.5 EN -> via | documented (EN_NECK) |
+| /Power/VIN_F | VIN 0.8 | 0.8 | OK |
+| VIN_RAW | VIN_RAW 0.6 | 0.6 | OK |
+| CHASSIS_GND | Chassis 1.5 | 1.5; 0.9 x 26.7 mm F+B (J1 neck); 0.5 x 1.57 mm R6 | documented (RING_NECK, R6 neck) |
+| /Power/SW | SW 1.5 | zone only, no tracks | OK |
+| FB, CB, ESP_RX, ESP_RX2, ESP_TX2, GPS_TX, RADIO_RX/TX_232, RS232_RX2/TX2, Net-(U2-C1+/C1-/C2+/C2-/VS+/VS-), Net-(D4/5/6-A) | Default 0.3 | 0.3 only | OK |
+
+No unexplained width change. B.Cu total 30.5 mm = X-02 accepted list (+3V3 12.65, RADIO_RX_232 5.32, ESP_RX 4.74, VIN 4.42, GPS_TX 2.05, ESP_TX2 1.35); each hop crosses an F.Cu trace (checked).
+
+### Polygon check (GND-08, X-09)
+- F.Cu GND: 15 fragments, island removal = always, min width 0.5 (no sliver < 0.5 possible), thermal 0.4/0.5, DRC starved-thermal clean. B.Cu GND: main 2245.6 mm2 + module-body area 207 mm2 (7 vias). SW zone 12.3 mm2. Fill is current.
+- Single-via fragments: (108.6-111.2, 133.5-139.2) 12.8 mm2; (148.9-155.8, 132.6-137.2) 20.7 mm2; (102.3-106.8, 113.5-122.9) 26.4 mm2 (+ J1.1); (151.5-158.8, 102.3-110.0) 16.7 mm2 -> P1-08.
+- B.Cu is cut under U1 by the VIN/EN hop (122.75,113.85)-(124.75,117.44), accepted in X-02; the top under-IC GND trace keeps the CIN loop closed.
+
+### Buck vs TI SLUSEF6C 9.4.1 / SCH-16 PCB notes
+| Item | Result |
+| :--- | :--- |
+| CIN placement | C2 2.1 mm from U1.3, then C16, C15 on the VIN chain; C2.2/C16.2/C15.2 tied to U1.1 by a top 0.5 mm trace under the IC (as TI Fig. 9-10); loop area about 4.6 mm2. PASS |
+| CBOOT | C17 at U1.6/U1.2 (CB trace 2.25 mm). PASS |
+| FB | R7/R8 next to U1.4, FB 1.7 mm to R8.1, 3.9 mm to R7.2, on the far side from SW. PASS except P1-05 |
+| VOUT sense | R7.1 on the +3V3 spine at (127.35,110.1), about 30 mm of shared rail from COUT; spine at x 118.15 runs 0.7 mm beside the SW copper -> P1-04 |
+| COUT ground | C3-C5 GND (and D2.2) on top fragment (118.7-131.4, 118.1-128.4), NOT joined on top to U1.1 / CIN GND; return via 2 vias -> B.Cu -> 1 via at U1.1 -> P1-01 |
+| U1 heat sinking | U1.1 top copper 4.1 mm2 with 1 via (0.3 drill) vs note "generous pour, 4+ vias" and TI "array of heat-sinking vias" -> P1-02 |
+| SW node | U1.2 -> L1.1 link 0.8 x 1.0 mm (short), but zone 12.3 mm2: 2.7 mm wide block around the 1.9 mm L1 pad + 2.25 x 2.6 mm arm to C17.2 -> P1-03 |
+
+### Findings
+| ID | Severity | Location | Evidence | Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| P1-01 | MAJOR | Buck GND, F.Cu (118.7-131.4, 118.1-128.4) vs U1.1 (121.8,117.44) | COUT GND fragment (C3.2, C4.2, C5.2, D2.2, 5 vias) and the U1.1 fragment (4.1 mm2) are separate top polygons, split by the SW zone. TI 9.4.1: input and output capacitor grounding must be localized top-side planes that connect to the GND pin; 9.4.1.1: COUT closely grounded to the GND pin; SCH-16 note says the same | Join COUT GND to U1.1 GND on F.Cu (e.g. trim the SW zone per P1-03 and run GND copper left of L1/C17 after moving the +3V3 spine, or re-orient C3-C5) |
+| P1-02 | MINOR | U1.1 GND | 1 GND via within 3 mm (120.95,116.3); SCH-16 note asks for 4+ vias and a generous pour | Add GND vias next to U1.1 once P1-01/P1-03 free the area |
+| P1-03 | MINOR | /Power/SW zone (119.15-124.1, 116.6-121.2) | 12.3 mm2 vs L1.1 pad 4.75 mm2; note: "1.0-1.5 mm, smallest possible area"; TI 9.4.1.1 "just wide enough" | Shrink the zone to the L1.1 pad outline + 0.8 mm links to U1.2 and C17.2 |
+| P1-04 | MINOR | R7.1 / +3V3 at (127.35,110.1); spine x 118.15, y 110.6-128.45 | Sense point is the GPS branch, not C3-C5 (SCH-16 note); TI 9.4.1.2 allows load sensing only if routed away from SW: spine edge 118.45 vs SW zone 119.15 = 0.7 mm over about 4.6 mm | Dedicated sense from the C4/C5 node, or keep load sensing but move the spine >= 1.5 mm from SW / GND between, and record the deviation |
+| P1-05 | MINOR | /Power/FB at R8.1 (123.7,112.975) | Track (123.7,115.162)-(123.7,113.475) ends 0.5 mm off the pad centre and overlaps the R8.1 pad edge by 0.05 mm; diagonal to (124.2,112.975) clips the pad corner (LAY-22) | End the FB trace at the R8.1 pad centre, then R8.1 -> R7.2 |
+| P1-06 | MINOR | Silk, designators running together (user check) | H3 (102.88-105.12) / J1 (104.87-106.84) bboxes overlap on the same baseline -> "H3J1"; R6 / TP9 gap 0.02 mm -> "R6TP9"; TP1-TP2-TP3 row + TP8 label "GND" (TP2/TP3 and TP3/GND bboxes overlap) -> "TP1TP2TP3GND"; C16 / C15 overlap -> "C16C15"; J5 ref left of J5 sits next to the TP5 pad and overlaps the "RRX" bbox | Move the J1 ref (e.g. right of the pin rows or at the SH end), R6 ref below/left of R6, TP8 "GND" label right of TP8 or TP refs spaced, C16 ref left of C16, J5 ref right of J5 |
+| P1-07 | MINOR | Silk, ambiguous ownership | C7 ref (119.45,130.1) is 0.08 mm from the C3.1 pad vs 0.3 mm from C7; D4/D5/D6 refs sit directly above the R1/R3/R4 pads (0.16 mm); C14 ref spans C13; R6 ref printed over the GND via (108.8,151.0) | C7 ref beside C7; D4-D6 refs above the LED (fits, about 1 mm clear of the ring mask); shift the C14 ref right |
+| P1-08 | INFO | GND F.Cu fragments listed above | 1 stitching via each (X-09 "stitched with vias") | Add a 2nd via each |
+| P1-09 | INFO | GPS_TX F.Cu (132.85..138.15, 104.47..107.9) | U-detour of about 7 mm to cross J3 between pins 1/2 (bundle order ESP_RX, GPS_TX, ESP_TX2, ESP_RX2) | Accept (forced) or reorder the bundle |
+| P1-10 | INFO | ESP_RX2 F.Cu (134.75,108.841)-(134.75,108.739) | 0.10 mm kink between two 45 deg segments | Merge into one 45 deg segment |
+| P1-11 | INFO | +3V3 / GND necks at U2.16 / U2.15 | +3V3 0.3 continues 0.36 mm outside the U2 courtyard; GND 0.3 for the full 1.24 mm pad -> via; documented in `.kicad_dru` but longer than X-06 "<= ~0.5 mm" | Widen to the class width after the pad end |
+| P1-12 | INFO | J4 over U1/L1 | GNSS module sits about 8.5 mm above SW/L1 (L1 MWSA molded/shielded; patch off-board) | Bring-up: check GPS C/N0 with the buck loaded |
+| P1-13 | INFO | RS232_TX2/RX2 x 122.75/123.4; TP6/TP5 stubs | 0.35 mm gap over 22 mm; TP stubs 24/28 mm on RADIO_TX/RX_232 | Acceptable at RS232 rates |
+
+### REV-22 routing list (`net | layer | x,y | issue | rule | fix`)
+- GND | F.Cu | 118.7-131.4,118.1-128.4 | COUT GND not tied to U1.1 on top | TI 9.4.1, SCH-16, LAY-25 | P1-01
+- GND | F.Cu | 121.8,117.44 | 1 via at the buck GND pin | SCH-16, TI 9.4.1 | P1-02
+- /Power/SW | F.Cu | 119.15-124.1,116.6-121.2 | copper area 2.6x the pad | SCH-16, TI 9.4.1.1 | P1-03
+- +3V3 (sense) | F.Cu | 127.35,110.1 / 118.15,116.6-121.2 | far sense point, 0.7 mm beside SW | SCH-16, TI 9.4.1.2 | P1-04
+- /Power/FB | F.Cu | 123.7,113.475 | trace skims the R8.1 pad edge | LAY-22 | P1-05
+- GPS_TX | F.Cu | 133.35-138.15,104.47-107.9 | U-detour about 7 mm | LAY-23 | INFO P1-09
+- ESP_RX2 | F.Cu | 134.75,108.84 | 0.1 mm kink | LAY-23/29 | INFO P1-10
+- +3V3 / GND | F.Cu | 111.49,134.4-135.3 / 111.49-112.73,133.78 | neck longer than the pad | LAY-15, X-06 | INFO P1-11
+- RS232_TX2/RX2 | F.Cu | 122.75/123.4,131-152.6 | 0.35 mm parallel gap | LAY-18 | INFO
+
+No 90 deg corners (all 90 deg junctions are T-joints or pad entries), no acute angles, no dangling ends, no traces between 0402 pads, no needless vias found. The ESP_RX crossover (158,129.1)-(156.225,133.1) on B.Cu is forced by the GPS_TX D5 -> TP4 branch.
+
+### Review results
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| PCB review #1 (shrunk board, LMR51420 routing, LEDs outermost, J1 overhang) | R01 working tree on `68c9275` | DRC 0 / parity 0; netlist unchanged vs HEAD; mechanical, ring, keep-out, widths, polygons, silk, 3D checked by measurement; P1-01 MAJOR, P1-02..07 MINOR, P1-08..13 INFO | REWORK |
+
+## HW-032 PCB review #2 (R01 shrunk board)
+Reviewer 2 (depth High), working tree on top of 68c9275. Design files not modified. Scratch: scratchpad/rev32b.
+
+**Verdict: REWORK (silk-only, small).** Routing, polygons, edge/hole/courtyard, ring, antenna and buck layout PASS.
+
+### Checks run
+- kicad-cli 10.0.8 DRC `--severity-all --all-track-errors --schematic-parity`: 0 errors, 0 unconnected; only 8 excluded J3-in-J2 courtyard overrides and 3 missing_footprint warnings (FC1, M1, M2 virtual parts). Silk/starved-thermal/sliver/isolated checks are enabled and clean. Note `.kicad_pro` min_text_height is 0.8 (rule table says 1.0).
+- Netlist HW-026 text-only check: kicad-cli XML netlist of HEAD working tree vs `git archive d9e55dd`: 55 components, 49 nets, all pin sets, values and footprints identical; only U1 Notes and Alt_DropIn text differ. Symbol default footprint now TSOT-23-6 (sym file text/uuid only). PASS.
+- pcbnew scripts: outline (4 lines + 4 arcs R2, 61.15 x 57.9), courtyard/edge/gap measurement, every track by net/layer/width, corner angles, vias, zones refilled in memory (not saved), pad zone-connection modes, silk glyph-stroke gaps, 3D models, ring connectivity.
+- Visual: own raster renders of F.Cu/B.Cu with fill; Designer renders PCB-top, PCB-3D-top, PCB-3D-J1-overhang (timestamps after the .kicad_pcb save); XUNPU C19077347 drawing; TI LMR51420 SLUSEF6C section 9.4 (layout guidelines are 9.4, not 11).
+
+### Findings
+| ID | Sev | Location | Evidence | Fix |
+| :-- | :-- | :-- | :-- | :-- |
+| PCB2-01 | MINOR | J5 labels TX/RX/GND (122.75/125.29/127.83,152.45) | text height 0.8 mm; every other silk text 1.0 mm; rule table and X-07 say >= 1.0; `.kicad_pro` min_text_height relaxed to 0.8 so DRC cannot catch it | set 1.0 mm / 0.15, restore min_text_height 1.0 |
+| PCB2-02 | MINOR | designators run together (glyph edge gap, same row) | C15 / C16 0.27 mm; TP2 / TP3 0.36; J1 / H3 0.43 ("H3J1"); TP3 designator / TP8 net label "GND" 0.43 ("TP3GND"); R6 / TP9 0.50 ("R6TP9"); J5 / label RRX 0.35 (diagonal); J4 RX / VCC 0.22 and GND / TX 0.40 (staggered rows). Normal inter-character gap ~0.2-0.3 mm | give >= 1 mm gap or separate rows (LAY-30, X-07); e.g. move C16 designator below or left, TP2/TP3 refs alternate above/below, H3/J1 stagger |
+| PCB2-03 | MINOR | ESP_RX, GPS_TX LED/TP branches | ESP_RX main path U2 to J3.1 60.4 mm, but a further 61 mm tree branch continues from J3.1 pad (138.3,103.2) via x=158 to TP7/R4/D6; GPS_TX main ~40 mm plus ~72 mm branch to TP4/D5/R3/R2. Totals 121.5 / 112.6 mm. X-02 accepts only B.Cu lengths and main path <= 70 mm, not these stubs (LAY-18, LAY-23). Low-speed UART, no functional risk expected | Manager/user to record acceptance in X-02, or tap the LED branch before the long run |
+| PCB2-04 | INFO | README "PCB notes" stale | J1 note says edge on flange line, overhang 6.0 mm (X-12: 5.25 beyond, tip 11.25); R2/R5 "near U2" (R2 at 155.8,115.0, ~47 mm away; electrically harmless); U1.1 "4+ vias" (1 local via at 120.95,116.3 plus 3 at C15/C16 via 0.5 mm top track, adequate at ~0.1 W); R7 sense via 28 mm 3V3 trunk (~2 mV at 0.1 A) | update notes |
+| PCB2-05 | INFO | antenna keep-out | zone x 132.6-154.6, y 117.5-128.35 (module +2 mm sides, +5 mm beyond end), both layers, no copper inside (DRC). 3V3 riser x=155 edge 154.7 (0.1 mm outside, 1.55 from module edge), 3V3 spine y=128.95 0.3 mm below, VIN x=132.05 edge 0.15 from zone. RS232 radio lanes >= 14 mm, J5 lanes >= 9 mm from zone | accept, or move riser 1 mm right if range matters |
+| PCB2-06 | INFO | widths | one width per class everywhere; documented necks present in .kicad_dru: +3V3 0.3 at U2.16 (0.875 mm), GND 0.3 at U2.15 (1.24 mm), VIN 0.5 EN stub (1.31 mm, longer than the ~0.5 mm guide), CHASSIS 0.5 R6.1, 0.9 ring neck. GND vias mixed: 71 x 0.6/0.3 and 7 x 0.8/0.4 (buck, C1) undocumented | add one line to X-06 |
+| PCB2-07 | INFO | J4 / F1 | 21 low parts under J4 outline all covered by the ignore rule (no others); F1 courtyard 0.51 from J4 and J1; module underside/standoff unmeasured (OPEN-02, X-04) | verify on received module |
+| PCB2-08 | INFO | 3D (LAY-34) | all real parts have models; none on H1-H4, TP1-9, LOGO1 (non-physical, accepted); J1 stock model with -0.38 mm offset matches 8.08 mm; modules are placeholders | none |
+| PCB2-09 | INFO | CHASSIS ring | F.Cu and B.Cu each one connected loop; single bond R6; 0.9 neck x=101.05 y115.5-142.2 (edge 0.6, 0.53 to front pin-row pad vs class clearance 0.5); stitching pitch 3.00 +-0.01, no vias in neck (32.8 mm gap) | accepted by X-12 |
+
+### Measured items (no finding)
+- Edge: M3 centres 4.00 mm from edges (H1-H4); SMD courtyards >= 3.12 (LED), 3.20 (C13) except J1, J2 (USB end 0.33), J4 1.06 (X-04), J5 1.64. Courtyard gaps >= 0.51 mm (J2-J4, F1-J1/J4, H4-J2 0.61); no hole, TP or LED under a module; C1, F1 not under modules. J3 exactly 15.24 mm left of J2 pin 1, same Y; 5V row on the right; USB end at top edge (module fab 0.83 mm inside).
+- J1 vs XUNPU drawing: row pitch 2.77, row spacing 2.84, board locks 33.32 mm at 1.42 mm from rows, pin hole 1.1; front row 2.83 mm from edge (pad edge 2.03), flange 5.25 mm beyond edge (drawing 8.08 pin row to front face), locks 4.25 mm inside edge. Deviation from drawing is the user-accepted X-12 (body overhang; use jack screws).
+- Corner angles: all bends 45 deg, 90 deg only at tees; no acute angles; no track between 0603 pads.
+- Buck vs SLUSEF6C 9.4: C2 2.1 mm from U1.3, loop closed on top copper without via, SW U1.2 to L1.1 2.7 mm, SW zone 12.3 mm2 with no other nets under L1 (B.Cu solid GND), FB 3.9 mm away from SW, output caps grounded to the same top GND piece. OK.
+- Polygons: zone min width 0.5 so no slivers below 0.5; F.Cu GND 15 pieces, each stitched by >= 1 via (pieces 2, 5, 7, 8, 11, 13 by only one, weak but meets X-09); B.Cu 2 pieces (module-area piece has 7 vias); no isolated copper; direct-connect pads limited to power pads (C1, C2, C3-5, C8, C15, C16, D2, U1.1).
+
+### REV-22 net-by-net (reviewer 2)
+net | layer | x,y | issue | rule | fix
+- ESP_RX | F | 138.3,103.2 to 158,129 | 61 mm stub branch beyond J3.1 | LAY-18/23 | PCB2-03
+- GPS_TX | F | 133.85,104.47 to 157.25,130.7 | ~72 mm branch | LAY-18/23 | PCB2-03
+- ESP_RX2 / ESP_TX2 | F | x 108.5-109.7, y 108-131 | detour ratio 1.52 / 1.61 vs MST, covered by X-02 (<= 70 mm) | LAY-23 | accept
+- +3V3 | F | (128.9,128.95)-(154.5,128.95), x=155 riser | runs at keep-out edge | REQ-10 | PCB2-05
+- +3V3 | B | four hops 12.65 mm | each crosses UART/VIN lane (verified) | LAY-16 | accepted X-02
+- TP2 3V3 | F | (148.35,144.9)-(142.45,144.9) | 9.5 mm U-detour for 5.9 mm | LAY-23 | minor, accept
+- all other nets (VIN, VIN_RAW, VIN_F, FB, CB, U2 caps, RADIO_*, RS232_*, LED anodes): direct, one width, no stubs, no extra vias.
+
+## HW-035 PCB delta re-review #2 (R01, HW-033)
+Reviewer 2, working tree after HW-033, design files not modified.
+
+**Verdict: PASS (4 MINOR, 4 INFO; none blocking).**
+
+Checks run: kicad-cli DRC all severities + parity (same 8 excluded J3-in-J2 overrides, 3 virtual-part warnings, 0 unconnected); full re-measurement with pcbnew (outline 62.3 x 57.9 R2, courtyards, widths per net, corners, vias, refilled zones, silk glyph gaps, ring connectivity, keep-out distances); module geometry compared with SnapEDA `ESP32-C3_SUPERMINI_TH.dsl` and `ZC323200.dsl`; TI SLUSEF6C 9.4.
+
+Status of HW-032 findings: PCB2-01 closed (all silk 1.0/0.15, min_text_height 1.0 in .kicad_pro). PCB2-02 mostly closed (C15/C16 0.81, TP2/TP3, J1/H3, R6/TP9 now clear; remaining pairs below). PCB2-03 accepted by user (X-02). PCB2-04 partly open (README PCB notes still say C17 at U1.6/U1.2, R2/R5 near U2). PCB2-05 3V3 riser now x=156.75 (0.7 mm edge to keep-out). PCB2-06 closed (X-06 lists necks; GND vias 0.6 plus 8 x 0.8 still undocumented, INFO). PCB2-07..09 unchanged/accepted.
+
+Module geometry vs .dsl (match): SuperMini board 18.0 x 22.7, pin pitch 2.54, rows 15.24 (J3 exactly 15.24 left of J2, same Y 102.75), pin 1 1.45 from USB end, last pin 3.47 from the far end, USB block 9.0 x 1.3 protruding, USB face at y=100.0 = board edge; keep-out x 133.75-155.75 (module +2), y 117.05-129.0 (module end 124.0 + 5). GY-NEO6MV2 board 26.08 x 35.6, header 1.66 from edge, 4 holes at the dsl positions (0.84/31.34 along, -6.405/13.935 across), pin order VCC, RX, TX, GND. Models exist for both modules.
+
+| ID | Sev | Location | Evidence | Fix |
+| :-- | :-- | :-- | :-- | :-- |
+| PCB3-01 | MINOR | silk TP3 / TP8 | TP3 designator (147.3,144.76) is 0.32 mm (glyph gap) diagonal to the TP8 net label "GND" (147.9-151.2, y 143.3); also C11 / "USB" 0.49, H2 / "DEBUG" 0.42 stacked, D4 / "RADIO" 0.48 and D6 / "GPS" 0.52 (designator of one LED directly under the knockout label of the LED above) | move TP3 designator left/below (>= 1 mm), swap LED designators to the left of the LED or label above |
+| PCB3-02 | MINOR | R6 (108.8,153.3), C13 | courtyard to edge 2.83 / 2.91 mm (< 3 mm, PCB-24); pad copper 3.07 / 3.15 mm passes | accept (pads >= 3) or shift 0.2 mm |
+| PCB3-03 | MINOR | CBOOT C17 | CB path U1.6 to C17.1 = F.Cu 2.05 + B.Cu 3.68 mm with 2 vias, C17 now 5 mm from U1.2 on L1's west side (was at the pins); loop longer than the README rule; accepted by user in X-02 | update PCB notes; no change needed |
+| PCB3-04 | MINOR | GND F.Cu piece (118-120, 106-107) | 1.0 mm2 piece between J4 pads 3/4, 0 vias, spoke-fed only (X-09 no needless copper) | optional: add a keep-out or accept |
+| PCB3-05 | INFO | +3V3 | new vertical x=133.15 y 112.7-128.95 and spine y=129.55 are 0.3 / 0.25 mm outside the keep-out (not inside, DRC clean); RS232 lanes >= 10.3 mm from it | accept |
+| PCB3-06 | INFO | FB | U1.4 track ends 0.1 mm below the R8.1 pad edge and joins by the 45 deg overlap, not at pad centre; FB 3.87 mm, 0.6 mm 3V3 sense trace to R7.1 present | accept |
+| PCB3-07 | INFO | ring | F.Cu and B.Cu each one loop; necks 0.9 (J1) and 0.6 (USB end, y=101.05, 0.75 from edge, 0.55 to pad 1 vs 0.5 class clearance); stitching 3.00 at top corners, none in the necks | accept |
+| PCB3-08 | INFO | silk style | J4 pin labels, J5 designator and "RADIO DB15" at 90 deg (read from right edge), all else 0 deg, all 1.0/0.15 | accept |
+
+Other measured: widths unchanged and documented (+3V3 0.6 with 0.3 at U2.16; VIN 0.8 with 0.5 EN neck; ring 1.5/0.9/0.6/0.5; all others 0.3), all bends 45 deg; B.Cu total 30.58 mm matches X-02 (30.6); TP/LED groups equal pitch (6.25 LEDs and UART TPs, 3.7 power and radio TPs) with a GND TP each; buck: 4 vias at U1.1 plus 9 on its 125 mm2 piece, SW zone 8.8 mm2, U1.2 to L1.1 2.7 mm, C2 2.1 mm from U1.3, input loop on top copper without via; courtyard gaps >= 0.51 (F1-J1), J2-J4 0.57, only the 21 low parts under J4; M3 centres 4.00 mm from edges; F.Cu GND 16 pieces, B.Cu 2, every piece except PCB3-04 has >= 2 vias or pads.
+
+## HW-034 PCB delta re-review #1 (R01, HW-033)
+
+Reviewer #1 (depth High), 2026-11-30. Scope: HW-033 rework of my HW-031 findings, the SnapEDA module geometry (J2/J3/J4), the buck vs TI SLUSEF6C 9.4, silk, polygons, widths, DRC/parity, and side effects of the moves. Revision: R01 working tree on `68c9275` (uncommitted). Design files not modified; other reviewers' sections not read.
+
+### Checks run
+- `kicad-cli pcb drc --severity-all --schematic-parity`: 0 errors, 0 unconnected, parity 0; 8 excluded J3 `pth_inside_courtyard` (HW-010) + 3 `missing_footprint` warnings (FC1, M1, M2), the same as HW-031.
+- Netlist (kicadsexpr) vs my HW-031 export: 55/55 parts, 49/49 nets, all nodes and fields identical.
+- pcbnew re-measurement with the same HW-031 scripts (footprints, courtyards, edge distances, all track segments and junctions, vias, zone fragments, in-memory refill = unchanged, ring graph, stitch pitch, mask, silk bboxes); fresh F.Cu/silk and B.Cu renders (whole board, buck, top/USB edge, LED/TP area).
+- SnapEDA `ESP32-C3_SUPERMINI_TH.dsl` / `ZC323200.dsl` parsed (pads, outlines, pad-pin map) and compared with the footprints and the 3D WRL extents.
+
+### Module geometry vs SnapEDA (PASS)
+| Item | .dsl | Footprint / board |
+| :--- | :--- | :--- |
+| SuperMini rows / pitch | x +-7.62 (15.24), 2.54 | J3 x 137.13, J2 x 152.37 (15.24), same Y 102.75, locked |
+| SuperMini outline | 18.00 x 22.70; pin 1 is 1.45 mm from the USB end, last pin 3.47 mm from the antenna end | fab -16.62..1.38 x -1.45..21.25 (same); board 135.75..153.75 x 101.30..124.00 |
+| USB-C block | 9.0 wide, protrudes 1.3 mm | fab -12.12..-3.12 x -2.75..-1.45; USB face at y 100.00 = board edge (flush); WRL block -2.75..4.60, z 12.0..15.2 |
+| Pin map | pad 1 GPIO5 (USB end, left), 14 3V3, 15 GND, 16 5V | J3.1 IO5 / ESP_RX; J2.1 5V, J2.2 GND, J2.3 +3V3 - match |
+| Antenna keep-out | - | F+B.Cu, no tracks/vias/pour: x 133.75..155.75 (module +-2.0), y 117.05..129.00 (antenna end +5.0); WRL antenna block y 121.0..123.5 lies inside it; DRC clean. Nearest RS232 (RS232_RX2 / RADIO_TX_232 x <= 126.79) is 6.96 mm away; +3V3 x 133.15 runs 0.3 mm outside it |
+| GY-NEO6MV2 | 26.08 x 35.6; pin 1 VCC, 2 RX, 3 TX, 4 GND; header 1.66 mm from the short edge; pin 1 8.966 / 17.114 mm from the long edges | fab -1.66..33.94 x -8.966..17.114 (same, proper rotation, not mirrored); J4.1 +3V3, J4.3 GPS_TX, J4.4 GND; courtyard 3.60 mm from the top edge (X-04 closed) |
+| Max height | GPS 12.3 mm | WRL module 11.0..14.6 mm + envelope frame to 20.9 mm; tall parts not under it (F1 0.57 mm outside the J4 courtyard, C1 0.96 mm outside J2) |
+
+### Status of HW-031 findings
+| ID | Status | Evidence |
+| :--- | :--- | :--- |
+| P1-01 | CLOSED | U1.1, C3.2, C4.2, C5.2 and D2.2 are on one top GND polygon (125.5 mm2, 9 vias); C2.2/C16.2/C15.2 tied to U1.1 by the top 0.5 mm trace under the IC (as TI Fig. 9-10) |
+| P1-02 | CLOSED | 4 GND vias within 2.4 mm of U1.1: (120.8,116.35), (120.8,118.44), (119.75,117.55), (119.75,118.65) |
+| P1-03 | CLOSED | SW zone 8.84 mm2 (L1.1 pad 4.75); 0.9 mm stub to U1.2, 0.9 mm arm to C17.2 |
+| P1-04 | CLOSED | dedicated 0.6 mm sense C3.1 -> x 116.25 -> R7.1; 1.58 mm from the C17/CB pads, 2.05 mm from SW copper; documented in X-06 |
+| P1-05 | OPEN (MINOR) | /Power/FB endpoints are (123.7,115.162), (123.7,113.475), (123.2,112.975), (121.725,112.975); none is the R8.1 centre (123.7,112.975). R8.1 (pad 123.225..124.175 x 112.575..113.375) is still connected only by overlap of the vertical end and the diagonal across its corner (LAY-22). The HW-033 note "FB at R8.1 centre" is not reflected in the file |
+| P1-06 | CLOSED | H3 ref moved right of H3, R6/TP9 0.77 mm apart, TP refs on 3.7 mm pitch, C16/C15 staggered, J5 ref at 90 deg beside J5 |
+| P1-07 | CLOSED | C7/C8 refs right of the parts, D4/D5/D6 refs above the LEDs; residual INFO D34-05 |
+| P1-08 | CLOSED | every GND fragment has >= 2 vias except the 1 mm2 pocket in D34-02 |
+| P1-09 | INFO, unchanged | GPS_TX detour (134.5..139.3, 104.02..107.9) to cross J3 between pins 1/2 |
+| P1-10 | CLOSED | ESP_RX2 is now 6 segments, no kink |
+| P1-11 | CLOSED | U2 necks are listed in X-06 (user) |
+| P1-12, P1-13 | INFO, unchanged | GNSS module over the buck; RS232_TX2/RX2 0.35 mm gap |
+
+### Buck vs TI SLUSEF6C 9.4.1 (PASS except P1-05)
+CIN at VIN/GND pins with top GND (PASS); COUT on the same top GND as the GND pin (PASS); FB divider at the FB pin, sense routed away from SW (PASS); SW copper small (PASS); heat-sinking via array at the GND pin (PASS); CBOOT see D34-01.
+
+### Width table (X-06)
+Unchanged from HW-031 plus: CHASSIS 0.6 x 19.40 mm F+B (USB-end neck, rule `RING_NECK_USB`, open mask 0.6, 0.55 mm to the J2/J3 pin 1 pads, 0.75 mm to the edge); Net-(U1-CB) 0.3 on F.Cu and B.Cu; +3V3 sense 0.6. B.Cu total 30.6 mm = X-02 (+3V3 12.95, RADIO_RX_232 5.32, VIN 4.42, CB 3.68, GPS_TX 2.88, ESP_TX2 1.35). No unexplained width change.
+
+### Polygons
+F.Cu GND has 16 fragments (island removal = always, min width 0.5, starved-thermal DRC clean); B.Cu main 2290 mm2 + module-body area 201 mm2 (9 vias); fill is current.
+
+### New findings
+| ID | Severity | Location | Evidence | Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| D34-01 | INFO | Net-(U1-CB): U1.6 -> via (120.75,115.16) -> B.Cu 3.68 mm -> via (118.6,117.95) -> C17.1 | Boot loop is now about 7.5 mm long with 2 vias (was about 3 mm). TI Fig. 9-10 itself routes the boot path on the bottom layer, and the B.Cu segment does not split the U1.1 via group | Accept |
+| D34-02 | INFO | F.Cu GND pocket (118.13..119.72, 105.83..106.80), 1.0 mm2 | No via; held only by the J4.4 thermal spoke | Remove with a small keep-out, or accept |
+| D34-03 | INFO | CHASSIS ring | No stitching vias over the 0.6 mm USB-end neck (top vias stop at x 132.05) or over the 32.8 mm J1 neck; F/B are joined at the corner holes and J1 SH | Accept |
+| D34-04 | INFO | ESP_RX F.Cu x 159.25, y 109.6..136.68 | Runs between the LED column and the ring, 0.225 mm from the D5 pads (min 0.2); X-05 forbids only TPs there | Accept, or move 0.1 mm outward |
+| D34-05 | INFO | Silk | C15 ref (131.65,112.1) is 1.7 mm above C15, just below R5; the J1 ref sits under H3; GTX/ERX/GND labels are 0.14..0.16 mm (bbox) from the TP silk boxes | Optional cosmetic |
+| D34-06 | INFO | 3D | ESP32 and GY-NEO6MV2 models are simplified WRL boxes matching the .dsl outlines; STEP still missing (README) | Replace with STEP when available |
+
+### Review results
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| PCB delta re-review #1 (HW-033 + SnapEDA modules) | R01 working tree on `68c9275` | DRC 0 / parity 0; netlist unchanged; module geometry = .dsl; buck meets TI 9.4.1; P1-01..04, 06..08, 10, 11 closed; P1-05 MINOR still open; D34-01..06 INFO | REWORK (only P1-05; re-check of the FB trace alone is enough) |
+
+## HW-038 PCB re-check #2 (R01, HW-036)
+Reviewer 2. kicad-cli DRC all severities + parity: same 8 excluded J3-in-J2 overrides and 3 virtual-part warnings, 0 unconnected. Netlist identical to the HW-032 baseline. Widths unchanged (same width sets per net, necks as documented); FB now 2 segments ending on the R8.1 pad centre (4.16 mm total); B.Cu total 12.95+5.32+4.42+3.68+2.88+1.35 = 30.60 mm (X-02 30.6).
+Verdict: PASS (1 residual MINOR silk item).
+- PCB3-01: TP3 designator now >= 1.4 mm from TP8 "GND" (closed); USB / C11 and DEBUG / H2 clear (closed); LED designators now left of each LED, each label under its own LED (closed). New residual MINOR PCB4-01: D6 designator 0.43 mm from TP8 designator and D5 designator 0.43 mm (diagonal) from TP7 designator (glyph gaps), so a designator of an LED reads next to a test-point designator; optional nudge.
+- PCB3-02 closed: R6 courtyard 3.06 mm, C13 3.11 mm from edge.
+- PCB3-04 closed: NOFILL_J4 rule area (x 118.1-119.8, y 105.75-106.95) present; F.Cu GND now has no via-less piece.
+- ESP_RX lane to D5 pads: 0.325 mm edge gap (DRC clean, above 0.2 mm).
+- Courtyard gaps still >= 0.51 mm; no other change found.
+
+## HW-037 PCB re-check #1 (R01, HW-036)
+
+Reviewer #1, 2026-11-30. Scope: P1-05 and the small HW-036 moves only. Revision: R01 working tree on `68c9275` (uncommitted). Design files not modified.
+
+| Check | Result |
+| :--- | :--- |
+| DRC + schematic parity | 0 errors, 0 unconnected, parity 0; same 8 excluded J3 courtyard items + 3 board-less missing_footprint warnings |
+| Netlist vs HW-034 export | 55/55 parts, 49/49 nets, nodes and fields identical |
+| P1-05 FB | /Power/FB = U1.4 (123.7,115.162) -> R8.1 centre (123.7,112.975) -> R7.2 (121.725,112.975), 2 segments, 0.3 mm. CLOSED |
+| Widths / B.Cu | Only F.Cu lengths changed (+3V3 +0.40, FB +0.29, ESP_RX +0.17, VIN +0.75, GND +0.03, CHASSIS R6 neck 1.48 -> 1.71 mm inside the R6 rule); no width change; B.Cu rows identical = 30.59 mm |
+| Moves | C13/C14 +0.20 y, R6 -0.23 y (pad 3.3 mm from edge), TP1-TP3 +0.75 y (pitch 3.70 kept); no other footprint moved |
+| ESP_RX vs D5 | 0.325 mm copper gap (was 0.225) |
+| Polygons | NOFILL_J4 rule area (118.10-119.80, 105.75-106.95, pour only) removed the 1 mm2 J4.4 pocket (D34-02 CLOSED); one GND via removed in the large right fragment (still 22 vias); refill unchanged, starved-thermal DRC clean |
+| Silk | C11/"USB" and PWR/DEBUG overlaps gone; LED designators D5/D6/D4 now below-left of their LED next to the GPS/RADIO/PWR labels (consistent group pattern, readable in render); DRC silk checks clean. INFO only |
+
+Result: **PASS** (P1-05 closed; no new finding above INFO). Open INFO items from HW-031/HW-034 unchanged (P1-09, P1-12, P1-13, D34-01, D34-03..06).

@@ -70,11 +70,14 @@ PRJ3D = "${KIPRJMOD}/ASELGATE_4021-R01.3dshapes/"   # simplified models from too
 def dsub15_xunpu():
     """XUNPU drawing C19077347 (DR15M): pitch 2.77, row 2.84, row offset 1.385, pin hole 1.09,
     2x board-lock 3.20 at 33.32, 8.08 from the front flange (PCB edge) to the nearer (7-pin) row,
-    body 39.14 wide, D-shell 6.00 in front of the flange, 18.35 total depth (shell tip to body rear)."""
+    body 39.14 wide, D-shell 6.00 in front of the flange, 18.35 total depth (shell tip to body rear).
+    HW-030 / X-12: the flange overhangs the PCB edge by OVH = 5.25 (PCB edge 2.83 in front of pin row 9-15)."""
     name = "DSUB-15_Male_Horizontal_XUNPU_D-SUB-DR-15PCG-AB"
     P, R, E = 2.77, 2.84, 8.08
     cx = 3.5 * P                     # 9.695, connector centre
-    edge = R + E                     # 10.92, front flange = PCB edge
+    edge = R + E                     # 10.92, front flange
+    OVH = 5.25                       # X-12 flange overhang beyond the PCB edge (pcb_build.py XL)
+    pcb = edge - OVH                 # 5.67, PCB edge
     hy = R / 2                       # board-lock centre between the rows (drawing)
     rear = edge - (18.35 - 6.00)     # body rear = -1.43
     bw = 39.14 / 2
@@ -90,15 +93,15 @@ def dsub15_xunpu():
     # fab: body on board, flange line = board edge, D-shell beyond edge
     s += rect(cx - bw, rear, cx + bw, edge, "F.Fab")
     s += rect(cx - 25.25 / 2 - 0.9, edge, cx + 25.25 / 2 + 0.9, edge + 6.0, "F.Fab")
-    s += text("PCB EDGE (flange)", cx, edge - 1.0, "F.Fab", 0.8, 0.12)
-    s += line(cx - bw - 2, edge, cx + bw + 2, edge, "Dwgs.User", 0.15)
-    s += text("Board edge = connector flange (8.08 to pin row 9-15)", cx, edge + 1.0, "Dwgs.User", 0.7, 0.1)
+    s += text("FLANGE (5.25 beyond PCB edge)", cx, edge - 1.0, "F.Fab", 0.8, 0.12)
+    s += line(cx - bw - 2, pcb, cx + bw + 2, pcb, "Dwgs.User", 0.15)
+    s += text("PCB EDGE: flange 5.25 beyond, 2.83 to pin row 9-15 (X-12)", cx, pcb + 1.0, "Dwgs.User", 0.7, 0.1)
     s += text("${REFERENCE}", cx, 6.0, "F.Fab")
     # silk: body outline behind the board edge, clear of pads
     o = 0.12
     s += line(cx - bw - o, rear - o, cx + bw + o, rear - o, "F.SilkS")
-    s += line(cx - bw - o, rear - o, cx - bw - o, edge - 2.3, "F.SilkS")  # stop 2.3 mm before the edge (CHASSIS ring, open mask)
-    s += line(cx + bw + o, rear - o, cx + bw + o, edge - 2.3, "F.SilkS")
+    s += line(cx - bw - o, rear - o, cx - bw - o, pcb - 2.3, "F.SilkS")  # stop 2.3 mm before the PCB edge (CHASSIS ring, open mask)
+    s += line(cx + bw + o, rear - o, cx + bw + o, pcb - 2.3, "F.SilkS")
     s += line(-0.8, -1.25, 0.8, -1.25, "F.SilkS")  # pin 1 mark
     s += rect(cx - bw - 0.5, rear - 0.5, cx + bw + 0.5, edge + 6.5, "F.CrtYd", 0.05)
     return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_Dsub.3dshapes/"
@@ -131,67 +134,105 @@ def blx_a_eats():
 
 
 # ------------------------------------------------------------------ ESP32-C3 SuperMini, 5V-row socket + module outline
+# HW-033 / OPEN-02: module geometry from the user-supplied SnapEDA footprint ESP32-C3_SUPERMINI_TH (mil, Y up):
+# board +-354.331 x +-446.85 (18.00 x 22.70), pins 389.764 .. -310.236 at x +-300 (rows 15.24), USB-C block +-177.165
+# protruding to 498.032 (9.00 wide, 1.30 beyond the USB end). Pin 1 is 1.45 mm from the USB end, the last pin 3.47 mm
+# from the antenna end (pin block NOT centred).
+SM_W, SM_USB, SM_ANT = 18.0, 1.45, 3.47          # board width, pin 1 -> USB end, pin 8 -> antenna end
+SM_UW, SM_UP = 9.0, 1.30                         # USB-C block width, protrusion beyond the USB end
+
+
+def poly(pts, layer, w=0.05):
+    p = " ".join("(xy %s %s)" % (f(x), f(y)) for x, y in pts)
+    return ('\t(fp_poly (pts %s) (stroke (width %s) (type solid)) (fill no) (layer "%s") (uuid "%s"))\n'
+            % (p, f(w), layer, U()))
+
+
 def supermini():
     """J2 = socket row 5V,G,3.3,4,3,2,1,0 (RIGHT row, component side up, USB-C up). Pin 1 (5V) at origin.
-    J3 row (IO5..IO21) lands 15.24 mm to the LEFT (row spacing per protosupplies.com, confirm on received part).
-    Module 22.52 x 18.00 (components101 / manuals.plus); pin block assumed centred lengthwise (UNVERIFIED)."""
+    J3 row (IO5..IO21) lands 15.24 mm to the LEFT. Module per SnapEDA ESP32-C3_SUPERMINI_TH (confirm on part)."""
     name = "ESP32-C3_SuperMini_Socket_5V-Row_Outline"
     rs = 15.24
     cx = -rs / 2
-    top = (17.78 - 22.52) / 2      # -2.37 (USB-C end)
-    bot = top + 22.52               # 20.15 (antenna end)
-    xl, xr = cx - 9.0, cx + 9.0
+    top = -SM_USB                   # -1.45 (USB end of the module board)
+    bot = 7 * 2.54 + SM_ANT          # 21.25 (antenna end)
+    utop = top - SM_UP               # -2.75 (USB-C receptacle face)
+    xl, xr = cx - SM_W / 2, cx + SM_W / 2
     s = header(name, "ESP32-C3 SuperMini on 2.54 mm female headers: this footprint = 5V/G/3.3/IO4..IO0 row (J2, right row "
-               "with USB-C up, component side up) plus module outline 22.52x18.00 and antenna keep-out; J3 row (IO5..IO21) "
-               "at x=-15.24 (row spacing per protosupplies.com, CONFIRM ON RECEIVED PART)",
-               "ESP32-C3 SuperMini socket keepout", (cx, top - 1.6), (cx, bot + 6.5))
+               "with USB-C up, component side up) plus module outline and antenna keep-out; J3 row (IO5..IO21) at x=-15.24. "
+               "Module per SnapEDA ESP32-C3_SUPERMINI_TH: board 18.00x22.70, pin 1 1.45 from the USB end, last pin 3.47 from "
+               "the antenna end, USB-C block 9.0 wide protruding 1.30 (confirm on received part)",
+               "ESP32-C3 SuperMini socket keepout", (cx, utop - 1.3), (cx, bot + 6.5))
     for i in range(8):
         s += pad(str(i + 1), 0, i * 2.54, 1.7, 1.0, "rect" if i == 0 else "circle")
     s += rect(xl, top, xr, bot, "F.Fab")
+    s += rect(cx - SM_UW / 2, utop, cx + SM_UW / 2, top, "F.Fab")          # USB-C block beyond the module end
     for i in range(8):
         s += circle(-rs, i * 2.54, 0.5, "F.Fab")
     s += text("J3 IO5..IO21", -rs + 3.2, 0, "F.Fab", 0.6, 0.1)
-    s += text("USB-C end", cx, top + 2.6, "F.Fab", 0.8, 0.12)
+    s += text("USB-C end", cx, top + 1.2, "F.Fab", 0.8, 0.12)
     s += text("ANT", cx, bot - 1.5, "F.Fab", 0.8, 0.12)
     s += text("${REFERENCE}", cx, 8.9, "F.Fab")
     o = 0.12
-    # USB-C end sits at the board edge (X-04): no silk across the USB end / CHASSIS ring opening
-    s += line(xl - o, top + 1.4, xl - o, bot + o, "F.SilkS")
-    s += line(xr + o, top + 1.4, xr + o, bot + o, "F.SilkS")
+    # USB-C end at the board edge: no silk across the USB end / CHASSIS ring (sides start 0.6 above pin 1)
+    s += line(xl - o, -0.6, xl - o, bot + o, "F.SilkS")
+    s += line(xr + o, -0.6, xr + o, bot + o, "F.SilkS")
     s += line(xl - o, bot + o, xr + o, bot + o, "F.SilkS")
-    s += text("USB", cx, top + 2.6, "F.SilkS", 1.0, 0.15)
+    s += text("USB", cx, 0, "F.SilkS", 1.0, 0.15)    # HW-036: pin-1 row, >= 1 mm from the C11 ref
     s += text("5V", -2.4, 0, "F.SilkS", 1.0, 0.15)   # inside the module outline
-    s += rect(xl - 0.5, top - 0.5, xr + 0.5, bot + 5.5, "F.CrtYd", 0.05)
+    m = 0.5
+    s += poly([(cx - SM_UW / 2 - m, utop - m), (cx + SM_UW / 2 + m, utop - m), (cx + SM_UW / 2 + m, top - m),
+               (xr + m, top - m), (xr + m, bot + 5.0), (xl - m, bot + 5.0), (xl - m, top - m),
+               (cx - SM_UW / 2 - m, top - m)], "F.CrtYd")
     # antenna keep-out: from just below the lowest logic lane (y 14.3, no pour sliver above it) to 5 mm beyond the module
-    # end, module width + 2 mm each side (HW-024)
+    # end, module width + 2 mm each side (HW-024, REQ-10)
     s += keepout("ESP32_ANT_KEEPOUT", [(xl - 2, 14.3), (xr + 2, 14.3), (xr + 2, bot + 5), (xl - 2, bot + 5)])
-    s += text("ANTENNA KEEP-OUT all copper, board edge here", cx, bot + 2.5, "Dwgs.User", 0.7, 0.1)
+    s += text("ANTENNA KEEP-OUT all copper, 5 mm beyond the antenna end", cx, bot + 2.5, "Dwgs.User", 0.7, 0.1)
     return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step",
                          extra=[PRJ3D + "ESP32-C3_SuperMini_Module.wrl"])  # socket + module envelope
 
 
-# ------------------------------------------------------------------ GY-NEO6MV2 socket + placeholder outline
+# ------------------------------------------------------------------ GY-NEO6MV2 socket + module outline
+# HW-033 / OPEN-02: SnapEDA ZC323200 (mil, Y up): board x -517.323..509.449, y +-700.787 (26.08 x 35.60); header VCC, RX,
+# TX, GND (pin 1 VCC) at x -164.335 + n*100, y -635.433 (1.66 mm from the short edge); 4x 3.2 holes (module's own) at
+# x 384.280 / -416.508, y -602.362 / 598.425. Footprint frame: pins along +y (pin 1 at 0), module body in +x.
+GPS_MIL = dict(bx0=-517.323, bx1=509.449, by=700.787, px1=-164.335, py=-635.433,
+               holes=[(384.280, -602.362), (-416.508, -602.362), (-416.508, 598.425), (384.280, 598.425)])
+GPS_H = 12.3                                     # max module height (SnapEDA, seating plane = socket top)
+
+
+def gps_xy(xm, ym):
+    """SnapEDA ZC323200 point (mil, top view, Y up) -> footprint mm (pin 1 at origin, pins along +y, body along +x)"""
+    m = 0.0254
+    return (ym - GPS_MIL["py"]) * m, (xm - GPS_MIL["px1"]) * m
+
+
 def neo6m():
-    name = "GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"
-    cy = 1.5 * 2.54
-    s = header(name, "GY-NEO6MV2 (Robotistan 12028) on 1x4 2.54 mm female header VCC/RX/TX/GND; module outline 25x35 mm "
-               "PLACEHOLDER (UNVERIFIED, measure received part); 25x25 patch antenna off-board on its cable",
-               "GPS NEO-6M socket", (3, -10.5), (3, 18.5))
+    name = "GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"   # name kept (schematic footprint field / netlist unchanged)
+    (x0, y0), (x1, y1) = gps_xy(GPS_MIL["bx0"], -GPS_MIL["by"]), gps_xy(GPS_MIL["bx1"], GPS_MIL["by"])
+    xa, xb, ya, yb = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)      # -1.66..33.94, -8.97..17.11
+    cx, cy = (xa + xb) / 2, (ya + yb) / 2
+    s = header(name, "GY-NEO6MV2 (Robotistan 12028) on 1x4 2.54 mm female header VCC/RX/TX/GND; module 26.08x35.60 mm, "
+               "max height 12.3 mm, header row 1.66 mm from the short edge, 4x 3.2 mm module holes (no board holes), "
+               "per SnapEDA ZC323200, confirm on part; 25x25 patch antenna off-board on its cable",
+               "GPS NEO-6M socket", (3, ya - 1.5), (3, yb + 1.5))
     for i in range(4):
         s += pad(str(i + 1), 0, i * 2.54, 1.7, 1.0, "rect" if i == 0 else "circle")
-    s += rect(-2.0, cy - 12.5, 33.0, cy + 12.5, "F.Fab")
-    s += text("GY-NEO6MV2 25x35 UNVERIFIED", 15.5, cy, "F.Fab", 0.8, 0.12)
-    s += text("${REFERENCE}", 15.5, cy + 2.0, "F.Fab")
+    s += rect(xa, ya, xb, yb, "F.Fab")
+    for hx, hy in GPS_MIL["holes"]:
+        s += circle(*gps_xy(hx, hy), 1.6, "F.Fab")
+    s += text("GY-NEO6MV2 26.08x35.6 per SnapEDA ZC323200, confirm on part", cx, cy, "F.Fab", 0.8, 0.12)
+    s += text("${REFERENCE}", cx, cy + 2.0, "F.Fab")
     for i, n in enumerate(("VCC", "RX", "TX", "GND")):
         s += text(n, -3.2, i * 2.54, "F.SilkS", 1.0, 0.15)
+    # header outline open on the module side (HW-033: pin legends are placed there on the board, under the module)
     s += line(-1.4, -1.4, 1.4, -1.4, "F.SilkS")
     s += line(-1.4, -1.4, -1.4, 9.0, "F.SilkS")
-    s += line(1.4, -1.4, 1.4, 9.0, "F.SilkS")
     s += line(-1.4, 9.0, 1.4, 9.0, "F.SilkS")
-    s += rect(-4.8, cy - 12.75, 33.25, cy + 12.75, "F.CrtYd", 0.05)
-    s += text("Patch antenna: off-board via cable, keep in enclosure top", 15.5, cy + 14.0, "Dwgs.User", 0.7, 0.1)
+    s += rect(xa - 0.25, ya - 0.25, xb + 0.25, yb + 0.25, "F.CrtYd", 0.05)
+    s += text("Patch antenna: off-board via cable, keep in enclosure top", cx, yb + 1.5, "Dwgs.User", 0.7, 0.1)
     return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x04_P2.54mm_Vertical.step",
-                         extra=[PRJ3D + "GY-NEO6MV2_Module_PLACEHOLDER.wrl"])  # socket + placeholder module
+                         extra=[PRJ3D + "GY-NEO6MV2_Module.wrl"])  # socket + module envelope
 
 
 def supermini_io_row():

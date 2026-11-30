@@ -19,6 +19,7 @@ REV_HISTORY = [  # (rev, date, task, change) - newest last
     ("R01", "2026-11-30", "HW-021", "v1.64 sheet order: Cover, Contents, TOP LEVEL (hier. ports), PCB 3D render; no electrical change"),
     ("R01", "2026-11-30", "HW-025", "LAY-06 test groups: GND probe pads TP8 (UART) and TP9 (radio) added on GND"),
     ("R01", "2026-11-30", "HW-027", "G0 REQ-3: buck U1 LMR51420 1.1 MHz (L1 3.3uH, C3-C5 22uF, C16, C17, R7/R8); D3 removed"),
+    ("R01", "2026-11-30", "HW-026", "PCB shrink re-layout, buck routed; note 7 C11/C13, U1 alt text, U1 lib fp TSOT-23-6"),
 ]
 
 CONTENTS = [  # (page, sheet name, content)
@@ -40,11 +41,11 @@ def cover(cv, tb, repo, here):
     g.append(mtext("%s   Rev %s   Variant Full / A / B" % (tb["comments"][0], tb["rev"]), CX, Y0 + 57, 4,
                    h="center", v="center"))
     g.append(mtext("%s   |   %s" % (tb["comments"][2], tb["date"]), CX, Y0 + 65, 3, h="center", v="center"))
-    # 3D render box 160 x 77 mm, centred, y 75..152 (HW-027: clear of the 9-row revision table)
-    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 152
+    # 3D render box 160 x 73 mm, centred, y 75..148 (HW-026: clear of the 10-row revision table)
+    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 148
     g.append(mrect(bx1, by1, bx2, by2))
     render = os.path.join(repo, "Review", "R01", "ASELGATE_4021-R01_PCB-3D-top.png")
-    img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 156, 73)
+    img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 156, 69)
     g.append(img)
     g.append(mtext("PCB top 3D render (R01 layout)\nsource: Review/R01/\nASELGATE_4021-R01_PCB-3D-top.png\n\n"
                    "Update after the PCB review PASS\nand on every revision (SCH-15).", bx2 + 3, by1, 1.27))

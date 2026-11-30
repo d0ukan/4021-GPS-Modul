@@ -4,7 +4,7 @@
   "project_code": "ASELGATE_4021",
   "review_depth": "High",
   "requirements_revision": "REQ-3",
-  "pcb_requirements_revision": "PCB-2",
+  "pcb_requirements_revision": "PCB-3",
   "design_revision": "R01",
   "input_approval": {
     "status": "APPROVED",
@@ -18,34 +18,34 @@
   },
   "pcb_input_approval": {
     "status": "APPROVED",
-    "revision": "PCB-2",
-    "evidence": "User 2026-11-30 in chat: shrink the board as much as possible, component density Medium (>=0.5 mm) instead of Low; other PCB-1 decisions unchanged",
+    "revision": "PCB-3",
+    "evidence": "User 2026-11-30 in chat: J1 DB15 ~6 mm further out (flange overhangs board edge), X-12; LEDs outermost X-05; B.Cu 21.8 mm accepted",
     "recorded_on": "2026-11-30",
     "recorded_by": null,
-    "commit": "caacb5ca0c0d7ec6c8c4a72199c7042f8d64971d",
-    "schematic_sha256": "ac72af9771eef6a477bd56fabc2a956d1725c1510f6560ea6dd36827d4d4ed3c",
-    "design_sha256": "c6c80d65cd567b788e7992d5899fa89ba2022bebc39cfeeea20f6129b2d2bec9"
+    "commit": "68c9275dcc00619ed95180dc6e838a0fc1e7b85f",
+    "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
+    "design_sha256": "0bf0b97e3a3ffe038f6982018fca90b591ab1b035454b2aba85db3cd652c50c5"
   },
   "reviews": {
     "schematic": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-011 (PASS, commit caacb5c)",
-      "recorded_on": "2026-11-29",
-      "recorded_by": "Reviewer #1 (HW-002/005/008/011, Opus, separate context)",
-      "commit": "caacb5ca0c0d7ec6c8c4a72199c7042f8d64971d",
-      "schematic_sha256": "e3a5587f9bf817e2eb390da9bd0dc17fdaf282afd564c16007454d3521b6895e",
-      "design_sha256": "6418ad93a9a4e1398f782a9f1dd90a227f66b63b4654e7d7fe6e7ad4c35cb7fb"
+      "evidence": "REVIEW_LOG.md#HW-028 (PASS, commit d9e55dd)",
+      "recorded_on": "2026-11-30",
+      "recorded_by": "Reviewer #1 (HW-028, Opus, separate context)",
+      "commit": "d9e55dde6472b9eed5e33d7eb65497a5d585f980",
+      "schematic_sha256": "65d2f35bc21556f7dff1f5fcae97632325d9bfb8fe5684452f76e7cfff9ab0e7",
+      "design_sha256": "e24ea2a407d282736c1bf7c4ec047faef92616207f6dd65a9c32790344ead059"
     },
     "pcb": {
       "status": "REWORK",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-022 (REWORK: 1 MAJOR R6 1.5mm track on 0603 pad, 9 MINOR) and #HW-023 (REWORK: 1 MAJOR RS232 next to ESP32 antenna, 7 MINOR); REV-22 merged -> rework HW-024. Schematic structure delta PASS in both.",
+      "evidence": "REVIEW_LOG.md#HW-031 (REWORK: P1-01 MAJOR buck output-cap GND not joined on top per reviewer 1; P1-02..07) and #HW-032 (REWORK: silk PCB2-01/02, LED branch stubs PCB2-03). Manager decision on P1-01 disagreement (HW-032 says joined): fix to an unambiguous solid top-side GND join. Rework HW-033 incl. SnapEDA module geometry (OPEN-02).",
       "recorded_on": "2026-11-30",
       "recorded_by": null,
-      "commit": "caacb5ca0c0d7ec6c8c4a72199c7042f8d64971d",
-      "schematic_sha256": "71fd6c73309d3f50c58b2d8bc0924159c6747f7159d8668480650ee5b661fc6c",
-      "design_sha256": "39f672250cf6ba3c83584bc1f35b4d20448674e4233bc60c310068b5fa8c662a"
+      "commit": "68c9275dcc00619ed95180dc6e838a0fc1e7b85f",
+      "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
+      "design_sha256": "a2d17c958170d8534752919543f8cda188ac193e4e654311119700a77c7401c2"
     },
     "manufacturing": {
       "status": "PENDING",
@@ -55,12 +55,12 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-012 (PASS, commit caacb5c)",
-      "recorded_on": "2026-11-29",
-      "recorded_by": "Reviewer #2 (HW-003/006/009/012, Sonnet, separate context)",
-      "commit": "caacb5ca0c0d7ec6c8c4a72199c7042f8d64971d",
-      "schematic_sha256": "e3a5587f9bf817e2eb390da9bd0dc17fdaf282afd564c16007454d3521b6895e",
-      "design_sha256": "6418ad93a9a4e1398f782a9f1dd90a227f66b63b4654e7d7fe6e7ad4c35cb7fb"
+      "evidence": "REVIEW_LOG.md#HW-029 (PASS, commit d9e55dd)",
+      "recorded_on": "2026-11-30",
+      "recorded_by": "Reviewer #2 (HW-029, Sonnet, separate context)",
+      "commit": "d9e55dde6472b9eed5e33d7eb65497a5d585f980",
+      "schematic_sha256": "65d2f35bc21556f7dff1f5fcae97632325d9bfb8fe5684452f76e7cfff9ab0e7",
+      "design_sha256": "e24ea2a407d282736c1bf7c4ec047faef92616207f6dd65a9c32790344ead059"
     }
   },
   "export_approval": {

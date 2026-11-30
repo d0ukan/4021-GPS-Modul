@@ -72,35 +72,35 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "pth_inside_courtyard|150000000|103200000|e5bd3a6e-e178-4de6-96ae-eabdd5a8ea27|11013375-ad8d-44d0-8afa-34811796b15c",
+          "pth_inside_courtyard|137130000|102750000|6e0454ee-0524-4a20-a9fa-df7ec31804af|1456b5a2-af67-4b95-820f-4c8a791ca590",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|150000000|105740000|d8a45c72-1070-4484-8d65-1b9093f69539|11013375-ad8d-44d0-8afa-34811796b15c",
+          "pth_inside_courtyard|137130000|105290000|acb6e4a0-b209-4d4a-9a18-bd19d6ae906e|1456b5a2-af67-4b95-820f-4c8a791ca590",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|150000000|108280000|0a706678-2f51-4590-b806-593d83ab27c8|11013375-ad8d-44d0-8afa-34811796b15c",
+          "pth_inside_courtyard|137130000|107830000|65de21b1-9b76-4258-9d11-baa7cf4f2e54|1456b5a2-af67-4b95-820f-4c8a791ca590",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|150000000|110820000|07d5f93c-8e87-403e-b938-421714e1ff55|11013375-ad8d-44d0-8afa-34811796b15c",
+          "pth_inside_courtyard|137130000|110370000|b082e0fc-8188-4497-a5a3-9f1f7176de79|1456b5a2-af67-4b95-820f-4c8a791ca590",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|150000000|113360000|2b799156-5a6f-467c-845b-0d53f548fb4a|11013375-ad8d-44d0-8afa-34811796b15c",
+          "pth_inside_courtyard|137130000|112910000|bc390ef2-6f05-4757-8400-17b5dbe221e5|1456b5a2-af67-4b95-820f-4c8a791ca590",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|150000000|115900000|ae31667f-dbc4-4d15-8714-7ce2ebbd1492|11013375-ad8d-44d0-8afa-34811796b15c",
+          "pth_inside_courtyard|137130000|115450000|d002cb69-d4b4-4784-9b71-fb2d75e3c488|1456b5a2-af67-4b95-820f-4c8a791ca590",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|150000000|118440000|e4cf80c3-4cda-4442-bfdc-74f6f32a3b59|11013375-ad8d-44d0-8afa-34811796b15c",
+          "pth_inside_courtyard|137130000|117990000|ed7e15c4-ba40-4fc1-8fa8-f09334a01fe9|1456b5a2-af67-4b95-820f-4c8a791ca590",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|150000000|120980000|0f8d79ae-18f4-4ccf-a850-c4183c48d711|11013375-ad8d-44d0-8afa-34811796b15c",
+          "pth_inside_courtyard|137130000|120530000|b261bdc2-7451-4034-9e61-2b797de4a6ea|1456b5a2-af67-4b95-820f-4c8a791ca590",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ]
       ],
@@ -183,7 +183,7 @@
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
         "min_silk_clearance": 0.15,
-        "min_text_height": 0.8,
+        "min_text_height": 1.0,
         "min_text_thickness": 0.15,
         "min_through_hole_diameter": 0.3,
         "min_track_width": 0.2,
@@ -495,33 +495,33 @@
       {
         "filename": "ASELGATE_4021-R01.kicad_sch",
         "name": "TOP LEVEL",
-        "uuid": "8347c9d8-0ffa-4340-817f-f594c42dd5f3"
+        "uuid": "f2728bfe-44ec-4bf1-9082-df10716adafd"
       }
     ]
   },
   "sheets": [
     [
-      "8347c9d8-0ffa-4340-817f-f594c42dd5f3",
+      "f2728bfe-44ec-4bf1-9082-df10716adafd",
       "Root"
     ],
     [
-      "d5a7dd6e-02be-44b8-9487-a45386c5c214",
+      "890c633b-b98b-4374-bbc7-0b6edd626aa4",
       "Cover"
     ],
     [
-      "8e75cada-aa4d-468d-b261-dbcb7c17ab47",
+      "1e8ba6c1-588a-4884-8b9e-a4f03675b3b1",
       "Contents"
     ],
     [
-      "1fa8d1cd-b81b-4bcb-9230-5244866a0ca6",
+      "14d34eb4-375c-45f3-8eea-b12d584c204c",
       "Power"
     ],
     [
-      "8737a56b-11c8-4641-ac91-d9587d5a1185",
+      "5e49eb1b-4e1d-4b98-ba55-8563848b7082",
       "RS232 & Modules"
     ],
     [
-      "ff75078f-6c88-457a-9e96-3851518196e0",
+      "84c5e498-f96d-4b90-bfc1-b9f854439d9b",
       "Connector & Test"
     ]
   ],

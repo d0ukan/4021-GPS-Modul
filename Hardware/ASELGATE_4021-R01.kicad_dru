@@ -41,3 +41,29 @@
 (rule "Neck R6.1 CHASSIS_GND 0.5"
   (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsCourtyard('R6')")
   (constraint track_width (min 0.5mm) (max 0.5mm)))
+
+(rule "Neck U1.5 EN VIN 0.5"
+  (condition "A.Type == 'track' && A.NetName == 'VIN' && A.Layer == 'F.Cu' && A.intersectsArea('EN_NECK')")
+  (constraint track_width (min 0.5mm) (max 0.5mm)))
+
+(rule "Neck ring at J1 CHASSIS_GND 0.9"
+  (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK')")
+  (constraint track_width (min 0.9mm) (max 0.9mm)))
+
+(rule "Neck ring at USB end CHASSIS_GND 0.6"
+  (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_USB')")
+  (constraint track_width (min 0.6mm) (max 0.6mm)))
+
+# PCB-23 Medium density (G0.5, user PCB-2): >= 0.5 mm between courtyards
+(rule "Medium density courtyard gap"
+  (constraint courtyard_clearance (min 0.5mm)))
+
+(rule "Low parts under J4 module outline"
+  (severity ignore)
+  (condition "A.Reference == 'J4' && (B.Reference == 'U1' || B.Reference == 'U2' || B.Reference == 'L1' || B.Reference == 'C2' || B.Reference == 'C3' || B.Reference == 'C4' || B.Reference == 'C5' || B.Reference == 'C6' || B.Reference == 'C7' || B.Reference == 'C8' || B.Reference == 'C9' || B.Reference == 'C10' || B.Reference == 'C13' || B.Reference == 'C14' || B.Reference == 'C15' || B.Reference == 'C16' || B.Reference == 'C17' || B.Reference == 'R5' || B.Reference == 'R7' || B.Reference == 'R8' || B.Reference == 'D2')")
+  (constraint courtyard_clearance (min 0mm)))
+
+(rule "Low parts under J2 module outline"
+  (severity ignore)
+  (condition "A.Reference == 'J2' && (B.Reference == 'C11' || B.Reference == 'C12')")
+  (constraint courtyard_clearance (min 0mm)))

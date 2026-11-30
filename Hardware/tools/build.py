@@ -122,9 +122,11 @@ U1 = s.add(PROJECT + ":LMR51420", "U1", "LMR51420YDDCR", U1X, 42, ref_at=(U1X - 
                     "LMR51430YDDCR (Texas Instruments)", "C5210749", "JLC 14344",
                     "Sync. buck 4.5-36 V, 2 A, 1.1 MHz, PFM, adj. (0.6 V FB), SOT-23-6 DDC (MO-193 thin)",
                     ds="https://www.ti.com/lit/ds/symlink/lmr51420.pdf",
-                    notes="SLUSEF6C. Footprint TSOT-23-6 (TI DDC0006A ref. JEDEC MO-193). Alt LMR51430YDDCR: same "
-                          "pinout/DDC/0.6 V ref/1.1 MHz PFM (SLUSEF4A), 3 A, HS limit max 6.68 A > L1 Isat 6 A (fault only)",
-                    dropin="drop-in (LMR51430YDDCR: same DDC package, pinout, VREF, fsw, mode; same L/C/FB/CB parts)"))
+                    notes="SLUSEF6C. Footprint TSOT-23-6 (TI DDC0006A ref. JEDEC MO-193). Alt LMR51430YDDCR C5210749 "
+                          "(SLUSEF4A) - pin/footprint drop-in; its max current limit 6.68 A exceeds L1 Isat 6 A "
+                          "(fault-only; use Isat >= 7 A inductor if it is fitted)",
+                    dropin="drop-in (LMR51430YDDCR C5210749 - pin/footprint drop-in; its max current limit 6.68 A exceeds "
+                           "L1 Isat 6 A (fault-only; use Isat >= 7 A inductor if it is fitted))"))
 assert U1.pin("VIN") == (U1X - 8, 40), U1.pin("VIN")
 s.wire(U1.pin("VIN"), (U1X - 10, 40))
 # EN tied to VIN (SLUSEF6C Table 6-1 / 8.3.3: "can be tied to VIN"; internal UVLO 3.89..4.5 V < 10.6 V min)
@@ -201,7 +203,7 @@ s.text(
     "   ton_min (Eq. 6): VIN_MAX without foldback = 3.3 / (1.25 MHz x 70 ns) = 37.7 V > 29.2 V clamp; Eq. 7: VIN_MIN = 4.1 V.\n"
     "7. COUT C3-C5 3x22 uF/25 V X5R 0805 (~13 uF each at 3.3 V = ~39 uF; Table 9-2: 2x10 uF). Ripple (Eq. 12/13):\n"
     "   0.71 / (8 x 1.1M x 39u) = 2 mV + 0.71 A x ~3 mOhm = 2 mV -> < 5 mVpp (worst 1.03 App: < 8 mVpp); PFM < 10 mVpp.\n"
-    "   Load step 0.3 A (ESP32-C3 Wi-Fi TX), Eq. 14: dV = 4 x 0.3 / (1.1M x 39u) = 28 mV (~21 mV with C11/C14 at the modules).\n"
+    "   Load step 0.3 A (ESP32-C3 Wi-Fi TX), Eq. 14: dV = 4 x 0.3 / (1.1M x 39u) = 28 mV (~21 mV with C11/C13 at the modules).\n"
     "   Worst DC + step + ripple: 3.166 - 0.021 - 0.004 = 3.141 V .. 3.404 + 0.025 = 3.429 V: inside +-5 % (verify on scope).\n"
     "8. Efficiency / thermal: estimate 80..88 % at 12 V, 0.1..0.5 A (Fig. 7-3 class). Worst loss 1.65 W x (1/0.8 - 1) = 0.41 W\n"
     "   at 0.5 A peak (~0.1 W at 0.15 A average); 2-layer RthJA ~80 C/W (7.4 note) -> Tj <= 70 + 33 = 103 C < 125 C (9.4.1).\n"

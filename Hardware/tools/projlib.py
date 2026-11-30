@@ -58,15 +58,18 @@ def vin_sym(nm="VIN", dsc="Power symbol creates a global label with name \"VIN\"
     return out
 
 
-def renamed_sym(lib, base, nm, dsc, ds):
-    """Copy of a KiCad library symbol under a new name (same pins/graphics), with new Description/Datasheet."""
+def renamed_sym(lib, base, nm, dsc, ds, extra=None):
+    """Copy of a KiCad library symbol under a new name (same pins/graphics), with new Description/Datasheet and
+    optional property overrides (extra = {property name: value}, e.g. Footprint / ki_fp_filters)."""
     s = copy.deepcopy(getsym(lib, base))
     s[1] = q(nm)
     out = []
+    new = {"Value": nm, "Description": dsc, "Datasheet": ds}
+    new.update(extra or {})
     for e in s:
-        if isinstance(e, list) and e[0] == "property" and unq(e[1]) in ("Value", "Description", "Datasheet"):
+        if isinstance(e, list) and e[0] == "property" and unq(e[1]) in new:
             e = copy.deepcopy(e)
-            e[2] = q({"Value": nm, "Description": dsc, "Datasheet": ds}[unq(e[1])])
+            e[2] = q(new[unq(e[1])])
         if isinstance(e, list) and e[0] == "symbol":
             e = copy.deepcopy(e)
             e[1] = q(unq(e[1]).replace(base, nm, 1))
@@ -98,7 +101,9 @@ def build():
         # 3 VIN, 4 FB, 5 EN, 6 CB - identical to LMR51430 SLUSEF4A Table 6-1)
         "LMR51420": renamed_sym("Regulator_Switching", "LMR51430", "LMR51420",
                                 "4.5-V to 36-V, 2-A synchronous buck converter, SOT-23-6 (DDC), 0.6 V FB",
-                                "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"),
+                                "https://www.ti.com/lit/ds/symlink/lmr51420.pdf",
+                                # HW-026 (HW029 S2-03): DDC = TSOT-23-6 (MO-193), not the stock SOT-23-6 default
+                                {"Footprint": "Package_TO_SOT_SMD:TSOT-23-6", "ki_fp_filters": "TSOT?23*"}),
         "BOM_Item": module_sym("BOM_Item", "BOM-only item without footprint (hand-inserted part)", "FC"),
     }
     for k, v in syms.items():
