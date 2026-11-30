@@ -55,12 +55,15 @@ def keepout(name, pts, pads_allowed=True):
             '\t\t(polygon (pts %s))\n\t)\n' % (U(), name, "allowed" if pads_allowed else "not_allowed", p))
 
 
-def end(model=None, offset=(0, 0, 0)):
+def end(model=None, offset=(0, 0, 0), extra=()):
     m = ""
-    if model:
-        m = ('\t(model "%s"\n\t\t(offset (xyz %s %s %s))\n\t\t(scale (xyz 1 1 1))\n\t\t(rotate (xyz 0 0 0))\n\t)\n'
-             % (model, f(offset[0]), f(offset[1]), f(offset[2])))
+    for mdl, off in ([(model, offset)] if model else []) + [(e, (0, 0, 0)) for e in extra]:
+        m += ('\t(model "%s"\n\t\t(offset (xyz %s %s %s))\n\t\t(scale (xyz 1 1 1))\n\t\t(rotate (xyz 0 0 0))\n\t)\n'
+              % (mdl, f(off[0]), f(off[1]), f(off[2])))
     return "\t(embedded_fonts no)\n" + m + ")\n"
+
+
+PRJ3D = "${KIPRJMOD}/ASELGATE_4021-R01.3dshapes/"   # simplified models from tools/models3d.py
 
 
 # ------------------------------------------------------------------ J1 XUNPU D-SUB-DR-15PCG-AB
@@ -94,13 +97,15 @@ def dsub15_xunpu():
     # silk: body outline behind the board edge, clear of pads
     o = 0.12
     s += line(cx - bw - o, rear - o, cx + bw + o, rear - o, "F.SilkS")
-    s += line(cx - bw - o, rear - o, cx - bw - o, edge, "F.SilkS")
-    s += line(cx + bw + o, rear - o, cx + bw + o, edge, "F.SilkS")
+    s += line(cx - bw - o, rear - o, cx - bw - o, edge - 2.3, "F.SilkS")  # stop 2.3 mm before the edge (CHASSIS ring, open mask)
+    s += line(cx + bw + o, rear - o, cx + bw + o, edge - 2.3, "F.SilkS")
     s += line(-0.8, -1.25, 0.8, -1.25, "F.SilkS")  # pin 1 mark
     s += rect(cx - bw - 0.5, rear - 0.5, cx + bw + 0.5, edge + 6.5, "F.CrtYd", 0.05)
     return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_Dsub.3dshapes/"
                          "DSUB-15_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm.step",
                          (0, -(E - 7.70), 0))
+    # stock model is 7.70 mm flange-to-row (drawing 8.08): model offset y -0.38 puts the flange on the board edge
+    # (HW022 F05 / HW023 A-08, LAY-34); the pins then sit 0.38 mm off the pad centres in the approximate model
 
 
 # ------------------------------------------------------------------ F1 EATS 5X20 BLX-A
@@ -122,7 +127,7 @@ def blx_a_eats():
     s += rect(cx - L - o, -W - o, cx + L + o, W + o, "F.SilkS", 0.12)
     s += rect(cx - L - 0.5, -W - 0.5, cx + L + 0.5, W + 0.5, "F.CrtYd", 0.05)
     s += text("H 13.3 mm, fuse FC1 inserted by hand", cx, W + 3.0, "Dwgs.User", 0.7, 0.1)
-    return name, s + end()
+    return name, s + end(PRJ3D + "Fuseholder_5x20mm_EATS_BLX-A.wrl")  # simplified model (LAY-34)
 
 
 # ------------------------------------------------------------------ ESP32-C3 SuperMini, 5V-row socket + module outline
@@ -150,17 +155,19 @@ def supermini():
     s += text("ANT", cx, bot - 1.5, "F.Fab", 0.8, 0.12)
     s += text("${REFERENCE}", cx, 8.9, "F.Fab")
     o = 0.12
-    s += line(xl - o, top - o, xr + o, top - o, "F.SilkS")
-    s += line(xl - o, top - o, xl - o, bot + o, "F.SilkS")
-    s += line(xr + o, top - o, xr + o, bot + o, "F.SilkS")
+    # USB-C end sits at the board edge (X-04): no silk across the USB end / CHASSIS ring opening
+    s += line(xl - o, top + 1.4, xl - o, bot + o, "F.SilkS")
+    s += line(xr + o, top + 1.4, xr + o, bot + o, "F.SilkS")
     s += line(xl - o, bot + o, xr + o, bot + o, "F.SilkS")
-    s += text("USB", cx, top + 1.0, "F.SilkS", 0.8, 0.12)
-    s += text("5V", 2.4, 0, "F.SilkS", 0.7, 0.12)
+    s += text("USB", cx, top + 2.6, "F.SilkS", 1.0, 0.15)
+    s += text("5V", -2.4, 0, "F.SilkS", 1.0, 0.15)   # inside the module outline
     s += rect(xl - 0.5, top - 0.5, xr + 0.5, bot + 5.5, "F.CrtYd", 0.05)
-    # antenna keep-out: from the last pin row to 5 mm beyond the module end, module width + 1 mm each side
-    s += keepout("ESP32_ANT_KEEPOUT", [(xl - 1, 15.0), (xr + 1, 15.0), (xr + 1, bot + 5), (xl - 1, bot + 5)])
+    # antenna keep-out: from just below the lowest logic lane (y 14.3, no pour sliver above it) to 5 mm beyond the module
+    # end, module width + 2 mm each side (HW-024)
+    s += keepout("ESP32_ANT_KEEPOUT", [(xl - 2, 14.3), (xr + 2, 14.3), (xr + 2, bot + 5), (xl - 2, bot + 5)])
     s += text("ANTENNA KEEP-OUT all copper, board edge here", cx, bot + 2.5, "Dwgs.User", 0.7, 0.1)
-    return name, s + end()
+    return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step",
+                         extra=[PRJ3D + "ESP32-C3_SuperMini_Module.wrl"])  # socket + module envelope
 
 
 # ------------------------------------------------------------------ GY-NEO6MV2 socket + placeholder outline
@@ -176,14 +183,15 @@ def neo6m():
     s += text("GY-NEO6MV2 25x35 UNVERIFIED", 15.5, cy, "F.Fab", 0.8, 0.12)
     s += text("${REFERENCE}", 15.5, cy + 2.0, "F.Fab")
     for i, n in enumerate(("VCC", "RX", "TX", "GND")):
-        s += text(n, -3.2, i * 2.54, "F.SilkS", 0.7, 0.12)
+        s += text(n, -3.2, i * 2.54, "F.SilkS", 1.0, 0.15)
     s += line(-1.4, -1.4, 1.4, -1.4, "F.SilkS")
     s += line(-1.4, -1.4, -1.4, 9.0, "F.SilkS")
     s += line(1.4, -1.4, 1.4, 9.0, "F.SilkS")
     s += line(-1.4, 9.0, 1.4, 9.0, "F.SilkS")
     s += rect(-4.8, cy - 12.75, 33.25, cy + 12.75, "F.CrtYd", 0.05)
     s += text("Patch antenna: off-board via cable, keep in enclosure top", 15.5, cy + 14.0, "Dwgs.User", 0.7, 0.1)
-    return name, s + end()
+    return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x04_P2.54mm_Vertical.step",
+                         extra=[PRJ3D + "GY-NEO6MV2_Module_PLACEHOLDER.wrl"])  # socket + placeholder module
 
 
 def supermini_io_row():
@@ -194,10 +202,10 @@ def supermini_io_row():
                "ESP32-C3 SuperMini socket", (0, -2.2), (0, 20.0))
     for i in range(8):
         s += pad(str(i + 1), 0, i * 2.54, 1.7, 1.0, "rect" if i == 0 else "circle")
-    s += text("IO5", -2.6, 0, "F.SilkS", 0.7, 0.12)
+    s += text("IO5", 2.6, 0, "F.SilkS", 1.0, 0.15)  # inside the module outline (J2 courtyard)
     s += rect(-1.27, -1.27, 1.27, 19.05, "F.Fab")
     s += text("${REFERENCE}", 0, 9.0, "F.Fab", 0.8, 0.12)
-    return name, s + end()
+    return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step")  # 8.5 mm socket (LAY-34)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "ae6a700a-702f-44e2-9cd7-fbfcb4077e74")
+	(uuid "500840b3-0145-410a-8c73-758b9d331a5e")
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
@@ -1425,14 +1425,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Switching:LM2596S-3.3"
+		(symbol "ASELGATE_4021-R01:LMR51420"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -10.16 6.35 0)
+				(at -7.62 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1442,7 +1442,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "LM2596S-3.3"
+			(property "Value" "LMR51420"
 				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1453,20 +1453,31 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:TO-263-5_TabPin3"
-				(at 1.27 -6.35 0)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+				(at 1.27 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
-						(italic yes)
 					)
 					(justify left)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2596.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"
+				(at 1.27 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "4.5-V to 36-V, 2-A synchronous buck converter, SOT-23-6 (DDC), 0.6 V FB"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1477,7 +1488,7 @@
 					)
 				)
 			)
-			(property "Description" "3.3V 3A Step-Down Voltage Regulator, TO-263"
+			(property "ki_keywords" "switching buck converter power-supply voltage regulator"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1488,7 +1499,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Step-Down Voltage Regulator 3.3V 3A"
+			(property "ki_fp_filters" "SOT?23*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1499,21 +1510,10 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "TO?263*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "LM2596S-3.3_0_1"
+			(symbol "LMR51420_0_1"
 				(rectangle
-					(start -10.16 5.08)
-					(end 10.16 -5.08)
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1523,11 +1523,11 @@
 					)
 				)
 			)
-			(symbol "LM2596S-3.3_1_1"
+			(symbol "LMR51420_1_1"
 				(pin power_in line
-					(at -12.7 2.54 0)
+					(at 0 -7.62 90)
 					(length 2.54)
-					(name "VIN"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1542,10 +1542,10 @@
 						)
 					)
 				)
-				(pin output line
-					(at 12.7 -2.54 180)
+				(pin power_out line
+					(at 10.16 0 180)
 					(length 2.54)
-					(name "OUT"
+					(name "SW"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1561,9 +1561,9 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -7.62 90)
+					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "GND"
+					(name "VIN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1579,7 +1579,7 @@
 					)
 				)
 				(pin input line
-					(at 12.7 2.54 180)
+					(at 10.16 -2.54 180)
 					(length 2.54)
 					(name "FB"
 						(effects
@@ -1597,9 +1597,9 @@
 					)
 				)
 				(pin input line
-					(at -12.7 -2.54 0)
+					(at -10.16 -2.54 0)
 					(length 2.54)
-					(name "~{ON}/OFF"
+					(name "EN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1607,6 +1607,24 @@
 						)
 					)
 					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "CB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1795,6 +1813,146 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -1927,146 +2085,6 @@
 						)
 					)
 					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Device:R"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "R"
-				(at 0 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "R res resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "R_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "R_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2296,85 +2314,103 @@
 		(at 55.88 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "61014c49-b15e-4c1b-a9a6-96ca0693b05e")
+		(uuid "540431be-2e13-4bc9-878b-fee53b5b240c")
 	)
 	(junction
 		(at 60.96 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8a9efff5-a052-41b3-8237-5634c435fc6f")
+		(uuid "12e5f531-3545-475c-88d9-6a610ba11ee7")
 	)
 	(junction
-		(at 68.58 50.8)
+		(at 67.31 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "fac3ff6c-41d4-49a9-a08f-98e428ed64a8")
+		(uuid "cdfa941f-09a3-4efe-bd5b-da86bab9e7f0")
 	)
 	(junction
-		(at 85.09 50.8)
+		(at 83.82 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6db6c6eb-cd9b-4ab5-ae05-19ba432d256d")
+		(uuid "59aa5966-2812-410e-adc4-05e72e3eb222")
 	)
 	(junction
-		(at 93.98 50.8)
+		(at 88.9 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c2e3106c-866d-4985-8de5-034f96aa25c4")
+		(uuid "5fb8df7a-9725-4bbf-b2f7-39a59e9ade8f")
 	)
 	(junction
-		(at 100.33 50.8)
+		(at 99.06 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1faa3dd1-6863-4fa6-bbda-01b28c1bce43")
+		(uuid "35a3a160-85f1-4e47-bd6d-125b7a84a317")
 	)
 	(junction
-		(at 127 66.04)
+		(at 114.3 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a67b84e5-795f-40fc-8019-931a76663755")
+		(uuid "ac1ebf3d-d8ca-439b-b631-149d126a12c7")
 	)
 	(junction
-		(at 147.32 55.88)
+		(at 124.46 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b5fdce63-4bb6-49e1-b58c-421ac4f68108")
+		(uuid "aa0138e6-04ae-4323-b92e-6b8689f58c13")
 	)
 	(junction
-		(at 167.64 55.88)
+		(at 137.16 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7db29b7d-5069-441e-ae4b-f6fb244f3943")
+		(uuid "df834633-6d7d-4ea4-bd80-9ae04cf546cf")
 	)
 	(junction
-		(at 172.72 55.88)
+		(at 151.13 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6d067b9c-ea30-4cfa-b3a4-07ec0a526f2b")
+		(uuid "41cd3360-e440-4d16-b934-dd9ced7380c1")
 	)
 	(junction
-		(at 177.8 55.88)
+		(at 175.26 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9b2ee068-2d35-4701-b20f-fe86a85b35af")
+		(uuid "523de3f2-38da-406a-8caa-8a719014c5cb")
 	)
 	(junction
-		(at 185.42 55.88)
+		(at 182.88 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "bac8357d-fca7-499f-9c44-8a0972be4abf")
+		(uuid "498e0d3d-78b1-48d1-9e90-59569f986dc1")
 	)
 	(junction
-		(at 195.58 55.88)
+		(at 196.85 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "be852628-c1a3-48c0-80da-69e6b59714d1")
+		(uuid "1a679085-08cf-4451-8b2d-42ff343eec9e")
 	)
 	(junction
-		(at 212.09 55.88)
+		(at 210.82 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e446ef5b-e577-4dd0-99e1-ee192601a5c1")
+		(uuid "0c9a88af-714f-4424-b33f-2f7ef8662e2d")
+	)
+	(junction
+		(at 219.71 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "abf394e2-0b2e-4935-aff2-a27e09be7cef")
+	)
+	(junction
+		(at 228.6 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "53da0a51-63ef-49c0-861d-a213b1d1205b")
+	)
+	(junction
+		(at 175.26 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0707d0a6-55ed-423d-b08c-af1476104c0d")
 	)
 	(wire
 		(pts
@@ -2385,7 +2421,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "71eef9e6-e3c7-4bfa-9103-8db61ffae30f")
+		(uuid "0f60a882-4409-417c-904f-be35b577f12f")
 	)
 	(wire
 		(pts
@@ -2396,7 +2432,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5c9b5d5b-7cde-4b5b-9e3f-2c3e54962f0a")
+		(uuid "d8569f33-b6de-47f9-9333-745b634c2bc6")
 	)
 	(wire
 		(pts
@@ -2407,7 +2443,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9bed031a-1d00-4c5c-8896-343146ebe3dc")
+		(uuid "dc76891b-b1c5-43ad-a20b-ecbe581cd81b")
 	)
 	(wire
 		(pts
@@ -2418,7 +2454,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7e68f38e-3769-4d4a-8581-05053ac79cef")
+		(uuid "3ea79192-21ee-45ba-8c99-a9ee89b81d26")
 	)
 	(wire
 		(pts
@@ -2429,7 +2465,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "28783d08-ebd8-4249-830e-410bbfb30fe9")
+		(uuid "bd01c834-3e7f-41ea-a1bd-64012a96c3c6")
 	)
 	(wire
 		(pts
@@ -2440,62 +2476,73 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f7c8110-63fb-4e80-8c19-ae0494c033c9")
+		(uuid "803776f2-fd53-4e21-97a8-101716a23a24")
 	)
 	(wire
 		(pts
 			(xy 60.96 50.8)
-			(xy 68.58 50.8)
+			(xy 67.31 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "63fb2494-f0f6-49f4-9947-a18ea52b10f8")
+		(uuid "c742e053-b146-434e-ba5f-60d9b4cbfdfa")
 	)
 	(wire
 		(pts
-			(xy 68.58 50.8)
-			(xy 85.09 50.8)
+			(xy 67.31 50.8)
+			(xy 83.82 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "105d1246-cd10-4774-843f-5b62cf40f7cb")
+		(uuid "5400d3f9-4370-4fd1-9e9e-e003bac0f9c4")
 	)
 	(wire
 		(pts
-			(xy 85.09 50.8)
-			(xy 93.98 50.8)
+			(xy 83.82 50.8)
+			(xy 88.9 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1cd315e7-abf0-4158-b308-3896e2b269ff")
+		(uuid "68d00323-2de1-45c7-9fb5-ee735da3a559")
 	)
 	(wire
 		(pts
-			(xy 93.98 50.8)
-			(xy 100.33 50.8)
+			(xy 88.9 50.8)
+			(xy 99.06 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3c2145f0-8e61-4e1d-b522-684998801b19")
+		(uuid "78cfa974-2608-4281-ac54-7c3a82bf7b3e")
 	)
 	(wire
 		(pts
-			(xy 100.33 50.8)
+			(xy 99.06 50.8)
 			(xy 114.3 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6f893bd3-09db-46bc-9031-d5a505fa81bd")
+		(uuid "e18dc1f5-0b03-4aa8-8a3a-80b411a17b5e")
+	)
+	(wire
+		(pts
+			(xy 114.3 50.8)
+			(xy 124.46 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65092d44-5618-4e2d-a8fc-8d0e67f857c4")
 	)
 	(wire
 		(pts
@@ -2506,18 +2553,18 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "25bf812a-9bda-4de0-9576-13969d2c3eb1")
+		(uuid "ead73370-149c-435d-95f9-d274941d7c52")
 	)
 	(wire
 		(pts
-			(xy 93.98 45.72)
-			(xy 93.98 50.8)
+			(xy 88.9 45.72)
+			(xy 88.9 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "28c30393-5dd7-497c-ba48-b79a4be67579")
+		(uuid "92b99264-6c49-4774-bb83-87d8fdc748ee")
 	)
 	(wire
 		(pts
@@ -2528,7 +2575,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dc1b4a95-4993-4e0c-b052-6cd17a3a32f0")
+		(uuid "89585888-8f2e-4017-a4fb-e93c50aab2f6")
 	)
 	(wire
 		(pts
@@ -2539,425 +2586,513 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "92cf638f-99d0-4a5f-bd07-b45f1f518b62")
+		(uuid "ebc83425-7082-4844-8818-ca82fc1fcf81")
 	)
 	(wire
 		(pts
-			(xy 68.58 50.8)
-			(xy 68.58 54.61)
+			(xy 67.31 50.8)
+			(xy 67.31 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "50cdc583-0b48-4fce-90d1-97c6a8e8d54e")
+		(uuid "c95ae791-0a69-42ca-9de9-af143fe27ffe")
 	)
 	(wire
 		(pts
-			(xy 68.58 62.23)
-			(xy 68.58 64.77)
+			(xy 67.31 62.23)
+			(xy 67.31 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9347beb5-6237-4a42-839f-5ca305ba4534")
+		(uuid "9074584b-1bc3-4f59-981e-4af6b46fe3bb")
 	)
 	(wire
 		(pts
-			(xy 85.09 50.8)
-			(xy 85.09 54.61)
+			(xy 83.82 50.8)
+			(xy 83.82 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "878e06bd-fcd9-449b-8c3f-3f2dcd0ae64c")
+		(uuid "50d2a0d4-e12e-4161-a69d-385df541dd8f")
 	)
 	(wire
 		(pts
-			(xy 85.09 62.23)
-			(xy 85.09 64.77)
+			(xy 83.82 62.23)
+			(xy 83.82 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5b0eb1ef-1371-4083-8e59-77159e03b493")
+		(uuid "a73d3daf-5d7e-4acf-8ecf-691a9125badd")
 	)
 	(wire
 		(pts
-			(xy 100.33 50.8)
-			(xy 100.33 54.61)
+			(xy 99.06 50.8)
+			(xy 99.06 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1797eb75-bd48-4f79-b35c-1df5e162112a")
+		(uuid "4a5f95a9-704d-430f-b080-e0f141de77cb")
 	)
 	(wire
 		(pts
-			(xy 100.33 62.23)
-			(xy 100.33 64.77)
+			(xy 99.06 62.23)
+			(xy 99.06 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f9532c21-4f28-4a8b-898e-8ac7cece72b7")
+		(uuid "054899f9-af33-41af-ad67-6dc1169eab66")
 	)
 	(wire
 		(pts
-			(xy 114.3 55.88)
-			(xy 111.76 55.88)
+			(xy 114.3 50.8)
+			(xy 114.3 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8d57859f-c1bd-4bbb-8cfe-300f1a4dfe8d")
+		(uuid "24537f7a-31a2-4cda-9abb-6201c92fd23c")
 	)
 	(wire
 		(pts
-			(xy 111.76 55.88)
-			(xy 111.76 62.23)
+			(xy 114.3 62.23)
+			(xy 114.3 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "804b67f1-cc63-4e71-897c-d91a1060d99b")
+		(uuid "afae98e2-83df-4c70-85db-26a7b70d3875")
 	)
 	(wire
 		(pts
-			(xy 127 60.96)
-			(xy 127 66.04)
+			(xy 127 50.8)
+			(xy 124.46 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "19a97ee8-293e-475c-aab8-f006e092172c")
+		(uuid "9a18c48f-78cb-40e4-9d85-1244f4da890d")
 	)
 	(wire
 		(pts
-			(xy 127 66.04)
-			(xy 127 68.58)
+			(xy 127 55.88)
+			(xy 124.46 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2c55650a-f5b4-4c9a-84c6-c25b4f8bee4e")
+		(uuid "e179bd98-a572-48d6-8c10-a03e86acf416")
 	)
 	(wire
 		(pts
-			(xy 127 66.04)
-			(xy 134.62 66.04)
+			(xy 124.46 55.88)
+			(xy 124.46 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7290a9ee-b67b-4165-8d9d-2141e46489a2")
+		(uuid "cdd6a4b3-5a24-41ce-a4d9-782110b346d2")
 	)
 	(wire
 		(pts
-			(xy 139.7 55.88)
-			(xy 140.97 55.88)
+			(xy 137.16 60.96)
+			(xy 137.16 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "53d8dcc5-618d-47b8-b62a-d135dbf73807")
+		(uuid "70b506bc-f569-41cf-9586-693d3b8f1513")
 	)
 	(wire
 		(pts
-			(xy 140.97 55.88)
+			(xy 137.16 63.5)
+			(xy 137.16 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84082845-2b08-473d-b976-591cb939f703")
+	)
+	(wire
+		(pts
+			(xy 137.16 63.5)
+			(xy 143.51 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "764bac73-4f01-442a-a673-5702851598d6")
+	)
+	(wire
+		(pts
+			(xy 147.32 50.8)
+			(xy 148.59 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "527f1182-42d0-450e-b5a5-bf2b944af133")
+	)
+	(wire
+		(pts
+			(xy 148.59 50.8)
+			(xy 148.59 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef1f622b-056c-40e0-ab8d-afd3ffc1f135")
+	)
+	(wire
+		(pts
+			(xy 148.59 43.18)
+			(xy 151.13 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "965dd39d-6667-4e49-bdc7-f84f32852a4e")
+	)
+	(wire
+		(pts
+			(xy 151.13 50.8)
+			(xy 151.13 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c1b6843-a715-4208-abbf-9c5a1cc6bce2")
+	)
+	(wire
+		(pts
+			(xy 147.32 53.34)
+			(xy 151.13 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fff8033b-67f8-4abb-924a-5ecd568130a0")
+	)
+	(wire
+		(pts
+			(xy 151.13 53.34)
+			(xy 153.67 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "273a64da-0eca-49e2-9a62-d3b09f29fe9a")
+	)
+	(wire
+		(pts
+			(xy 153.67 53.34)
+			(xy 161.29 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6420de0-ba66-4fa4-ac3a-6806e728d699")
+	)
+	(wire
+		(pts
+			(xy 168.91 53.34)
+			(xy 175.26 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14b3f600-fac4-43ac-9251-4d04ca0704b7")
+	)
+	(wire
+		(pts
+			(xy 175.26 53.34)
+			(xy 182.88 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "958881d7-ef2b-45c5-9940-d6b2d66f7ff5")
+	)
+	(wire
+		(pts
+			(xy 182.88 53.34)
+			(xy 196.85 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "444bb6f1-e4e9-4d2b-ba73-b8c6bd2591d2")
+	)
+	(wire
+		(pts
+			(xy 196.85 53.34)
+			(xy 210.82 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5482802f-8a4b-44e3-af5b-87252c76372a")
+	)
+	(wire
+		(pts
+			(xy 210.82 53.34)
+			(xy 219.71 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc436700-2203-4f28-bb54-22e9c5bc25ce")
+	)
+	(wire
+		(pts
+			(xy 219.71 53.34)
+			(xy 228.6 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b1aaffb-30da-4926-b6c8-f8ef41d1d083")
+	)
+	(wire
+		(pts
+			(xy 228.6 53.34)
+			(xy 236.22 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61b0aac1-c7f6-439b-b66a-22fae2c64cc5")
+	)
+	(wire
+		(pts
+			(xy 175.26 53.34)
+			(xy 175.26 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e98c7b07-15a9-4593-8110-5b3dfb31d168")
+	)
+	(wire
+		(pts
+			(xy 175.26 60.96)
+			(xy 175.26 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "761fa909-a09c-411e-95ae-4934a047f966")
+	)
+	(wire
+		(pts
+			(xy 175.26 68.58)
+			(xy 175.26 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a2471b8-7a46-438c-9ac0-a07a549a06f7")
+	)
+	(wire
+		(pts
 			(xy 147.32 55.88)
+			(xy 153.67 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "77906d06-c9b1-47c9-bc61-3e3d53a1d5c7")
+		(uuid "28d534b8-c842-4602-ba79-58f5da728d22")
 	)
 	(wire
 		(pts
-			(xy 147.32 55.88)
-			(xy 147.32 59.69)
+			(xy 153.67 55.88)
+			(xy 153.67 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7bde6577-f1ca-4d00-bbcf-94130d1cc003")
+		(uuid "12ac7d8e-3f2d-45e9-9f31-44737a19675c")
 	)
 	(wire
 		(pts
-			(xy 147.32 67.31)
-			(xy 147.32 69.85)
+			(xy 153.67 60.96)
+			(xy 156.21 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "903cd37a-4c2e-4c28-98b8-468b16c8bd36")
+		(uuid "02293825-8875-427e-ae1c-baf02c66d05d")
 	)
 	(wire
 		(pts
-			(xy 147.32 55.88)
-			(xy 151.13 55.88)
+			(xy 156.21 60.96)
+			(xy 175.26 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8fc95510-f0be-49cd-b560-0ef37cfcd9fe")
+		(uuid "3ba3c2c1-f7af-4094-ab14-2df6bae1b834")
 	)
 	(wire
 		(pts
-			(xy 158.75 55.88)
-			(xy 167.64 55.88)
+			(xy 182.88 53.34)
+			(xy 182.88 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ceba4834-499a-4804-a9f4-e8bb081e1645")
+		(uuid "6788aa8d-0db1-43e7-bf62-403b05a5c509")
 	)
 	(wire
 		(pts
-			(xy 167.64 55.88)
-			(xy 172.72 55.88)
+			(xy 182.88 60.96)
+			(xy 182.88 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9a1b757a-7276-4919-a162-18bfb9dd96b3")
+		(uuid "e9a93b34-b549-480a-8c2f-9d40d6bd0f41")
 	)
 	(wire
 		(pts
-			(xy 172.72 55.88)
-			(xy 177.8 55.88)
+			(xy 196.85 53.34)
+			(xy 196.85 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "55970954-e078-4e82-acec-3b7c7c87420c")
+		(uuid "57f5ba15-3388-42b1-bf85-5766c6745258")
 	)
 	(wire
 		(pts
-			(xy 177.8 55.88)
-			(xy 185.42 55.88)
+			(xy 196.85 60.96)
+			(xy 196.85 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cfbb1926-554e-4677-a881-4b8db1bb353c")
+		(uuid "edcc7867-24e4-4a7c-ad4a-c5854804fc25")
 	)
 	(wire
 		(pts
-			(xy 185.42 55.88)
-			(xy 195.58 55.88)
+			(xy 210.82 53.34)
+			(xy 210.82 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "703451b4-0333-46b7-b7b6-48ef0a0d51b4")
+		(uuid "487431bf-3736-4e35-a7d8-00f3820cba21")
 	)
 	(wire
 		(pts
-			(xy 195.58 55.88)
-			(xy 212.09 55.88)
+			(xy 210.82 60.96)
+			(xy 210.82 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c9926121-4bbf-47de-b21a-c193c9b4d135")
+		(uuid "6e9fd843-f7b7-4066-bf9b-d5708cb73b4d")
 	)
 	(wire
 		(pts
-			(xy 212.09 55.88)
-			(xy 223.52 55.88)
+			(xy 219.71 48.26)
+			(xy 219.71 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "eb088cf2-0f2c-480c-a254-3c0a17a17c6e")
+		(uuid "164faef0-d50a-4994-89ed-e2ac6c440045")
 	)
 	(wire
 		(pts
-			(xy 139.7 50.8)
-			(xy 142.24 50.8)
+			(xy 228.6 48.26)
+			(xy 228.6 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1f11bbdb-185b-41ab-a0f7-6115a1229e5f")
+		(uuid "15e088a5-d54a-4dd0-947b-1e0b93566e1b")
 	)
 	(wire
 		(pts
-			(xy 142.24 50.8)
-			(xy 142.24 45.72)
+			(xy 236.22 53.34)
+			(xy 236.22 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d5d36ae3-77f3-4e1f-8670-bac06c5b7ed9")
+		(uuid "efa909a1-a92e-4e49-90e8-c582c781e586")
 	)
 	(wire
 		(pts
-			(xy 142.24 45.72)
-			(xy 167.64 45.72)
+			(xy 236.22 67.31)
+			(xy 236.22 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "083aaf87-3d2a-489c-bd79-3596dce267b3")
+		(uuid "96611fc8-d60b-414a-8884-16f326e3fdf0")
 	)
 	(wire
 		(pts
-			(xy 167.64 45.72)
-			(xy 167.64 55.88)
+			(xy 236.22 78.74)
+			(xy 236.22 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2d91193f-cebd-408d-b91b-735b66f85508")
-	)
-	(wire
-		(pts
-			(xy 177.8 55.88)
-			(xy 177.8 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4dea71f3-4bcd-4039-b23c-912a9000e6b2")
-	)
-	(wire
-		(pts
-			(xy 177.8 67.31)
-			(xy 177.8 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc05706f-751e-4361-8fa8-00cd0cde1995")
-	)
-	(wire
-		(pts
-			(xy 195.58 55.88)
-			(xy 195.58 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "372cbc15-2178-482b-ab09-b91b1430875a")
-	)
-	(wire
-		(pts
-			(xy 195.58 67.31)
-			(xy 195.58 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c143666a-3d5d-41a8-9098-c7c0b6136e3d")
-	)
-	(wire
-		(pts
-			(xy 212.09 55.88)
-			(xy 212.09 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "43f6ff40-4c43-4032-8bf0-3a2b7f78baac")
-	)
-	(wire
-		(pts
-			(xy 212.09 67.31)
-			(xy 212.09 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "494f17cc-63ee-43da-b285-0153144ddabe")
-	)
-	(wire
-		(pts
-			(xy 172.72 48.26)
-			(xy 172.72 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "596a57ee-46e3-455d-b4a8-09d5b0a8b71a")
-	)
-	(wire
-		(pts
-			(xy 185.42 48.26)
-			(xy 185.42 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ead2131-95c8-461e-bba2-f3ff483577d3")
-	)
-	(wire
-		(pts
-			(xy 223.52 55.88)
-			(xy 223.52 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5b3a101-1708-4a57-92ad-206b0a7d7c50")
-	)
-	(wire
-		(pts
-			(xy 223.52 67.31)
-			(xy 223.52 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc8073c7-64fa-4057-afbd-77c8aa24cf18")
-	)
-	(wire
-		(pts
-			(xy 223.52 78.74)
-			(xy 223.52 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b777f462-7b3c-4220-a566-5baed5dd0a16")
+		(uuid "6c45f703-d3d8-4b59-8337-0ce9b4a126be")
 	)
 	(label "VIN_F"
 		(at 36.83 50.8 0)
@@ -2967,17 +3102,27 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7eeb6f22-27f3-42e3-a9ec-368f6cb15889")
+		(uuid "ffbbd552-9405-494a-ae6f-fb60036a9c81")
 	)
 	(label "SW"
-		(at 140.97 55.88 0)
+		(at 153.67 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "1254fde4-3e2b-4c02-87e5-3e945b91fcc1")
+		(uuid "48cf000b-17c5-4d16-b0a0-ed25bac298c6")
+	)
+	(label "FB"
+		(at 156.21 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5da7bb99-eba9-4319-a1a5-47d3f04a418e")
 	)
 	(text "POWER INPUT & PROTECTION"
 		(exclude_from_sim no)
@@ -2989,9 +3134,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "f3219260-395c-47ed-a2cd-6751ef0d8199")
+		(uuid "87d16a6e-dfa1-42c0-b3d5-3af0c4859e5b")
 	)
-	(text "3V3 BUCK REGULATOR (LM2596S-3.3, fixed)"
+	(text "3V3 BUCK REGULATOR (TI LMR51420, 1.1 MHz synchronous)"
 		(exclude_from_sim no)
 		(at 109.22 27.94 0)
 		(effects
@@ -3001,11 +3146,11 @@
 			)
 			(justify left top)
 		)
-		(uuid "7c283064-678f-4da0-affa-d2b3aaaaf1d7")
+		(uuid "eb3858e4-ff19-498d-90cc-64a33edbb94c")
 	)
 	(text "POWER LED"
 		(exclude_from_sim no)
-		(at 215.9 27.94 0)
+		(at 226.06 27.94 0)
 		(effects
 			(font
 				(size 2 2)
@@ -3013,7 +3158,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "8824c2f1-4510-4b42-ac59-eff4177bde01")
+		(uuid "7c0ff85d-09fc-4f45-8b6c-286ac39a4ee7")
 	)
 	(text "Unlabelled ground symbols = net GND."
 		(exclude_from_sim no)
@@ -3024,9 +3169,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "17d5e3a2-da58-4c48-bb25-6ca19a2e3925")
+		(uuid "3c4b5e24-d03b-4ca3-97db-7877d2919114")
 	)
-	(text "NOTES (power)\n1. F1 holder + FC1 fuse 500 mA fast 5x20: input ~0.2 A at 11 V (3V3 load <= 0.5 A peak, eta ~80 %), 2.5x margin,\n   below radio DB15-2 limit 1 A. Inrush 100uF/15V I2t ~0.02 A2s << fuse 0.68 A2s. FC1 is hand-inserted after PCBA.\n2. D1 series Schottky = cheapest reverse-polarity protection (1 basic part, same as D3).\n   Drop ~0.35 V is irrelevant: LM2596 needs ~4.5 V min, input is 11 V min. P-MOSFET would need 3 parts.\n3. D2 SMAJ18A input TVS fitted (user decision 2026-11-30), pin 1 = K on VIN. After D1 (reverse polarity blocked).\n   18 V standoff > 15 V max, 29.2 V clamp < LM2596 40 V max.\n4. Buck per LM2596 datasheet application: Cin C1 100uF + C15 10uF/50V ceramic + C2 100nF at VIN, D3 SS34 catch,\n   L1 100uH, Cout C3+C4 2x220uF/10V low-impedance electrolytic (ESR 0.36 ohm max each), FB at Cout node, ON/OFF = GND.\n5. 3V3 RIPPLE vs REQ-02 (+-5 % = 3.135..3.465 V), worst case at VIN 14.6 V, f 150 kHz, VF 0.5 V:\n   D = (3.3+0.5)/(14.6+0.5) = 0.252;  dI = (14.6-3.3) x 0.252 / (150k x 100u) = 0.19 App\n   ESR = 0.36/2 = 0.18 ohm (datasheet max @100 kHz) -> ripple 34 mVpp (+-17 mV). TI SNVS124G gives only a qualitative\n   two-sided ESR limit (too low -> oscillation, too high -> ripple); 0.18 ohm is a normal low-ESR electrolytic value.\n   LM2596-3.3 DC tolerance +-4 % (3.168..3.432 V) +- 17 mV -> 3.151..3.449 V: PASS, 16 mV margin.\n   (47 uH would give 73 mVpp -> 3.132 V = fail.) At 0 C ESR ~1.5x -> 51 mVpp -> 3.142 V still PASS. Verify with scope.\n6. Accepted (Hobby): L1 may saturate at start-up / output short at LM2596 current limit (F-202, HW002-F09).\n   U1 GR part -20..+70 C accepted by user for indoor use (F-203).\n7. DUAL SUPPLY WARNING (F-205/HW002-F08, accepted): disconnect radio power (DB15) while ESP32-C3 SuperMini USB-C\n   is connected. The module LDO output and this 3V3 rail are tied together (no OR-ing diode). Silkscreen warning at PCB."
+	(text "NOTES (power) - buck designed per TI LMR51420 datasheet SLUSEF6C (Nov 2022); section / table / equation numbers given\n1. F1 holder + FC1 fuse 500 mA fast 5x20: input ~0.19 A at 11 V (3V3 load <= 0.5 A peak, eta >= 80 %), 2.5x margin,\n   below radio DB15-2 limit 1 A. Inrush 100uF/15V I2t ~0.02 A2s << fuse 0.68 A2s. FC1 is hand-inserted after PCBA.\n2. D1 series Schottky = cheapest reverse-polarity protection (1 basic part). Drop ~0.35 V -> U1 VIN 10.65..14.65 V.\n3. D2 SMAJ18A input TVS (user decision 2026-11-30), pin 1 = K on VIN, after D1. 18 V standoff > 15 V max;\n   29.2 V clamp < U1 VIN 36 V operating / 38 V abs max (7.1, 7.3); C15/C16 50 V, C1 35 V.\n4. U1 LMR51420YDDCR (Y = 1.1 MHz, PFM at light load, Table 5). EN tied to VIN (Table 6-1, 8.3.3: allowed, EN <= VIN+0.3 V\n   always met); no UVLO divider: internal UVLO 3.89..4.5 V (7.5) << 10.65 V min. CBOOT C17 100 nF X7R 50 V (8.3.5, 9.2.2.7).\n   CIN C15+C16 2x10 uF/50 V X5R (~4 uF each at 15 V) + C2 100 nF at U1 pins 3/1 (9.2.2.6: >= 4.7 uF, 2x Vin rating, +0.1 uF);\n   C1 100 uF electrolytic = bulk / cable damping (9.3). No feed-forward cap (internal compensation, none in the datasheet).\n5. FB divider (Eq. 3 / 9): VOUT = VREF x (1 + RFBT/RFBB) = 0.6 V x (1 + 120k/27k) = 3.267 V (R7/R8 1 % E24, JLC Basic).\n   VREF 0.591..0.609 V (7.5); PFM regulation -1.5/+2.5 % (7.6, includes VREF); divider ratio with 1 % parts +-1.63 %.\n   Worst-case DC: 3.267 x 0.985 x 0.984 = 3.166 V .. 3.267 x 1.025 x 1.016 = 3.404 V vs REQ-02 3.135..3.465 V: PASS\n   (31 / 61 mV margin). Set point below 3.30 V on purpose to centre the asymmetric PFM band (100k/22.1k: 3.454 V high).\n   RFBT 120k is just above the 10..100k recommendation (8.3.2), far below the 1 MOhm limit; divider current 22 uA.\n6. L1 3.3 uH (Table 9-2: 1.1 MHz, 3.3 V). Eq. 10 at VIN 15 V: dIL = 3.3 x (15-3.3) / (15 x 3.3u x 1.1M) = 0.71 App,\n   KIND = 0.71 / 2 A = 0.36 (0.2..0.6, 9.2.2.4); worst (L -20 %, 0.95 MHz) 1.03 App; peak at 0.5 A load 0.86..1.02 A.\n   Isat 6 A > HS peak current limit max 5.1 A (7.5) as 9.2.2.4 requires -> no saturation at short / hiccup.\n   ton_min (Eq. 6): VIN_MAX without foldback = 3.3 / (1.25 MHz x 70 ns) = 37.7 V > 29.2 V clamp; Eq. 7: VIN_MIN = 4.1 V.\n7. COUT C3-C5 3x22 uF/25 V X5R 0805 (~13 uF each at 3.3 V = ~39 uF; Table 9-2: 2x10 uF). Ripple (Eq. 12/13):\n   0.71 / (8 x 1.1M x 39u) = 2 mV + 0.71 A x ~3 mOhm = 2 mV -> < 5 mVpp (worst 1.03 App: < 8 mVpp); PFM < 10 mVpp.\n   Load step 0.3 A (ESP32-C3 Wi-Fi TX), Eq. 14: dV = 4 x 0.3 / (1.1M x 39u) = 28 mV (~21 mV with C11/C14 at the modules).\n   Worst DC + step + ripple: 3.166 - 0.021 - 0.004 = 3.141 V .. 3.404 + 0.025 = 3.429 V: inside +-5 % (verify on scope).\n8. Efficiency / thermal: estimate 80..88 % at 12 V, 0.1..0.5 A (Fig. 7-3 class). Worst loss 1.65 W x (1/0.8 - 1) = 0.41 W\n   at 0.5 A peak (~0.1 W at 0.15 A average); 2-layer RthJA ~80 C/W (7.4 note) -> Tj <= 70 + 33 = 103 C < 125 C (9.4.1).\n   Input ripple 0.5 A x D(1-D) / (f x 8 uF) = 11 mVpp; CIN RMS 0.22 A.\n9. Layout (9.4 / PCB notes SCH-16): C2, C15, C16 at U1 pins 3/1 with top-side GND; small SW copper; R7/R8 at U1 pin 4,\n   FB trace away from SW / L1; COUT GND returned close to U1 pin 1.\n10. DUAL SUPPLY WARNING (F-205/HW002-F08, accepted): disconnect radio power (DB15) while the ESP32-C3 SuperMini USB-C\n   is connected. The module LDO output and this 3V3 rail are tied together (no OR-ing diode). Silkscreen warning at PCB.\n   With VIN = 0 the 3V3 rail back-feeds VIN through the U1 high-side body diode (~2.7 V < UVLO, U1 stays off)."
 		(exclude_from_sim no)
 		(at 15.24 88.9 0)
 		(effects
@@ -3035,7 +3180,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "3031901b-dc57-48e9-8e20-652fb99089fe")
+		(uuid "d4756490-4875-4e1b-be8c-7b95adffd4e7")
 	)
 	(symbol
 		(lib_id "ASELGATE_4021-R01:VIN_RAW")
@@ -3045,7 +3190,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f1350956-96e9-4e56-9c79-a92193815d7f")
+		(uuid "7c9fa6c1-5877-4eb7-a254-1000771037c1")
 		(property "Reference" "#PWR01"
 			(at 22.86 44.45 0)
 			(effects
@@ -3092,11 +3237,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "e2df8a23-66c9-4d00-bba1-ee17ae59fa53")
+			(uuid "9ab8cf63-2375-4f64-8238-5acf1a10dbfa")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR01")
 					(unit 1)
 				)
@@ -3111,7 +3256,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "9bbe764a-70b3-42e5-af36-26290b625988")
+		(uuid "e512070c-db67-4e88-8ac8-493c096a6a3d")
 		(property "Reference" "FC1"
 			(at 21.59 33.528 0)
 			(effects
@@ -3257,7 +3402,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "FC1")
 					(unit 1)
 				)
@@ -3272,7 +3417,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "89cb0af3-34ac-4e13-8da1-619ba7d27f45")
+		(uuid "2ca49320-bd20-4cd5-a61d-a0507451d95d")
 		(property "Reference" "F1"
 			(at 30.48 46.355 90)
 			(effects
@@ -3416,14 +3561,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "7e2110aa-918b-4e28-b509-3bc8e52916cc")
+			(uuid "764c0a7d-dee4-4cfd-b810-36cc55e6c664")
 		)
 		(pin "2"
-			(uuid "8f6b1798-ad3a-456b-8769-c1654f850c60")
+			(uuid "86a6643b-c8ed-4797-8ad0-741a51a67f0a")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "F1")
 					(unit 1)
 				)
@@ -3438,7 +3583,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9a673bc5-13f8-4e42-aefb-979a69e3b976")
+		(uuid "14e0a47c-4613-4ac6-b1c4-070f85cc2dce")
 		(property "Reference" "D1"
 			(at 45.72 46.355 0)
 			(effects
@@ -3582,14 +3727,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "3e7474a6-6943-4135-b747-800657c303cd")
+			(uuid "73f61f29-ba5f-42b3-b01f-a12af84afeb1")
 		)
 		(pin "2"
-			(uuid "0fd6dd41-595b-403a-b834-2895e6764ff5")
+			(uuid "7234582a-14de-4906-a063-07ea8286bf42")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "D1")
 					(unit 1)
 				)
@@ -3604,7 +3749,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "43609676-d496-4486-ac00-161d5a7f8826")
+		(uuid "288ac170-00b8-4c63-ac3c-a5ce876cd6de")
 		(property "Reference" "#PWR02"
 			(at 58.42 44.45 0)
 			(effects
@@ -3651,11 +3796,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1747b3b8-46c8-46fe-bbc3-bda716a6de49")
+			(uuid "32307c7c-11fc-47f8-975d-88113edda151")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR02")
 					(unit 1)
 				)
@@ -3664,15 +3809,15 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 93.98 45.72 0)
+		(at 88.9 45.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0d759faa-4dff-4d64-be25-579664c9b731")
+		(uuid "842a573f-fe10-4d6f-b216-3a2673b49be6")
 		(property "Reference" "#FLG03"
-			(at 96.52 44.45 0)
+			(at 91.44 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3682,7 +3827,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 93.98 41.656 0)
+			(at 88.9 41.656 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3690,7 +3835,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 93.98 45.72 0)
+			(at 88.9 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3699,7 +3844,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 93.98 45.72 0)
+			(at 88.9 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3708,7 +3853,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 93.98 45.72 0)
+			(at 88.9 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3717,11 +3862,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "d1369f44-1d44-4b43-a8da-7543223bda1d")
+			(uuid "aad08945-80e3-4262-8d44-56e7496c392a")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#FLG03")
 					(unit 1)
 				)
@@ -3736,7 +3881,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e8895ec5-eff8-4706-a073-79c95ff06951")
+		(uuid "bbf4edd1-bd86-40ff-bad8-ef3e8d5273a8")
 		(property "Reference" "D2"
 			(at 56.515 57.15 270)
 			(effects
@@ -3880,14 +4025,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c27c35b-811e-441c-b722-d932e8c672c0")
+			(uuid "90bb1fd7-de08-4892-9efa-248a85d41efa")
 		)
 		(pin "2"
-			(uuid "c150a8d8-01dd-4278-bf5c-64b7300471e6")
+			(uuid "4db07d9b-59bd-4245-b7d6-d23d4129e518")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "D2")
 					(unit 1)
 				)
@@ -3902,7 +4047,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f63b280b-8f53-4a97-aef5-0bb6478235f2")
+		(uuid "752683f5-43e0-456a-a3ec-0f068ad56bc9")
 		(property "Reference" "#PWR04"
 			(at 63.5 63.5 0)
 			(effects
@@ -3950,11 +4095,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "55de3fc7-9ae4-465c-b5c0-b0df3516b68d")
+			(uuid "028096a6-3204-48fe-957b-d823174fc92a")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR04")
 					(unit 1)
 				)
@@ -3963,15 +4108,15 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 68.58 58.42 0)
+		(at 67.31 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8e6b9bb7-f70d-4583-a743-9e80e8adf117")
+		(uuid "762af46e-028e-4575-b01b-bb6390509c26")
 		(property "Reference" "C1"
-			(at 71.12 57.15 0)
+			(at 69.85 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3980,7 +4125,7 @@
 			)
 		)
 		(property "Value" "100uF 35V"
-			(at 71.12 59.69 0)
+			(at 69.85 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3989,7 +4134,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3998,7 +4143,7 @@
 			)
 		)
 		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2207191600_KNSCHA-RVE100UF35V67RV0072_C2836437.pdf"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4007,7 +4152,7 @@
 			)
 		)
 		(property "Description" "Alu electrolytic 100uF 35V 6.3x7.7 (ESR 0.6 ohm)"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4016,7 +4161,7 @@
 			)
 		)
 		(property "MPN" "RVE100UF35V67RV0072"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4025,7 +4170,7 @@
 			)
 		)
 		(property "Manufacturer" "KNSCHA"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4034,7 +4179,7 @@
 			)
 		)
 		(property "LCSC" "C2836437"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4043,7 +4188,7 @@
 			)
 		)
 		(property "JLC_Type" "Extended"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4052,7 +4197,7 @@
 			)
 		)
 		(property "Alt_MPN" "RVT1V101M0607 (DMBJ)"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4061,7 +4206,7 @@
 			)
 		)
 		(property "Alt_LCSC" "C970686"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4070,7 +4215,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4079,7 +4224,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4088,7 +4233,7 @@
 			)
 		)
 		(property "Stock" "JLC 453982"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4097,7 +4242,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 68.58 58.42 0)
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4105,8 +4250,8 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "VIN bulk, 35V rating = 2.3x max 15V; HF ripple current shared with C15"
-			(at 68.58 58.42 0)
+		(property "Notes" "VIN bulk / cable damping (SLUSEF6C 9.3: bulk electrolytic when the source is remote); 35V = 2.3x 15V"
+			(at 67.31 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4115,14 +4260,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "6f67c32b-d41b-4aba-9baa-c3ab324e99a5")
+			(uuid "869425ed-079b-45ae-bb9d-06b1ba1b24b2")
 		)
 		(pin "2"
-			(uuid "52bc7778-0d83-4e91-b698-77ee59ce16ef")
+			(uuid "e48faf64-c3a5-44a3-97c6-493ab8e9772c")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "C1")
 					(unit 1)
 				)
@@ -4131,15 +4276,15 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 85.09 58.42 0)
+		(at 83.82 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c8ef2fe4-b856-4b92-aa78-5af056ce7f90")
+		(uuid "60e00efb-b277-4425-b44b-1e71eccc9ee2")
 		(property "Reference" "C15"
-			(at 87.63 57.15 0)
+			(at 86.36 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4148,7 +4293,7 @@
 			)
 		)
 		(property "Value" "10uF 50V"
-			(at 87.63 59.69 0)
+			(at 86.36 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4157,7 +4302,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4166,7 +4311,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31A106KBHNNNE_C13585.pdf"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4175,7 +4320,7 @@
 			)
 		)
 		(property "Description" "MLCC 10uF 50V X5R 1206"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4184,7 +4329,7 @@
 			)
 		)
 		(property "MPN" "CL31A106KBHNNNE"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4193,7 +4338,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4202,7 +4347,7 @@
 			)
 		)
 		(property "LCSC" "C13585"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4211,7 +4356,7 @@
 			)
 		)
 		(property "JLC_Type" "Basic"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4220,7 +4365,7 @@
 			)
 		)
 		(property "Alt_MPN" "1206X106K500NT (FH)"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4229,7 +4374,7 @@
 			)
 		)
 		(property "Alt_LCSC" "C116702"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4238,7 +4383,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4247,7 +4392,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4255,8 +4400,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "JLC 3558519"
-			(at 85.09 58.42 0)
+		(property "Stock" "JLC 3469285"
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4265,7 +4410,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 85.09 58.42 0)
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4273,8 +4418,8 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "U1 VIN HF/ripple-current ceramic (HW002-F03); ~4 uF effective at 15 V DC bias"
-			(at 85.09 58.42 0)
+		(property "Notes" "U1 VIN HF input ceramic (LMR51420 SLUSEF6C 9.2.2.6: >= 4.7 uF X5R/X7R, 2x Vin rating); ~4 uF effective at 15 V DC bias each"
+			(at 83.82 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4283,14 +4428,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "43d2f5a2-be96-42d8-adbe-b359c1fec568")
+			(uuid "3d84cadb-238f-46f0-bcae-f07f528f27fa")
 		)
 		(pin "2"
-			(uuid "67b2c1c8-e1e3-44bc-9fa4-052cc12d538f")
+			(uuid "9c59c0b8-9d19-4c34-a9cd-106bd0c0c95a")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "C15")
 					(unit 1)
 				)
@@ -4299,15 +4444,15 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 100.33 58.42 0)
+		(at 99.06 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f0a14f5c-0274-4910-aa56-8f654810c5b9")
-		(property "Reference" "C2"
-			(at 102.87 57.15 0)
+		(uuid "2fa86d4e-7ecc-4f66-8cfe-0bdbe723ed76")
+		(property "Reference" "C16"
+			(at 101.6 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4315,8 +4460,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF"
-			(at 102.87 59.69 0)
+		(property "Value" "10uF 50V"
+			(at 101.6 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4324,8 +4469,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 100.33 58.42 0)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4333,8 +4478,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf"
-			(at 100.33 58.42 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31A106KBHNNNE_C13585.pdf"
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4342,8 +4487,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 100nF 50V X7R 0603"
-			(at 100.33 58.42 0)
+		(property "Description" "MLCC 10uF 50V X5R 1206"
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4351,8 +4496,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
-			(at 100.33 58.42 0)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4360,8 +4505,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
-			(at 100.33 58.42 0)
+		(property "Manufacturer" "Samsung"
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4369,8 +4514,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
-			(at 100.33 58.42 0)
+		(property "LCSC" "C13585"
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4379,7 +4524,7 @@
 			)
 		)
 		(property "JLC_Type" "Basic"
-			(at 100.33 58.42 0)
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4387,8 +4532,8 @@
 				(hide yes)
 			)
 		)
-		(property "Alt_MPN" "CL10B104KB8NNNC (Samsung)"
-			(at 100.33 58.42 0)
+		(property "Alt_MPN" "1206X106K500NT (FH)"
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4396,8 +4541,8 @@
 				(hide yes)
 			)
 		)
-		(property "Alt_LCSC" "C1591"
-			(at 100.33 58.42 0)
+		(property "Alt_LCSC" "C116702"
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4406,7 +4551,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 100.33 58.42 0)
+			(at 99.06 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4415,7 +4560,175 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 100.33 58.42 0)
+			(at 99.06 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 3469285"
+			(at 99.06 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 99.06 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "U1 VIN HF input ceramic (LMR51420 SLUSEF6C 9.2.2.6: >= 4.7 uF X5R/X7R, 2x Vin rating); ~4 uF effective at 15 V DC bias each"
+			(at 99.06 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f9f7de7b-7518-4dc7-b498-793d9da45f91")
+		)
+		(pin "2"
+			(uuid "80379713-2ea3-4ddd-af8c-095b3b6fd9c2")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 114.3 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cc994a0f-fb04-4403-bb8d-472ab9053f7b")
+		(property "Reference" "C2"
+			(at 116.84 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 116.84 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "MLCC 100nF 50V X7R 0603"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Basic"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "CL10B104KB8NNNC (Samsung)"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C1591"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
+			(at 114.3 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 114.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4424,7 +4737,7 @@
 			)
 		)
 		(property "Stock" "JLC 47266202"
-			(at 100.33 58.42 0)
+			(at 114.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4433,7 +4746,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 100.33 58.42 0)
+			(at 114.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4441,8 +4754,8 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" ""
-			(at 100.33 58.42 0)
+		(property "Notes" "U1 VIN HF decoupling, closest to U1 pins 3/1 (SLUSEF6C 9.2.2.6)"
+			(at 114.3 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4451,14 +4764,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "b85ff097-e9f2-4c38-b7f5-ec8e43d575bc")
+			(uuid "5feb6adc-4d9c-4646-a119-3d928c772da0")
 		)
 		(pin "2"
-			(uuid "529f7f14-bc48-4fa0-b61d-203628eb3fe4")
+			(uuid "c605694c-00d0-41cc-8c16-1910910cd28f")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "C2")
 					(unit 1)
 				)
@@ -4467,15 +4780,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 68.58 64.77 0)
+		(at 67.31 64.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bc54467f-b0a8-4a09-895a-36866d8d7464")
+		(uuid "4e8493eb-b30f-4790-8e81-9d791c65dab6")
 		(property "Reference" "#PWR05"
-			(at 71.12 63.5 0)
+			(at 69.85 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4485,7 +4798,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 68.834 0)
+			(at 67.31 68.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4494,7 +4807,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 64.77 0)
+			(at 67.31 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4503,7 +4816,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 64.77 0)
+			(at 67.31 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4512,7 +4825,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 64.77 0)
+			(at 67.31 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4521,11 +4834,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "a7939b03-151f-42c0-9059-3c788bc2a54b")
+			(uuid "242c5c4f-8e1d-4336-8d20-cee97c3e0c6a")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR05")
 					(unit 1)
 				)
@@ -4534,15 +4847,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 85.09 64.77 0)
+		(at 83.82 64.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4e35b9f3-2aad-4812-817b-f266df73905b")
+		(uuid "697b6a13-fe00-415c-9c3a-f97c56d12af6")
 		(property "Reference" "#PWR06"
-			(at 87.63 63.5 0)
+			(at 86.36 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4552,7 +4865,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 85.09 68.834 0)
+			(at 83.82 68.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4561,7 +4874,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 85.09 64.77 0)
+			(at 83.82 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4570,7 +4883,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 85.09 64.77 0)
+			(at 83.82 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4579,7 +4892,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 85.09 64.77 0)
+			(at 83.82 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4588,11 +4901,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "46dc3d3e-d775-49ae-87bd-5523149af81d")
+			(uuid "5e571772-fc3d-4da2-b977-fd1f5a2d1587")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR06")
 					(unit 1)
 				)
@@ -4601,15 +4914,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 100.33 64.77 0)
+		(at 99.06 64.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "19dd60e7-1bcc-4bff-8ec6-220c0553366b")
+		(uuid "ccbded98-bc0f-4586-9705-808a062ad27b")
 		(property "Reference" "#PWR07"
-			(at 102.87 63.5 0)
+			(at 101.6 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4619,7 +4932,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 100.33 68.834 0)
+			(at 99.06 68.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4628,7 +4941,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 100.33 64.77 0)
+			(at 99.06 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4637,7 +4950,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 100.33 64.77 0)
+			(at 99.06 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4646,7 +4959,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 100.33 64.77 0)
+			(at 99.06 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4655,11 +4968,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c9bcc7f7-54b5-42d5-ae46-aeee5fc1709f")
+			(uuid "bfc57845-4728-4c87-8985-00c78bf0b744")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR07")
 					(unit 1)
 				)
@@ -4667,16 +4980,83 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Switching:LM2596S-3.3")
-		(at 127 53.34 0)
+		(lib_id "power:GND")
+		(at 114.3 64.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0d6ca688-e566-49ec-9dc6-9847a07ca3d5")
+		(uuid "7f441285-9f0f-401b-ad50-b03a7817af30")
+		(property "Reference" "#PWR08"
+			(at 116.84 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 114.3 68.834 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 114.3 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "49e9be8d-80d5-4029-adc8-45fe9cbae63a")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ASELGATE_4021-R01:LMR51420")
+		(at 137.16 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "10c53f20-f70f-4cc5-adb2-a64d76b25393")
 		(property "Reference" "U1"
-			(at 114.3 45.085 0)
+			(at 129.54 46.355 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4684,26 +5064,17 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LM2596S-3.3"
-			(at 124.46 45.085 0)
+		(property "Value" "LMR51420YDDCR"
+			(at 134.62 62.865 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:TO-263-5_TabPin3"
-			(at 127 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312221743_GR-LM2596S-3-3_C19631822.pdf"
-			(at 127 53.34 0)
+		(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4711,8 +5082,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "3A step-down regulator, fixed 3.3V, 150kHz class, TO-263-5"
-			(at 127 53.34 0)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4720,8 +5091,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "LM2596S-3.3"
-			(at 127 53.34 0)
+		(property "Description" "Sync. buck 4.5-36 V, 2 A, 1.1 MHz, PFM, adj. (0.6 V FB), SOT-23-6 DDC (MO-193 thin)"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4729,8 +5100,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "GR"
-			(at 127 53.34 0)
+		(property "MPN" "LMR51420YDDCR"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4738,8 +5109,17 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19631822"
-			(at 127 53.34 0)
+		(property "Manufacturer" "Texas Instruments"
+			(at 137.16 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C5383002"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4748,7 +5128,7 @@
 			)
 		)
 		(property "JLC_Type" "Extended"
-			(at 127 53.34 0)
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4756,8 +5136,8 @@
 				(hide yes)
 			)
 		)
-		(property "Alt_MPN" "LM2596SX-3.3/NOPB (Texas Instruments)"
-			(at 127 53.34 0)
+		(property "Alt_MPN" "LMR51430YDDCR (Texas Instruments)"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4765,8 +5145,8 @@
 				(hide yes)
 			)
 		)
-		(property "Alt_LCSC" "C7929"
-			(at 127 53.34 0)
+		(property "Alt_LCSC" "C5210749"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4774,8 +5154,8 @@
 				(hide yes)
 			)
 		)
-		(property "Alt_DropIn" "drop-in (TO-263-5, same pinout)"
-			(at 127 53.34 0)
+		(property "Alt_DropIn" "drop-in (LMR51430YDDCR: same DDC package, pinout, VREF, fsw, mode; same L/C/FB/CB parts)"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4784,7 +5164,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 127 53.34 0)
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4792,8 +5172,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "JLC 5321"
-			(at 127 53.34 0)
+		(property "Stock" "JLC 14344"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4802,7 +5182,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 127 53.34 0)
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4810,8 +5190,8 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "Primary GR part rated -20..+70C; user accepted (indoor 0..70C, F-203). Alt TI C7929; 2nd alt HGSEMI LM2596S-3.3/TR C194350"
-			(at 127 53.34 0)
+		(property "Notes" "SLUSEF6C. Footprint TSOT-23-6 (TI DDC0006A ref. JEDEC MO-193). Alt LMR51430YDDCR: same pinout/DDC/0.6 V ref/1.1 MHz PFM (SLUSEF4A), 3 A, HS limit max 6.68 A > L1 Isat 6 A (fault only)"
+			(at 137.16 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4820,23 +5200,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "3b6f24f7-69bc-441d-b70e-0e61b235661d")
+			(uuid "878864e6-45d8-4ce8-a1e6-8e57259048fc")
 		)
 		(pin "2"
-			(uuid "6fd6c631-be25-4caf-b460-e8f894a8b971")
+			(uuid "ba66aa0a-b77c-4286-846b-aef73b1bdd7c")
 		)
 		(pin "3"
-			(uuid "aafb95d1-72e4-49bc-b817-63e72fd1f5d2")
+			(uuid "f53cd4f4-4ddb-407f-93bd-bc064cd67bee")
 		)
 		(pin "4"
-			(uuid "4ce78f53-b420-4aee-8afa-3dca14cd9b6f")
+			(uuid "ee963a76-ac82-4ec7-81cc-d98a5a2fe090")
 		)
 		(pin "5"
-			(uuid "efcb3fee-203f-4d11-920a-4adc2a9fc729")
+			(uuid "c9fd0b8c-7090-4e1b-b040-7f0abaed38ce")
+		)
+		(pin "6"
+			(uuid "8a21fe39-e0fd-4c51-946b-d6b44a4f359e")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "U1")
 					(unit 1)
 				)
@@ -4845,82 +5228,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 111.76 62.23 0)
+		(at 137.16 64.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "32cd6f30-cb83-4567-a5ab-9b27d8652bfc")
-		(property "Reference" "#PWR08"
-			(at 114.3 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 111.76 66.294 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 111.76 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 111.76 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "33e7aae6-929a-47cc-9d0d-83f044e9de65")
-		)
-		(instances
-			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
-					(reference "#PWR08")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 127 68.58 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e81c3231-d11d-4ae4-a23a-114c9742a1eb")
+		(uuid "af534134-7d17-4e8c-9d4d-e02e29e9298f")
 		(property "Reference" "#PWR09"
-			(at 129.54 67.31 0)
+			(at 139.7 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4930,15 +5246,16 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 127 72.644 0)
+			(at 137.16 68.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" ""
-			(at 127 68.58 0)
+			(at 137.16 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4947,7 +5264,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 68.58 0)
+			(at 137.16 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4956,7 +5273,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 68.58 0)
+			(at 137.16 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4965,11 +5282,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "77274ad1-2d9b-447d-b39a-b52135485a71")
+			(uuid "cd74dab2-4a4c-41e0-a159-46e7bae54eb3")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR09")
 					(unit 1)
 				)
@@ -4978,15 +5295,15 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 134.62 66.04 0)
+		(at 143.51 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0efd18f0-3793-4098-9719-e11ae9d5aa49")
+		(uuid "52607f34-5a30-43ef-ae34-bd8dfaa93585")
 		(property "Reference" "#FLG10"
-			(at 137.16 64.77 0)
+			(at 146.05 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4996,7 +5313,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 134.62 61.976 0)
+			(at 143.51 59.436 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5004,7 +5321,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 134.62 66.04 0)
+			(at 143.51 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5013,7 +5330,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 66.04 0)
+			(at 143.51 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5022,7 +5339,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 134.62 66.04 0)
+			(at 143.51 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5031,11 +5348,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6b8872d-339b-4193-88cf-66745b4486e9")
+			(uuid "b6ac9dc9-931d-49e1-8d3f-ce6e7261a57c")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#FLG10")
 					(unit 1)
 				)
@@ -5043,751 +5360,16 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 147.32 63.5 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3dae7bb0-727b-41fb-9f91-d93f751cf713")
-		(property "Reference" "D3"
-			(at 151.765 62.23 270)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SS34"
-			(at 152.4 64.77 270)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101107_MDD-Microdiode-Semiconductor-SS34_C8678.pdf"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Schottky 40V 3A SMA"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "MDD"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "JLC_Type" "Basic"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_MPN" "SS34 (Changzhou Starsea)"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_LCSC" "C83961"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Lifecycle" "Active"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "JLC 2139450"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Checked" "2026-11-30"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Notes" "LM2596 catch diode (datasheet: Schottky, >= load current, 40V)"
-			(at 147.32 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a5837595-e2ea-4cfe-9691-424def8a9a7d")
-		)
-		(pin "2"
-			(uuid "243cdfd3-8512-4f44-8c1e-e5b26d72bedb")
-		)
-		(instances
-			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
-					(reference "D3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 147.32 69.85 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "1a79d13e-ad5a-4ee8-874a-17ee03bffc66")
-		(property "Reference" "#PWR11"
-			(at 149.86 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 147.32 73.914 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 147.32 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 147.32 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 147.32 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0936dfac-73dc-45fb-a7f6-4c0aad01ef41")
-		)
-		(instances
-			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
-					(reference "#PWR11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:L")
-		(at 154.94 55.88 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "860d7f0b-6f80-4e8c-8b66-d95f3a49bd6c")
-		(property "Reference" "L1"
-			(at 154.94 51.435 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100uH"
-			(at 154.94 59.055 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Inductor_SMD:L_Cenker_CKCS6045"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2310271431_CENKER-CKCS6045-100uH-M_C354637.pdf"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power inductor 100uH 20% Isat 0.95A Irms 0.8A 0.433 ohm 6x6mm shielded"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "CKCS6045-100uH/M"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "CENKER"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C354637"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "JLC_Type" "Extended"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_MPN" "SWPA6045S101MT (Sunlord)"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_LCSC" "C60633"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_DropIn" "drop-in likely (6045 2-pad); Sunlord pads per KiCad L_Sunlord_SWPA6045S, verify"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Lifecycle" "Active"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "JLC 1581"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Checked" "2026-11-30"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Notes" "100uH halves ripple current vs 47uH (HW002-F02). Peak 0.51A < Isat 0.95A in normal use; saturation at start-up/short accepted for Hobby (F-202/HW002-F09)"
-			(at 154.94 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "079fa410-fae3-49a6-afa5-474ae49da827")
-		)
-		(pin "2"
-			(uuid "f0c7399f-3f67-4a8f-881a-7245614cf9a3")
-		)
-		(instances
-			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
-					(reference "L1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 177.8 63.5 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "12db0436-f6c0-47f9-a3c0-dcfcd23312c5")
-		(property "Reference" "C3"
-			(at 180.34 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "220uF 10V"
-			(at 180.34 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2209011730_KNSCHA-FZ220UF10V90RV0151_C5155344.pdf"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Alu electrolytic 220uF 10V low-impedance 6.3x7.7, ESR 0.36 ohm max @100kHz"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "FZ220UF10V90RV0151"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "KNSCHA"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C5155344"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "JLC_Type" "Extended"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_MPN" "EEEFKA331XSP (Panasonic FK 330uF 10V, 0.34 ohm)"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_LCSC" "C264055"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Lifecycle" "Active"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "JLC 9651"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Checked" "2026-11-30"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Notes" "LM2596 output cap (HW002-F02/F-201): 2 in parallel = 0.18 ohm, inside ESR stability window; no polymer (ESR too low)"
-			(at 177.8 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "36712c0e-6a61-435a-83fd-a7e90b57710a")
-		)
-		(pin "2"
-			(uuid "ec997db0-da2a-4e48-b35e-41ab93c1c14e")
-		)
-		(instances
-			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
-					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 195.58 63.5 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6d82f8cb-05e4-4bf3-a3a5-3cdbb38cf082")
-		(property "Reference" "C4"
-			(at 198.12 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "220uF 10V"
-			(at 198.12 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2209011730_KNSCHA-FZ220UF10V90RV0151_C5155344.pdf"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Alu electrolytic 220uF 10V low-impedance 6.3x7.7, ESR 0.36 ohm max @100kHz"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "FZ220UF10V90RV0151"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "KNSCHA"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C5155344"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "JLC_Type" "Extended"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_MPN" "EEEFKA331XSP (Panasonic FK 330uF 10V, 0.34 ohm)"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_LCSC" "C264055"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Lifecycle" "Active"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "JLC 9651"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Checked" "2026-11-30"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Notes" "LM2596 output cap (HW002-F02/F-201): 2 in parallel = 0.18 ohm, inside ESR stability window; no polymer (ESR too low)"
-			(at 195.58 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4de2625b-98e3-4265-81aa-dc9f8ab38667")
-		)
-		(pin "2"
-			(uuid "b094d1d3-7db6-46bb-869a-1c2a0ed971b1")
-		)
-		(instances
-			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
-					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
-		(at 212.09 63.5 0)
+		(at 151.13 46.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "04559c4c-9cad-488d-999a-2f49bfc24728")
-		(property "Reference" "C5"
-			(at 214.63 62.23 0)
+		(uuid "f579a132-a910-46fe-bb97-b860206768de")
+		(property "Reference" "C17"
+			(at 153.67 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5796,7 +5378,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 214.63 64.77 0)
+			(at 153.67 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5805,7 +5387,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5814,7 +5396,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5823,7 +5405,7 @@
 			)
 		)
 		(property "Description" "MLCC 100nF 50V X7R 0603"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5832,7 +5414,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5841,7 +5423,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5850,7 +5432,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5859,7 +5441,7 @@
 			)
 		)
 		(property "JLC_Type" "Basic"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5868,7 +5450,7 @@
 			)
 		)
 		(property "Alt_MPN" "CL10B104KB8NNNC (Samsung)"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5877,7 +5459,7 @@
 			)
 		)
 		(property "Alt_LCSC" "C1591"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5886,7 +5468,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5895,7 +5477,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5904,7 +5486,7 @@
 			)
 		)
 		(property "Stock" "JLC 47266202"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5913,7 +5495,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 212.09 63.5 0)
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5921,8 +5503,8 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" ""
-			(at 212.09 63.5 0)
+		(property "Notes" "CBOOT CB-SW (SLUSEF6C 8.3.5 / 9.2.2.7: 0.1 uF X7R >= 16 V)"
+			(at 151.13 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5931,14 +5513,1221 @@
 			)
 		)
 		(pin "1"
-			(uuid "0800ee91-72fc-4494-a8ba-a41392990c0f")
+			(uuid "c0536341-501f-4412-90d0-504eda7439a0")
 		)
 		(pin "2"
-			(uuid "834dfa51-ad1a-40c7-a5f8-330b0e366b16")
+			(uuid "c3622404-3db3-4387-96d2-9d990a915935")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "C17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:L")
+		(at 165.1 53.34 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7074bf0c-7426-44fc-9b28-d0e4849d9772")
+		(property "Reference" "L1"
+			(at 165.1 47.625 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3uH"
+			(at 165.1 49.911 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_Sunlord_MWSA0503S"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C408409.html"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power inductor 3.3uH 20% molded shielded 5.4x5.2x2.8, Isat 6 A, Irms 5.5 A, DCR 38 mohm"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MWSA0503S-3R3MT"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Sunlord"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C408409"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Extended"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "FXL0530-3R3-M (cjiang)"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C475518"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (FXL0530: same 5.4x5.2 molded size, KiCad L_Changjiang_FXL0530 = same pads)"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 19608"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "SLUSEF6C Table 9-2 (1.1 MHz, 3.3 V): 3.3 uH. Isat 6 A > HS current limit max 5.1 A (9.2.2.4); dIL 0.71 App at 15 V"
+			(at 165.1 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c0b35463-2c5e-4519-a81c-1b534c418918")
+		)
+		(pin "2"
+			(uuid "5614a77b-ab67-4c48-8ea9-9453294573e7")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 175.26 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ee2667de-de57-40d8-9786-a99057e6d5bf")
+		(property "Reference" "R7"
+			(at 172.72 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "120k"
+			(at 172.72 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25808.html"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 120k 1% 0603"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1203T5E"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25808"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Basic"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "RC0603FR-07120KL (YAGEO)"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C114607"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 813443"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "RFBT, U1 FB divider top"
+			(at 175.26 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "02495cda-6f10-490b-8b46-58659836882f")
+		)
+		(pin "2"
+			(uuid "ebca439a-3340-4b76-8044-5d551d0497d2")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 175.26 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bc33b35e-76b9-45ce-8b0a-7cc33b9080c8")
+		(property "Reference" "R8"
+			(at 172.72 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "27k"
+			(at 172.72 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C22967.html"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 27k 1% 0603"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2702T5E"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22967"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Basic"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "RC0603FR-0727KL (YAGEO)"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C114614"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 533296"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "RFBB, U1 FB divider bottom"
+			(at 175.26 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f66b464c-4c83-4c55-b226-c114b08f9410")
+		)
+		(pin "2"
+			(uuid "8189ea41-2805-4b89-8a23-8361cf96e127")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 175.26 71.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bcf41338-fc19-4594-bfac-0cfbeb5e696b")
+		(property "Reference" "#PWR11"
+			(at 177.8 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 75.184 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 175.26 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d765cff9-720f-4017-b4a3-2deb9b0f36e7")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "#PWR11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 182.88 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3029ffa2-697c-4ea8-9a80-011582936e68")
+		(property "Reference" "C3"
+			(at 185.42 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF 25V"
+			(at 185.42 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C45783.html"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "MLCC 22uF 25V X5R 0805"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Basic"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "CL21A226MAYNNNE (Samsung)"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C602037"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 4200172"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "U1 output cap (HW-027): 3 in parallel, ~13 uF each at 3.3 V DC bias (-40 % assumed) = ~39 uF"
+			(at 182.88 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6c2772d6-02e8-44ac-8eb2-c65c1a20d32c")
+		)
+		(pin "2"
+			(uuid "01c707a5-ce64-451d-a7ee-1e8885f197f4")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 182.88 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1bb455b7-dbb5-462a-a207-70867478e857")
+		(property "Reference" "#PWR12"
+			(at 185.42 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 182.88 68.834 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 182.88 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 182.88 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7d25689d-c3ae-4952-9018-4f75020aa537")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "#PWR12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 196.85 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "73004db3-439c-4f21-a46f-a6484d180b6b")
+		(property "Reference" "C4"
+			(at 199.39 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF 25V"
+			(at 199.39 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C45783.html"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "MLCC 22uF 25V X5R 0805"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Basic"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "CL21A226MAYNNNE (Samsung)"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C602037"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 4200172"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "U1 output cap (HW-027): 3 in parallel, ~13 uF each at 3.3 V DC bias (-40 % assumed) = ~39 uF"
+			(at 196.85 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cf995c9b-8ff9-43b5-8eb0-4be3c8ff7be6")
+		)
+		(pin "2"
+			(uuid "88c5e87b-ed2f-4a7b-884a-8a0ddeebff84")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 196.85 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "70d1317b-ab61-4f91-b76f-7156287bb6fe")
+		(property "Reference" "#PWR13"
+			(at 199.39 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 196.85 68.834 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 196.85 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 196.85 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 196.85 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "077c3515-eecc-4a7c-b29a-f55ce719d29c")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
+					(reference "#PWR13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 210.82 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6cb239df-1d16-450e-8cc1-5020d3c6d2d5")
+		(property "Reference" "C5"
+			(at 213.36 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF 25V"
+			(at 213.36 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C45783.html"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "MLCC 22uF 25V X5R 0805"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Basic"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "CL21A226MAYNNNE (Samsung)"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C602037"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 4200172"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "U1 output cap (HW-027): 3 in parallel, ~13 uF each at 3.3 V DC bias (-40 % assumed) = ~39 uF"
+			(at 210.82 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cbc3a017-deb1-4e03-a9de-9882dbe4798d")
+		)
+		(pin "2"
+			(uuid "0f8eed2d-4a84-4e3e-bd1b-abee070e9a49")
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "C5")
 					(unit 1)
 				)
@@ -5947,149 +6736,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 177.8 69.85 0)
+		(at 210.82 64.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "32343367-0fbf-4cf8-be77-2fcafe2839d4")
-		(property "Reference" "#PWR12"
-			(at 180.34 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 177.8 73.914 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 177.8 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d91fb67b-c2d9-4357-b018-edc18aecd450")
-		)
-		(instances
-			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
-					(reference "#PWR12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 195.58 69.85 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "9266c360-8b06-4bef-bdcb-6ba0f86316b7")
-		(property "Reference" "#PWR13"
-			(at 198.12 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 195.58 73.914 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 195.58 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 195.58 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a10432a5-0316-4bfd-aa87-de923e4375ec")
-		)
-		(instances
-			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
-					(reference "#PWR13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 212.09 69.85 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f1d288fb-8e57-4236-849d-0c9d48e4640d")
+		(uuid "0e66f65f-10c8-4b08-b98b-7953186497a4")
 		(property "Reference" "#PWR14"
-			(at 214.63 68.58 0)
+			(at 213.36 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6099,7 +6754,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 212.09 73.914 0)
+			(at 210.82 68.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6108,7 +6763,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 212.09 69.85 0)
+			(at 210.82 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6117,7 +6772,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 212.09 69.85 0)
+			(at 210.82 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6126,7 +6781,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 212.09 69.85 0)
+			(at 210.82 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6135,11 +6790,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "adde1920-6453-4dc2-9ace-d2a5a9d7a572")
+			(uuid "596c8f74-9d21-4fe4-aab1-c31c74081169")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR14")
 					(unit 1)
 				)
@@ -6148,15 +6803,15 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 172.72 48.26 0)
+		(at 219.71 48.26 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "96c2fa84-cd44-41e8-86f5-cf120ed82aa2")
+		(uuid "5afd3d41-a4ff-4911-be9b-e638c34e61cf")
 		(property "Reference" "#PWR15"
-			(at 175.26 46.99 0)
+			(at 222.25 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6166,7 +6821,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 172.72 44.45 0)
+			(at 219.71 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6174,7 +6829,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 172.72 48.26 0)
+			(at 219.71 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6183,7 +6838,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 48.26 0)
+			(at 219.71 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6192,7 +6847,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 172.72 48.26 0)
+			(at 219.71 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6201,11 +6856,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "685d0235-61f7-4322-a2f3-3bf216e2d2cd")
+			(uuid "00a4cca7-c163-4573-83a5-120b70d590f9")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR15")
 					(unit 1)
 				)
@@ -6214,15 +6869,15 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 185.42 48.26 0)
+		(at 228.6 48.26 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b6af4bd0-0be2-4406-aa26-de84a368672f")
+		(uuid "a49869c2-5972-4984-a04b-56a84919ba85")
 		(property "Reference" "#FLG16"
-			(at 187.96 46.99 0)
+			(at 231.14 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6232,7 +6887,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 185.42 44.196 0)
+			(at 228.6 44.196 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6240,7 +6895,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 185.42 48.26 0)
+			(at 228.6 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6249,7 +6904,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 48.26 0)
+			(at 228.6 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6258,7 +6913,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 48.26 0)
+			(at 228.6 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6267,11 +6922,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b275edde-f50f-4ad4-9dbb-7c4674952fbf")
+			(uuid "831b7acc-4c24-4c3c-afc2-d4e4a884c715")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#FLG16")
 					(unit 1)
 				)
@@ -6280,15 +6935,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 223.52 63.5 0)
+		(at 236.22 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8b0c8ecd-bd7f-446f-ad98-899e4caae498")
+		(uuid "8879281e-66f1-4057-8f0f-560bf434fda9")
 		(property "Reference" "R1"
-			(at 226.06 62.23 0)
+			(at 238.76 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6297,7 +6952,7 @@
 			)
 		)
 		(property "Value" "2.2k"
-			(at 226.06 64.77 0)
+			(at 238.76 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6306,7 +6961,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6315,7 +6970,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010230_UNI-ROYAL-Uniroyal-Elec-0603WAF2201T5E_C4190.pdf"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6324,7 +6979,7 @@
 			)
 		)
 		(property "Description" "Resistor 2.2k 1% 0603"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6333,7 +6988,7 @@
 			)
 		)
 		(property "MPN" "0603WAF2201T5E"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6342,7 +6997,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6351,7 +7006,7 @@
 			)
 		)
 		(property "LCSC" "C4190"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6360,7 +7015,7 @@
 			)
 		)
 		(property "JLC_Type" "Basic"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6369,7 +7024,7 @@
 			)
 		)
 		(property "Alt_MPN" "RC0603FR-072K2L (YAGEO)"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6378,7 +7033,7 @@
 			)
 		)
 		(property "Alt_LCSC" "C114662"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6387,7 +7042,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6396,7 +7051,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6405,7 +7060,7 @@
 			)
 		)
 		(property "Stock" "JLC 3640512"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6414,7 +7069,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6423,7 +7078,7 @@
 			)
 		)
 		(property "Notes" ""
-			(at 223.52 63.5 0)
+			(at 236.22 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6432,14 +7087,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c4bf4bef-dd8c-4f53-8c03-c77106951cff")
+			(uuid "33d8404c-39b3-4f6e-a1ab-47d6e5889d83")
 		)
 		(pin "2"
-			(uuid "4df27429-ef8e-4618-96f2-b3dd6f971e1b")
+			(uuid "bce5849d-9ac4-4ac5-9405-cff6f4ca97a4")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "R1")
 					(unit 1)
 				)
@@ -6448,15 +7103,15 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 223.52 74.93 90)
+		(at 236.22 74.93 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f81b64e3-074b-45d4-b342-b09d41dc0856")
+		(uuid "2284a751-10d5-4b00-99c0-c609025571ff")
 		(property "Reference" "D4"
-			(at 227.965 73.66 90)
+			(at 240.665 73.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6464,7 +7119,7 @@
 			)
 		)
 		(property "Value" "RED PWR"
-			(at 229.87 76.2 90)
+			(at 242.57 76.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6472,7 +7127,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6481,7 +7136,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6490,7 +7145,7 @@
 			)
 		)
 		(property "Description" "LED red 0603, ~0.6 mA"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6499,7 +7154,7 @@
 			)
 		)
 		(property "MPN" "KT-0603R"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6508,7 +7163,7 @@
 			)
 		)
 		(property "Manufacturer" "Hubei KENTO"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6517,7 +7172,7 @@
 			)
 		)
 		(property "LCSC" "C2286"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6526,7 +7181,7 @@
 			)
 		)
 		(property "JLC_Type" "Basic"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6535,7 +7190,7 @@
 			)
 		)
 		(property "Alt_MPN" "NCD0603R1 (NationStar)"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6544,7 +7199,7 @@
 			)
 		)
 		(property "Alt_LCSC" "C84263"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6553,7 +7208,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6562,7 +7217,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6571,7 +7226,7 @@
 			)
 		)
 		(property "Stock" "JLC 8349541"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6580,7 +7235,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6589,7 +7244,7 @@
 			)
 		)
 		(property "Notes" "Power LED on 3V3"
-			(at 223.52 74.93 0)
+			(at 236.22 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6598,14 +7253,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "e5363183-20c6-4f98-8b44-f0749beb7176")
+			(uuid "16bf17ca-0e62-4980-aa5f-414c33a17e5b")
 		)
 		(pin "2"
-			(uuid "9b99a565-646a-4f84-9906-6d89ec0396d5")
+			(uuid "6785851a-b3c2-420a-a4af-c4f70042eab1")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "D4")
 					(unit 1)
 				)
@@ -6614,15 +7269,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 223.52 81.28 0)
+		(at 236.22 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9d14cdba-b6aa-45d6-b6e4-4e91d3a8c2bd")
+		(uuid "7552b9dc-9538-4da1-83b5-d9d8a079de9c")
 		(property "Reference" "#PWR17"
-			(at 226.06 80.01 0)
+			(at 238.76 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6632,7 +7287,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 223.52 85.344 0)
+			(at 236.22 85.344 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6641,7 +7296,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 223.52 81.28 0)
+			(at 236.22 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6650,7 +7305,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 81.28 0)
+			(at 236.22 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6659,7 +7314,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 223.52 81.28 0)
+			(at 236.22 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6668,11 +7323,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2a58bc18-ba6c-4d17-a40b-8bb07d6595fb")
+			(uuid "07ba92d9-d941-4f87-a27c-b645b0569b57")
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e/b711b508-95e2-4835-b364-353b9ed5bc05"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3/1fa8d1cd-b81b-4bcb-9230-5244866a0ca6"
 					(reference "#PWR17")
 					(unit 1)
 				)

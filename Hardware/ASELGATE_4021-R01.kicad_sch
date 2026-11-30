@@ -2,7 +2,7 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "5165db94-6bfe-4779-853c-85863c451a5e")
+	(uuid "8347c9d8-0ffa-4340-817f-f594c42dd5f3")
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
@@ -15,9 +15,253 @@
 		(comment 4 "TA2DOU - Dogu")
 	)
 	(lib_symbols)
-	(text "ASELGATE_4021-R01 GPS Modul - AselGate APRS iGate carrier for ASELSAN 4021 radio (DB15 option port)"
+	(junction
+		(at 177.8 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5fec871d-a1d2-4878-b14b-a4aacb29e3c4")
+	)
+	(junction
+		(at 177.8 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "53670308-2c7a-42e4-8aa4-5d6918282677")
+	)
+	(junction
+		(at 177.8 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6c85bfc5-ca5d-49ff-bf54-e7c6dae58ac5")
+	)
+	(junction
+		(at 177.8 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9d39a0a5-e303-4b8a-aa9b-9a99b393ab97")
+	)
+	(wire
+		(pts
+			(xy 81.28 76.2)
+			(xy 177.8 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fb87f0a-f7a3-44e1-9bda-b4dea62d7f95")
+	)
+	(wire
+		(pts
+			(xy 177.8 76.2)
+			(xy 203.2 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5660fbd4-db4d-483d-bfca-938e681e9365")
+	)
+	(wire
+		(pts
+			(xy 177.8 76.2)
+			(xy 177.8 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b954e6b-e121-44f6-a40e-113e7a3c2113")
+	)
+	(wire
+		(pts
+			(xy 81.28 81.28)
+			(xy 177.8 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "612945e4-5ebf-4eb6-97c3-d7e00d6f09e6")
+	)
+	(wire
+		(pts
+			(xy 177.8 81.28)
+			(xy 203.2 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce747cc6-d93f-4d0c-8df6-a28090fdcc4a")
+	)
+	(wire
+		(pts
+			(xy 177.8 81.28)
+			(xy 177.8 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afbec6ec-6c60-4c5d-a2bc-842996a2e324")
+	)
+	(wire
+		(pts
+			(xy 81.28 86.36)
+			(xy 177.8 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83bb5e92-7127-4c98-a628-c07f30aca8b9")
+	)
+	(wire
+		(pts
+			(xy 177.8 86.36)
+			(xy 203.2 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f538f0e-db8b-40ab-a005-f2c4b6f142ba")
+	)
+	(wire
+		(pts
+			(xy 177.8 86.36)
+			(xy 177.8 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e06b6bb-6cab-4332-a3d0-66016a96d89e")
+	)
+	(wire
+		(pts
+			(xy 81.28 91.44)
+			(xy 177.8 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "700f5c95-f091-4c2e-974b-19b1cb8683fb")
+	)
+	(wire
+		(pts
+			(xy 177.8 91.44)
+			(xy 203.2 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3dac58f-fc0b-45e6-bf07-e05d09a0f44f")
+	)
+	(wire
+		(pts
+			(xy 177.8 91.44)
+			(xy 177.8 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04728978-1005-411c-b947-65240b3925f5")
+	)
+	(global_label "RADIO_RX_232"
+		(shape passive)
+		(at 177.8 73.66 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4e988b65-d0aa-4df0-913d-fbf7cb7d9b86")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 177.8 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "RADIO_TX_232"
+		(shape passive)
+		(at 177.8 78.74 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "11a3afb6-96bf-4d47-93af-4c783c45ddee")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 177.8 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "RS232_TX2"
+		(shape passive)
+		(at 177.8 83.82 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9cb0952f-b889-43f9-853d-ef521d5c9b7c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 177.8 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "RS232_RX2"
+		(shape passive)
+		(at 177.8 88.9 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6ee135a2-b05a-4758-9bd0-e8a1867e2372")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 177.8 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(text "TOP LEVEL - BLOCK DIAGRAM (one sheet symbol per functional sheet)"
 		(exclude_from_sim no)
-		(at 15.24 22.86 0)
+		(at 15.24 19.05 0)
 		(effects
 			(font
 				(size 2 2)
@@ -25,133 +269,178 @@
 			)
 			(justify left top)
 		)
-		(uuid "028ced45-7660-41b0-b145-0fc24c793192")
+		(uuid "14c06651-454c-498c-a086-530725f5f77d")
 	)
-	(text "BLOCK DIAGRAM (sheet symbols = blocks; inter-sheet nets via global labels / power symbols)"
+	(text "Solid wires = interface nets through sheet pins (hierarchical ports); the net name is the global label on the link.\nDashed arrows = power flow; rails connect through global power symbols on each sheet (SCH-10), not through ports.\nCover and Contents (top right) are documentation sheets without ports (pages 1 and 2)."
 		(exclude_from_sim no)
-		(at 15.24 33.02 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "e1af14c3-9f08-4512-a557-2f0a5fe2f353")
-	)
-	(text "J1 DA-15 male, J5 RS232 port 2,\nCHASSIS_GND (R6 bond), H1-H4,\nRADIO_TX/RX_232, RS232_TX2/RX2, TPs"
-		(exclude_from_sim no)
-		(at 19.05 48.895 0)
+		(at 15.24 24.13 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "077a446b-c089-4478-9d43-9cc45ab1622a")
+		(uuid "c1179a3a-8ea0-49ce-88ae-2f9af185a84b")
 	)
-	(text "F1+FC1 -> D1 -> VIN -> LM2596S-3.3\n-> +3V3 (<=0.5 A), PWR LED"
+	(text "J1 DA-15 male (radio option port):\n pin 2 SW 13.2 V, 7 TX, 15 RX, 1 GND\nJ5 RS232 port 2 (TX, RX, GND)\nR6 0R GND-CHASSIS_GND bond, H1-H4\nTP1-TP3, TP5, TP6, TP8, TP9; M1/M2 BOM items"
 		(exclude_from_sim no)
-		(at 82.55 49.53 0)
+		(at 32.385 48.26 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "ff655b02-4714-4e56-ae90-6d8a34a2fbb9")
+		(uuid "0030557f-26a1-4db2-ada1-db61a337f98e")
 	)
-	(text "SP3232E ch1: GPS TX -> radio RX,\nradio TX -> ESP32 GPIO5; ch2: GPIO6/7\n<-> J5; NEO-6M + ESP32 sockets, LEDs"
+	(text "F1/FC1 500 mA fuse -> D1 SS34 -> VIN\nD2 SMAJ18A input TVS\nU1 LMR51420 1.1 MHz buck -> +3V3\n (<= 0.5 A; L1 3.3 uH, C3-C5 3x22 uF)\nD4 power LED"
 		(exclude_from_sim no)
-		(at 146.05 48.895 0)
+		(at 118.745 48.26 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "d795aa76-a011-4b01-af8a-21560729c61d")
+		(uuid "27eb9553-33f8-4344-8e4b-c9c8e8e14694")
 	)
-	(text "--VIN_RAW-->"
+	(text "U2 SP3232E RS232 transceiver @ 3.3 V\n ch1: GPS TX -> radio RX,\n      radio TX -> ESP32 GPIO5\n ch2: ESP32 GPIO6/7 <-> J5 port 2\nJ4 GY-NEO6MV2 socket\nJ2/J3 ESP32-C3 SuperMini sockets\nD5 GPS / D6 RADIO data LEDs, TP4, TP7"
 		(exclude_from_sim no)
-		(at 62.23 50.8 0)
+		(at 205.105 48.26 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "a72027e8-cc0f-40d7-ba7c-494b400055d5")
+		(uuid "6fe1bf5b-cf18-47a9-bce8-a288d697d0ba")
 	)
-	(text "--+3V3-->"
+	(text "+3V3 and VIN also reach the test pads TP2 / TP1 on Connector & Test; GND is common to all sheets."
 		(exclude_from_sim no)
-		(at 125.73 50.8 0)
+		(at 30.48 100.965 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "e083af39-faed-4c16-af69-f35d13eee4fb")
+		(uuid "5f64adbf-5e2c-4736-8579-c035b13d6763")
 	)
-	(text "<--RADIO_TX/RX_232, RS232_TX2/RX2-- (RS232 to/from J1, J5; global labels)"
+	(text "INTERFACE NETS (SCH-09: one name per net)"
 		(exclude_from_sim no)
-		(at 50.8 67.31 0)
+		(at 15.24 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "8bb913d7-2e00-4d40-a092-512c3b0f42a3")
+		(uuid "f0076ba4-5825-46b3-9bd2-1f46d4883907")
 	)
-	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1/FC1 500 mA -> D1 SS34 -> VIN (10.6-14.6 V), D2 SMAJ18A TVS\nVIN -> U1 LM2596S-3.3 (3 A rated), L1 100 uH, Cout 2x220 uF (0.18 ohm) -> +3V3, ripple 34 mVpp calc,\n       DC +-4 % + ripple -> 3.151..3.449 V within REQ-02 +-5 %; no sequencing needed\n+3V3 loads: ESP32-C3 SuperMini <= 350 mA peak (Wi-Fi TX), NEO-6M module ~50 mA (via module LDO),\n            SP3232E ~1 mA + RS232 loads 2 x ~1.5 mA (radio + port 2), LEDs 3 x 0.6 mA -> ~0.41 A peak, ~0.15 A avg\nMargin: regulator 3 A, L1 Isat 0.95 A vs 0.51 A peak incl. ripple. Input ~0.2 A peak at 11 V (eta ~80 %)."
+	(text "RADIO_TX_232\nRADIO_RX_232\nRS232_TX2\nRS232_RX2\nVIN_RAW\nVIN\n+3V3\nGND / CHASSIS_GND"
 		(exclude_from_sim no)
-		(at 15.24 73.66 0)
+		(at 15.24 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "9bef130e-29a7-4c57-8b60-b7bc007de4c2")
+		(uuid "93147586-6acf-4aab-bc0a-5296ea3515f5")
 	)
-	(text "VARIANTS (same PCB, same PCBA BOM; modules user-supplied, DNP)\nFull  ASELGATE_4021-R01     : M1 ESP32-C3 + M2 NEO-6M fitted (GPS -> radio, radio -> iGate, RS232 port 2 on J5)\nA     ASELGATE_4021-AV-R01  : only M2 NEO-6M fitted (J2/J3 empty; port 2 idle at mark via R5)\nB     ASELGATE_4021-BV-R01  : only M1 ESP32-C3 fitted (J4 empty; R2 holds T1IN high; port 2 active)"
+	(text "J1-7 radio TX (RS232) -> U2 R1IN (ch1 RX), TP6\nU2 T1OUT (ch1 TX) -> J1-15 radio RX (RS232), TP5\nU2 T2OUT (ch2 TX) -> J5-1 port 2 TX out\nJ5-2 port 2 RX in -> U2 R2IN (ch2 RX)\npower symbol: J1-2 SW 13.2 V -> F1/FC1 fuse\npower symbol: after D1 -> U1 (VIN, EN), D2, C1/C15/C16/C2, TP1\npower symbol: U1 -> U2, J4, J2/J3, LEDs, TP2\npower symbols: common ground / J1 shell + H1-H4, bonded by R6 0R"
 		(exclude_from_sim no)
-		(at 15.24 111.76 0)
+		(at 38.1 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "752d9499-1361-4f23-90d3-39a170b1d2b2")
+		(uuid "09ce1649-9ca7-4a53-a026-4cc795a91aee")
 	)
-	(text "GENERAL NOTES\n1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n2. Fields: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Alt_DropIn, Lifecycle, Stock, Checked, Datasheet.\n3. No programming header: ESP32-C3 programmed via its own USB-C (radio power off while USB in use).\n4. RF: module antennas only (GNSS patch, 2.4 GHz PCB antenna) - see PCB notes for keep-out."
+	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1/FC1 500 mA -> D1 SS34 -> VIN (10.6-14.6 V), D2 SMAJ18A TVS\nVIN -> U1 LMR51420YDDCR (2 A rated, 1.1 MHz), L1 3.3 uH, Cout 3x22 uF -> +3V3 3.267 V nominal, ripple < 10 mVpp,\n       worst-case DC 3.166..3.404 V within REQ-02 +-5 %; internal 4 ms soft start, no sequencing needed\n+3V3 loads: ESP32-C3 SuperMini <= 350 mA peak (Wi-Fi TX), NEO-6M module ~50 mA (via module LDO),\n            SP3232E ~1 mA + RS232 loads 2 x ~1.5 mA (radio + port 2), LEDs 3 x 0.6 mA -> ~0.41 A peak, ~0.15 A avg\nMargin: regulator 2 A, L1 Isat 6 A vs ~1.0 A peak incl. ripple. Input ~0.19 A peak at 11 V (eta >= 80 %)."
 		(exclude_from_sim no)
-		(at 15.24 139.7 0)
+		(at 15.24 132.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "2198b551-40f5-4773-b15d-31811606eede")
+		(uuid "df058a0a-6613-49d3-94c7-6da2b34b1af9")
 	)
-	(text "REVISION HISTORY\nR01  2026-11-30  First schematic (HW-001), G0 REQ-1\nR01  2026-11-30  D2 TVS fitted; U1 alt TI (user)\nR01  2026-11-30  Rework HW-004 (G0 REQ-2): REQ-11 port 2\n                 (J5, R5), L1 100uH + C3/C4 low-Z ripple fix,\n                 C15 VIN ceramic, C13/C14 GPS decoupling,\n                 FC1 fuse line, F1 BLX-A footprint, cosmetics\nR01  2026-11-30  HW-007 (G0.5 PCB-1): code ASELGATE_4021,\n                 CHASSIS_GND (J1 SH, H1-H4) + R6 0R bond,\n                 title block TA2DOU + logo, notes F-301/302\nR01  2026-11-30  HW-010: J1/F1/J2-J4 footprints from drawings,\n                 F1 -> EATS BLX-A, v1.57 title block"
+	(polyline
+		(pts
+			(xy 82.28 53.34)
+			(xy 116.34 53.34)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "0775fd57-a3cf-4ef2-beae-77548bb57074")
+	)
+	(polyline
+		(pts
+			(xy 114.34 52.14)
+			(xy 116.34 53.34)
+			(xy 114.34 54.54)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "d6140b85-c154-4133-885c-9c3c37c9b77e")
+	)
+	(text "VIN_RAW (power)"
 		(exclude_from_sim no)
-		(at 177.8 111.76 0)
+		(at 99.06 52.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left top)
+			(justify bottom)
 		)
-		(uuid "ea01afcf-4b14-4f55-890f-60e5b9897176")
+		(uuid "a1ee089d-4552-4a82-a43c-d63be43e316d")
+	)
+	(polyline
+		(pts
+			(xy 168.64 53.34)
+			(xy 202.7 53.34)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(uuid "87645d55-156e-4783-a57e-4cc1b91ee70f")
+	)
+	(polyline
+		(pts
+			(xy 200.7 52.14)
+			(xy 202.7 53.34)
+			(xy 200.7 54.54)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "1a3fbb38-5369-4de7-86fe-786bf5d0c6c5")
+	)
+	(text "+3V3 (power)"
+		(exclude_from_sim no)
+		(at 185.42 52.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify bottom)
+		)
+		(uuid "ff0e4e2f-3a71-46f6-8975-f5368dc1b606")
 	)
 	(sheet
-		(at 17.78 43.18)
-		(size 43.18 17.78)
+		(at 218.44 17.78)
+		(size 17.78 6.35)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -164,9 +453,93 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "cd05b3f7-3c98-43c2-b2ac-3f150214bd29")
+		(uuid "d5a7dd6e-02be-44b8-9487-a45386c5c214")
+		(property "Sheetname" "Cover"
+			(at 218.44 17.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "cover.kicad_sch"
+			(at 218.44 24.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3"
+					(page "1")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 241.3 17.78)
+		(size 17.78 6.35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "8e75cada-aa4d-468d-b261-dbcb7c17ab47")
+		(property "Sheetname" "Contents"
+			(at 241.3 17.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "contents.kicad_sch"
+			(at 241.3 24.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ASELGATE_4021-R01"
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 45.72)
+		(size 50.8 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "ff75078f-6c88-457a-9e96-3851518196e0")
 		(property "Sheetname" "Connector & Test"
-			(at 17.78 42.48 0)
+			(at 30.48 45.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -175,7 +548,7 @@
 			)
 		)
 		(property "Sheetfile" "connector.kicad_sch"
-			(at 17.78 61.56 0)
+			(at 30.48 97.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -183,17 +556,57 @@
 				(justify left top)
 			)
 		)
+		(pin "RADIO_RX_232" input
+			(at 81.28 76.2 0)
+			(uuid "7af7d803-09b5-43df-9a65-e7208b6b93f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RADIO_TX_232" output
+			(at 81.28 81.28 0)
+			(uuid "b9df1b30-9ff1-4f0e-b846-b8fdb9496f1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RS232_TX2" input
+			(at 81.28 86.36 0)
+			(uuid "c250ed08-d332-4d4f-94a0-1eadd26c4b19")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RS232_RX2" output
+			(at 81.28 91.44 0)
+			(uuid "afd13fcc-7f6e-445a-b20e-e4f2d750a1dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e"
-					(page "4")
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3"
+					(page "6")
 				)
 			)
 		)
 	)
 	(sheet
-		(at 81.28 43.18)
-		(size 43.18 17.78)
+		(at 116.84 45.72)
+		(size 50.8 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -206,9 +619,9 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "b711b508-95e2-4835-b364-353b9ed5bc05")
+		(uuid "1fa8d1cd-b81b-4bcb-9230-5244866a0ca6")
 		(property "Sheetname" "Power"
-			(at 81.28 42.48 0)
+			(at 116.84 45.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -217,7 +630,7 @@
 			)
 		)
 		(property "Sheetfile" "power.kicad_sch"
-			(at 81.28 61.56 0)
+			(at 116.84 71.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -227,15 +640,15 @@
 		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e"
-					(page "2")
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3"
+					(page "4")
 				)
 			)
 		)
 	)
 	(sheet
-		(at 144.78 43.18)
-		(size 50.8 17.78)
+		(at 203.2 45.72)
+		(size 55.88 50.8)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -248,9 +661,9 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "23315992-e992-42a7-b2ed-bb2dcc34fc8c")
+		(uuid "8737a56b-11c8-4641-ac91-d9587d5a1185")
 		(property "Sheetname" "RS232 & Modules"
-			(at 144.78 42.48 0)
+			(at 203.2 45.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -259,7 +672,7 @@
 			)
 		)
 		(property "Sheetfile" "interface.kicad_sch"
-			(at 144.78 61.56 0)
+			(at 203.2 97.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -267,17 +680,57 @@
 				(justify left top)
 			)
 		)
+		(pin "RADIO_RX_232" output
+			(at 203.2 76.2 180)
+			(uuid "1af9240f-0313-4aff-af84-aa5a13c90a38")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_TX_232" input
+			(at 203.2 81.28 180)
+			(uuid "fe94bd76-847e-4f36-a981-4953e58369ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RS232_TX2" output
+			(at 203.2 86.36 180)
+			(uuid "440df1b3-1985-4625-a71d-e289d144a257")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RS232_RX2" input
+			(at 203.2 91.44 180)
+			(uuid "72b085d3-827a-4934-bde1-2278712c15de")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "ASELGATE_4021-R01"
-				(path "/5165db94-6bfe-4779-853c-85863c451a5e"
-					(page "3")
+				(path "/8347c9d8-0ffa-4340-817f-f594c42dd5f3"
+					(page "5")
 				)
 			)
 		)
 	)
 	(sheet_instances
 		(path "/"
-			(page "1")
+			(page "3")
 		)
 	)
 	(embedded_fonts no)

@@ -16,7 +16,7 @@
 | Board type / written requirements | Mixed: power + RS232 interface + MCU/GNSS module carrier / `Proje Taslak-AselGate-v4.pdf` |
 | Single PCB / multi-PCB and board IDs | Single PCB |
 | Board-to-board connection method | N/A |
-| Ready-made module use / existing STEP-CAD | Mixed (INT-35): buck (LM2596 IC) + RS232 (MAX3232 IC) on board; ESP32-C3 SuperMini and NEO-6M (GY-NEO6MV2) as ready modules on headers / STEP TBD |
+| Ready-made module use / existing STEP-CAD | Mixed (INT-35): buck (TI LMR51420 IC, REQ-3) + RS232 (SP3232E IC) on board; ESP32-C3 SuperMini and NEO-6M (GY-NEO6MV2) as ready modules on headers / STEP TBD |
 | External physical connectors / mating parts | DB15 (DA-15, 2-row) **male** D-Sub on board; connected to radio option port (female) with a 1:1 straight-through DA-15 M/F extension cable (not VGA HD15). Radio pinout verified: maintenance manual `4021-4025-Depo-Bakım-onarım-pinout.pdf` p.1-6 (PDF p.30): 1 GND, 2 SW 13.2 V (1 A max), 7 RS232 TX out, 15 RS232 RX in |
 | Diagnostic / status / communication LEDs | Power LED (3V3), GPS data LED (NMEA TX), radio data LED (radio TX → ESP32) |
 | Programming/flash/debug (on-board / off-board / N/A) | Via ESP32-C3 SuperMini's own USB-C; no extra header |
@@ -48,7 +48,7 @@ Classify requirements as Mandatory / Preferred / Flexible / Unclear / N/A. Recor
 | Requirement ID | Requirement / target | Priority | Source / approval | Verification / acceptance criterion |
 | :--- | :--- | :--- | :--- | :--- |
 | REQ-01 | Power from DB15-2 (11–15 V), GND DB15-1; glass fuse in series; reverse-polarity protection | Mandatory | PDF p.1/3, user 2026-11-30 | Bring-up: 3.3 V at 11 V and 15 V input |
-| REQ-02 | 3.3 V rail from LM2596-3.3 (fixed) buck on board; feeds ESP32-C3, NEO-6M, MAX3232 | Mandatory | PDF p.1 | 3.3 V ±5 %, load ≤ 500 mA |
+| REQ-02 | 3.3 V rail from a synchronous buck **TI LMR51420YDDCR** (36 V in, 2 A, 1.1 MHz, SOT-23-6, LCSC C5383002) replacing LM2596S-3.3 (user 2026-11-30, REQ-3: smaller, more efficient, ceramic caps, no catch diode); feeds ESP32-C3, NEO-6M, SP3232E | Mandatory | PDF p.1; user 2026-11-30 | 3.3 V ±5 %, load ≤ 500 mA, Vin max ≥ TVS clamp 29.2 V |
 | REQ-03 | Radio RS232 TX (DB15-7) → MAX3232 R1IN → R1OUT → ESP32-C3 GPIO5 (UART RX) | Mandatory | PDF p.3 | ESP32 receives radio data |
 | REQ-04 | NEO-6M TX (NMEA, 9600) → MAX3232 T1IN → T1OUT → DB15-15 (radio RX); NEO-6M RX unused | Mandatory | PDF p.3 | Radio receives NMEA |
 | REQ-05 | DB15 male D-Sub on board; radio via 1:1 DA-15 M/F extension cable | Mandatory | User 2026-11-30; manual p.1-6 | Continuity check of cable pins 1, 2, 7, 15 |
@@ -63,6 +63,17 @@ Classify requirements as Mandatory / Preferred / Flexible / Unclear / N/A. Recor
 
 | Rule ID | Applies to board / area | User rule or approved exception | Source / approval |
 | :--- | :--- | :--- | :--- |
+| X-01 | ESP32-C3 orientation / CHASSIS_GND ring | SUPERSEDED 2026-11-30: user chose **USB-C at the board edge** (programming with the enclosure closed) over antenna at the edge; the module's chip antenna now faces into the board with a copper keep-out on both layers under/around it (Wi-Fi range may be reduced — accepted). Ring gap only if still needed at the USB edge | User 2026-11-30 |
+| X-04 | J4 GY-NEO6MV2 placeholder | Placeholder courtyard (25×35, unmeasured) 1.0 mm from the top edge instead of 3 mm accepted until the module is measured (OPEN-02); module sits on the header above the board | User 2026-11-30 |
+| X-05 | Status LEDs | D4 PWR, D5 GPS, D6 RADIO grouped side by side at one board edge so they can be seen through enclosure holes | User 2026-11-30 |
+| X-11 | Test points (LAY-06 v1.66) | Grouped by function in rows with equal pitch, net-name labels; each group gets its own GND test point (new GND TP symbols added, user 2026-11-30) | User 2026-11-30 |
+| X-10 | Silk warning | "USB takiliyken telsizi kapat" placed horizontally (0°) directly below the ESP32 module (no 0° spot at the USB end) | User 2026-11-30 |
+| X-06 | All tracks (LAY-15 v1.58) | **One width per net class, pad to pad, also through vias**; enforced in DRC with custom rules min = max per net class (`Hardware/ASELGATE_4021-R01.kicad_dru`, from `Hardware-Library/drc-rules/hfa-netclass-width.kicad_dru`); neck-down only inside the part courtyard at the pad (≤ ~0.5 mm), each exception its own narrow rule.: no width change at vias or mid-route without a reason. Allowed only as a short neck-down right at a pad that cannot take the full width (fine pitch); document each. Reviewer lists every width change per net | User 2026-11-30 |
+| X-07 | Silkscreen (PCB-20, LAY-30 v1.58) | Designators visible, all shown (hide only with user OK), 1.0 mm / 0.15 mm, **above** the part; fallback order **below → left** (user choice). Rotation 0° for all; 90° only where 0° does not fit, then read from the right edge; never upside down. **All other silk text (board code, date, signature, logo text, LED/connector labels, warning) reads the same way** where space allows. No silk on pads/mask/ring, no overlaps | User 2026-11-30 |
+| X-08 | Diagnostic LEDs (PCB-19 v1.58) | LED labels = real function from the schematic. Each status LED gets its own **inverse-contrast** silk label (KiCad knockout text) (filled silk box, text cut out, like the DOU logo): PWR, GPS, RADIO; plus "DEBUG" marking of the LED group (inverse contrast) | User 2026-11-30 |
+| X-09 | Copper pours (PCB-27, GND-08 v1.58) | Dead copper: **remove** (user choice).: remove all unconnected islands; meaningful pour areas are stitched to GND with vias; no needless voids/slivers. Reviewer checks both layers for islands, slivers (< 0.5 mm necks) and gaps | User 2026-11-30 |
+| X-02 | 3V3 / UART bottom routing | After HW-024: **19.1 mm B.Cu total**; ESP_RX total copper ~74 mm incl. LED/TP branches (main path ~60 mm) accepted (user 2026-11-30). After HW-020 quality pass: 20.5 mm B.Cu total (+3V3 9.96, ESP_RX 6.69, GPS_TX 3.88; six short unavoidable hops due to U2/J3 pin order) accepted (user 2026-11-30). History: after HW-018 40.5 mm of B.Cu (3V3 spine 27.6 mm + GPS_TX escape 12.9 mm) crossed by UART traces accepted; longer ESP/GPS UART routes (≤ 70 mm) accepted (user 2026-11-30). Earlier: two bottom-layer 3V3 jumps crossed by UART traces accepted (LAY-16/17 deviation; UART ≤ 115 kbps, GND pour + stitching both sides) | User 2026-11-30 (HW-013 issue 2) |
+| X-03 | Decoupling distance | C11/C12 (ESP) ~9–10 mm, C13/C14 (GPS) ~11 mm, SP3232E charge-pump traces up to 5.5 mm accepted with LOW density (module courtyards; low-speed) | User 2026-11-30 (HW-013 issue 3) |
 
 Do not copy the general `Hardware-Rules.md` and `Hardware-Roles.md` files. Record project-specific extra rules here. If a preference conflicts with a general rule, record the reason and the user decision; never treat an exception that violates mandatory standards or safety requirements as accepted.
 
@@ -106,7 +117,7 @@ Evaluate flash, debug and field update requirements separately. Record standard 
 | :--- | :--- |
 | Physical PCB structure / laminate / technology | Rigid, standard FR-4, standard through vias, 2 layers (PCB-01..03, user 2026-11-30) |
 | Quality class / special standards | Hobby, standard commercial, IPC Class 2 (JLC standard) |
-| Board outline / dimensions / radius / chamfer | Rectangle, as small as possible within **Low** component density (≥ 1.0 mm courtyard gaps, PCB-23 user choice; density wins over size); 4 corners R2 mm |
+| Board outline / dimensions / radius / chamfer | Rectangle, as small as possible **as small as possible** (user 2026-11-30: no size limit, smaller is better) with **Medium** component density (≥ 0.5 mm courtyard gaps, PCB-23, changed from Low by user 2026-11-30, PCB-2); 4 corners R2 mm |
 | Mounting holes / slots / keepout / height | 4× M3 (Ø3.2 mm PTH) at corners, tied to CHASSIS_GND ring; parts ≥ 3 mm from edge except J1 DB15, J5 and module antenna ends (PCB-24); antenna keep-outs per REQ-10; no enclosure yet (box designed later around the board) |
 | Manufacturer / stack-up / copper weight / finish | JLCPCB standard: 1.6 mm FR-4, 1 oz outer copper, green mask, white silk, HASL lead-free; parts top side only (PCB-22); all vias tented (PCB-25) |
 | CHASSIS_GND perimeter ring (Yes / No) | **Yes** (user 2026-11-30): 1.50 mm ring, stitching vias 3.00 mm pitch, 0.80 mm drill, open mask (PCB-12 defaults); separate net CHASSIS_GND joined to GND at **one point next to J1 DB15** through a 0 Ω 0603 resistor (removable, user 2026-11-30); J1 shell and M3 holes on CHASSIS_GND |
@@ -125,16 +136,18 @@ In a multi-PCB project, record each board's properties by board ID. For full ass
 
 R01 schematic (HW-001, rework HW-004 for REQ-2, HW-007 pre-layout, `Hardware/ASELGATE_4021-R01.kicad_sch`):
 
-- **Buck hot loop (critical):** U1 VIN pin – C2 100 nF – C15 10 µF/50 V – C1 100 µF – GND – D3 anode, and U1 OUT (SW) – D3 cathode – L1. C2 and C15 closest to U1 pin 1/tab; D3 and U1 GND within a few mm on top copper; short wide SW node (U1.2–D3.K–L1.1), small area; no signal traces under L1/SW. Solid GND pour on bottom under the buck, stitched vias around U1 tab.
-- **Output caps / FB:** C3, C4 (2×220 µF/10 V, 0.18 Ω combined) and C5 at L1 output; U1.4 FB taken from the C3/C4 node (Kelvin), routed away from SW/L1. Ripple target 34 mVpp calculated – check with scope at bring-up (REQ-02 ±5 %).
-- **Thermal:** U1 TO-263 tab = GND, give ≥ 2 cm² copper on top + vias to bottom (load ≤ 0.5 A, dissipation < 0.5 W). L1 100 µH DCR 0.43 Ω ≈ 70 mW. D1 SS34 small pad copper is enough.
+- **Buck hot loop (critical, HW-027 LMR51420, SLUSEF6C 9.4):** input loop U1.3 VIN – C2 100 nF – C15/C16 2×10 µF/50 V (1206) – U1.1 GND. C2 closest to pins 3/1, then C16/C15, all on top with a local top-side GND copper connecting their GND pads straight to U1.1 (no via in the loop); several GND vias to the bottom pour right at C15/C16/U1.1. C1 100 µF bulk may be a few mm further away. U1 pins 3 (VIN) and 1 (GND) sit on the same side with SW (pin 2) between them: route VIN/GND around SW, never under it.
+- **SW node:** U1.2 – L1.1 – C17.2 as one short wide copper shape (1.0–1.5 mm, length ≤ 3 mm), smallest possible area; no signal traces or vias of other nets under L1 or the SW copper; CBOOT C17 (100 nF) directly at U1.6 (CB) / U1.2 (SW).
+- **Output / FB:** C3–C5 3×22 µF/25 V (0805) at the L1.2 end, their GND pads to the same top GND copper as U1.1/C15/C16 (short return). R7/R8 (120k/27k) right next to U1.4 FB; FB trace (U1.4 – R7/R8 node) ≤ 3 mm, away from SW/L1 (other side of the IC or shielded by GND). R7 top end connected to +3V3 at C3–C5 (sense trace may be thin, routed away from SW). EN (U1.5) tied to VIN by a short trace to the C2/U1.3 VIN copper.
+- **Thermal:** U1 SOT-23-6, heat via GND/VIN/SW copper (9.4.1): give U1.1 GND a generous top pour with 4+ vias to the bottom; worst loss ~0.4 W at 0.5 A peak (~0.1 W average). L1 MWSA0503S 38 mΩ ≈ 10 mW. D1 SS34 small pad copper is enough.
+- **HW-027 PCB state:** temporary placement only (U1/C16/C17/R7/R8 parked in the old TO-263 area, C3–C5 at the old C3/C4 node); buck nets VIN (U1.3/U1.5/C16), SW, CB, FB and R7 → +3V3 are unrouted until the HW-026 re-placement.
 - **Input:** J1 → F1 (+FC1 cartridge, hand-inserted, keep finger access to the cover) → D1 → D2/C1 at board edge near J1; VIN_RAW/VIN 0.5 mm+ traces, 3V3 0.5 mm+. F1 = EATS 5X20 BLX-A (C55232906), footprint `ASELGATE_4021-R01:Fuseholder_5x20mm_EATS_BLX-A_P22.30mm` per EATS drawing (pitch 22.30, body 28.14 × 9.80, height 13.30; drill 1.5 mm because the pin section is not dimensioned).
 - **J1 DA-15 right-angle male** (XUNPU D-SUB-DR-15PCG-AB), footprint `ASELGATE_4021-R01:DSUB-15_Male_Horizontal_XUNPU_D-SUB-DR-15PCG-AB` per XUNPU drawing: the **board edge must sit on the Dwgs.User flange line** (8.08 mm from the 7-pin row 9–15), board-locks 2 × Ø3.20 at 33.32 mm = SH on CHASSIS_GND, pin holes 1.1 mm (drawing Ø1.09). D-shell overhangs the edge by 6.0 mm.
 - **J5 RS232 port 2 (1×3 male, TX/RX/GND):** at a board edge, near U2 pins 7/8; label pins on silkscreen (1 TX, 2 RX, 3 GND). RS232 nets RADIO_TX_232/RADIO_RX_232 and RS232_TX2/RS232_RX2 short; keep RS232 (±5.5 V) away from the ESP32 antenna.
 - **U2 SP3232E:** C6–C10 within 3 mm of their pins (C10 at VCC pin 16). R2/R5 pull-ups near U2 T1IN/T2IN.
 - **ESP32-C3 SuperMini (J2+J3):** J2 footprint `ESP32-C3_SuperMini_Socket_5V-Row_Outline` carries the module outline (22.52 × 18.00), courtyard and an all-copper antenna keep-out; **place J3 (`ESP32-C3_SuperMini_Socket_IO-Row`) exactly 15.24 mm to the LEFT of J2 pin 1, same Y** (USB-C up, component side up: 5V row right, IO5 row left). Antenna end (opposite USB-C) at the board edge, USB-C end accessible. C11/C12 next to J2 3V3/GND. Silkscreen warning near USB end "USB takiliyken telsizi kapat" (F-205). Row spacing and lengthwise pin position per sources — confirm on the received part (OPEN-02).
 - **GY-NEO6MV2 (J4):** Robotistan 12028; footprint `GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED` with a 25 × 35 mm fab/courtyard placeholder (measure received part). C13/C14 next to J4 VCC/GND. The 25 × 25 patch antenna is off-board on its cable (enclosure top, sky view), away from the buck/L1 and the ESP32 antenna.
-- **LEDs D4–D6** and **TP1–TP7** (1.5×1.5 mm SMD, top) reachable with a probe; label TPs on silkscreen. No TPs on J5 lines (J5 pins are probe points).
+- **LEDs D4–D6** and **TP1–TP9** (1.5×1.5 mm SMD, top) reachable with a probe; LAY-06 groups (X-11): power TP1 VIN / TP2 3V3 / TP3 GND; radio RS232 TP6 RTX / TP5 RRX / TP9 GND; UART TP4 GTX / TP7 ERX / TP8 GND; equal pitch in each group, net-name labels. No TPs on J5 lines (J5 pins are probe points).
 - **No diff pairs, no controlled-impedance nets.** RF = module antennas only (RF-B keep-out).
 - **CHASSIS_GND (G0.5 PCB-1):** perimeter ring 1.50 mm, stitching vias 3.00 mm pitch / 0.80 mm drill, open mask; J1 shell/mount pins and H1–H4 (`MountingHole_3.2mm_M3_Pad_Via`, corners) on CHASSIS_GND. **R6 0 Ω 0603** next to J1 is the only GND–CHASSIS_GND bond (removable); no other GND copper may touch the ring.
 - **Logo:** footprint `ASELGATE_4021-R01:DOU-02_Logo_6.0x2.2mm` (F.SilkS fp_poly, min web 0.20 mm, board-only, not in BOM/PnP) on top silk away from antennas; board text `ASELGATE-4021-R01` + date and `TA2DOU - by Dogu` per PCB-18/21.
@@ -145,7 +158,7 @@ Block diagram (MGR-18):
 
 ```mermaid
 flowchart LR
-    J1["J1 DB15 male<br/>radio option port"] -->|"VIN 11–15 V"| PROT["F1 fuse · D1 SS34 · D2 TVS"] --> REG["U1 LM2596S-3.3"] -->|"+3V3"| RAIL(("3V3"))
+    J1["J1 DB15 male<br/>radio option port"] -->|"VIN 11–15 V"| PROT["F1 fuse · D1 SS34 · D2 TVS"] --> REG["U1 LMR51420 buck"] -->|"+3V3"| RAIL(("3V3"))
     J1 -->|"pin 7 radio TX (RS232)"| U2["U2 SP3232E"]
     U2 -->|"pin 15 radio RX (RS232)"| J1
     U2 -->|"R1OUT → GPIO5"| ESP["ESP32-C3 SuperMini<br/>Wi-Fi → APRS-IS"]
@@ -155,7 +168,7 @@ flowchart LR
     J1 -.->|"shell"| CH["CHASSIS_GND ring · M3 holes"] -.->|"R6 0 Ω"| GND(("GND"))
 ```
 
-Key parts: U1 LM2596S-3.3 (GR, C19631822; alt TI C7929) · U2 SP3232EEY-L (C13482, Basic; alt MAX3232ECPWR C11317) · J1 DA-15 male R/A (C19077347) · modules user-supplied. Full list: `Review/R01/ASELGATE_4021-R01_BOM-draft.csv`.
+Key parts: U1 TI LMR51420YDDCR (C5383002; alt LMR51430YDDCR C5210749), L1 Sunlord MWSA0503S-3R3MT (C408409) · U2 SP3232EEY-L (C13482, Basic; alt MAX3232ECPWR C11317) · J1 DA-15 male R/A (C19077347) · modules user-supplied. Full list: `Review/R01/ASELGATE_4021-R01_BOM-draft.csv`.
 
 | ID | Decision / requirement | Source or user approval |
 | :--- | :--- | :--- |
@@ -223,4 +236,4 @@ Decision 2026-11-30 (user + friend): single PCB with variants instead of two boa
 | HW005-F02 | L1 and F1 alternates not verified drop-in (DFM-14) | Verify or mark "no alternate" — before G1 |
 | SCH-14 (v1.57) | Title block "Checked by" = "TA2DOU - Dogu" (never "AI", user 2026-11-30); adopt compact v1.57 title block (100 × 25 mm) keeping the DOU logo | Next schematic touch (with layout prep), then delta re-review |
 
-Accepted review findings (Manager, 2026-11-30, Hobby profile): F-202/HW002-F09 L1 may saturate only during start-up/short-circuit current limit; F-203 U1 GR LM2596S-3.3 rated −20…+70 °C accepted (user chose GR, indoor use); F-205/HW002-F08 USB + DB15 dual supply handled by note and silkscreen warning; F-209 NEO-6M RX left open. Bring-up checks: 3V3 ripple (scope), start-up waveform.
+Accepted review findings (Manager, 2026-11-30, Hobby profile): [F-202/HW002-F09 and F-203 obsolete since HW-027: LM2596/100 uH replaced by LMR51420/3.3 uH Isat 6 A] (historical: user chose GR, indoor use); F-205/HW002-F08 USB + DB15 dual supply handled by note and silkscreen warning; F-209 NEO-6M RX left open. Bring-up checks: 3V3 ripple (scope), start-up waveform.

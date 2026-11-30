@@ -58,6 +58,22 @@ def vin_sym(nm="VIN", dsc="Power symbol creates a global label with name \"VIN\"
     return out
 
 
+def renamed_sym(lib, base, nm, dsc, ds):
+    """Copy of a KiCad library symbol under a new name (same pins/graphics), with new Description/Datasheet."""
+    s = copy.deepcopy(getsym(lib, base))
+    s[1] = q(nm)
+    out = []
+    for e in s:
+        if isinstance(e, list) and e[0] == "property" and unq(e[1]) in ("Value", "Description", "Datasheet"):
+            e = copy.deepcopy(e)
+            e[2] = q({"Value": nm, "Description": dsc, "Datasheet": ds}[unq(e[1])])
+        if isinstance(e, list) and e[0] == "symbol":
+            e = copy.deepcopy(e)
+            e[1] = q(unq(e[1]).replace(base, nm, 1))
+        out.append(e)
+    return out
+
+
 ESP_L = ["5V", "GND", "3V3", "IO4", "IO3", "IO2", "IO1", "IO0"]
 ESP_R = ["IO5", "IO6", "IO7", "IO8", "IO9", "IO10", "IO20/RX", "IO21/TX"]
 NEO = ["VCC", "RX", "TX", "GND"]
@@ -78,6 +94,11 @@ def build():
         "VIN": vin_sym(),
         "CHASSIS_GND": vin_sym("CHASSIS_GND", "Power symbol creates a global label with name \"CHASSIS_GND\" (J1 shell, M3 holes, perimeter ring)", "Earth_Protective"),
         "VIN_RAW": vin_sym("VIN_RAW", "Power symbol creates a global label with name \"VIN_RAW\" (DB15-2 switched 13.2 V, before fuse)"),
+        # HW-027: LMR51420 = pin-compatible copy of the KiCad LMR51430 symbol (SLUSEF6C Table 6-1: 1 GND, 2 SW,
+        # 3 VIN, 4 FB, 5 EN, 6 CB - identical to LMR51430 SLUSEF4A Table 6-1)
+        "LMR51420": renamed_sym("Regulator_Switching", "LMR51430", "LMR51420",
+                                "4.5-V to 36-V, 2-A synchronous buck converter, SOT-23-6 (DDC), 0.6 V FB",
+                                "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"),
         "BOM_Item": module_sym("BOM_Item", "BOM-only item without footprint (hand-inserted part)", "FC"),
     }
     for k, v in syms.items():

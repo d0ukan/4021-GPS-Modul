@@ -1,0 +1,408 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "5d340f9d-8def-4f08-ad7b-3354176343ac")
+	(paper "A4")
+	(title_block
+		(title "GPS Modul - AselGate APRS iGate")
+		(date "2026-11-30")
+		(rev "R01")
+		(company "")
+		(comment 1 "ASELGATE_4021")
+		(comment 2 "Full / A / B by module fitting")
+		(comment 3 "TA2DOU - Dogu")
+		(comment 4 "TA2DOU - Dogu")
+	)
+	(lib_symbols)
+	(text "CONTENTS"
+		(exclude_from_sim no)
+		(at 15 16 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "b9e7e494-e300-44ee-bb35-6f16466715e6")
+	)
+	(polyline
+		(pts
+			(xy 15 23)
+			(xy 282 23)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "af2700cf-ba8d-424c-85e8-aba7fefe82e8")
+	)
+	(polyline
+		(pts
+			(xy 15 29)
+			(xy 282 29)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "b5d3d136-a6ec-409a-92ba-b7c5c56426b7")
+	)
+	(polyline
+		(pts
+			(xy 15 35)
+			(xy 282 35)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "d741b03b-ad86-46b9-92c9-68ef88741a36")
+	)
+	(polyline
+		(pts
+			(xy 15 41)
+			(xy 282 41)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "28c3efb2-7c36-49d5-936a-3c7d7cae1697")
+	)
+	(polyline
+		(pts
+			(xy 15 47)
+			(xy 282 47)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "6d5066fd-894b-4052-90be-7c04e15c9454")
+	)
+	(polyline
+		(pts
+			(xy 15 53)
+			(xy 282 53)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "4ef32401-5558-478b-96ae-95672bec2a36")
+	)
+	(polyline
+		(pts
+			(xy 15 59)
+			(xy 282 59)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "09d87fb6-2874-440f-942b-b0022f79b129")
+	)
+	(polyline
+		(pts
+			(xy 15 65)
+			(xy 282 65)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "3a787dc2-1fbf-4dd2-b2db-fbed418cdf5e")
+	)
+	(polyline
+		(pts
+			(xy 15 23)
+			(xy 15 65)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "715a12e8-aa47-481b-b03a-251725350fc4")
+	)
+	(polyline
+		(pts
+			(xy 33 23)
+			(xy 33 65)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "9e3794df-ef51-4ed4-bbd5-0e4d750cff12")
+	)
+	(polyline
+		(pts
+			(xy 83 23)
+			(xy 83 65)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "61c82a57-0f1a-4e30-8835-50dd827b6ccb")
+	)
+	(polyline
+		(pts
+			(xy 282 23)
+			(xy 282 65)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "bb2b35b3-f678-477b-b650-303b8970dec0")
+	)
+	(text "Sheet"
+		(exclude_from_sim no)
+		(at 16.5 26 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "a3c82de0-21f5-4de7-9d4a-f5ff2245afa1")
+	)
+	(text "Sheet name"
+		(exclude_from_sim no)
+		(at 34.5 26 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "ef5eabc4-fc85-44de-bcc7-4412dc20684c")
+	)
+	(text "Content"
+		(exclude_from_sim no)
+		(at 84.5 26 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "399257c0-65cc-403a-9241-dbb8f5a5a7a7")
+	)
+	(text "1"
+		(exclude_from_sim no)
+		(at 16.5 32 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "57a5c089-ea73-47d8-9389-ed84c6e4f7d4")
+	)
+	(text "Cover"
+		(exclude_from_sim no)
+		(at 34.5 32 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "2de2559e-a9ce-4693-ab3f-38b4f7ef3030")
+	)
+	(text "Logo, project name, code / revision / variant, designer, PCB top 3D render, revision history"
+		(exclude_from_sim no)
+		(at 84.5 32 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "160b9c3b-233f-40a5-8370-eb6571f12101")
+	)
+	(text "2"
+		(exclude_from_sim no)
+		(at 16.5 38 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "9189dc28-51fd-4f0c-80de-2a3463f2794c")
+	)
+	(text "Contents"
+		(exclude_from_sim no)
+		(at 34.5 38 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "14a6c5f9-a167-4956-b86a-ec13c8883767")
+	)
+	(text "This sheet list, board description, general notes, assembly variants"
+		(exclude_from_sim no)
+		(at 84.5 38 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "c0aab2b4-efb3-4656-8bb2-a8baf6459492")
+	)
+	(text "3"
+		(exclude_from_sim no)
+		(at 16.5 44 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "a5ebd1c1-7d6a-4019-b798-09fd38483d32")
+	)
+	(text "TOP LEVEL"
+		(exclude_from_sim no)
+		(at 34.5 44 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "0c672214-8b74-4116-ae22-bd5bb26d4e63")
+	)
+	(text "Block diagram: one sheet symbol per block, interface nets, power flow, power tree"
+		(exclude_from_sim no)
+		(at 84.5 44 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "400766fb-1c8a-40fa-ab70-40ec736571a1")
+	)
+	(text "4"
+		(exclude_from_sim no)
+		(at 16.5 50 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "26f686db-c915-48e3-9157-edf64132572a")
+	)
+	(text "Power"
+		(exclude_from_sim no)
+		(at 34.5 50 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "a816aacc-433e-4968-8a4f-39da4167cf66")
+	)
+	(text "Fuse F1/FC1, reverse diode D1, TVS D2, LMR51420 1.1 MHz buck U1 -> +3V3, power LED D4"
+		(exclude_from_sim no)
+		(at 84.5 50 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "8027015d-f2c8-4601-a3db-02dd998b6aa3")
+	)
+	(text "5"
+		(exclude_from_sim no)
+		(at 16.5 56 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "73bffddd-40dc-4362-bfed-5416f29d5211")
+	)
+	(text "RS232 & Modules"
+		(exclude_from_sim no)
+		(at 34.5 56 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "afa2af83-8b90-42b5-80b1-27196e4dcd35")
+	)
+	(text "SP3232E U2 (2 ch), GPS socket J4, ESP32-C3 sockets J2/J3, data LEDs D5/D6"
+		(exclude_from_sim no)
+		(at 84.5 56 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "9f5c8aa7-ec1c-48f9-8b92-e1402a17352d")
+	)
+	(text "6"
+		(exclude_from_sim no)
+		(at 16.5 62 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "9729433b-3364-43da-9097-2ddc9686e7bd")
+	)
+	(text "Connector & Test"
+		(exclude_from_sim no)
+		(at 34.5 62 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "091a7841-f6e7-4666-acb5-5823b582aef6")
+	)
+	(text "J1 DA-15 radio, J5 RS232 port 2, CHASSIS_GND + R6 bond, H1-H4, test pads, M1/M2"
+		(exclude_from_sim no)
+		(at 84.5 62 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left)
+		)
+		(uuid "2743933f-99c5-400b-967e-eab4dac9d609")
+	)
+	(text "BOARD\nASELGATE_4021-R01 GPS Modul - AselGate APRS iGate carrier for the ASELSAN 4021 radio (DB15 option port).\nNEO-6M GPS NMEA -> radio RS232 RX; radio RS232 TX -> ESP32-C3 SuperMini (APRS iGate); RS232 port 2 on J5.\n\nGENERAL NOTES\n1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n2. Fields: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Alt_DropIn, Lifecycle, Stock, Checked, Datasheet.\n3. No programming header: ESP32-C3 programmed via its own USB-C (radio power off while USB in use).\n4. RF: module antennas only (GNSS patch, 2.4 GHz PCB antenna) - see PCB notes for keep-out.\n5. Net names (SCH-09): one name per net. Power rails are power symbols (VIN_RAW, VIN, +3V3, GND, CHASSIS_GND).\n   Inter-sheet signals use hierarchical ports, named on TOP LEVEL: RADIO_TX_232, RADIO_RX_232, RS232_TX2, RS232_RX2.\n6. No differential pairs on this board (SCH-13 not applicable).\n7. Unlabelled ground symbols = net GND.\n\nVARIANTS (same PCB, same PCBA BOM; modules user-supplied, DNP)\nFull  ASELGATE_4021-R01     : M1 ESP32-C3 + M2 NEO-6M fitted (GPS -> radio, radio -> iGate, RS232 port 2 on J5)\nA     ASELGATE_4021-AV-R01  : only M2 NEO-6M fitted (J2/J3 empty; port 2 idle at mark via R5)\nB     ASELGATE_4021-BV-R01  : only M1 ESP32-C3 fitted (J4 empty; R2 holds T1IN high; port 2 active)"
+		(exclude_from_sim no)
+		(at 15 73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "9b31b789-1e95-4b18-a3eb-33f57d485ff1")
+	)
+	(embedded_fonts no)
+)

@@ -187,6 +187,10 @@ class Sheet:
     def label(self, name, x, y, rot=0):
         self.labels.append(("label", name, x, y, rot, None))
 
+    def hlabel(self, name, x, y, rot=0, shape="bidirectional"):
+        """Hierarchical label = port of this sheet; matches a sheet pin of the same name on TOP LEVEL (HW-021)."""
+        self.labels.append(("hierarchical_label", name, x, y, rot, shape))
+
     def nc(self, pt):
         self.ncs.append(tuple(pt))
 
@@ -271,6 +275,9 @@ class Sheet:
                             ["fields_autoplaced", "yes"], eff(justify=just), ["uuid", q(uid())],
                             ["property", q("Intersheetrefs"), q("${INTERSHEET_REFS}"),
                              ["at", f(x * U), f(y * U), "0"], eff(justify=just, hide=True)]])
+            elif kind == "hierarchical_label":
+                out.append(["hierarchical_label", q(name), ["shape", shape], ["at", f(x * U), f(y * U), str(rot)],
+                            eff(justify=just), ["uuid", q(uid())]])
             else:
                 out.append(["label", q(name), ["at", f(x * U), f(y * U), str(rot)],
                             eff(justify=just + " bottom"), ["uuid", q(uid())]])
@@ -279,12 +286,13 @@ class Sheet:
                  ["justify", justify, "top"]]
             out.append(["text", q(s), ["exclude_from_sim", "no"], ["at", f(x * U), f(y * U), "0"], e,
                         ["uuid", q(uid())]])
+        out += self.extra
         if extra_children:
             out += extra_children
         for c in self.comps:
             out.append(c.sexp(root_uuid))
         if self.is_root:
-            out.append(["sheet_instances", ["path", q("/"), ["page", q("1")]]])
+            out.append(["sheet_instances", ["path", q("/"), ["page", q(str(self.page))]]])
         out.append(["embedded_fonts", "no"])
         return out
 
@@ -296,7 +304,13 @@ class _P:
 PWR = _P()
 
 
-def sheet_symbol(sub, x, y, w, h, root_uuid):
+def sheet_symbol(sub, x, y, w, h, root_uuid, pins=()):
+    """Sheet symbol in grid units. pins = [(name, shape, side 'L'/'R', y)] -> sheet pins on the left/right edge."""
+    pin_sx = []
+    for name, shape, side, py in pins:
+        px, ang, just = (x, "180", "left") if side == "L" else (x + w, "0", "right")
+        pin_sx.append(["pin", q(name), shape, ["at", f(px * U), f(py * U), ang], ["uuid", q(uid())],
+                       eff(justify=just)])
     return ["sheet", ["at", f(x * U), f(y * U)], ["size", f(w * U), f(h * U)],
             ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"], ["dnp", "no"],
             ["fields_autoplaced", "yes"], ["stroke", ["width", "0.1524"], ["type", "solid"]],
@@ -304,5 +318,45 @@ def sheet_symbol(sub, x, y, w, h, root_uuid):
             ["property", q("Sheetname"), q(sub.name), ["at", f(x * U), f(y * U - 0.7), "0"],
              eff(justify="left bottom")],
             ["property", q("Sheetfile"), q(sub.filename), ["at", f(x * U), f((y + h) * U + 0.6), "0"],
-             eff(justify="left top")],
+             eff(justify="left top")]] + pin_sx + [
             ["instances", ["project", q(PROJECT), ["path", q("/" + root_uuid), ["page", q(str(sub.page))]]]]]
+
+
+# ---------------------------------------------------------------- documentation-sheet graphics (mm, HW-021)
+def mtext(s, x, y, size=1.27, bold=False, h="left", v="top"):
+    """Free text at absolute mm position (Cover / Contents / TOP LEVEL graphics; not on the wire grid)."""
+    font = ["font", ["size", f(size), f(size)]] + ([["bold", "yes"]] if bold else [])
+    j = ["justify"] + [t for t in (h if h != "center" else None, v if v != "center" else None) if t]
+    e = ["effects", font] + ([j] if len(j) > 1 else [])
+    return ["text", q(s), ["exclude_from_sim", "no"], ["at", f(x), f(y), "0"], e, ["uuid", q(uid())]]
+
+
+def mline(pts, dash=False, width=0):
+    return ["polyline", ["pts"] + [["xy", f(px), f(py)] for px, py in pts],
+            ["stroke", ["width", f(width)], ["type", "dash" if dash else "solid"]], ["uuid", q(uid())]]
+
+
+def mrect(x1, y1, x2, y2, dash=False, width=0):
+    return ["rectangle", ["start", f(x1), f(y1)], ["end", f(x2), f(y2)],
+            ["stroke", ["width", f(width)], ["type", "dash" if dash else "solid"]], ["fill", ["type", "none"]],
+            ["uuid", q(uid())]]
+
+
+def mimage(png_path, cx, cy, box_w, box_h, max_px=1200):
+    """Embed a PNG centred at (cx, cy) mm, scaled to fit box_w x box_h mm (aspect kept). The image is re-encoded at
+    300 PPI (KiCad's size basis) and down-sampled to <= max_px wide to keep the schematic file small."""
+    import base64, io
+    from PIL import Image
+    im = Image.open(png_path).convert("RGBA")
+    if im.width > max_px:
+        im = im.resize((max_px, round(im.height * max_px / im.width)), Image.LANCZOS)
+    bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+    im = Image.alpha_composite(bg, im).convert("RGB")
+    buf = io.BytesIO()
+    im.save(buf, "PNG", dpi=(300, 300), optimize=True)
+    nat_w, nat_h = im.width / 300 * 25.4, im.height / 300 * 25.4
+    sc = min(box_w / nat_w, box_h / nat_h)
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    chunks = [q(b64[i:i + 76]) for i in range(0, len(b64), 76)]
+    img = ["image", ["at", f(cx), f(cy)], ["scale", "%.6f" % sc], ["uuid", q(uid())], ["data"] + chunks]
+    return img, (nat_w * sc, nat_h * sc)
