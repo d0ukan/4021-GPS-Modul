@@ -990,3 +990,17 @@ Checks run: `git archive 36388b0` → scratch + `cmp` of all `Hardware/*.kicad_*
 | :--- | :--- | :--- | :--- |
 | Manufacturing outputs re-check | R01, manifest `916a7d0d…6a209fa2` | MFG40-02..07, -09 verified; MFG42-01 INFO | PASS (outputs) |
 | Hardware delta vs `36388b0` | R01 working tree | Netlist identical, board byte-identical, ERC 0 | PASS (doc-only); MFG40-01 process blocker OPEN until commit + re-recorded reviews/G1 |
+
+## HW-044 Manufacturing re-check (R01, STEP rename)
+
+Reviewer (manufacturing), 2026-11-30. Scope: rename `ASELGATE_4021-R01.step` → `ASELGATE_4021-R01_STEP.step` and the rewritten manifest, against release commit `9151d23`. No files modified except this log. Reviewed manifest: `MANIFEST.sha256` sha256 `2db76adb97b1f400daea64e7cba2e2d50163f496d69ef249e0226c947182bf31`.
+
+| Check | Result |
+| :--- | :--- |
+| `git status` | Only `R  ASELGATE_4021-R01.step -> ASELGATE_4021-R01_STEP.step`, `M MANIFEST.sha256` (+ `workflow-state.json`) |
+| Content vs `9151d23` (`git archive` + `cmp`) | `_STEP.step` byte-identical to the committed `.step`; the other 35 output files byte-identical |
+| Manifest | 36 entries, `sha256sum -c` all OK, list = folder; differs from the `9151d23` manifest only by the file name (hash line unchanged) |
+| Old-name references | Only the STEP header `FILE_NAME('ASELGATE_4021-R01.step')` (exporter metadata, harmless); no reference in `.md/.csv/.txt` or PDF text |
+| `check-bom` / `check-export` | BOM OK / EXPORT READY |
+
+Result: **PASS**. No new findings. MFG42-01 (INFO, JLC via-covering behaviour) still to confirm at order time.

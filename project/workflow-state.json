@@ -30,58 +30,64 @@
     "schematic": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-028/HW-037 PASS; HW-040 (B) PASS: delta to 36388b0 is cover image/STEP shapes/tools only, netlist and board identical",
+      "evidence": "REVIEW_LOG.md#HW-042: reviewer verified the Hardware delta vs 36388b0 is documentation-only (cover image, contents text; netlist identical, board byte-identical, ERC 0); committed as 9151d23",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #1 (Opus) + HW-040 doc-only delta check",
-      "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
-      "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
-      "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
+      "recorded_by": "Reviewer #1 (HW-028/HW-037, Opus)",
+      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
+      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
+      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
     },
     "pcb": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-028/HW-037 PASS; HW-040 (B) PASS: delta to 36388b0 is cover image/STEP shapes/tools only, netlist and board identical",
+      "evidence": "REVIEW_LOG.md#HW-042: reviewer verified the Hardware delta vs 36388b0 is documentation-only (cover image, contents text; netlist identical, board byte-identical, ERC 0); committed as 9151d23",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #1 (Opus) + HW-040 doc-only delta check",
-      "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
-      "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
-      "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
+      "recorded_by": "Reviewer #1 (HW-037, Opus)",
+      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
+      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
+      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
     },
     "manufacturing": {
-      "status": "PENDING",
-      "revision": null,
-      "evidence": null
+      "status": "PASS",
+      "revision": "R01",
+      "evidence": "REVIEW_LOG.md#HW-042 PASS, MANIFEST.sha256 916a7d0ddf4804d4644a0c31748732d31c16741d44cf5828f6dd94bf6a209fa2 (36 files)",
+      "recorded_on": "2026-11-30",
+      "recorded_by": "Manufacturing Reviewer (HW-040/HW-042, Opus)",
+      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
+      "manifest_sha256": "916a7d0ddf4804d4644a0c31748732d31c16741d44cf5828f6dd94bf6a209fa2",
+      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
+      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
     },
     "schematic_2": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-029/HW-038 PASS; HW-040 (B) PASS doc-only delta, commit 36388b0",
+      "evidence": "REVIEW_LOG.md#HW-042: reviewer verified the Hardware delta vs 36388b0 is documentation-only (cover image, contents text; netlist identical, board byte-identical, ERC 0); committed as 9151d23",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #2 (Sonnet) + HW-040 doc-only delta check",
-      "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
-      "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
-      "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
+      "recorded_by": "Reviewer #2 (HW-029/HW-038, Sonnet)",
+      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
+      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
+      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
     },
     "pcb_2": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-029/HW-038 PASS; HW-040 (B) PASS doc-only delta, commit 36388b0",
+      "evidence": "REVIEW_LOG.md#HW-042: reviewer verified the Hardware delta vs 36388b0 is documentation-only (cover image, contents text; netlist identical, board byte-identical, ERC 0); committed as 9151d23",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #2 (Sonnet) + HW-040 doc-only delta check",
-      "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
-      "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
-      "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
+      "recorded_by": "Reviewer #2 (HW-038, Sonnet)",
+      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
+      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
+      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
     }
   },
   "export_approval": {
     "status": "APPROVED",
     "revision": "R01",
-    "evidence": "User G1 approval 2026-11-30 (chat); re-recorded on 36388b0 after doc-only delta (HW-040 B PASS)",
+    "evidence": "User G1 approval 2026-11-30 (chat); user approved release commit 9151d23",
     "recorded_on": "2026-11-30",
     "recorded_by": null,
-    "commit": "36388b0271c2014aaf31cfa477336a894d12eba2",
-    "schematic_sha256": "3551187c6823bd68ec21f772c38690b153003991ff65420b48abe001d44c3bb7",
-    "design_sha256": "864f6de369bbd8ee857d22ae52f2740b83b86ba73e51960e30b77dea2e3bb50e"
+    "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
+    "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
+    "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
   },
   "blocking_issues": [],
   "deliverables": [
