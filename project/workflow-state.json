@@ -50,11 +50,11 @@
     "manufacturing": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-042 PASS, MANIFEST.sha256 916a7d0ddf4804d4644a0c31748732d31c16741d44cf5828f6dd94bf6a209fa2 (36 files)",
+      "evidence": "REVIEW_LOG.md#HW-044 PASS, MANIFEST.sha256 2db76adb97b1f400daea64e7cba2e2d50163f496d69ef249e0226c947182bf31 (36 files)",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Manufacturing Reviewer (HW-040/HW-042, Opus)",
-      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
-      "manifest_sha256": "916a7d0ddf4804d4644a0c31748732d31c16741d44cf5828f6dd94bf6a209fa2",
+      "recorded_by": "Manufacturing Reviewer (HW-040/042/044, Opus)",
+      "commit": "2283a599017ecbe38755abd32978126935dbb90b",
+      "manifest_sha256": "2db76adb97b1f400daea64e7cba2e2d50163f496d69ef249e0226c947182bf31",
       "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
       "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
     },
