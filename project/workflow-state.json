@@ -30,12 +30,12 @@
     "schematic": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-028 (PASS, commit d9e55dd)",
+      "evidence": "REVIEW_LOG.md#HW-028 PASS; HW-031 confirmed HW-026 schematic changes text-only (netlist identical); commit bb1e624",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #1 (HW-028, Opus, separate context)",
-      "commit": "d9e55dde6472b9eed5e33d7eb65497a5d585f980",
-      "schematic_sha256": "65d2f35bc21556f7dff1f5fcae97632325d9bfb8fe5684452f76e7cfff9ab0e7",
-      "design_sha256": "e24ea2a407d282736c1bf7c4ec047faef92616207f6dd65a9c32790344ead059"
+      "recorded_by": "Reviewer #1 (HW-028 + HW-031 schematic-delta check, Opus)",
+      "commit": "174310cb8cb0c3f0d47346b55681363675a089d0",
+      "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
+      "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
     },
     "pcb": {
       "status": "PASS",
@@ -55,12 +55,12 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-029 (PASS, commit d9e55dd)",
+      "evidence": "REVIEW_LOG.md#HW-029 PASS; HW-032 confirmed HW-026 schematic changes text-only (netlist identical); commit bb1e624",
       "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #2 (HW-029, Sonnet, separate context)",
-      "commit": "d9e55dde6472b9eed5e33d7eb65497a5d585f980",
-      "schematic_sha256": "65d2f35bc21556f7dff1f5fcae97632325d9bfb8fe5684452f76e7cfff9ab0e7",
-      "design_sha256": "e24ea2a407d282736c1bf7c4ec047faef92616207f6dd65a9c32790344ead059"
+      "recorded_by": "Reviewer #2 (HW-029 + HW-032 schematic-delta check, Sonnet)",
+      "commit": "174310cb8cb0c3f0d47346b55681363675a089d0",
+      "schematic_sha256": "eb6791b6e13cbc8f166ed994ba4c81d1d14d9ad674d7470673e7347cd16c11a0",
+      "design_sha256": "1656e0b59ff4d48f984086aa55aadd2961e2c61e496548b60671123be43a991d"
     },
     "pcb_2": {
       "status": "PASS",
