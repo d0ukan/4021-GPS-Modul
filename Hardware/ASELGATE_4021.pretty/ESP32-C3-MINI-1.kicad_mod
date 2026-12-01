@@ -58,18 +58,8 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -6.75 -11.15)
-		(end 6.75 -11.15)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "5c9bad3f-dce7-4158-8490-59db2002cdf7")
-	)
-	(fp_line
 		(start -6.75 5.75)
-		(end -6.75 -11.15)
+		(end -6.75 -10.75)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -78,7 +68,7 @@
 		(uuid "f8645333-7b0a-42c7-938f-31c860b0e6a6")
 	)
 	(fp_line
-		(start 6.75 -11.15)
+		(start 6.75 -10.75)
 		(end 6.75 5.75)
 		(stroke
 			(width 0.12)
@@ -594,8 +584,8 @@
 		(uuid "dee68e96-1934-4f40-b186-ac8acf13d77a")
 	)
 
-	(fp_rect (start -6.85 -11.25) (end 6.85 5.85) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "73e5113b-91b9-4462-b533-8600bf263feb"))
-	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "afadaa8b-b711-48b3-8ebb-44ce567206ed") (name "ESP32-C3 antenna keep-out") (hatch full 0.5)
+	(fp_rect (start -6.7 -11.1) (end 6.7 5.7) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "5fd4f61b-7417-4ad7-880a-19076db3ab2d"))
+	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "a5bdee2c-3d05-4a4a-beca-b724d598eaa0") (name "ESP32-C3 antenna keep-out") (hatch full 0.5)
 		(connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no)
 		(keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed))
 		(placement (enabled no) (sheetname ""))

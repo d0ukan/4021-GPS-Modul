@@ -72,35 +72,35 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "pth_inside_courtyard|137130000|102750000|cfc6cf4f-a9ec-4062-bb07-b220b26a11de|6da1ec09-9229-4132-9762-9944f8fec712",
+          "pth_inside_courtyard|137130000|102750000|16020919-e244-4467-b58a-8dec079d6d09|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|105290000|3b3245b4-13f0-4df0-b495-57e329aecdc9|6da1ec09-9229-4132-9762-9944f8fec712",
+          "pth_inside_courtyard|137130000|105290000|cea31290-0049-433d-a7a8-d87f48b559f2|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|107830000|71221b77-1dea-46a4-9dbc-8278c1cc711a|6da1ec09-9229-4132-9762-9944f8fec712",
+          "pth_inside_courtyard|137130000|107830000|b7894df2-f821-4673-b29c-3529742f3a33|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|110370000|a1447a0a-e6b2-481c-862c-c8687948a425|6da1ec09-9229-4132-9762-9944f8fec712",
+          "pth_inside_courtyard|137130000|110370000|a84f67c1-d03b-44af-ba24-bdec55e9480e|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|112910000|56571062-e77a-4939-81da-4980994f7791|6da1ec09-9229-4132-9762-9944f8fec712",
+          "pth_inside_courtyard|137130000|112910000|095c190a-6c52-4b1a-90b4-9d2b20b62ea2|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|115450000|39010491-b529-48ea-b60b-88208f01d1a9|6da1ec09-9229-4132-9762-9944f8fec712",
+          "pth_inside_courtyard|137130000|115450000|043db1ed-2e94-4adf-bec2-f6a2f51e26e8|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|117990000|291c6380-1ae6-4a71-b1a4-016d89688f00|6da1ec09-9229-4132-9762-9944f8fec712",
+          "pth_inside_courtyard|137130000|117990000|e366ada9-9ceb-4996-ac86-486916bd181d|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|120530000|1139e080-7e48-4d31-be0e-c47967478644|6da1ec09-9229-4132-9762-9944f8fec712",
+          "pth_inside_courtyard|137130000|120530000|259cb040-db3b-42d3-b770-8f0a8c1bf5e2|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ]
       ],
@@ -565,42 +565,46 @@
       {
         "filename": "ASELGATE_4021.kicad_sch",
         "name": "TOP LEVEL",
-        "uuid": "e332749c-5f25-4eb9-aede-b8510127f322"
+        "uuid": "9c8356e5-074c-457d-ab1a-73db22d635b2"
       }
     ]
   },
   "sheets": [
     [
-      "e332749c-5f25-4eb9-aede-b8510127f322",
+      "9c8356e5-074c-457d-ab1a-73db22d635b2",
       "Root"
     ],
     [
-      "187f25a9-a249-4d76-8ccb-ba4f38de2bb1",
+      "51815fd5-8ac4-44da-8569-bf47272b94c4",
       "Cover"
     ],
     [
-      "024173c4-dc49-46f9-81b0-3ff4c70e601b",
+      "ac6c5575-e3d4-4548-a0d0-e27261c293e8",
       "Contents"
     ],
     [
-      "e2633746-36aa-45f0-bab9-0bdfa11e4b5b",
+      "617d6717-c5f6-4581-91f5-2dbf7ca56c39",
       "Power"
     ],
     [
-      "17646d61-1761-4a53-962c-9d43883852b8",
+      "8cedf786-bfc9-4fa1-b3e0-87cae240a4d5",
       "RS232 & Modules"
     ],
     [
-      "9f258f64-398e-491a-a186-86a833d71948",
+      "3649cc2b-38ed-4a59-a9cd-c06a02ee5e18",
       "Connector & Test"
     ],
     [
-      "d10b0237-8f3a-432a-afbb-b04cd858a95d",
+      "6deb71f4-7434-4976-bfff-41e0a33341b5",
       "ESP32 (assembled)"
     ],
     [
-      "7b353f9e-9e20-44b2-89ee-82b664b07989",
+      "e42c0499-800d-4b36-9e22-3f8eb0a61084",
       "GNSS (assembled)"
+    ],
+    [
+      "be4f5d45-5041-413d-85c4-badc7d76e906",
+      "Display (OLED)"
     ]
   ],
   "text_variables": {},

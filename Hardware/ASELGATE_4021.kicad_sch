@@ -2,11 +2,11 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "e332749c-5f25-4eb9-aede-b8510127f322")
+	(uuid "9c8356e5-074c-457d-ab1a-73db22d635b2")
 	(paper "A4")
 	(title_block
 		(title "GPS Modul - AselGate APRS iGate")
-		(date "2026-11-30")
+		(date "2026-12-01")
 		(rev "R02")
 		(company "")
 		(comment 1 "ASELGATE_4021")
@@ -19,37 +19,61 @@
 		(at 274.32 119.38)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "55388aee-81ff-4b01-ab13-957b8b75b57b")
+		(uuid "3beb7104-a944-45a7-a133-c1c25752d855")
 	)
 	(junction
 		(at 278.13 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f0601278-7888-4b74-a489-eb1e0a5a5e0e")
+		(uuid "c14e7868-7fd3-47aa-b4d7-3b24aabbd3f7")
+	)
+	(junction
+		(at 172.72 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "64e5f57d-03b2-4ab4-9697-7a04fd8ae9fc")
+	)
+	(junction
+		(at 190.5 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dbd231d4-1b00-4313-9517-d127cc40eae7")
+	)
+	(junction
+		(at 177.8 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c9a3bd4c-e0e5-4977-94af-2309a9cc454c")
+	)
+	(junction
+		(at 194.31 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5d7eaa2b-1c52-46eb-9fdc-c18dec6831b0")
 	)
 	(junction
 		(at 177.8 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "516b6a0d-763c-4510-8ac5-f9880c2d9c85")
+		(uuid "dc9c2e3a-b350-4edc-8366-777fcc3f0c9d")
 	)
 	(junction
 		(at 177.8 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f4750e9e-b442-4e51-8ae5-01ef0ddde7e4")
+		(uuid "9b44e1cb-9352-4b2c-939b-af061c7f7ddb")
 	)
 	(junction
 		(at 177.8 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cae53a8c-aa18-49ec-be96-6e5f72ffa5ce")
+		(uuid "a5113c28-3520-4afc-b74c-55bdde442906")
 	)
 	(junction
 		(at 177.8 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "85425ea5-9a62-45b5-ad94-df198a9c8d8d")
+		(uuid "6c9dd980-a851-4a33-8e67-08f80dca3ba7")
 	)
 	(wire
 		(pts
@@ -60,7 +84,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d01f0350-07fb-433f-97a4-e640a5df02fe")
+		(uuid "42b2e5d6-2551-4831-9692-4e5ba14ede3f")
 	)
 	(wire
 		(pts
@@ -71,7 +95,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "82764b7d-a2db-4226-9035-005c03ad2cfa")
+		(uuid "b3286d60-0dce-4c4f-84fd-689a62693e53")
 	)
 	(wire
 		(pts
@@ -82,7 +106,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dd84cd4e-262f-4ab6-a7b9-da5e695a0675")
+		(uuid "089f1ab9-b8d3-4aff-922e-3f3a0df0daf7")
 	)
 	(wire
 		(pts
@@ -93,7 +117,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b92cff7d-fa50-4d5e-8723-2a846db6b5a5")
+		(uuid "4cd1208b-da73-4476-9ef0-d2581528c948")
 	)
 	(wire
 		(pts
@@ -104,7 +128,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "59ba816e-de7d-4df4-b253-cfb912e15eb7")
+		(uuid "8435aedb-1087-4fda-97d0-ffe2691fbc5e")
 	)
 	(wire
 		(pts
@@ -115,7 +139,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "34e4cc9e-f1f2-4a47-b0bb-6e646f0f867b")
+		(uuid "61a49fee-cddd-4c0b-a065-7acc2cac9193")
 	)
 	(wire
 		(pts
@@ -126,7 +150,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "567c5c00-640c-4969-96f6-f30eff368b1a")
+		(uuid "93828e63-5cc2-4ed5-bfa4-1575b24af7d5")
 	)
 	(wire
 		(pts
@@ -137,7 +161,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dbf5a6e2-cd3f-4e89-aa32-8d88717a10d6")
+		(uuid "9787fd9d-fa93-4701-b55d-2c43c4edc923")
 	)
 	(wire
 		(pts
@@ -148,7 +172,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ded11fd-ec58-4195-b5ee-7e4467c54708")
+		(uuid "e7eba53a-89b9-4be5-95a7-e08cd180c389")
 	)
 	(wire
 		(pts
@@ -159,7 +183,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b8949a10-c2b7-40a7-8b74-c9fdfd70946d")
+		(uuid "2f2be796-efea-460c-9686-afd345ad92ac")
 	)
 	(wire
 		(pts
@@ -170,7 +194,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b53775c7-f1c0-4c1e-8c06-8a11d0b00f31")
+		(uuid "3b875f37-293d-4526-b40e-06fbfe57354d")
 	)
 	(wire
 		(pts
@@ -181,7 +205,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "266310c6-d106-429d-896a-d1406fd76ed9")
+		(uuid "e909d841-7685-4faf-829b-7b10693aecdb")
 	)
 	(wire
 		(pts
@@ -192,7 +216,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fe80328f-5f3e-4e53-ad2f-9bd290be06e3")
+		(uuid "c8e00149-e349-41f9-9f23-63b1be6eaeb4")
 	)
 	(wire
 		(pts
@@ -203,7 +227,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c2582b43-0987-433d-bb67-c28a3a5c745c")
+		(uuid "a415dd68-77c8-4fa6-8ce0-abd7b55c050a")
 	)
 	(wire
 		(pts
@@ -214,7 +238,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c1afffa1-0187-400a-b29a-6a6636e320aa")
+		(uuid "85fc71ac-198a-436b-b2a9-a65b45ada019")
 	)
 	(wire
 		(pts
@@ -225,7 +249,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d90b3a2b-ada8-4348-8b20-323f99d71406")
+		(uuid "77d4424e-68a1-4df7-a45c-5d1ed15ef3ec")
 	)
 	(wire
 		(pts
@@ -236,7 +260,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "64646bd9-3ce0-43f0-ba84-aac59539f211")
+		(uuid "5c75685a-6d98-496c-9811-d3300b50151b")
 	)
 	(wire
 		(pts
@@ -247,7 +271,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3059b870-6019-49a3-bcc6-819a8fd0f68b")
+		(uuid "d077d7e2-b4e8-4864-bfa9-6ebd0d312da8")
 	)
 	(wire
 		(pts
@@ -258,7 +282,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ab3aeb1d-f88d-4494-a9a5-ac3aaef2bd17")
+		(uuid "428ff572-5a51-4daa-8db3-3e23ec527759")
 	)
 	(wire
 		(pts
@@ -269,7 +293,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ff85fa19-510c-49a0-a816-23bfea980493")
+		(uuid "112ce82c-4cd3-4a74-ae3f-931b58e78ed2")
 	)
 	(wire
 		(pts
@@ -280,7 +304,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d3a63300-c499-41a8-8a99-aa91c11d2913")
+		(uuid "fd9acb6c-7b92-4330-b9e5-d1134413d1cd")
 	)
 	(wire
 		(pts
@@ -291,7 +315,139 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da76f6e3-cc0e-4966-adcf-8d6cbdf1eb83")
+		(uuid "4c2d7226-02bd-41e0-b226-c7c5d4ec5dc0")
+	)
+	(wire
+		(pts
+			(xy 165.1 116.84)
+			(xy 172.72 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "144bf6d0-dbf7-44ed-8a9d-c534815a2c38")
+	)
+	(wire
+		(pts
+			(xy 172.72 116.84)
+			(xy 190.5 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26175cd9-8116-485a-a297-a05381b948ef")
+	)
+	(wire
+		(pts
+			(xy 190.5 116.84)
+			(xy 203.2 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d5e5d89-ff03-4418-9845-cf91e671169e")
+	)
+	(wire
+		(pts
+			(xy 190.5 116.84)
+			(xy 190.5 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3c528f5-5e29-4d36-b280-d3df4e16024d")
+	)
+	(wire
+		(pts
+			(xy 190.5 93.98)
+			(xy 203.2 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd1bbc9f-a17b-442c-a016-9c11e0f87f3f")
+	)
+	(wire
+		(pts
+			(xy 172.72 116.84)
+			(xy 172.72 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b0a25d3-51df-48f6-9e9f-749b0445bcac")
+	)
+	(wire
+		(pts
+			(xy 165.1 119.38)
+			(xy 177.8 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59e469eb-5997-4695-9ab2-63d445f70411")
+	)
+	(wire
+		(pts
+			(xy 177.8 119.38)
+			(xy 194.31 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0291d3e2-ff58-4c12-b2a2-77cb6a63a635")
+	)
+	(wire
+		(pts
+			(xy 194.31 119.38)
+			(xy 203.2 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d74acb2e-def8-4670-ac14-401c37d00dad")
+	)
+	(wire
+		(pts
+			(xy 194.31 119.38)
+			(xy 194.31 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "836465e2-563a-465d-a3ad-989246448fff")
+	)
+	(wire
+		(pts
+			(xy 194.31 96.52)
+			(xy 203.2 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6be4ac09-d2c9-481d-b7c1-7e5a90f12150")
+	)
+	(wire
+		(pts
+			(xy 177.8 119.38)
+			(xy 177.8 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "319c561f-ecd2-41b1-9b1f-cf247032f780")
 	)
 	(wire
 		(pts
@@ -302,7 +458,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6e4c8bf6-bb4d-438b-9732-37cd81d72875")
+		(uuid "ac966e68-8cb1-4a0c-a26d-9e1227525158")
 	)
 	(wire
 		(pts
@@ -313,7 +469,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9b8c0ba7-4f52-4d97-badb-99d1d0fbffdb")
+		(uuid "38bdfe9c-d764-4fd8-a8bb-a8a98f11ade3")
 	)
 	(wire
 		(pts
@@ -324,7 +480,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "569decd2-aed7-439a-a5ee-4c3db37c7fbb")
+		(uuid "92793369-4d63-4016-9ac7-24b39f3e5c0a")
 	)
 	(wire
 		(pts
@@ -335,7 +491,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "12ed24ac-074e-4918-863c-3fc326d3d166")
+		(uuid "70c78b0d-a0ee-4fbf-91e3-a2d3b78b3f9d")
 	)
 	(wire
 		(pts
@@ -346,7 +502,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "148fc229-2fe1-4364-a037-3f40ac080fab")
+		(uuid "eb0a987f-8684-4307-b072-4076f4aadbcf")
 	)
 	(wire
 		(pts
@@ -357,7 +513,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7bc2719-ae42-4d7d-bdf1-ccdf1b607ba6")
+		(uuid "84c92081-38fa-49fc-b22a-c1e62dbe5ab3")
 	)
 	(wire
 		(pts
@@ -368,7 +524,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5c913142-f8d9-4d6b-9199-3d55da7324cb")
+		(uuid "06f4d86f-63f4-4a12-bed7-ed41dae0582a")
 	)
 	(wire
 		(pts
@@ -379,7 +535,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b3043251-1d51-45bf-ae79-e249ada10dd4")
+		(uuid "385bd115-9024-4b39-91ff-978ff15ec017")
 	)
 	(wire
 		(pts
@@ -390,7 +546,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a9c68557-398f-4167-b319-3d5d96be2082")
+		(uuid "72ec72d3-ac4c-4b74-a120-12724eaff118")
 	)
 	(wire
 		(pts
@@ -401,7 +557,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "25248011-5fff-41d6-a379-61c9c76de629")
+		(uuid "ee52a946-7cc6-40c7-804e-01a065d35a59")
 	)
 	(wire
 		(pts
@@ -412,7 +568,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eec2ae89-a359-496b-a20b-b54aa534e5cf")
+		(uuid "c42fc5c3-a26d-47dc-bfd2-c084fdc2eacb")
 	)
 	(wire
 		(pts
@@ -423,7 +579,51 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c0885661-8029-4f1e-8d3f-3aad4a94c2a0")
+		(uuid "eb43e8f0-1e6c-4da8-a4e8-8f00964634cf")
+	)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 172.72 114.3 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ce23720b-9c56-4581-85f2-bafd2a107757")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 172.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 177.8 121.92 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3aaf9472-7e7d-4fb9-a570-2ea07d366c73")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 177.8 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
 	)
 	(global_label "RADIO_RX_232"
 		(shape passive)
@@ -435,7 +635,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0e6c8a9b-5655-434a-8286-c3e4881af805")
+		(uuid "74aad309-9fb5-4fad-ae07-648339fecdd6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 73.66 0)
 			(effects
@@ -457,7 +657,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ee8fc58d-43d7-4d37-b2be-2ba56bee2434")
+		(uuid "fb661d10-553f-4b0d-b166-4ccd6e4430da")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 78.74 0)
 			(effects
@@ -479,7 +679,7 @@
 			)
 			(justify left)
 		)
-		(uuid "88af2f9b-2f4d-4880-aa0b-ae8bc79daf78")
+		(uuid "321a55f1-495f-45cc-a94d-89f931f3f789")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 83.82 0)
 			(effects
@@ -501,7 +701,7 @@
 			)
 			(justify left)
 		)
-		(uuid "330d0704-9002-4141-a0c6-4dcf71b028aa")
+		(uuid "1c21eee4-ae00-482f-997e-3df5bde55532")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 88.9 0)
 			(effects
@@ -523,7 +723,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "5641a7e9-4ce5-4324-a083-8f06ac070ede")
+		(uuid "90a108b5-5103-4c99-9c1d-ba14d8e6ab4e")
 	)
 	(text "Solid wires = interface nets through sheet pins (hierarchical ports); the net name is the global label on the link.\nDashed arrows = power flow; rails connect through global power symbols on each sheet (SCH-10), not through ports.\nCover and Contents (top right) are documentation sheets without ports (pages 1 and 2)."
 		(exclude_from_sim no)
@@ -534,7 +734,18 @@
 			)
 			(justify left top)
 		)
-		(uuid "e603419d-f934-4a11-b96f-4387b36d0755")
+		(uuid "1666409e-c78a-43fa-a9bc-b5b38b8ea6cc")
+	)
+	(text "J8 OLED + 4x M2\nR23/R24, C28/C29\nM4 OLED (user)"
+		(exclude_from_sim no)
+		(at 128.905 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e48498a3-33b3-4fff-954b-45a1f64f8303")
 	)
 	(text "U3 ESP32-C3-MINI-1, J6 USB-C + U4 ESD,\nSW1 RESET / SW2 BOOT, straps R9-R12,\nTP10/TP11 (USB LDO U5: Power)"
 		(exclude_from_sim no)
@@ -545,7 +756,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d8b92af9-90f7-4c48-9623-e8757d51c52c")
+		(uuid "91cd9b3a-a990-4b08-8d5e-5491ab564985")
 	)
 	(text "U6 ATGM336H-5N, R19/L2 antenna bias,\nR18/C25/C26 pi, J7 u.FL, R21/R22, TP12"
 		(exclude_from_sim no)
@@ -556,7 +767,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "31b680a9-33c2-48ff-b8ec-b49a580e80d8")
+		(uuid "03a470c6-c515-4e75-b863-3338b2759e07")
 	)
 	(text "J1 DA-15 male (radio option port):\n pin 2 SW 13.2 V, 7 TX, 15 RX, 1 GND\nJ5 RS232 port 2 (TX, RX, GND)\nR6 0R GND-CHASSIS_GND bond, H1-H4\nTP1-TP3, TP5, TP6, TP8, TP9; M1/M2 BOM items"
 		(exclude_from_sim no)
@@ -567,7 +778,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "51d603a0-b264-4042-82f5-a6e79a181e75")
+		(uuid "d50a1b16-b519-4fbe-b75b-5046af1d6e56")
 	)
 	(text "F1/FC1 500 mA fuse -> D1 SS34 -> VIN\nD2 SMAJ18A input TVS\nU1 LMR51420 1.1 MHz buck -> +3V3\n (<= 0.5 A; L1 3.3 uH, C3-C5 3x22 uF)\nD4 power LED"
 		(exclude_from_sim no)
@@ -578,7 +789,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "393e09ce-eb58-4853-ba2a-e2ed983ea9f3")
+		(uuid "b37881b8-1230-4612-9659-7ed7129060fd")
 	)
 	(text "U2 SP3232E RS232 transceiver @ 3.3 V\n ch1: ESP32 GPIO3 -> radio RX (GPS via\n      ESP32 GPIO4), radio TX -> GPIO5\n ch2: ESP32 GPIO6/7 <-> J5 port 2\nJ4 GY-NEO6MV2 socket\nJ2/J3 ESP32-C3 SuperMini sockets\nD5 GPS / D6 RADIO data LEDs, TP4, TP7"
 		(exclude_from_sim no)
@@ -589,7 +800,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "6f10ca3b-f91a-4504-be8b-43c9e84ae8aa")
+		(uuid "9a86a552-1a32-4c38-a803-bef171d6a940")
 	)
 	(text "+3V3 and VIN also reach the test pads TP2 / TP1 on Connector & Test; GND is common to all sheets."
 		(exclude_from_sim no)
@@ -600,7 +811,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "922f3363-fa19-4309-80f0-bf72ded9cc2e")
+		(uuid "f9e6d9ea-e48d-4a39-bcec-de92733d7016")
 	)
 	(text "INTERFACE NETS (SCH-09: one name per net)"
 		(exclude_from_sim no)
@@ -611,9 +822,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "8be71db3-6afb-4960-a58d-03eefd3fb2b1")
+		(uuid "209d6078-5ce9-4906-907d-13c2554462ea")
 	)
-	(text "RADIO_TX_232\nRADIO_RX_232\nRS232_TX2\nRS232_RX2\nVIN_RAW\nVIN\n+3V3\nVBUS\nESP_RX/TX2/RX2\nESP_TX\nGPS_TX\nGPS_RX\nGND / CHASSIS_GND"
+	(text "RADIO_TX_232\nRADIO_RX_232\nRS232_TX2\nRS232_RX2\nVIN_RAW\nVIN\n+3V3\nVBUS\nESP_RX/TX2/RX2\nESP_TX\nGPS_TX\nGPS_RX\nI2C_SDA/SCL\nGND / CHASSIS_GND"
 		(exclude_from_sim no)
 		(at 15.24 110.49 0)
 		(effects
@@ -622,9 +833,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "402493e7-df43-4f48-ad90-166b2aef3602")
+		(uuid "54d1d986-1f86-4d97-b592-5ecc5da79a7f")
 	)
-	(text "J1-7 radio TX (RS232) -> U2 R1IN (ch1 RX), TP6\nU2 T1OUT (ch1 TX) -> J1-15 radio RX (RS232), TP5\nU2 T2OUT (ch2 TX) -> J5-1 port 2 TX out\nJ5-2 port 2 RX in -> U2 R2IN (ch2 RX)\npower symbol: J1-2 SW 13.2 V -> F1/FC1 fuse\npower symbol: after D1 -> U1 (VIN, EN), D2, C1/C15/C16/C2, TP1\npower symbol: U1 (+ U5 USB LDO) -> U2, J4, J2/J3, U3, U6, LEDs, TP2\npower symbol (R02): J6 USB-C -> U4, D7 -> U5 LDO (assembled ESP32 option)\nU2 R1OUT / T2IN / R2OUT <-> SuperMini J3 or U3 GPIO5/6/7 (one fitted)\nESP32 GPIO3 (J2 IO3 / U3) -> U2 T1IN (ch1 TX), R2 pull-up (REQ-16)\nJ4 pin 3 or U6 TXD -> ESP32 GPIO4 (J2 IO4 / U3), D5, TP4; R20 (DNP) -> T1IN\nESP32 GPIO10 (J3 IO10 / U3) -> J4 pin 2 or U6 RXD, R22 pull-up\npower symbols: common ground / J1 shell + H1-H4, bonded by R6 0R"
+	(text "J1-7 radio TX (RS232) -> U2 R1IN (ch1 RX), TP6\nU2 T1OUT (ch1 TX) -> J1-15 radio RX (RS232), TP5\nU2 T2OUT (ch2 TX) -> J5-1 port 2 TX out\nJ5-2 port 2 RX in -> U2 R2IN (ch2 RX)\npower symbol: J1-2 SW 13.2 V -> F1/FC1 fuse\npower symbol: after D1 -> U1 (VIN, EN), D2, C1/C15/C16/C2, TP1\npower symbol: U1 (+ U5 USB LDO) -> U2, J4, J2/J3, U3, U6, LEDs, TP2\npower symbol (R02): J6 USB-C -> U4, D7 -> U5 LDO (assembled ESP32 option)\nU2 R1OUT / T2IN / R2OUT <-> SuperMini J3 or U3 GPIO5/6/7 (one fitted)\nESP32 GPIO3 (J2 IO3 / U3) -> U2 T1IN (ch1 TX), R2 pull-up (REQ-16)\nJ4 pin 3 or U6 TXD -> ESP32 GPIO4 (J2 IO4 / U3), D5, TP4; R20 (DNP) -> T1IN\nESP32 GPIO10 (J3 IO10 / U3) -> J4 pin 2 or U6 RXD, R22 pull-up\nESP32 GPIO0/GPIO1 (J2 IO0/IO1, U3 pins 12/13) -> J8 OLED, R23/R24 pull-ups\npower symbols: common ground / J1 shell + H1-H4, bonded by R6 0R"
 		(exclude_from_sim no)
 		(at 38.1 110.49 0)
 		(effects
@@ -633,9 +844,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "16a56d02-086b-4d6f-affa-54be9c24d94a")
+		(uuid "cc4f640b-a500-457d-9773-5e4fbb45926d")
 	)
-	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1/FC1 500 mA -> D1 SS34 -> VIN (10.6-14.6 V), D2 SMAJ18A TVS\nVIN -> U1 LMR51420YDDCR (2 A rated, 1.1 MHz), L1 3.3 uH, Cout 3x22 uF -> +3V3 3.267 V nominal, ripple < 10 mVpp,\n       worst-case DC 3.166..3.404 V within REQ-02 +-5 %; internal 4 ms soft start, no sequencing needed\n+3V3 loads: ESP32-C3 (SuperMini or U3 MINI-1) <= 350 mA peak (Wi-Fi TX), GPS: NEO-6M module ~50 mA or U6\n            ATGM336H < 26 mA + active antenna <= 50 mA (limit; typ 10-20 mA), VCC 3.3 V +-10 %; SP3232E ~1 mA +\n            RS232 loads 2 x ~1.5 mA, LEDs 3 x 0.6 mA -> ~0.43 A peak, ~0.17 A avg (one ESP32 + one GPS fitted)\nMargin: regulator 2 A, L1 Isat 6 A vs ~1.0 A peak incl. ripple. Input ~0.19 A peak at 11 V (eta >= 80 %).\nR02 USB: J6 VBUS 5 V (D8 TVS) -> D7 SS34 -> U5 AP2112K-3.3 (600 mA, ~0.3 A continuous thermal) -> +3V3,\n         source-only OR with U1 (Power notes 11-17)."
+	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1/FC1 500 mA -> D1 SS34 -> VIN (10.6-14.6 V), D2 SMAJ18A TVS\nVIN -> U1 LMR51420YDDCR (2 A rated, 1.1 MHz), L1 3.3 uH, Cout 3x22 uF -> +3V3 3.267 V nominal, ripple < 10 mVpp,\n       worst-case DC 3.166..3.404 V within REQ-02 +-5 %; internal 4 ms soft start, no sequencing needed\n+3V3 loads: ESP32-C3 (SuperMini or U3 MINI-1) <= 350 mA peak (Wi-Fi TX), GPS: NEO-6M module ~50 mA or U6\n            ATGM336H < 26 mA + active antenna <= 50 mA (limit; typ 10-20 mA), VCC 3.3 V +-10 %; SP3232E ~1 mA +\n            RS232 loads 2 x ~1.5 mA, LEDs 3 x 0.6 mA, R02 OLED J8/M4 ~20-30 mA (REQ-17) -> ~0.46 A peak,\n            ~0.20 A avg (one ESP32 + one GPS + OLED fitted)\nMargin: regulator 2 A, L1 Isat 6 A vs ~1.0 A peak incl. ripple. Input ~0.2 A peak at 11 V (eta >= 80 %).\nR02 USB: J6 VBUS 5 V (D8 TVS) -> D7 SS34 -> U5 AP2112K-3.3 (600 mA, ~0.3 A continuous thermal) -> +3V3,\n         source-only OR with U1 (Power notes 11-17)."
 		(exclude_from_sim no)
 		(at 15.24 142.24 0)
 		(effects
@@ -644,7 +855,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "305c5200-2618-4cc1-af66-bb8a84922270")
+		(uuid "2b80123c-2953-4cd6-82fe-847e1ef51e38")
 	)
 	(polyline
 		(pts
@@ -655,7 +866,7 @@
 			(width 0)
 			(type dash)
 		)
-		(uuid "8a2e5317-840e-473c-bb8b-9421c47dca45")
+		(uuid "bb449948-3ec3-4350-aaed-2d91eaeb117f")
 	)
 	(polyline
 		(pts
@@ -667,7 +878,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "aaf0707e-294b-4da6-89f1-e76dc8555c8f")
+		(uuid "01f0aec7-4ade-43c7-8946-b4462882c2f2")
 	)
 	(text "VIN_RAW (power)"
 		(exclude_from_sim no)
@@ -678,7 +889,7 @@
 			)
 			(justify bottom)
 		)
-		(uuid "15a49aaa-91cf-4c06-a8e1-a42b57b267d5")
+		(uuid "f5c6cbbe-d686-4ca6-a3bb-2dd3d5e070b6")
 	)
 	(polyline
 		(pts
@@ -689,7 +900,7 @@
 			(width 0)
 			(type dash)
 		)
-		(uuid "54800034-c0bf-4272-9984-aa2fefd108c5")
+		(uuid "7ba06ba4-49b3-4347-a5d0-07fbbaa539b6")
 	)
 	(polyline
 		(pts
@@ -701,7 +912,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "8c2413ff-de13-4d0b-a78b-950b9d1e811d")
+		(uuid "fd9307c2-f437-42e7-bb78-2d3b3cb4cbfa")
 	)
 	(text "+3V3 (power)"
 		(exclude_from_sim no)
@@ -712,7 +923,7 @@
 			)
 			(justify bottom)
 		)
-		(uuid "78e65e73-85c5-4ea2-975c-4262ad0146ce")
+		(uuid "f6b5c2da-80bc-40fb-b00b-f73fb9b140a6")
 	)
 	(sheet
 		(at 218.44 17.78)
@@ -729,7 +940,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "187f25a9-a249-4d76-8ccb-ba4f38de2bb1")
+		(uuid "51815fd5-8ac4-44da-8569-bf47272b94c4")
 		(property "Sheetname" "Cover"
 			(at 218.44 17.08 0)
 			(effects
@@ -750,7 +961,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021"
-				(path "/e332749c-5f25-4eb9-aede-b8510127f322"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2"
 					(page "1")
 				)
 			)
@@ -771,7 +982,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "024173c4-dc49-46f9-81b0-3ff4c70e601b")
+		(uuid "ac6c5575-e3d4-4548-a0d0-e27261c293e8")
 		(property "Sheetname" "Contents"
 			(at 241.3 17.08 0)
 			(effects
@@ -792,7 +1003,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021"
-				(path "/e332749c-5f25-4eb9-aede-b8510127f322"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2"
 					(page "2")
 				)
 			)
@@ -813,7 +1024,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "9f258f64-398e-491a-a186-86a833d71948")
+		(uuid "3649cc2b-38ed-4a59-a9cd-c06a02ee5e18")
 		(property "Sheetname" "Connector & Test"
 			(at 30.48 45.02 0)
 			(effects
@@ -834,7 +1045,7 @@
 		)
 		(pin "RADIO_RX_232" input
 			(at 81.28 76.2 0)
-			(uuid "d4d545cc-337a-4630-925d-d919938d543d")
+			(uuid "c90af78c-2283-45bb-a1ed-27d9a5e8c7d6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -844,7 +1055,7 @@
 		)
 		(pin "RADIO_TX_232" output
 			(at 81.28 81.28 0)
-			(uuid "c679edca-e40b-49dc-b8fe-e7fe48266868")
+			(uuid "8a96ade2-1bb0-4bae-932c-72eb65d53ce5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -854,7 +1065,7 @@
 		)
 		(pin "RS232_TX2" input
 			(at 81.28 86.36 0)
-			(uuid "efefec32-0521-4e58-af03-c2cca90f3725")
+			(uuid "a41ef306-2c44-4149-b938-2b357a6e7a83")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -864,7 +1075,7 @@
 		)
 		(pin "RS232_RX2" output
 			(at 81.28 91.44 0)
-			(uuid "ec4fd093-876d-448e-8dd8-c58071b90faf")
+			(uuid "5d47dc5d-aa45-488b-a53b-0f23cf5f1324")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -874,7 +1085,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021"
-				(path "/e332749c-5f25-4eb9-aede-b8510127f322"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2"
 					(page "6")
 				)
 			)
@@ -895,7 +1106,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "e2633746-36aa-45f0-bab9-0bdfa11e4b5b")
+		(uuid "617d6717-c5f6-4581-91f5-2dbf7ca56c39")
 		(property "Sheetname" "Power"
 			(at 116.84 45.02 0)
 			(effects
@@ -916,7 +1127,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021"
-				(path "/e332749c-5f25-4eb9-aede-b8510127f322"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2"
 					(page "4")
 				)
 			)
@@ -924,7 +1135,7 @@
 	)
 	(sheet
 		(at 203.2 45.72)
-		(size 55.88 50.8)
+		(size 55.88 53.34)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -937,7 +1148,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "17646d61-1761-4a53-962c-9d43883852b8")
+		(uuid "8cedf786-bfc9-4fa1-b3e0-87cae240a4d5")
 		(property "Sheetname" "RS232 & Modules"
 			(at 203.2 45.02 0)
 			(effects
@@ -948,7 +1159,7 @@
 			)
 		)
 		(property "Sheetfile" "interface.kicad_sch"
-			(at 203.2 97.12 0)
+			(at 203.2 99.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -956,9 +1167,29 @@
 				(justify left top)
 			)
 		)
+		(pin "I2C_SDA" bidirectional
+			(at 203.2 93.98 180)
+			(uuid "6bd72527-731d-4fa0-aa1a-5f3d061f95ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 203.2 96.52 180)
+			(uuid "374e6798-3be5-4b2d-b952-fbff219bc152")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "RADIO_RX_232" output
 			(at 203.2 76.2 180)
-			(uuid "9ec1998b-03be-4096-8225-d5fc84d4c4d3")
+			(uuid "53b294eb-6ad2-440a-8c88-8314500ddd42")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -968,7 +1199,7 @@
 		)
 		(pin "RADIO_TX_232" input
 			(at 203.2 81.28 180)
-			(uuid "d1b99dd6-533b-4423-a850-b6fcb8767a41")
+			(uuid "22ac2ed0-9c4a-4bb4-a1e2-ae73cbb17a09")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -978,7 +1209,7 @@
 		)
 		(pin "RS232_TX2" output
 			(at 203.2 86.36 180)
-			(uuid "7df372a9-8b9f-4087-985f-fe308ee64a18")
+			(uuid "bff0b6d9-372e-47c2-b244-378620db34bd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -988,7 +1219,7 @@
 		)
 		(pin "RS232_RX2" input
 			(at 203.2 91.44 180)
-			(uuid "7d26a250-88bc-4b6f-9272-e456512e3714")
+			(uuid "d402c058-c6f3-4460-ba25-fb0ecaa8233d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -998,7 +1229,7 @@
 		)
 		(pin "ESP_RX" output
 			(at 259.08 58.42 0)
-			(uuid "7dbc8f94-11b4-4558-98cc-84563fa12c7e")
+			(uuid "988a3310-79f4-4903-8711-2bf779e5042a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1008,7 +1239,7 @@
 		)
 		(pin "ESP_TX2" input
 			(at 259.08 60.96 0)
-			(uuid "20a99e1d-5f01-44b2-a1a3-1d44531927a2")
+			(uuid "58c64197-8792-47a7-8686-8165abe1e4d6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1018,7 +1249,7 @@
 		)
 		(pin "ESP_RX2" output
 			(at 259.08 63.5 0)
-			(uuid "3f58e691-a623-4dbd-b280-01c89952228f")
+			(uuid "afa46b17-07c2-4593-bdb9-097f56530229")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1028,7 +1259,7 @@
 		)
 		(pin "ESP_TX" input
 			(at 259.08 66.04 0)
-			(uuid "771de629-5b7c-4df5-8484-e110dfea9614")
+			(uuid "22cedbbf-e424-4460-8aa0-77c6a10e99c4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1038,7 +1269,7 @@
 		)
 		(pin "GPS_TX" input
 			(at 259.08 71.12 0)
-			(uuid "713fd88e-e6f5-46ee-87b9-1557cc924148")
+			(uuid "3717c3e9-ac27-43a2-b32c-0da6f72331db")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1048,7 +1279,7 @@
 		)
 		(pin "GPS_RX" output
 			(at 259.08 73.66 0)
-			(uuid "0a3dd580-fbdb-4b0a-98ed-f75a1574c2a6")
+			(uuid "f04494c4-7b59-48bf-ac06-4c8834befe2d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1058,7 +1289,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021"
-				(path "/e332749c-5f25-4eb9-aede-b8510127f322"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2"
 					(page "5")
 				)
 			)
@@ -1079,7 +1310,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "d10b0237-8f3a-432a-afbb-b04cd858a95d")
+		(uuid "6deb71f4-7434-4976-bfff-41e0a33341b5")
 		(property "Sheetname" "ESP32 (assembled)"
 			(at 203.2 103.44 0)
 			(effects
@@ -1098,9 +1329,29 @@
 				(justify left top)
 			)
 		)
+		(pin "I2C_SDA" bidirectional
+			(at 203.2 116.84 180)
+			(uuid "95d353ac-ea2d-42b9-884b-b441feb61f6f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 203.2 119.38 180)
+			(uuid "cbed0aa5-1f4c-425b-957c-8e1f9effece9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "ESP_RX" input
 			(at 259.08 109.22 0)
-			(uuid "2a0aaf9d-6fb6-496c-a6d2-bb6505c4f39f")
+			(uuid "18f0e9fc-4ebd-4605-97d3-77716ea58b95")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1110,7 +1361,7 @@
 		)
 		(pin "ESP_TX2" output
 			(at 259.08 111.76 0)
-			(uuid "b733b674-0815-47d5-a850-fc9c436f1f39")
+			(uuid "e2fdf029-bc2c-4b7f-9387-191316ae51c3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1120,7 +1371,7 @@
 		)
 		(pin "ESP_RX2" input
 			(at 259.08 114.3 0)
-			(uuid "fea37756-eee4-4b0c-b886-6924045adcdd")
+			(uuid "89f8128a-dd55-4328-a910-5e0f56c6ba8b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1130,7 +1381,7 @@
 		)
 		(pin "ESP_TX" output
 			(at 259.08 116.84 0)
-			(uuid "d7e947bd-31af-4d46-af4a-839a7442e682")
+			(uuid "1e688786-2947-49c4-aca2-b94714458ad9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1140,7 +1391,7 @@
 		)
 		(pin "GPS_TX" input
 			(at 259.08 119.38 0)
-			(uuid "1657d2d3-ee12-4c27-8a88-d7f9c6922039")
+			(uuid "199b93a6-6b4f-49b3-9a41-edf933fa6fe4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1150,7 +1401,7 @@
 		)
 		(pin "GPS_RX" output
 			(at 259.08 121.92 0)
-			(uuid "f945571d-2bb3-4d00-8e3d-d9dc1eef7d25")
+			(uuid "2c8ade7a-a8a1-4a35-be02-7dfb48ea60d2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1160,7 +1411,7 @@
 		)
 		(instances
 			(project "ASELGATE_4021"
-				(path "/e332749c-5f25-4eb9-aede-b8510127f322"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2"
 					(page "7")
 				)
 			)
@@ -1181,7 +1432,7 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "7b353f9e-9e20-44b2-89ee-82b664b07989")
+		(uuid "e42c0499-800d-4b36-9e22-3f8eb0a61084")
 		(property "Sheetname" "GNSS (assembled)"
 			(at 203.2 133.92 0)
 			(effects
@@ -1202,7 +1453,7 @@
 		)
 		(pin "GPS_TX" output
 			(at 259.08 139.7 0)
-			(uuid "222be72b-5222-4465-97a0-eb2a862caa7f")
+			(uuid "2a92ebb5-726a-4d05-9b9c-995e655e3098")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1212,7 +1463,7 @@
 		)
 		(pin "GPS_RX" input
 			(at 259.08 142.24 0)
-			(uuid "1ac235ab-eb41-4faf-a059-8c856bae8652")
+			(uuid "621a822c-9c6b-4097-9cfb-0d777c9e5073")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1222,8 +1473,70 @@
 		)
 		(instances
 			(project "ASELGATE_4021"
-				(path "/e332749c-5f25-4eb9-aede-b8510127f322"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2"
 					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 127 111.76)
+		(size 38.1 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "be4f5d45-5041-413d-85c4-badc7d76e906")
+		(property "Sheetname" "Display (OLED)"
+			(at 127 111.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "oled.kicad_sch"
+			(at 127 125.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 165.1 116.84 0)
+			(uuid "e2dccf54-99e6-4932-a3a6-6ce7df10ec43")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 165.1 119.38 0)
+			(uuid "28fa6630-2857-4f56-8e62-db318055443e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "ASELGATE_4021"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2"
+					(page "9")
 				)
 			)
 		)

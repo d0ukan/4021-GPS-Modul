@@ -73,6 +73,9 @@ CDNP4 = P(FP_C4, "-", "-", "", "DNP", "-", "", "-", "Capacitor 0402 position, no
 SW_TACT = P("Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", "TS-1187A-B-A-B", "XKB Connection", "C318884", "Basic",
             "TS-1187A-B-B-B (XKB)", "C528026", "JLC 578299", "Tactile switch SPST-NO 5.1x5.1 mm SMD, 1.5 mm stem, 1.6 N",
             dropin="drop-in (same XKB TS-1187A body/pads, 1.6 mm stem)")
+# R02 (HW-052, REQ-17): OLED I2C pull-ups (JLC API 2026-12-01: C23162 Basic, stock 17.3 M; C99782 stock 7.7 M)
+R4K7 = P(FP_R, "0603WAF4701T5E", "UNI-ROYAL", "C23162", "Basic", "RC0603FR-074K7L (YAGEO)", "C99782",
+         "JLC 17335006", "Resistor 4.7k 1% 0603")
 VAR_NAMES = ("ESP_ASM", "GPS_ASM", "ALL_ASM", "GPSONLY_MOD", "GPSONLY_ASM")
 # default variant = Full-module (SuperMini + GY-NEO6MV2 on sockets, all assembled-option parts DNP; release target).
 # HW-048 (REQ-16): GPSONLY_MOD = GY-NEO6MV2 on J4, no ESP32; GPSONLY_ASM = U6 assembled, no ESP32; both fit R20.
@@ -80,8 +83,9 @@ V_ESP = dict(dnp=True, variants={"ESP_ASM": False, "ALL_ASM": False})     # asse
 V_GPS = dict(dnp=True, variants={"GPS_ASM": False, "ALL_ASM": False, "GPSONLY_ASM": False})  # assembled GNSS
 V_ESP_SOCK = dict(variants={"ESP_ASM": True, "ALL_ASM": True, "GPSONLY_MOD": True, "GPSONLY_ASM": True})  # J2/J3
 V_GPS_SOCK = dict(variants={"GPS_ASM": True, "ALL_ASM": True, "GPSONLY_ASM": True})           # GY-NEO6MV2 socket J4
+V_OLED = dict(variants={"GPSONLY_MOD": True, "GPSONLY_ASM": True})   # HW-052: OLED parts with every ESP32 option
 
-TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-11-30", rev="R02", company="",
+TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-12-01", rev="R02", company="",
           comments=["ASELGATE_4021", "Full-module (+5 PCBA variants)", "TA2DOU - Dogu",
                     "TA2DOU - Dogu"])
 
@@ -98,6 +102,7 @@ it = Sheet("RS232 & Modules", "interface.kicad_sch", 5)
 cn = Sheet("Connector & Test", "connector.kicad_sch", 6)
 es = Sheet("ESP32 (assembled)", "esp32.kicad_sch", 7)     # R02 (HW-045)
 gn = Sheet("GNSS (assembled)", "gnss.kicad_sch", 8)       # R02 (HW-045)
+ol = Sheet("Display (OLED)", "oled.kicad_sch", 9)         # R02 (HW-052, REQ-17)
 
 # ======================= POWER SHEET =======================
 s = pw
@@ -250,7 +255,7 @@ s.text("USB 5 V -> 3V3 LDO (assembled ESP32 option, REQ-13)", 118, 68, 1.5, True
 s.pwr("VBUS", 122, 74)
 s.wire((122, 74), (122, 78), (127, 78))
 # HW047-S2-03: VBUS hot-plug clamp (cable L + ceramic C21 ringing vs AP2112 VIN abs max 6.5 V); place at J6
-D8 = s.add("Diode:SMF5V0A", "D8", "SMF5.0A", 122, 82, 270, ref_at=(124, 81.5, "left"), val_at=(124, 83.5, "left"),
+D8 = s.add("Diode:SMF5V0A", "D8", "SMF5.0A", 122, 82, 270, ref_at=(125.5, 80.6, "left"), val_at=(127.6, 84.6, "left"),
            fields=P("Diode_SMD:D_SOD-123F", "SMF5.0A", "MDD", "C193402", "Extended", "SMF5.0A (Jingdao)", "C169426",
                     "JLC 413287", "TVS unidirectional 5 V standoff, 6.4-7.0 V breakdown, 9.2 V clamp, 200 W, SOD-123F",
                     notes="VBUS hot-plug / ESD clamp at J6 (HW047-S2-03); pin 1 = K on VBUS",
@@ -400,8 +405,8 @@ s.wire(J4.pin(4), (34, 64))
 s.pwr("GND", 34, 64)
 s.label("GPS_TX", 40, 62)
 # R02 (HW-045): GPS_TX also driven by the assembled ATGM336H (sheet GNSS (assembled)); only one GNSS fitted
-s.wire((52, 62), (52, 66))
-s.hlabel("GPS_TX", 52, 66, 270, "input")
+s.wire((52, 62), (52, 65), (49, 65))
+s.hlabel("GPS_TX", 49, 65, 180, "input")
 R20 = s.add("Device:R", "R20", "0R DNP", 73, 62, 90, ref_at=(71.5, 60.2, "center"), val_at=(76.5, 60.2, "center"),
             fields=dict(P(FP_R, "0603WAF0000T5E", "UNI-ROYAL", "C21189", "Basic", "RC0603JR-070RL (YAGEO)", "C95177",
                           "JLC 14046044", "Resistor 0 ohm jumper 0603"), Notes="REQ-16 bypass GPS_TX -> T1IN (GPS straight to the radio). FIT ONLY in variants "
@@ -482,8 +487,12 @@ s.wire((58, 120), (60, 120))
 for c in (C11, C12):
     s.pwr("GND", c.pin(2)[0], 128, hide_val=True)
     s.wire(c.pin(2), (c.pin(2)[0], 128))
-for n in (6, 7, 8):
-    s.nc(J2.pin(n))
+s.nc(J2.pin(6))
+# R02 (HW-052, REQ-17): J2.7 = SuperMini IO1 -> I2C_SCL, J2.8 = IO0 -> I2C_SDA (OLED, sheet Display (OLED))
+s.wire(J2.pin(7), (36, 128))
+s.hlabel("I2C_SCL", 36, 128, 0, "bidirectional")
+s.wire(J2.pin(8), (36, 130))
+s.hlabel("I2C_SDA", 36, 130, 0, "bidirectional")
 # REQ-16: J2.4 = SuperMini IO4 (UART RX from the GPS), J2.5 = IO3 (UART TX -> T1IN, radio RX)
 s.wire(J2.pin(4), (31, 122))
 s.label("GPS_TX", 31, 122)
@@ -657,7 +666,7 @@ R9 = s.add("Device:R", "R9", "10k", 90, 41, ref_at=(92, 40, "left"), val_at=(92,
            fields=dict(R10K, Notes="EN pull-up of the RC delay (ESP32-C3-MINI-1 DS 9: R = 10k)"), **V_ESP)
 s.wire((90, 35), R9.pin(1))
 s.wire(R9.pin(2), (90, 46))
-C20 = s.add("Device:C", "C20", "1uF", 75, 50, ref_at=(76.5, 49, "left"), val_at=(76.5, 51, "left"),
+C20 = s.add("Device:C", "C20", "1uF", 75, 50, ref_at=(76.5, 48.5, "left"), val_at=(76.5, 50.3, "left"),
             fields=dict(C1U, Notes="EN delay cap (DS 9: C = 1 uF -> tau 10 ms > 3V3 rise)"), **V_ESP)
 s.wire((75, 46), C20.pin(1))
 s.wire(C20.pin(2), (75, 57))
@@ -674,8 +683,11 @@ R12 = s.add("Device:R", "R12", "10k", 100, 50, 90, ref_at=(100, 48, "center"), v
 s.wire(R12.pin(2), U3.pin("IO2"))
 s.pwr("+3V3", 95, 50, 90, va=(91, 50, "center"))
 s.wire((95, 50), R12.pin(1))
-for nm in ("IO0", "IO1"):
-    s.nc(U3.pin(nm))
+# R02 (HW-052, REQ-17): GPIO0 = I2C_SDA (pin 12), GPIO1 = I2C_SCL (pin 13), DS v2.2 Fig. 3-1; not strapping pins
+for nm, net in (("IO0", "I2C_SDA"), ("IO1", "I2C_SCL")):
+    pt = U3.pin(nm)
+    s.wire(pt, (100, pt[1]))
+    s.hlabel(net, 100, pt[1], 180, "bidirectional")
 # REQ-16 (HW-048): GPS through the ESP32 - same GPIOs as on the SuperMini sockets (J2 IO4/IO3, J3 IO10)
 for nm, net, shape in (("IO3", "ESP_TX", "output"), ("IO4", "GPS_TX", "input"), ("IO10", "GPS_RX", "output")):
     pt = U3.pin(nm)
@@ -811,7 +823,7 @@ s.wire((80, 42), (80, 56))
 for nm in ("VCC", "VBAT"):
     s.wire(U6.pin(nm), (80, U6.pin(nm)[1]))
 # HW047-S2-01: pin 7 is reserved (leave floating) on the ATGM336H; R21 (DNP) feeds VCC_IO only for a MAX-M10S
-R21 = s.add("Device:R", "R21", "0R DNP", 84, 60, 90, ref_at=(84, 58.6, "center"), val_at=(84, 61.5, "center"),
+R21 = s.add("Device:R", "R21", "0R DNP", 84, 60, 90, ref_at=(84, 58.7, "center"), val_at=(84, 61.4, "center"),
             fields=dict(R0R4, Notes="Fit ONLY if a u-blox MAX-M10S replaces U6 (pin 7 = VCC_IO). ATGM336H: pin 7 reserved, "
                                     "leave floating (ZKW manual 2.4) -> DNP in every variant"), dnp=True)
 s.wire((80, 56), (80, 60), R21.pin(1))
@@ -824,7 +836,7 @@ C24 = s.add("Device:C", "C24", "100nF", 74, 49, ref_at=(72, 48, "right"), val_at
 for c in (C23, C24):
     s.wire(c.pin(2), (c.pin(1)[0], 54))
     s.pwr("GND", c.pin(1)[0], 54, hide_val=True)
-R17 = s.add("Device:R", "R17", "10k", 78, 64, 90, ref_at=(78, 62.6, "center"), val_at=(78, 65.4, "center"),
+R17 = s.add("Device:R", "R17", "10k", 78, 64, 90, ref_at=(78, 62.5, "center"), val_at=(78, 65.8, "center"),
             fields=dict(R10K, Notes="ON/OFF pull-up: module always on (pin 5 active-low shutdown); EXTINT on MAX-M10S"),
             **V_GPS)
 s.pwr("+3V3", 73, 64, 90, va=(69, 64, "center"))
@@ -841,7 +853,7 @@ s.pwr("+3V3", 60, 59)
 s.wire((60, 59), R22.pin(1))
 s.wire(R22.pin(2), (60, 68))
 s.wire(U6.pin("1PPS"), (80, 70))
-s.add("Connector:TestPoint", "TP12", "1PPS", 80, 70, 90, ref_at=(75.5, 70, "right"), val_at=(70, 70, "right"),
+s.add("Connector:TestPoint", "TP12", "1PPS", 80, 70, 90, ref_at=(74.0, 70, "right"), val_at=(69.5, 70, "right"),
       in_bom=False, fields=TPF2)
 s.wire(U6.pin("TXD"), (56, 72))
 s.hlabel("GPS_TX", 56, 72, 180, "output")
@@ -919,15 +931,108 @@ s.text(
     "5. RF-07 pi network C26 / R18 0R / C25 (shunts DNP) next to J7; 50 ohm GCPW from J7 to U6 pin 11, solid GND\n"
     "   below, via fence; keep the buck (SW node, L1) and the ESP32 antenna away. RF not measured (RF-09).",
     12, 96, 1.27)
+# R02 (user 2026-12-01): user-supplied antenna items for the assembled-GNSS variants (BOM-only, no pins / footprint)
+s.text("USER-SUPPLIED ANTENNA (GPS_ASM / ALL_ASM / GPSONLY_ASM)", 120, 96, 1.5, True)
+s.add(PROJECT + ":Module_UserSupplied", "M3", "Active GPS L1 antenna SMA", 135, 104, ref_at=(128, 100.5, "left"),
+      val_at=(135, 104, "center"), **V_GPS,
+      fields=dict(P("", "Active GPS L1 antenna, SMA male, ~28 dB, 3 m cable (generic)", "generic", "", "USER-SUPPLIED",
+                    "-", "", "AliExpress / local",
+                    "Active GNSS L1 (1575.42 MHz) antenna, SMA male plug, LNA gain ~28 dB, 3 m RG174 cable, "
+                    "magnetic / screw mount",
+                    notes="USER-SUPPLIED - not assembled; DNP in the PCBA BOM, not in PnP (DFM-16). CHECK BEFORE "
+                          "BUYING: supply range must include 3.0-3.3 V (U6 VCC_RF = 3.3 V, typical 3-5 V types OK) "
+                          "and current <= 20 mA (ATGM336H limits VCC_RF at 50 mA)",
+                    lifecycle="n/a", dropin="-")))
+s.add(PROJECT + ":Module_UserSupplied", "W1", "u.FL - SMA-F pigtail", 135, 114, ref_at=(128, 110.5, "left"),
+      val_at=(135, 114, "center"), **V_GPS,
+      fields=dict(P("", "u.FL (IPEX1) to SMA female bulkhead pigtail, RG1.13, 10-15 cm (generic)", "generic", "",
+                    "USER-SUPPLIED", "-", "", "AliExpress / local",
+                    "RF pigtail: u.FL / IPEX gen-1 plug (mates J7) to SMA female bulkhead (panel) jack, RG1.13 "
+                    "cable, 10-15 cm, 50 ohm",
+                    notes="USER-SUPPLIED - hand-fitted into the enclosure; DNP in the PCBA BOM, not in PnP (DFM-16). "
+                          "Carries the 3.3 V antenna bias (DC-through, no DC block)",
+                    lifecycle="n/a", dropin="-")))
+
+# ======================= DISPLAY (OLED) SHEET - R02 (HW-052, REQ-17) =======================
+s = ol
+s.text("0.96in SSD1306 I2C OLED (LCDwiki MC096VB, user-supplied) on socket J8", 12, 22, 2, True)
+J8 = s.add(PROJECT + ":OLED_096_Socket", "J8", "OLED socket 1x4", 40, 60, ref_at=(34, 56.5, "left"),
+           val_at=(34, 69, "left"), **V_OLED,
+           fields=P(PROJECT + ":OLED-096_MC096VB_Socket_1x04_M2", "2.54-1*4PFemale", "BOOMELE", "C2718488", "Extended",
+                    "PM2.54-1x4PZZ-H8.5 (SHOU HAN)", "C54876726", "JLC 139433",
+                    "Female header 1x4 2.54mm THT for the 0.96in OLED (VCC GND SCL SDA), footprint incl. 4x M2 NPTH",
+                    notes="Same part as J4 (JLC API 2026-12-01: C2718488 stock 139433). Footprint per the user package "
+                          "oled-096 (LCDwiki MC096VB drawing / PartReel CC BY 4.0 derived): pin 1 VCC 9.84 mm from the "
+                          "module left edge, 1.50 mm from the top edge; 4x M2 NPTH 2.2 mm at the module holes "
+                          "(23.30 x 23.80), nylon standoffs ~11 mm, not on CHASSIS_GND",
+                    dropin="drop-in (1x4 2.54 mm socket, 8.5 mm)"))
+assert J8.pin(1) == (44, 60) and J8.pin(4) == (44, 66), J8.pin(4)
+# VCC from +3V3 with C28 10 uF + C29 100 nF at J8
+s.wire(J8.pin(1), (48, 60), (48, 46), (64, 46))
+s.pwr("+3V3", 48, 42)
+s.wire((48, 42), (48, 46))
+C28 = s.add("Device:C", "C28", "10uF", 56, 49, ref_at=(58, 48, "left"), val_at=(58, 50, "left"), **V_OLED,
+            fields=dict(C10U, Notes="OLED module supply bulk at J8 (module charge pump / LDO)"))
+C29 = s.add("Device:C", "C29", "100nF", 64, 49, ref_at=(66, 48, "left"), val_at=(66, 50, "left"), **V_OLED,
+            fields=dict(C100N, Notes="OLED module supply HF decoupling, at J8 pin 1"))
+for c in (C28, C29):
+    s.wire(c.pin(2), (c.pin(2)[0], 55))
+    s.pwr("GND", c.pin(2)[0], 55, hide_val=True)
+s.wire(J8.pin(2), (47, 62))
+s.pwr("GND", 47, 62, 90)
+# I2C: SCL (J8.3) / SDA (J8.4) with 4.7k pull-ups to +3V3
+s.wire(J8.pin(3), (100, 64))
+s.hlabel("I2C_SCL", 100, 64, 0, "bidirectional")
+s.wire(J8.pin(4), (54, 66), (54, 78), (100, 78))
+s.hlabel("I2C_SDA", 100, 78, 0, "bidirectional")
+R24 = s.add("Device:R", "R24", "4.7k", 74, 59, ref_at=(76, 58, "left"), val_at=(76, 60, "left"), **V_OLED,
+            fields=dict(R4K7, Notes="I2C_SCL pull-up (REQ-17); module boards may carry their own 4.7-10k pull-ups"))
+s.pwr("+3V3", 74, 52)
+s.wire((74, 52), R24.pin(1))
+s.wire(R24.pin(2), (74, 64))
+R23 = s.add("Device:R", "R23", "4.7k", 82, 75, ref_at=(84, 74, "left"), val_at=(84, 76, "left"), **V_OLED,
+            fields=dict(R4K7, Notes="I2C_SDA pull-up (REQ-17); module boards may carry their own 4.7-10k pull-ups"))
+s.pwr("+3V3", 82, 70)
+s.wire((82, 70), R23.pin(1))
+assert R23.pin(2) == (82, 78), R23.pin(2)   # pin 2 sits on the SDA wire
+s.text("ESP32 GPIO1 (SuperMini J2 IO1 / U3 pin 13)", 110, 63, 1.27)
+s.text("ESP32 GPIO0 (SuperMini J2 IO0 / U3 pin 12)", 110, 77, 1.27)
+s.text("USER-SUPPLIED DISPLAY", 120, 40, 1.5, True)
+s.add(PROJECT + ":Module_UserSupplied", "M4", "OLED 0.96in SSD1306 I2C", 135, 48, ref_at=(128, 44.5, "left"),
+      val_at=(128, 52, "left"), **V_OLED,     # HW-055: value below the dashed outline (too long for the box)
+      fields=dict(P("", "0.96in SSD1306 I2C OLED module 128x64, 4-pin VCC GND SCL SDA (LCDwiki MC096VB type)",
+                    "generic", "", "USER-SUPPLIED", "-", "", "Local (TLS Robotik AL-AA139 or similar) / AliExpress",
+                    "OLED display module 0.96in 128x64 SSD1306, I2C (0x3C), 27.30x27.80 mm, 1x4 2.54 mm header, "
+                    "4x 2.0 mm holes, plugs into J8",
+                    ds="https://www.lcdwiki.com/0.96inch_OLED_Module_SKU:MC096VX",
+                    notes="USER-SUPPLIED - hand-plugged into J8; not in PnP (no footprint, DFM-16). VCC/GND order "
+                          "varies by vendor - check before plugging (this board: pin 1 VCC, pin 2 GND). TLS AL-AA139 "
+                          "is listed as 27.5x27.5 mm: check the hole pattern against 23.30 x 23.80 mm",
+                    lifecycle="n/a", dropin="-")))
+s.text(
+    "NOTES (OLED, REQ-17) - user package oled-096 (LCDwiki MC096VB / MC096-015 drawing, OKU-BENI.md)\n"
+    "1. I2C bus: ESP32 GPIO0 = SDA, GPIO1 = SCL (not strapping pins; ESP32-C3-MINI-1 DS v2.2 Fig. 3-1: IO0 = pin 12,\n"
+    "   IO1 = pin 13; SuperMini J2 pins 8 / 7). Same GPIOs on both ESP32 options; only one ESP32 is fitted.\n"
+    "2. R23/R24 4.7k pull-ups to +3V3 (100 / 400 kHz, bus < 100 pF). Many OLED boards also carry 4.7-10k:\n"
+    "   in parallel 2.4-3.2k, still < 3 mA sink (I2C spec). SSD1306 address 0x3C (module jumper may set 0x3D).\n"
+    "3. Module VCC from +3V3 (on-module regulator / charge pump, ~20 mA typ); C28 10 uF + C29 100 nF at J8.\n"
+    "4. J8 = 1x4 2.54 mm female socket (same part as J4); module seats on the socket (8.5 mm), module PCB underside\n"
+    "   ~11.0 mm, glass top ~13.7 mm above the board. 4x M2 NPTH 2.2 mm at the module holes (23.30 x 23.80 mm),\n"
+    "   nylon M2 standoffs ~11 mm; holes isolated (no copper, NOT CHASSIS_GND: the module holes may be tied to the\n"
+    "   module GND -> a metal screw to the ring would make a 2nd GND-chassis bond besides R6).\n"
+    "5. Pin order front view VCC, GND, SCL, SDA (silk legends at J8). Some vendors swap VCC/GND: CHECK BEFORE PLUGGING.\n"
+    "6. Variants: J8, R23/R24, C28/C29 and M4 fitted with every ESP32 option (Full-module, ESP_ASM, GPS_ASM, ALL_ASM),\n"
+    "   DNP in GPSONLY_MOD / GPSONLY_ASM (no ESP32 to drive the display).",
+    12, 96, 1.27)
 
 # Cover, Contents and TOP LEVEL (SCH-15) are drawn by docsheets.py
 import docsheets
 docsheets.cover(cv, TB, REPO, HERE)
 docsheets.contents(ct)
-extra = docsheets.top_level(root, cv, ct, pw, it, cn, root_uuid, es, gn)
+extra = docsheets.top_level(root, cv, ct, pw, it, cn, root_uuid, es, gn, ol)
 
 # ======================= WRITE =======================
-for sh in (cv, ct, pw, it, cn, es, gn):
+for sh in (cv, ct, pw, it, cn, es, gn, ol):
     with open(os.path.join(OUT, sh.filename), "w", encoding="utf8", newline="\n") as fh:
         fh.write(dump(sh.sexp(root_uuid, TB)) + "\n")
 with open(os.path.join(OUT, root.filename), "w", encoding="utf8", newline="\n") as fh:
@@ -947,7 +1052,7 @@ pro = {"meta": {"filename": PROJECT + ".kicad_pro", "version": 3},
                      # one top-level sheet (the root = TOP LEVEL, HW-021); a second top-level sheet would rename
                      # every local net (/TOP LEVEL/...), so Cover/Contents are hierarchical sheets instead
                      "top_level_sheets": [{"filename": root.filename, "name": root.name, "uuid": root_uuid}]},
-       "sheets": [[root_uuid, "Root"]] + [[sh.uuid, sh.name] for sh in (cv, ct, pw, it, cn, es, gn)],
+       "sheets": [[root_uuid, "Root"]] + [[sh.uuid, sh.name] for sh in (cv, ct, pw, it, cn, es, gn, ol)],
        "text_variables": {}}
 with open(os.path.join(OUT, PROJECT + ".kicad_pro"), "w", encoding="utf8", newline="\n") as fh:
     json.dump(pro, fh, indent=2)

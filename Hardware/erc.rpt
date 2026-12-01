@@ -1,4 +1,4 @@
-ERC report (2026-11-30T23:26:16, Encoding UTF8)
+ERC report (2026-12-01T02:58:00, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /Cover/
@@ -16,6 +16,8 @@ Report includes: Errors, Warnings, Exclusions
 ***** Sheet /ESP32 (assembled)/
 
 ***** Sheet /GNSS (assembled)/
+
+***** Sheet /Display (OLED)/
 
  ** ERC messages: 0  Errors 0  Warnings 0
 

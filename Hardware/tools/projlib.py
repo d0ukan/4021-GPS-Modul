@@ -165,6 +165,10 @@ def build():
                                         "GY-NEO6MV2 GPS module socket 1x4 2.54 mm (VCC RX TX GND)",
                                         PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"),
         "Module_UserSupplied": module_sym(),
+        # R02 (HW-052, REQ-17): 0.96" SSD1306 OLED socket, front view left to right VCC GND SCL SDA (LCDwiki MC096VB)
+        "OLED_096_Socket": header_sym("OLED_096_Socket", ["VCC", "GND", "SCL", "SDA"],
+                                      "0.96in SSD1306 I2C OLED socket 1x4 2.54 mm (VCC GND SCL SDA) + 4x M2 holes",
+                                      PROJECT + ":OLED-096_MC096VB_Socket_1x04_M2"),
         "VIN": vin_sym(),
         "CHASSIS_GND": vin_sym("CHASSIS_GND", "Power symbol creates a global label with name \"CHASSIS_GND\" (J1 shell, M3 holes, perimeter ring)", "Earth_Protective"),
         "VIN_RAW": vin_sym("VIN_RAW", "Power symbol creates a global label with name \"VIN_RAW\" (DB15-2 switched 13.2 V, before fuse)"),

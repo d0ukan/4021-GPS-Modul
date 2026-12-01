@@ -62,16 +62,38 @@
   (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_USB')")
   (constraint track_width (min 0.6mm) (max 0.6mm)))
 
+(rule "Neck ring at J6 CHASSIS_GND 0.6"
+  (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_J6')")
+  (constraint track_width (min 0.6mm) (max 0.6mm)))
+
+# R02 HW-051: stock Hirose U.FL footprint carries its own F.Mask rectangle next to pad 1 (by design)
+(rule "J7 U.FL stock mask opening"
+  (severity ignore)
+  (condition "A.memberOfFootprint('J7') || B.memberOfFootprint('J7')")
+  (constraint bridged_mask))
+
+# HW-055: stock J6 USB-C / J7 U.FL silk reaches the board edge (connector faces flush with the edge by
+# design); fabrication clips silk at the outline
+(rule "J6 J7 stock silk at the board edge"
+  (severity ignore)
+  (condition "(A.memberOfFootprint('J6') || A.memberOfFootprint('J7')) && B.Layer == 'Edge.Cuts'")
+  (constraint silk_clearance))
+
 # PCB-23 Medium density (G0.5, user PCB-2): >= 0.5 mm between courtyards
 (rule "Medium density courtyard gap"
   (constraint courtyard_clearance (min 0.5mm)))
 
 (rule "Low parts under J4 module outline"
   (severity ignore)
-  (condition "A.Reference == 'J4' && (B.Reference == 'U1' || B.Reference == 'U2' || B.Reference == 'L1' || B.Reference == 'C2' || B.Reference == 'C3' || B.Reference == 'C4' || B.Reference == 'C5' || B.Reference == 'C6' || B.Reference == 'C7' || B.Reference == 'C8' || B.Reference == 'C9' || B.Reference == 'C10' || B.Reference == 'C13' || B.Reference == 'C14' || B.Reference == 'C15' || B.Reference == 'C16' || B.Reference == 'C17' || B.Reference == 'R5' || B.Reference == 'R7' || B.Reference == 'R8' || B.Reference == 'D2')")
+  (condition "A.Reference == 'J4' && (B.Reference == 'U1' || B.Reference == 'U2' || B.Reference == 'L1' || B.Reference == 'C2' || B.Reference == 'C3' || B.Reference == 'C4' || B.Reference == 'C5' || B.Reference == 'C6' || B.Reference == 'C7' || B.Reference == 'C8' || B.Reference == 'C9' || B.Reference == 'C10' || B.Reference == 'C13' || B.Reference == 'C14' || B.Reference == 'C15' || B.Reference == 'C16' || B.Reference == 'C17' || B.Reference == 'R5' || B.Reference == 'R7' || B.Reference == 'R8' || B.Reference == 'D2' || B.Reference == 'R2')")
   (constraint courtyard_clearance (min 0mm)))
 
 (rule "Low parts under J2 module outline"
   (severity ignore)
-  (condition "A.Reference == 'J2' && (B.Reference == 'C11' || B.Reference == 'C12')")
+  (condition "A.Reference == 'J2' && (B.Reference == 'C11' || B.Reference == 'C12' || B.Reference == 'R20' || B.Reference == 'R2' || B.Reference == 'C18' || B.Reference == 'C19' || B.Reference == 'R10' || B.Reference == 'SW1' || B.Reference == 'SW2' || B.Reference == 'R9' || B.Reference == 'C20')")
+  (constraint courtyard_clearance (min 0mm)))
+
+(rule "Low parts under J8 module outline"
+  (severity ignore)
+  (condition "A.Reference == 'J8' && (B.Reference == 'C28' || B.Reference == 'C29' || B.Reference == 'R23' || B.Reference == 'R24')")
   (constraint courtyard_clearance (min 0mm)))

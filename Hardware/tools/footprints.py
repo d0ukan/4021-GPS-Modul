@@ -186,7 +186,10 @@ def supermini():
                (cx - SM_UW / 2 - m, top - m)], "F.CrtYd")
     # antenna keep-out: from just below the lowest logic lane (y 14.3, no pour sliver above it) to 5 mm beyond the module
     # end, module width + 2 mm each side (HW-024, REQ-10)
-    s += keepout("ESP32_ANT_KEEPOUT", [(xl - 2, 14.3), (xr + 2, 14.3), (xr + 2, bot + 5), (xl - 2, bot + 5)])
+    # HW-055 (REQ-17): notch at the right row for the I2C exits of IO1 / IO0 (J2 pins 7 / 8, the only used pins inside
+    # the keep-out): tracks may leave those two pads to the right, the rest of the keep-out is unchanged
+    s += keepout("ESP32_ANT_KEEPOUT", [(xl - 2, 14.3), (-0.95, 14.3), (-0.95, 18.95), (xr + 2, 18.95), (xr + 2, bot + 5),
+                                       (xl - 2, bot + 5)])
     s += text("ANTENNA KEEP-OUT all copper, 5 mm beyond the antenna end", cx, bot + 2.5, "Dwgs.User", 0.7, 0.1)
     return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step",
                          extra=[PRJ3D + "ESP32-C3_SuperMini_Module.wrl"])  # socket + module envelope
@@ -276,18 +279,95 @@ def esp32c3_mini1():
             e[2] = '"%s"' % name
         if isinstance(e, list) and e and e[0] == "embedded_fonts":
             continue
+        # HW-056: module fully on the board, antenna end flush with the top edge (board y = module y + 11.0) -> no
+        # silk beyond local y -10.75 (0.25 mm inside the edge): drop the antenna-end line, shorten the side lines
+        if isinstance(e, list) and e and e[0] == "fp_line" and any(
+                isinstance(x, list) and x[0] == "layer" and unq(x[1]) == "F.SilkS" for x in e):
+            ys = [float(x[2]) for x in e if isinstance(x, list) and x[0] in ("start", "end")]
+            if all(y_ < -10.75 for y_ in ys):
+                continue
+            for x in e:
+                if isinstance(x, list) and x[0] in ("start", "end") and float(x[2]) < -10.75:
+                    x[2] = "-10.75"
         keep.append(e)
     s = dump(keep)
     s = s[:s.rstrip().rfind(")")]
-    s += "\n" + rect(-6.85, -11.25, 6.85, 5.85, "F.CrtYd", 0.05)
+    s += "\n" + rect(-6.7, -11.1, 6.7, 5.7, "F.CrtYd", 0.05)   # HW-051: module + 0.1 mm (clear of the J2/J3 pads)
     s += keepout("ESP32-C3 antenna keep-out", [(-8.6, -16.0), (8.6, -16.0), (8.6, -5.6), (-8.6, -5.6)], False)
     return name, s + end("${KICAD10_3DMODEL_DIR}/RF_Module.3dshapes/ESP32-C6-MINI-1.step")
+
+
+# ------------------------------------------------------------------ 0.96" SSD1306 OLED socket + M2 holes (HW-052)
+# Source: user package Hardware-Library/datasheets/local-cache/oled-096/ (OKU-BENI.md, Montaj-ve-Header-
+# Koordinatlari-mm.csv, CAD/OLED-096.pretty/MC096VB_Reference_27.3x27.8 = LCDwiki MC096VB / MC096-015 drawing, derived
+# from PartReel CC BY 4.0). Module front view (= top view of this board), origin of the CSV = module top-left corner:
+# header VCC/GND/SCL/SDA at x 9.84 + n*2.54, y 1.50; holes O2.0 at (2.00, 2.00), (25.30, 2.00), (25.30, 25.80),
+# (2.00, 25.80); board 27.30 x 27.80; bottom flex notch 14.00 wide from x 6.65, ~2 deep. Footprint origin = pin 1.
+OLED_X0, OLED_Y0 = -9.84, -1.50                  # module top-left corner relative to pin 1
+OLED_W, OLED_H = 27.30, 27.80
+OLED_HOLES = [(2.00, 2.00), (25.30, 2.00), (25.30, 25.80), (2.00, 25.80)]
+OLED_SEAT = 8.5                                  # female socket height (C2718488 family, same as J4)
+OLED_STEP_Z = 6.06                               # STEP: header plastic underside above the pin tips (z 0)
+
+
+def oled096():
+    name = "OLED-096_MC096VB_Socket_1x04_M2"
+    ox, oy = OLED_X0, OLED_Y0
+    x1, y1 = ox + OLED_W, oy + OLED_H
+    s = header(name, "0.96in SSD1306 I2C OLED (LCDwiki MC096VB, 27.30x27.80 mm) on a 1x4 2.54 mm female socket "
+               "(pins VCC GND SCL SDA, front view left to right) + 4x M2 NPTH 2.2 mm at the module holes "
+               "(nylon standoffs ~11 mm, isolated, no copper); geometry per the user package oled-096 "
+               "(MC096VB_Reference_27.3x27.8, PartReel CC BY 4.0 derived). Some vendors swap VCC/GND: check",
+               "SSD1306 OLED 0.96 I2C socket M2", (3.81, oy - 1.1), (3.81, y1 + 1.5))
+    for i in range(4):
+        s += pad(str(i + 1), i * 2.54, 0, 1.7, 1.0, "rect" if i == 0 else "circle")
+    for hx, hy in OLED_HOLES:
+        x, y = ox + hx, oy + hy
+        s += ('\t(pad "" np_thru_hole circle (at %s %s) (size 2.2 2.2) (drill 2.2) (layers "*.Cu" "*.Mask") '
+              '(uuid "%s"))\n' % (f(x), f(y), U()))
+        s += circle(x, y, 1.0, "F.Fab")                       # module hole O2.0
+        s += circle(x, y, 2.0, "F.Fab")                       # nylon standoff / screw head O4.0
+        r = 2.4                                               # no copper under the standoff / screw head
+        k = r * 0.4142
+        s += keepout("OLED M2 standoff", [(x - k, y - r), (x + k, y - r), (x + r, y - k), (x + r, y + k),
+                                          (x + k, y + r), (x - k, y + r), (x - r, y + k), (x - r, y - k)])
+    # module outline with the LCDwiki bottom flex notch (14.00 wide from x 6.65, 2.0 deep)
+    nx0, nx1, ny = ox + 6.65, ox + 6.65 + 14.0, y1 - 2.0
+    for a, b in (((ox, oy), (x1, oy)), ((x1, oy), (x1, y1)), ((x1, y1), (nx1, y1)), ((nx1, y1), (nx1, ny)),
+                 ((nx1, ny), (nx0, ny)), ((nx0, ny), (nx0, y1)), ((nx0, y1), (ox, y1)), ((ox, y1), (ox, oy))):
+        s += line(a[0], a[1], b[0], b[1], "F.Fab", 0.1)
+    # active area 21.74 x 10.86 (reference footprint, centre-relative -10.87..10.87 / -7.53..3.33)
+    cx, cy = ox + OLED_W / 2, oy + OLED_H / 2
+    s += rect(cx - 10.87, cy - 7.53, cx + 10.87, cy + 3.33, "F.Fab")
+    s += text("OLED 0.96 MC096VB 27.3x27.8, h 13.7 above board", cx, cy + 5.5, "F.Fab", 0.8, 0.12)
+    s += text("${REFERENCE}", cx, cy + 7.5, "F.Fab")
+    # socket outline + pin legends (rotated 90, below each pin, inside the module outline) + VCC/GND warning
+    s += rect(-1.4, -1.4, 3 * 2.54 + 1.4, 1.4, "F.SilkS", 0.12)
+    for i, n in enumerate(("VCC", "GND", "SCL", "SDA")):
+        s += ('\t(fp_text user "%s" (at %s 3.6 90) (layer "F.SilkS") (uuid "%s")\n'
+              '\t\t(effects (font (size 1 1) (thickness 0.15)))\n\t)\n' % (n, f(i * 2.54), U()))
+    s += text("CHECK VCC/GND ORDER", 3.81, 7.2, "F.SilkS", 1.0, 0.15)
+    s += rect(ox - 0.25, oy - 0.25, x1 + 0.25, y1 + 0.25, "F.CrtYd", 0.05)
+    # 3D: stock 1x4 socket (pins along +y -> rotated to +x) + the user's MC096VB STEP (origin = module PCB centre,
+    # +Y = header side, z 0 = pin tips; header plastic underside at z 6.06 sits on the 8.5 mm socket top)
+    m = ('\t(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x04_P2.54mm_Vertical.step"\n'
+         '\t\t(offset (xyz 0 0 0))\n\t\t(scale (xyz 1 1 1))\n\t\t(rotate (xyz 0 0 -90))\n\t)\n')   # verified in a test render
+    m += ('\t(model "%sOLED-096_MC096VB.step"\n\t\t(offset (xyz %s %s %s))\n\t\t(scale (xyz 1 1 1))\n'
+          '\t\t(rotate (xyz 0 0 0))\n\t)\n' % (PRJ3D, f(cx), f(-cy), f(OLED_SEAT - OLED_STEP_Z)))
+    return name, s + "\t(embedded_fonts no)\n" + m + ")\n"
 
 
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    for fn in (dsub15_xunpu, blx_a_eats, supermini, supermini_io_row, neo6m, esp32c3_mini1):
+    if len(sys.argv) > 2:                      # HW-052: write only the named footprint functions (keeps other UUIDs)
+        for fn in sys.argv[2:]:
+            n, s = globals()[fn]()
+            with open(os.path.join(out, n + ".kicad_mod"), "w", encoding="utf8", newline="\n") as fh:
+                fh.write(s)
+            print(n)
+        sys.exit(0)
+    for fn in (dsub15_xunpu, blx_a_eats, supermini, supermini_io_row, neo6m, esp32c3_mini1, oled096):
         n, s = fn()
         with open(os.path.join(out, n + ".kicad_mod"), "w", encoding="utf8", newline="\n") as fh:
             fh.write(s)

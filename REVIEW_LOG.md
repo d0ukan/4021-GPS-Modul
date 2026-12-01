@@ -1132,3 +1132,37 @@ New findings:
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Schematic delta (HW-048) | R02 working tree on `2170a41` | ERC 0/0; netlist diff vs HEAD and vs HW-046 (only intended changes, rename = nickname only); 6 variants vs README / BOM drafts; per-net driver check; GPIO3/4/10 boot behaviour vs DS; D8 vs AP2112K | **PASS** (no CRITICAL/MAJOR; 2 MINOR + 3 INFO new, HW046-R1-04 partly open, R1-06 INFO open) |
+
+## HW-054 R02 schematic delta review (REQ-17 OLED, M3/W1 antenna, label moves)
+
+Second independent Reviewer (clean context). Scope: uncommitted R02 working tree vs `d87b7c3` (HW-049/HW-050 PASS). PCB not in scope.
+
+Checks run: `kicad-cli sch erc --severity-all` = 0 violations. Netlist (kicadxml) diff vs `git archive d87b7c3`: only added J8, M3, M4, R23, R24, C28, C29, W1; changed pins only J2.7 / U3.13 -> I2C_SCL and J2.8 / U3.12 -> I2C_SDA (previously unconnected); no other pin changed, no part value / footprint changed. J8: 1 +3V3, 2 GND, 3 I2C_SCL, 4 I2C_SDA; R23 SDA / R24 SCL to +3V3; C28 / C29 +3V3-GND. Footprint vs user CSV: pitch 2.54, pin order VCC/GND/SCL/SDA, 4 NPTH 2.2 mm at (-7.84, 0.5), (15.46, 0.5), (15.46, 24.3), (-7.84, 24.3) = CSV holes (2.00/25.30, 2.00/25.80) minus pin 1 (9.84, 1.50): exact; NPTH have no net. Effective DNP per variant (base + variant overrides): J8 / R23 / R24 / C28 / C29 / M4 fitted in default, ESP_ASM, GPS_ASM, ALL_ASM and DNP in GPSONLY_MOD / GPSONLY_ASM; M3 / W1 fitted only where U6 is fitted (ALL_ASM, GPS_ASM, GPSONLY_ASM), DNP in default, ESP_ASM, GPSONLY_MOD. BOM drafts match. LCSC C2718488 (J8), C23162 (R23/R24), C15850 (C28), C14663 (C29) present. Sheet 9 rendered and read.
+
+Verdict: PASS (0 BLOCKER, 0 MAJOR; 2 MINOR, 3 INFO).
+
+| Finding ID | Severity | Location | Evidence | Fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW054-R2-01 | MINOR | BOM drafts, M3 / M4 / W1 in fitted variants | DNP column blank for these user-supplied lines (no LCSC, no footprint, no PnP); their Notes say "DNP in the PCBA BOM" | At release make the JLC BOM generator drop USER-SUPPLIED lines (or mark them DNP); check-bom must not list them as assembled | OPEN (release) |
+| HW054-R2-02 | MINOR | Sheet 9, M4 | M4 value text crosses the dashed outline; title block date still 2026-11-30 | Nudge text, update date | OPEN |
+| HW054-R2-03 | INFO | Sheet 1 power tree / power notes | OLED load (~20 mA typ, up to ~30 mA) not in the +3V3 load list; negligible vs 2 A buck, but small against the ~0.3 A USB U5 continuous figure | One phrase in the load list | OPEN |
+| HW054-R2-04 | INFO | I2C | GPIO0 / GPIO1 are not strapping pins (2, 8, 9 are) and are free on SuperMini J2 7/8 and MINI-1 pins 12/13; 4.7k x2 pull-ups plus typical module 4.7-10k = 2.3-3.2k, ~1.4 mA < 3 mA sink; C28 10 uF + C29 100 nF adequate. Some SuperMini clones may add pull-ups: check at bring-up (I2C scan) | none | INFO |
+| HW054-R2-05 | INFO | NPTH vs R6 | NPTH are netless with 4.8 mm copper keep-out; J8 / M4 / holes have no path to CHASSIS_GND in the netlist, so R6 remains the only GND-CHASSIS bond. Re-verify in layout (HW-052 parts are parked off-board, PCB not synced to R02 schematic yet) | layout stage | INFO |
+
+## HW-053 R02 schematic delta review #1 (REQ-17 OLED, M3/W1 antenna, label moves)
+
+Reviewer 1 (clean context). Scope: uncommitted R02 working tree vs `d87b7c3` (HW-049/HW-050 PASS); schematic + J8 footprint only, PCB not in scope.
+
+Checks run: `kicad-cli sch erc --severity-all` = 0 errors / 0 warnings. Netlist diff (kicadxml, own parser) vs `git archive d87b7c3`: added only C28, C29, J8, M3, M4, R23, R24, W1; changed nets only +3V3 (+C28.1, C29.1, J8.1, R23.1, R24.1), GND (+C28.2, C29.2, J8.2), new I2C_SCL = J2.7 (IO1) / U3.13 (IO1) / J8.3 / R24.2, new I2C_SDA = J2.8 (IO0) / U3.12 (IO0) / J8.4 / R23.2; the four former `unconnected-(J2/U3-IO0/IO1)` nets removed; all other nets identical. Per-variant DNP regenerated with `kicad-cli sch export bom --variant` for 5 variants + default: OLED block fitted in default/ESP_ASM/GPS_ASM/ALL_ASM, DNP in GPSONLY_*; M3/W1 fitted only in GPS_ASM/ALL_ASM/GPSONLY_ASM (= variants with U6); matches the 6 BOM drafts and README variant table. Footprint vs user package CSV (pin 1 origin = module X 9.84 / Y 1.50): pins VCC/GND/SCL/SDA at 0/2.54/5.08/7.62, holes (-7.84, 0.5) (15.46, 0.5) (15.46, 24.3) (-7.84, 24.3) = 23.30 x 23.80, outline 27.30 x 27.80, notch 14.00 wide at 6.65 from left - all match. Text-overlap scan of the PDF (PyMuPDF span bboxes) vs HEAD export: 0 in HEAD, 2 new text/text hits + visual check.
+
+Verdict: REWORK (0 BLOCKER, 0 MAJOR, 3 MINOR SCH-11 text fixes, 4 INFO). Electrical content is correct.
+
+| Finding ID | Severity | Location | Evidence | Fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW053-R1-01 | MINOR | SCH R02 p3 TOP LEVEL, "Display (OLED)" sheet symbol (SCH-11) | Sheet text line "R23/R24 pull-ups, C28/C29" runs into the I2C_SDA sheet-pin label ("C29" overlaps "I2C_SDA") | Shorten the text or widen the sheet symbol | OPEN |
+| HW053-R1-02 | MINOR | SCH R02 p8 GNSS, R21 fields (SCH-11) - regression of the label move | HEAD: "R21" above, "0R DNP" below the body. Now "R21 0R DNP" on one line above the body; "DNP" sits on U6 pin number "7" and the pin-7 stub, "R21" touches the VCC/VBAT vertical wire | Move R21 fields clear of the pin 7 stub / number and the wire | OPEN |
+| HW053-R1-03 | MINOR | SCH R02 p9 Display, M4 (SCH-11) | M4 value "OLED 0.96in SSD1306 I2C" crosses the left edge of the dashed M4 outline | Place value outside / fully inside the outline | OPEN |
+| HW053-R1-04 | INFO | I2C GPIO choice | ESP32-C3 strapping pins are GPIO2/8/9; GPIO0/1 (XTAL_32K_P/N, ADC1_CH0/1) are free, not USB (18/19) or JTAG (4-7); MINI-1 pin 12 = IO0, 13 = IO1 (DS pin table) match symbol; SuperMini right row 5V, GND, 3V3, IO4, IO3, IO2, IO1, IO0 (OPEN-02) = J2.8 IO0 / J2.7 IO1 match | None | INFO |
+| HW053-R1-05 | INFO | I2C pull-ups / supply | 4.7k on board in parallel with typical 4.7-10k on module = 2.4-3.2k, sink 1.0-1.4 mA < 3 mA; rise time fine for 400 kHz < 100 pF. Module LDO (662K type) fed 3.3 V gives ~3.0-3.1 V VDD while bus pulls to 3.3 V - common practice, within SSD1306 VDD+0.3 V. C28 10 uF + C29 100 nF at J8 adequate (~20 mA load) | Place C29 at J8.1 in layout | INFO |
+| HW053-R1-06 | INFO | J8 NPTH vs R6 | 4x NPTH 2.2 mm, netless, copper keep-out (tracks/vias/pour) both layers; agree with not bonding to CHASSIS_GND (module hole pads may carry module GND -> second GND-CHASSIS bond besides R6). Ø4.8 keep-out is tight for a 4 mm hex nylon standoff (4.6 mm across corners) - OK | Re-check in layout that no GND/CHASSIS copper is under the standoff footprints | INFO |
+| HW053-R1-07 | INFO | M3/W1, M4 BOM lines | User-supplied, no footprint/PnP; DNP column empty in fitted variants by design | Release BOM generator must drop USER-SUPPLIED lines from the JLC BOM (DFM-16) | INFO |

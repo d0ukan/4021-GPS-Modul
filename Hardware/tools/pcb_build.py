@@ -5,7 +5,8 @@ Reads the schematic netlist (kicad-cli), writes Hardware/ASELGATE_4021-R01.kicad
 sections of the .kicad_pro (the schematic section of the .kicad_pro is preserved). All coordinates in this file
 are board coordinates in mm (origin = top-left board corner, Y down); OX/OY place the board on the sheet.
 """
-import json, math, os, subprocess, sys, tempfile
+import json, math, os, subprocess, sys, tempfile, time
+import numpy as np
 import xml.etree.ElementTree as ET
 import pcbnew
 from pcbnew import FromMM, ToMM, VECTOR2I
@@ -15,7 +16,13 @@ HW = os.path.dirname(HERE)
 PRJ = "ASELGATE_4021"   # HW-048: revision-neutral project name
 KCLI = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
 SYSFP = r"C:\Program Files\KiCad\10.0\share\kicad\footprints"
-W, H, RC = 67.55, 57.9, 2.0         # right / bottom edge, corner radius (HW-033: +1.15 for the real GY-NEO6MV2 width)
+DXR = 0.0                           # HW-055 right-strip widening (8 mm) withdrawn in HW-056 (compact placement)
+DYR = 5.3                           # HW-056: U3 fully on the board (antenna end flush with the top edge) -> the
+#                                     right strip below it moves down 5.3 mm
+W, H, RC = 86.0 + DXR, 75.5, 2.0          # right / bottom edge, corner radius (HW-033: +1.15 for the real GY-NEO6MV2 width;
+#                                     R02 HW-051: +18.45 mm right strip for J6 USB-C, U6 GNSS + J7, LDO, buttons;
+#                                     R02 HW-055 (user: option B): +30.3 mm bottom strip for the 0.96" OLED J8)
+H0 = 57.9                           # HW-055: old bottom edge (R01 / HW-051 bottom strip content stays above it)
 # HW-033 / OPEN-02 real module geometry (SnapEDA): GY-NEO6MV2 26.08 wide -> J4 courtyard 26.58 between the J1 body
 # (courtyard x 12.85) and the SuperMini courtyard needs 27.58 -> the ESP32 pair and everything right of it moved
 # DX = +1.15 (board 61.15 -> 62.30 wide). SuperMini pin 1 is 1.45 mm from the USB end (USB-C block 1.30 beyond):
@@ -31,7 +38,7 @@ DY = ESPY - 3.2                     # -0.45: J2/J3 pin rows moved up
 XL = 5.25
 OX, OY = 100.0 - XL, 100.0          # board top-left corner stays at sheet (100, 100)
 J1Y = 19.255                        # J1 pin-1 Y (J1 on the LEFT edge, rot 270: flange line = x 0 = XL - overhang)
-DATE = "2026-11-30"
+DATE = "2026-12-01"
 ROUTE = "--noroute" not in sys.argv
 
 F, B = pcbnew.F_Cu, pcbnew.B_Cu
@@ -72,9 +79,13 @@ def bk(x, y):
 # SP3232E cluster, TVS, pull-ups, decoupling) sit under the GPS module outline (8.5 mm socket height, X-rules:
 # no tall parts / TPs / LEDs / holes there). Right block (RB): D1, C1, LED rows, UART + power test groups.
 # Bottom strip below F1: radio test group, J5, board texts.
-LEDX, LEDY = 62.5 + DX, (31.6, 37.85, 44.1)    # HW-030 status LED column (D5 GPS, D6 RADIO, D4 PWR); HW-033 pitch 6.25
+LEDX, LEDY = W - 3.9, (52.8, 59.05, 65.3)    # HW-030 status LED column (D5 GPS, D6 RADIO, D4 PWR); HW-033 pitch 6.25
+# R02 HW-051: LED / UART-TP block moved with the right edge (X-05 outermost), 1.0 mm lower (U6 above it)
 # (designator above each LED, function label below it)
 TPP = 3.7                                # HW-033 test-point pitch (designators >= 1 mm apart)
+RFY = 27.3 + DYR                               # R02 HW-051: GNSS RF line centre (U6 pin 11 -> J7 pin 1)
+J6X, J6Y = 82.35 + DXR, 13.4 + DYR                   # R02 HW-051: USB-C (rot 90, receptacle face flush with the right edge)
+U3X, U3Y = 67.4, 11.0                    # R02 HW-051: ESP32-C3-MINI-1 origin (antenna end 0.1 mm inside the top edge)
 PLACE = {
     "H1": (XL + 4.0, H - 4.0, 0), "H2": (W - 4.0, H - 4.0, 0), "H3": (XL + 4.0, 4.0, 0), "H4": (W - 4.0, 4.0, 0),
     "J1": (10.92, J1Y, 270),               # flange line (footprint y+10.92) at x 0 = XL mm beyond the left edge (X-12)
@@ -91,13 +102,52 @@ PLACE = {
     "C9": (21.0, 27.5, 0),
     # GPS decoupling + GPS_TX pull-up next to the J4 header (north of the logic lanes)
     "C13": (33.61, 4.8, 90), "C14": (36.11, 4.975, 90),
-    "R2": (62.825, 15.0, 0),               # GPS_TX pull-up on the right edge: R2.1 on the 3V3 riser, R2.2 on the GPS_TX lane
+    "R2": (39.95, 11.6, 90),               # HW-055: silk 0.2 mm clear of the J2 module outline silk                # R02 (REQ-16): T1IN / ESP_TX pull-up at the ESP_TX lane end, beside J3
     "R5": (35.0, 10.85, 0),                # ESP_TX2 pull-up (T2IN, variant A)
     "D2": (35.4, 23.1, 270),               # input TVS on the VIN feed to the buck
     "D1": (41.2 + DX, 35.45, 270),         # reverse-polarity diode right at F1.2
     "C1": (47.1 + DX, 34.75, 270),         # VIN bulk 100 uF (7.7 mm tall: not under a module)
     # ESP32 decoupling between the header rows at J2.2 (GND) / J2.3 (3V3)
-    "C11": (53.6 + DX, 5.74 + DY, 0), "C12": (53.0 + DX, 8.28 + DY, 180),
+    # --- R02 (HW-051) assembled ESP32: U3 directly right of the J2 header row (the 0.47 mm left between the J2/J3
+    # socket pads and the module pads leaves no escape for the side pad columns between the rows); antenna end over
+    # the top edge (outside the board, best case of the Espressif placement guide)
+    "U3": (U3X, U3Y, 0),
+    # between the J2/J3 rows (ESP_ASM: no SuperMini fitted; all <= 1.5 mm, under the socket height): BOOT / RESET,
+    # U3 + SuperMini decoupling at J2.3, EN RC, R20 bypass at J2.4 / J2.5, IO2 pull-up
+    # HW-055: SW1 RESET / SW2 BOOT moved to the new bottom strip (right of the OLED, at the bottom edge): between the
+    # J2/J3 rows the SuperMini antenna keep-out (y >= 17.05) leaves no room for the buttons plus the 8 small parts
+    # with 0 deg designators
+    "SW1": (79.2, 38.9, 0), "SW2": (79.2, 46.6, 0),       # HW-056: right edge below J7, above the LED column
+    # HW-055 (X-07): one column of horizontal parts at x 54.3 (pitch for a 0 deg designator above each part) and a
+    # row below SW2; the old two vertical columns at 2.5 mm pitch left no 0 deg designator spot
+    # three columns x 45.3 / 49.6 / 53.9, rows y 5.7 / 8.9 / 12.1 / 15.3 (all copper above the antenna keep-out at
+    # y 17.05); U3 decoupling C19/C18 and IO9 pull-up R10 / R20 bypass in the column next to J2, SuperMini
+    # decoupling C12/C11 and the EN RC R9/C20 in the middle column; left column free for the lanes
+    "C19": (53.9, 5.7, 0), "C18": (53.9, 8.9, 0), "R9": (53.9, 12.1, 0), "C20": (53.9, 15.3, 0),
+    "C12": (49.6, 5.7, 0), "C11": (49.6, 8.9, 0), "R10": (49.6, 12.1, 0), "R20": (49.6, 15.3, 0),
+    # HW-057: EN RC R9 / C20 in the column next to J2 (closest legal spot to U3 pin 8, ~7.5 mm; the 2.6 mm channel
+    # between the J2 pins and U3 is crossed by the J2 module silk outline, no room for parts)
+    # right of / below U3: USB ESD, series R, CC, VBUS TVS, strap pull-ups IO8 / IO9
+    # USB series R right of the U3 D+/D- pins, ESD U4 (rot 90: ESP-side pins up, connector-side pins down) between
+    # them and the J6 fan-out, CC Rd left of U4, VBUS TVS above
+    "J6": (J6X, J6Y, 90), "U4": (74.6, 14.4, 90), "R13": (70.7, 15.95, 0), "R14": (70.7, 13.75, 0),
+    "D8": (81.5, 21.1, 0), "R15": (74.95, 9.65, 180), "R16": (74.95, 8.1, 180),
+    # EN RC + strap pull-ups IO2 / IO8 in one row under U3
+    "R12": (64.2, 15.0, 90), "R11": (66.8, 15.0, 90),
+    # USB LDO path in the old LED area
+    "D7": (60.1, 33.0, 0), "U5": (60.0, 38.0, 0), "C21": (63.6, 38.0, 90), "C22": (56.5, 38.0, 90),
+    # --- R02 assembled GNSS: U6 right strip, J7 u.FL at the right edge; RF chain on the line y RFY: U6.11 -> C26
+    # shunt (below) -> R18 series -> C25 shunt (below) / L2 bias choke (above) -> J7; shunt / choke pads sit 0.75 mm
+    # off the line centre so the 1.2 mm GCPW line needs no neck (it only overlaps their pad 1 / 2)
+    "U6": (70.05, 24.0, 0), "J7": (84.545, RFY, 0),
+    "C26": (77.005, RFY + 1.23, 270), "R18": (79.065, RFY, 0), "C25": (81.035, RFY + 1.23, 270),
+    "L2": (81.035, RFY - 1.235, 270), "C27": (79.49, 24.6, 90), "R19": (77.5, 23.7, 0),
+    # U6 VCC decoupling / ON-OFF / RXD pull-ups / R21 below U6 (above the +3V3 east line)
+    "C24": (65.0, 32.4, 270), "C23": (67.4, 32.4, 270), "R17": (69.8, 32.4, 270),
+    "R21": (62.6, 26.2, 0),                                                 # DNP MAX-M10S VCC_IO link right at U6.7
+    "R22": (67.4, 37.1, 270),              # HW-055: room for the C23 designator below C23
+    # UART0 / 1PPS probe pads continue the power test row (TP3 = GND of the group, X-11)
+    "TP10": (16.65 + 3 * TPP, 59.0, 0), "TP11": (16.65 + 4 * TPP, 59.0, 0), "TP12": (16.65 + 5 * TPP, 59.0, 0),
     # X-05 status LEDs outermost at the right edge (HW-030, rows 5.5 mm): LED vertical (cathode north, anode south,
     # courtyard 3.1 / pads 3.4 mm from the edge), its resistor right behind on the anode line, the UART test group
     # (TP4 GTX / TP7 ERX / TP8 GND, pitch 5.5) inward on the cathode line; 3V3 feeds the resistors from x 53.6
@@ -105,19 +155,40 @@ PLACE = {
     "D6": (LEDX, LEDY[1], 270), "R4": (LEDX - 2.8, LEDY[1] + 0.7875, 0), "TP7": (LEDX - 6.15, LEDY[1] - 0.7875, 0),
     "D4": (LEDX, LEDY[2], 270), "R1": (LEDX - 2.8, LEDY[2] + 0.7875, 0), "TP8": (LEDX - 6.15, LEDY[2] - 0.7875, 0),
     # LAY-06 / X-11 power group (pitch TPP) below C1 (HW-033: lower row, clear of the UART group labels)
-    "TP1": (48.85 - TPP, 47.35, 0), "TP2": (48.85, 47.35, 0), "TP3": (48.85 + TPP, 47.35, 0),
+    "TP1": (16.65, 59.0, 0), "TP2": (16.65 + TPP, 59.0, 0), "TP3": (16.65 + 2 * TPP, 59.0, 0),   # HW-056
     # bottom strip: radio group TP9 GND / TP6 RTX / TP5 RRX (pitch TPP), J5 at the bottom edge
     "TP9": (16.65, 53.3, 0), "TP6": (16.65 + TPP, 53.3, 0), "TP5": (16.65 + 2 * TPP, 53.3, 0),
-    "J5": (29.5, 54.5, 90),
+    "J5": (29.5, 72.0, 90),                # HW-056: bottom edge (OLED strip)
     "R6": (14.05, 53.37, 90),              # single GND-CHASSIS bond between H1 and the radio test group (R6.1 south)
+    # R02 HW-055 (REQ-17, user option B): 0.96" OLED on the new bottom strip, centred on the board, header row toward
+    # the old board (module courtyard 0.54 mm below J5); C29 at J8.1, C28 below it, pull-ups right of J8.4 (all under
+    # the module, < 1 mm high; module PCB underside ~11 mm)
+    "J8": (55.34, 45.4, 0),               # HW-056: module 45.50..72.80 x 43.90..71.70, right of F1 / below C1 + LDO
+    "C29": (52.14, 45.4, 180), "C28": (51.94, 48.0, 180),
+    "R23": (66.84, 45.4, 180), "R24": (66.84, 48.0, 180),
 }
 for _r, (_x, _y, _a) in BUCK_LOCAL.items():
     PLACE[_r] = bk(_x, _y) + ((_a + BUCK_ROT) % 360,)
+# HW-055: the R02 right group (assembled ESP32 / USB / LDO / GNSS + RF) moves right with the widened strip (U3 / J6
+# already via U3X / J6X; LEDs / UART TPs / H2 / H4 follow W)
+# HW-056: U3 sits 5.3 mm lower (whole module on the board) -> its USB / strap / GNSS neighbours follow (RF chain via RFY)
+for _r in ("U4", "U6", "D8", "C27", "R11", "R12", "R13", "R14", "R15", "R16", "R19", "C23", "C24", "R17"):
+    _x, _y, _a = PLACE[_r]
+    PLACE[_r] = (_x, _y + DYR, _a)
+for _r in ("R15", "R16"):                   # clear of the U3 courtyard (U3 0.65 mm further right)
+    _x, _y, _a = PLACE[_r]
+    PLACE[_r] = (_x + 0.65, _y, _a)
+for _r in ("C24", "C23", "R17"):            # clear of C21 (LDO block stays)
+    _x, _y, _a = PLACE[_r]
+    PLACE[_r] = (_x + 1.0, _y, _a)
+PLACE["R21"] = (62.6, 30.0, 0)
+
+PLACE["R22"] = (62.6, 26.6, 90)             # U6 RXD pull-up left of U6, clear of the J2 antenna keep-out (x 61)
 LOCKED = {"H1", "H2", "H3", "H4", "J1", "J2", "J3", "J4", "J5", "F1"}
-FULL_CONNECT = set()
+FULL_CONNECT = set()          # R02: filled below with the assembled-option parts (fine-pitch GND pads, no starved spokes)
 # high-current / hot-loop GND pads: solid zone connection (GND-06)
-SOLID_PADS = {("U1", "1"), ("C16", "2"), ("C15", "2"), ("C2", "2"), ("C1", "2"), ("C3", "2"), ("C4", "2"), ("C5", "2"),
-              ("D2", "2"), ("C8", "2")}
+SOLID_PADS = {("C11", "2"), ("C12", "2"), ("U1", "1"), ("C16", "2"), ("C15", "2"), ("C2", "2"), ("C1", "2"), ("C3", "2"), ("C4", "2"), ("C5", "2"),
+              ("D2", "2"), ("C8", "2"), ("J5", "3")}           # HW-057: J5.3 next to the ring (starved thermal)
 
 
 _PARKED = []
@@ -250,15 +321,20 @@ NECKS = [
     ("Neck U1.5 EN VIN 0.5", "A.Type == 'track' && A.NetName == 'VIN' && A.Layer == 'F.Cu' && A.intersectsArea('EN_NECK')", 0.5),
     # HW-030 / X-12: CHASSIS ring along the left edge between the J1 board locks (J1 front pin row 2.13 mm from edge)
     ("Neck ring at J1 CHASSIS_GND 0.9", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK')", 0.9),
-    # HW-033: CHASSIS ring under the SuperMini USB end (J2/J3 pin-1 pads 1.9 mm from the edge, USB-C face flush)
     ("Neck ring at USB end CHASSIS_GND 0.6", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_USB')", 0.6),
+    ("Neck ring at J6 CHASSIS_GND 0.6", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_J6')", 0.6),
+    # HW-033: CHASSIS ring under the SuperMini USB end (J2/J3 pin-1 pads 1.9 mm from the edge, USB-C face flush)
+
 ]
 RING_NECK_Y = (15.5, 42.2)          # full-width ring ends (round caps to 16.25 / 41.45); 0.9 mm neck in between
 # Low parts allowed under the module outlines (8.5 mm socket height; G0.5 / Manager HW-026: no tall parts, TPs, LEDs
 # or holes). The module courtyards (J4 GY-NEO6MV2 26.08 x 35.6, J2 SuperMini) may overlap these courtyards only.
 UNDER = {"J4": ["U1", "U2", "L1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C13", "C14", "C15", "C16",
                 "C17", "R5", "R7", "R8", "D2"],
-         "J2": ["C11", "C12"]}
+         "J2": ["C11", "C12", "R20", "R2", "C18", "C19", "R10", "SW1", "SW2", "R9", "C20"],
+         "J8": ["C28", "C29", "R23", "R24"]}                 # HW-055: OLED decoupling / pull-ups under the module
+UNDER["J4"].append("R2")
+
 
 
 def class_of(net):
@@ -283,6 +359,15 @@ def write_dru():
     for nm, cond, w in NECKS:
         lines += ['', '(rule "%s"' % nm, '  (condition "%s")' % cond,
                   "  (constraint track_width (min %smm) (max %smm)))" % (w, w)]
+    lines += ['', '# R02 HW-051: stock Hirose U.FL footprint carries its own F.Mask rectangle next to pad 1 (by design)',
+              '(rule "J7 U.FL stock mask opening"', '  (severity ignore)',
+              "  (condition \"A.memberOfFootprint('J7') || B.memberOfFootprint('J7')\")",
+              '  (constraint bridged_mask))']
+    lines += ['', '# HW-055: stock J6 USB-C / J7 U.FL silk reaches the board edge (connector faces flush with the edge by',
+              '# design); fabrication clips silk at the outline',
+              '(rule "J6 J7 stock silk at the board edge"', '  (severity ignore)',
+              "  (condition \"(A.memberOfFootprint('J6') || A.memberOfFootprint('J7')) && B.Layer == 'Edge.Cuts'\")",
+              '  (constraint silk_clearance))']
     lines += ['', '# PCB-23 Medium density (G0.5, user PCB-2): >= 0.5 mm between courtyards',
               '(rule "Medium density courtyard gap"', '  (constraint courtyard_clearance (min 0.5mm)))']
     for mod, refs in UNDER.items():
@@ -308,8 +393,14 @@ EN_NECK_AREA = [(27.72, 13.35), (28.28, 13.35), (28.28, 15.5), (27.72, 15.5)]
 # CHASSIS ring neck under the SuperMini USB end (HW-033): J2/J3 pin-1 pads 1.9 mm from the top edge -> 0.6 mm neck on
 # the ring centre line (copper 0.75..1.35, 0.55 to the pads) between x RING_USB[0] and RING_USB[1]
 RING_USB = (40.3, 59.7)
+# R02 HW-051: no ring under the ESP32-C3-MINI-1 top pad row (GND, 0.4 mm from the edge): neck stops 1.0 mm before U3
+RING_GAP = (U3X - 9.3, U3X + 9.5)   # HW-056: no ring along the U3 antenna keep-out (+-8.6) at the top edge          # R02: neck end via / full ring restart around the U3 top pad row
+# R02 HW-051: ring gaps along the right edge at the J6 USB-C shell tabs and the J7 u.FL GND pads (0.5 mm Chassis
+# clearance); every ring end sits on a CHASSIS stitching via (no dangling copper)
+RING_RIGHT_GAPS = ((7.2 + DYR, 20.05 + DYR), (24.05 + DYR, 30.55 + DYR))   # HW-055: gap-end via 3.7 mm from H4 (outside its keep-out)
 E3 = (38.4, 28.95)                      # +3V3 east branch hop end (0.3 mm left of the antenna keep-out, x < 39.0)
-RISER = 62.0                            # +3V3 riser at the right edge, 1.0 mm right of the keep-out edge (x 61.0)
+RISER = 62.0                            # (R01 only; R02 HW-051: riser removed, U6 / J6 strip)
+V3X = LEDX - 4.5                        # R02: +3V3 feed of the LED resistors on B.Cu between TP and R column
 ROUTES = [
     # --- input: J1.2 -> channel between the two J1 pin rows (x 9.5, 0.32 mm to the pads) -> F1.1; F1.2 -> D1 (VIN_F)
     ("VIN_RAW", F, 0, ["J1.2", (9.5, 23.445), (9.5, 40.0), (12.2, 42.7), (13.77, 42.7), "F1.1"]),
@@ -319,7 +410,10 @@ ROUTES = [
                    "U1.3"]),
     ("VIN", F, 0, ["D2.1", (37.3, 21.1)]),
     ("VIN", F, 0, ["D1.1", (44.15, 33.45), (45.55, 32.05), "C1.1"]),
-    ("VIN", F, 0, [(44.15, 33.45), (44.15, PLACE["TP1"][1] - 1.0), "TP1.1"]),
+    # HW-057: VIN to TP1 (bottom-left TP row): F.Cu with a B.Cu hop under the RS232 port-2 lanes and the TX0 via
+    ("VIN", F, 0, [(44.15, 33.45), (44.15, 56.0), (34.2, 56.0)]),
+    ("VIN", B, 0, [(34.2, 56.0), (34.2, 58.5), (33.7, 59.0), (25.6, 59.0)]),
+    ("VIN", F, 0, [(25.6, 59.0), (25.6, 56.5), (25.1, 56.0), (17.45, 56.0), (16.65, 56.8), "TP1.1"]),
     # EN (U1.5) tied to VIN: 0.5 mm neck (EN_NECK) to a VIN via, B.Cu hop under U1 to the U1.3 - C2.1 VIN track
     ("VIN", F, 0.5, ["U1.5", (28.0, 13.85)]),
     ("VIN", B, 0, [(28.0, 13.85), (28.0, 15.4375), (30.0, 17.4375)]),
@@ -349,23 +443,18 @@ ROUTES = [
     ("+3V3", F, 0.3, [(16.738, 35.3), "U2.16"]),
     # east: hop under the VIN feed, y 29.55 (0.25 below the antenna keep-out end) -> LED resistors / TP2, right edge
     ("+3V3", B, 0, [(36.1, 28.95), E3]),
-    ("+3V3", F, 0, [E3, (39.0, 29.55), (54.75, 29.55), (RISER, 29.55), (RISER, 12.3)]),
-    ("+3V3", F, 0, [(54.75, 29.55), (54.75, LEDY[2] + 0.7875), (54.75, 45.3), (50.9, 45.3), "TP2.1"]),
-    ("+3V3", F, 0, [(54.75, LEDY[0] + 0.7875), "R3.1"]),
-    ("+3V3", F, 0, [(54.75, LEDY[1] + 0.7875), "R4.1"]),
-    ("+3V3", F, 0, [(54.75, LEDY[2] + 0.7875), "R1.1"]),
+    ("+3V3", F, 0, [E3, (39.0, 29.55), (54.75, 29.55)]),       # HW-057: rest of the east branch by the router
+    # R02 HW-051: LED resistors fed from a B.Cu line at V3X (the TP -> LED cathode tracks cross it on F.Cu)
+
     # north: riser beside the VIN feed (x 38.4, left of the keep-out) -> y 11.8 -> R5 pull-up, J4 VCC hop
     ("+3V3", F, 0, [E3, (38.4, 12.7), (37.7, 12.0), (33.0, 12.0), (31.1, 10.1), (30.72, 10.1)]),
     ("+3V3", F, 0, [(34.175, 12.0), "R5.1"]),
     # right edge: hop under the GPS_TX / ESP_RX lanes into J2.3 (ESP32 3V3) and the decoupling between the rows
-    ("+3V3", B, 0, [(RISER, 12.3), (RISER, 8.45)]),
-    ("+3V3", F, 0, [(RISER, 8.45), (RISER - 0.62, 7.83), "J2.3", "C12.1"]),
-    ("+3V3", F, 0, ["C12.1", (53.8, 6.705), "C11.1"]),
-    ("GND", F, 0, ["C11.2", "J2.2"]),
+
     # GPS module: VCC hop from the north +3V3 line, decoupling C13/C14, GPS_TX pull-up R2
     ("+3V3", B, 0, [(30.72, 10.1), "J4.1"]),
     ("+3V3", F, 0, ["J4.1", (30.92, 5.75), "C13.1", "C14.1"]),
-    ("/RS232 & Modules/GPS_TX", B, 0, [(24.37, 7.9), (24.37, 6.82), "J4.3"]),   # via between the GND / TX legends
+
     ("GND", F, 0, ["C13.2", (35.76, 3.85), "C14.2"]),
     # --- SP3232E charge pump (old proven cluster rotated +90 deg) + decoupling
     ("Net-(U2-C1+)", F, 0, ["U2.1", "C6.1"]),
@@ -386,8 +475,8 @@ ROUTES = [
     ("RADIO_RX_232", B, 0, [(13.4, 37.26), "J1.15"]),
     ("RADIO_RX_232", F, 0, [(13.4, 37.26), (13.4, 39.65), (16.65 + 2 * TPP, 39.65), "TP5.1"]),
     # --- RS232 port 2 (J5 at the bottom edge)
-    ("RS232_TX2", F, 0, ["U2.7", (28.0, 30.525), (28.0, 53.0), "J5.1"]),
-    ("RS232_RX2", F, 0, ["U2.8", (28.65, 29.875), (28.65, 51.11), "J5.2"]),
+    ("RS232_TX2", F, 0, ["U2.7", (28.0, 30.525), (28.0, 56.2), (29.5, 57.7), "J5.1"]),           # HW-057: J5
+    ("RS232_RX2", F, 0, ["U2.8", (28.65, 29.875), (28.65, 55.5), (33.3, 55.5), (33.3, 70.5), "J5.2"]),
     # --- logic lanes to the ESP32 (J3) and GPS (J4 TX via the hop above); J3 pin n at y ESPY + (n - 1) * 2.54.
     # ESP_RX2 enters J3.3 with one 45-degree segment (P1-10: no short kink)
     ("/RS232 & Modules/ESP_RX2", F, 0, ["U2.9", (14.45, 29.875), (14.45, 9.3), (41.23 + DX - (9.3 - ESPY - 5.08), 9.3),
@@ -396,38 +485,37 @@ ROUTES = [
                                         "J3.2"]),
     ("/RS232 & Modules/ESP_TX2", F, 0, ["R5.2", (35.825, 9.95)]),
     ("/RS232 & Modules/ESP_TX2", B, 0, [(35.825, 9.95), (35.825, 8.6)]),
-    ("/RS232 & Modules/GPS_TX", F, 0, ["U2.11", (13.15, 31.175), (13.15, 7.9), (38.6 + DX, 7.9), (38.6 + DX, ESPY + 1.27),
-                                      (43.4 + DX, ESPY + 1.27), (43.4 + DX, ESPY + 8.89), (LEDX, ESPY + 8.89), "D5.1"]),
+    # R02 (REQ-16): the R01 GPS_TX lane from U2.11 (T1IN) now carries ESP_TX and ends at x 39.75 (R2 / router)
+    ("/RS232 & Modules/ESP_TX", F, 0, ["U2.11", (13.15, 31.175), (13.15, 7.9), (38.6 + DX, 7.9)]),
     ("/RS232 & Modules/GPS_TX", F, 0, ["D5.1", "TP4.1"]),
     ("/RS232 & Modules/ESP_RX", F, 0, ["U2.12", (12.5, 31.825), (12.5, 7.2), (37.9 + DX, 7.2), (37.9 + DX, ESPY), "J3.1"]),
     # ESP_RX LED / test-pad branch: from J3.1 through the J3/J2 pin gap, down the right edge outside the LED column
     # (east of D5, all F.Cu, HW-033: no B.Cu hop) into the D6 cathode, then on to TP7
-    ("/RS232 & Modules/ESP_RX", F, 0, ["J3.1", (44.05 + DX, ESPY), (44.05 + DX, ESPY + 6.35), (LEDX + 0.95, ESPY + 6.35),
-                                      (LEDX + 0.95, LEDY[1] - 0.7875), "D6.1"]),
+
     ("/RS232 & Modules/ESP_RX", F, 0, ["D6.1", "TP7.1"]),
     # --- status LEDs (R -> anode, cathode -> test pad of the same net)
     ("Net-(D5-A)", F, 0, ["R3.2", "D5.2"]),
     ("Net-(D6-A)", F, 0, ["R4.2", "D6.2"]),
     ("Net-(D4-A)", F, 0, ["R1.2", "D4.2"]),
-    ("GND", F, 0, ["D4.1", (58.0 + DX, LEDY[2] - 0.7875), "TP8.1"]),
+    ("GND", F, 0, ["D4.1", (LEDX - 3.2, LEDY[2] - 0.7875), "TP8.1"]),
     # --- chassis: J1 shell pads -> ring; single bond R6 (0.5 mm neck inside the R6 courtyard)
     ("CHASSIS_GND", F, 0, [(9.5, 12.29), (XL + 1.05, 12.29)]),
     ("CHASSIS_GND", F, 0, [(9.5, 45.61), (XL + 1.05, 45.61)]),
-    ("CHASSIS_GND", F, 0, [(14.05, H - 1.05), (14.05, 55.9)]),
+    ("CHASSIS_GND", F, 0, [(XL + 1.05, 55.9), (14.05, 55.9)]),     # HW-055: R6 to the left ring (bottom edge moved)
     ("CHASSIS_GND", F, 0.5, [(14.05, 55.9), "R6.1"]),
     # --- GND pad stubs to vias
-    ("GND", F, 0, ["C12.2", (51.0 + DX, 8.28 + DY)]),
+
     ("GND", F, 0, ["R8.2", (27.8, 11.325)]),
     ("GND", F, 0, ["R6.2", (15.2, 52.775)]),
     ("GND", F, 0, ["D2.2", (35.4, 27.1)]),
 ]
 VIAS = [  # (net, x, y, diameter, drill)
     ("VIN", 28.0, 13.85, 0.8, 0.4), ("VIN", 30.0, 17.4375, 0.8, 0.4),
+    ("VIN", 34.2, 56.0, 0.8, 0.4), ("VIN", 25.6, 59.0, 0.8, 0.4),                       # HW-057 TP1 branch hop
     ("Net-(U1-CB)", 26.0, 15.1625, 0.6, 0.3), ("Net-(U1-CB)", 23.85, 17.95, 0.6, 0.3),
     ("+3V3", 26.7, 28.95, 0.6, 0.3), ("+3V3", 26.7, 31.2, 0.6, 0.3), ("+3V3", 36.1, 28.95, 0.6, 0.3),
-    ("+3V3", E3[0], E3[1], 0.6, 0.3), ("+3V3", RISER, 12.3, 0.6, 0.3), ("+3V3", RISER, 8.45, 0.6, 0.3),
+    ("+3V3", E3[0], E3[1], 0.6, 0.3),
     ("+3V3", 30.72, 10.1, 0.6, 0.3),
-    ("/RS232 & Modules/GPS_TX", 24.37, 7.9, 0.6, 0.3),
     ("/RS232 & Modules/ESP_TX2", 35.825, 9.95, 0.6, 0.3), ("/RS232 & Modules/ESP_TX2", 35.825, 8.6, 0.6, 0.3),
     ("RADIO_RX_232", 13.4, 37.26, 0.6, 0.3),
     # buck GND: U1.1 thermal / local plane (4 vias west of U1.1, 1 at the under-body exit), input-cap row, output caps,
@@ -439,14 +527,405 @@ VIAS = [  # (net, x, y, diameter, drill)
     ("GND", 35.4, 27.1, 0.8, 0.4),
     # other pad GND vias
     ("GND", 17.975, 33.775, 0.6, 0.3), ("GND", 18.288, 36.4, 0.6, 0.3), ("GND", 25.3, 38.0, 0.6, 0.3),
-    ("GND", 21.775, 26.4, 0.6, 0.3), ("GND", 51.0 + DX, 8.28 + DY, 0.6, 0.3), ("GND", 34.86, 3.85, 0.6, 0.3),
-    ("GND", 15.2, 52.775, 0.6, 0.3), ("GND", 58.0 + DX, LEDY[2] - 0.7875, 0.6, 0.3), ("GND", 49.2 + DX, 38.0, 0.8, 0.4),
+    ("GND", 21.775, 26.4, 0.6, 0.3), ("GND", 34.86, 3.85, 0.6, 0.3),
+    ("GND", 15.2, 52.775, 0.6, 0.3), ("GND", LEDX - 3.2, LEDY[2] - 0.7875, 0.6, 0.3), ("GND", 49.2 + DX, 38.0, 0.8, 0.4),
     # X-09: stitch pour pockets that would otherwise be removed (west of U2, between the LED rows)
-    ("GND", 14.6, 36.0, 0.6, 0.3), ("GND", 54.6 + DX, LEDY[0] + 2.3, 0.6, 0.3), ("GND", 54.6 + DX, LEDY[1] + 2.3, 0.6, 0.3),
+    ("GND", 14.6, 36.0, 0.6, 0.3), ("GND", LEDX - 7.9, LEDY[0] + 2.3, 0.6, 0.3), ("GND", LEDX - 7.9, LEDY[1] + 2.3, 0.6, 0.3),
     # P1-08 (HW-033): second via on single-via GND pieces (west of U2, at C8, LED rows 1-2, above D1, J1 top, right of J2)
-    ("GND", 15.0, 38.6, 0.6, 0.3), ("GND", 24.0, 35.6, 0.6, 0.3), ("GND", 59.0, 35.3, 0.6, 0.3),
-    ("GND", 40.0, 31.0, 0.6, 0.3), ("GND", 9.5, 16.6, 0.6, 0.3), ("GND", 59.4, 4.0, 0.6, 0.3), ("GND", 59.6, 6.4, 0.6, 0.3), ("GND", 46.0, 30.9, 0.6, 0.3),
+    ("GND", 15.0, 38.6, 0.6, 0.3), ("GND", 24.0, 35.6, 0.6, 0.3), ("GND", LEDX - 3.2, LEDY[0] + 2.7, 0.6, 0.3),
+    ("GND", 40.0, 31.0, 0.6, 0.3), ("GND", 9.5, 16.6, 0.6, 0.3), ("GND", 46.0, 30.9, 0.6, 0.3),
 ]
+
+
+# ---------------------------------------------------------------- R02 (HW-051) assembled options: fixed RF + router
+E_ = "/ESP32 (assembled)/"
+M_ = "/RS232 & Modules/"
+RF_IN, RF_ANT = "/GNSS (assembled)/GNSS_RF_IN", "/GNSS (assembled)/GNSS_ANT"
+R02_ROUTES = [
+    # 50 ohm GCPW 1.2 mm (net class RF): starts 0.35 mm past the U6 pin-11 pad end (clear of pins 10 / 12, overlaps
+    # pin 11), ends 0.2 mm before the R18 pad centres (overlaps the own pad, 0.28 mm to the other); shunts / choke
+    # overlap the line edge with their pad 1 / 2 only
+    (RF_IN, F, 0, [(76.15 + DXR, RFY), (78.335 + DXR, RFY)]),
+    (RF_ANT, F, 0, [(79.795 + DXR, RFY), (PLACE["J7"][0] - 1.6, RFY)]),     # ends 0.6 mm before the J7 keep-out
+]
+def _j6(pts):
+    return [(J6X + ly, J6Y - lx) for lx, ly in pts]
+
+
+R02_ROUTES += [
+    ("/ESP32 (assembled)/USB_D+", F, 0, _j6([(-0.25, -4.045), (-0.25, -2.8), (0.75, -2.8), (0.75, -4.045)])),
+    ("/ESP32 (assembled)/USB_D+", F, 0, _j6([(0.75, -4.045), (0.75, -5.55)])),
+    ("/ESP32 (assembled)/USB_D-", F, 0, _j6([(-0.75, -4.045), (-0.75, -5.4), (0.25, -5.4)])),
+    ("/ESP32 (assembled)/USB_D-", F, 0, _j6([(0.25, -4.045), (0.25, -5.55)])),
+    ("Net-(J6-CC1)", F, 0, _j6([(-1.25, -4.045), (-1.25, -5.55)])),
+    ("Net-(J6-CC2)", F, 0, _j6([(1.75, -4.045), (1.75, -5.55)])),
+    ("VBUS", F, 0, _j6([(-2.45, -4.045), (-2.45, -5.55)])),
+    ("VBUS", F, 0, _j6([(2.45, -4.045), (2.45, -5.55)])),
+]
+R02_ROUTES += [
+    # J6 GND pads to the neighbouring shell tabs (THT, both pours); U4 GND (middle of the connector-side row) to a via
+    ("GND", F, 0, ["J6.A1", _j6([(-4.32, -3.13)])[0]]),
+    ("GND", F, 0, ["J6.A12", _j6([(4.32, -3.13)])[0]]),
+    ("GND", F, 0, ["U4.2", (74.6, 16.95 + DYR)]),
+]
+# HW-055 (X-09): GND pads that the router traffic would otherwise leave as closed islands get a fixed GND track to a
+# GND pad that is tied to the main GND: U3 edge pads 11 / 52 / 14 -> EPAD (pin 49) under the module body, corner pad
+# 51 -> R14.2 -> R13.2 (escape via), U6.1 under the U6 body -> U6.12 (next to the RF fence vias)
+R02_ROUTES += [
+    ("GND", F, 0, ["U3.52", "U3.11"]),
+    ("GND", F, 0, ["U3.11", (63.25, 15.0), (65.05, 13.2)]),
+    ("GND", F, 0, ["U3.14", (64.2, 14.05)]),
+    # U3.51 (corner, boxed in by the NC pads 24 / 25) and R14.2: short F stubs to GND vias, B.Cu link between
+    # the two vias (the USB / CC fan-out there is F.Cu)
+    ("GND", F, 0, ["U3.51", (74.2, 16.8)]),
+    ("GND", F, 0, ["R14.2", (71.525, 17.85)]),
+    # (HW-055: the B.Cu continuation to the J6 shell tab was removed - it blocked CC2 and sat 0.2 mm from the J6 peg
+    # NPTH; both vias land in the main B.Cu GND pour)
+    ("GND", B, 0, [(71.525, 17.85), (74.2, 16.8)]),
+    ("GND", F, 0, ["U6.1", (68.0, 24.9), (72.5, 29.4), (72.5, 31.5), "U6.12"]),
+]
+R02_VIAS = [("GND", 74.6, 16.95 + DYR, 0.6, 0.3), ("GND", 74.2, 16.8, 0.6, 0.3),
+            ("GND", 71.525, 17.85, 0.6, 0.3)] + [("GND", U3X, U3Y, 0.6, 0.3)]          # U3 EPAD thermal via (centre pad; F pour around the module)
+# RF-04 via fence candidates (kept only where a GND via fits)
+RF_FENCE = [(x + DXR, RFY + s * 1.5) for x in (76.6, 77.9, 79.2, 80.5, 82.2) for s in (-1, 1)]
+# R02 router: nets in priority order (USB pair first, then the U3 / J2 channel nets, then the rest)
+R02_ORDER = ["+3V3", E_ + "ESP_D-", E_ + "ESP_D+", E_ + "ESP_EN", "Net-(U3-IO2)", "Net-(U3-IO8)", E_ + "ESP_BOOT",
+             "Net-(U6-ON{slash}~{OFF})", "Net-(R21-Pad2)", M_ + "GPS_RX", M_ + "GPS_TX", "Net-(U6-1PPS)",
+             M_ + "ESP_RX", M_ + "ESP_TX2", M_ + "ESP_RX2", M_ + "ESP_TX",
+             E_ + "USB_ESD_D-", E_ + "USB_ESD_D+", E_ + "USB_D-", E_ + "USB_D+", "VBUS", "/Power/VBUS_D",
+             "Net-(U3-TXD0{slash}IO21)", "Net-(U3-RXD0{slash}IO20)"]
+R02_REFS = {"U3", "U4", "U5", "U6", "J6", "J7", "D7", "D8", "SW1", "SW2", "L2", "TP10", "TP11", "TP12", "C11", "C12",
+            "R2"} | {"C%d" % i for i in range(18, 28)} | {"R%d" % i for i in range(9, 23)} | {
+            "J8", "C28", "C29", "R23", "R24"}                                 # HW-055: OLED (REQ-17)
+FULL_CONNECT |= R02_REFS | {"J2"}
+
+
+def edge_ok(xs, ys, m=0.3):
+    """inside the rounded board outline with m mm edge clearance (numpy grids)"""
+    x0, x1, y0, y1 = XL + m, W - m, m, H - m
+    inside = (xs >= x0) & (xs <= x1) & (ys >= y0) & (ys <= y1)
+    r = RC - m
+    for cx_, cy_ in ((XL + RC, RC), (W - RC, RC), (XL + RC, H - RC), (W - RC, H - RC)):
+        corner = (np.abs(xs - cx_) <= RC) & (np.abs(ys - cy_) <= RC) & \
+                 (((xs < XL + RC) | (xs > W - RC)) & ((ys < RC) | (ys > H - RC)))
+        inside &= ~(corner & ((xs - cx_) ** 2 + (ys - cy_) ** 2 > r * r))
+    return inside
+
+
+# HW-055: long nets from the top cluster to the new bottom strip (OLED I2C, RESET / BOOT buttons) prefer B.Cu so the
+# F.Cu fan-out of U3 / U4 / J6 / U6 stays free
+LONG_NETS = {"I2C_SDA", "I2C_SCL", E_ + "ESP_EN", E_ + "ESP_BOOT"}
+LONG_LC = {F: 2.5, B: 1.0}
+NTRY = 14
+ROUTE_BUDGET = 20 * 60.0      # HW-055: hard wall-clock cap for route_r02 (s); the best attempt so far is kept
+
+
+def _snapshot(rt):
+    """router copper (all nets except GND escapes) as plain data"""
+    out = []
+    for code, its in rt.items.items():
+        for it in its:
+            if it.GetClass() == "PCB_VIA":
+                out.append(("via", it.GetNetname(), it.GetPosition().x, it.GetPosition().y, it.GetWidth(F), it.GetDrillValue()))
+            else:
+                out.append(("trk", it.GetNetname(), it.GetLayer(), it.GetStart().x, it.GetStart().y, it.GetEnd().x,
+                            it.GetEnd().y, it.GetWidth()))
+    return out
+
+
+def _restore(board, snap, net):
+    for s in snap:
+        if s[0] == "via":
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(VECTOR2I(s[2], s[3])); v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(F, B)
+            v.SetWidth(s[4]); v.SetDrill(s[5]); v.SetNet(net(s[1]))
+            board.Add(v)
+        else:
+            tr = pcbnew.PCB_TRACK(board)
+            tr.SetStart(VECTOR2I(s[3], s[4])); tr.SetEnd(VECTOR2I(s[5], s[6])); tr.SetWidth(s[7]); tr.SetLayer(s[2])
+            tr.SetNet(net(s[1]))
+            board.Add(tr)
+
+
+def route_r02(board, fps, net):
+    import router as R
+    rt = R.Router(board, XL, 0.0, W, H, OX, OY, edge=edge_ok)
+    t_end = time.time() + ROUTE_BUDGET
+    rt.deadline = t_end
+    # RF-03: solid GND under the GCPW line, no other copper under / next to it on B.Cu
+    rt.forbid_rect(B, 75.0 + DXR, RFY - 0.7, 84.0 + DXR, RFY + 0.7)
+    gnd = net("GND")
+    gcode = gnd.GetNetCode()
+    vok = rt._via_ok(gcode)
+    fence = 0
+    for x, y in RF_FENCE:
+        i, j = rt.ij(x, y)
+        if vok[i, j]:
+            rt.add_via(gcode, gnd, x, y, soft=False)
+            vok = rt._via_ok(gcode)
+            fence += 1
+    log = []
+    # --- GND: every SMD GND pad of an R02 part gets its own via (B.Cu pour), escape <= 3 mm on the pad layer
+    for ref in sorted(R02_REFS):
+        fp = fps.get(ref)
+        if not fp:
+            continue
+        for p in fp.Pads():
+            if p.GetNetCode() != gcode or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            if ref == "U3":
+                continue                                    # U3: EPAD vias + F.Cu pour under the module (HW-055:
+                #                                             edge pads 11/14/51/52 tied by fixed tracks, R02_ROUTES)
+            x, y = bxy(p.GetPosition())
+            src = {l: np.zeros_like(rt.drill) for l in R.LAYERS}
+            dst = {l: np.zeros_like(rt.drill) for l in R.LAYERS}
+            i, j = rt.ij(x, y)
+            src[F][i, j] = True
+            w = cw("GND")
+            bl = rt._blocked(gcode, w)
+            vok = rt._via_ok(gcode)
+            n = int(1.6 / R.G)
+            sl = (slice(max(0, i - n), i + n + 1), slice(max(0, j - n), j + n + 1))
+            dst[F][sl] = vok[sl] & ~bl[F][sl] & ~bl[B][sl]
+            dst[F][i, j] = False
+            path = rt.route(gcode, src, dst, w, window=4.0, layer_cost={F: 1.0, B: 50.0}, via_cost=1e6)
+            if not path:
+                log.append("GND escape FAILED %s.%s" % (ref, p.GetNumber()))
+                continue
+            rt.commit(gcode, path, w, gnd, start_xy=(x, y), soft=False)
+            ex, ey = rt.cx(path[-1][2]), rt.cy(path[-1][1])
+            rt.add_via(gcode, gnd, ex, ey, soft=False)
+    # --- signal / power nets: connect every pad-bearing component of the net
+    padnets = {}
+    for ref, fp in fps.items():
+        if ref in _PARKED:
+            continue                    # HW-052: parked parts (OLED J8/R23/R24/C28/C29) sit off-board, not routed yet
+        for p in fp.Pads():
+            if p.GetNetCode() > 0:
+                padnets.setdefault(p.GetNetname(), []).append((ref, p))
+    touched = {n for n, lst in padnets.items() if any(r in R02_REFS for r, _ in lst)}
+    todo = [n for n in R02_ORDER if n in touched] + sorted(
+        n for n in touched if n not in R02_ORDER and n not in ("GND", "CHASSIS_GND", RF_IN, RF_ANT))
+    order = list(todo)
+    gcode0 = net("GND").GetNetCode()
+    best = None
+    for attempt_all in range(NTRY):
+        log = [l_ for l_ in log if l_.startswith("GND escape")]
+        from collections import deque
+        queue = deque(order)
+        ripped = {}
+        steps = 0
+        passes = 0
+        while queue and steps < 600 and time.time() < t_end:
+            steps += 1
+            nm = queue.popleft()
+            ni = net(nm)
+            code = ni.GetNetCode()
+            w = cw(nm)
+            for attempt in range(60):
+                lab, n = rt.components(code)
+                comp = {}
+                for ref, p in padnets[nm]:
+                    x, y = bxy(p.GetPosition())
+                    i, j = rt.ij(x, y)
+                    k = 0
+                    for l in R.LAYERS:
+                        if p.IsOnLayer(l) and lab[l][i, j]:
+                            k = lab[l][i, j]
+                    comp.setdefault(k, []).append((ref, p))
+                if len(comp) <= 1:
+                    break
+                keys = sorted(comp, key=lambda k: (len(comp[k]), k))
+                k0 = keys[0]
+                if not k0:
+                    log.append("%s: pad without raster cell %s" % (nm, comp[k0]))
+                    break
+                src = {l: lab[l] == k0 for l in R.LAYERS}
+                keep = set(k for k in comp if k and k != k0)
+                dst = {l: np.isin(lab[l], list(keep)) for l in R.LAYERS}
+                lc = LONG_LC if nm in LONG_NETS else None
+                path = rt.route(code, src, dst, w, window=14.0, layer_cost=lc) or                     rt.route(code, src, dst, w, window=40.0, layer_cost=lc)
+                if not path:
+                    # rip-up and re-route: cross other router nets at a cost, remove them, route this one, requeue them
+                    path = rt.route(code, src, dst, w, window=40.0, soft=True, layer_cost=lc)
+                    victims = rt.soft_nets_on(path, code, w) if path else set()
+                    victims = {v for v in victims if ripped.get(v, 0) < 4}
+                    if not path or not victims:
+                        log.append("%s: FAILED from %s to %s" % (nm, ["%s.%s" % (r, q.GetNumber()) for r, q in comp[k0]],
+                                                                  ["%s.%s" % (r, q.GetNumber()) for k in keep for r, q in comp[k]][:8]))
+                        break
+                    names = {board.FindNet(v).GetNetname() if False else None for v in victims}
+                    vnames = [nn for nn in padnets if net(nn).GetNetCode() in victims]
+                    for v in victims:
+                        ripped[v] = ripped.get(v, 0) + 1
+                    rt.rip(victims)
+                    for vn in vnames:
+                        if vn not in queue:
+                            queue.append(vn)
+                    path = rt.route(code, src, dst, w, window=40.0, layer_cost=lc)
+                    if not path:
+                        log.append("%s: FAILED after rip-up of %s" % (nm, vnames))
+                        break
+                sxy = exy = None
+                for (ref, p) in padnets[nm]:
+                    if p.IsOnLayer(path[0][0]) and p.GetEffectiveShape(path[0][0]).Collide(
+                            rt.V(rt.cx(path[0][2]), rt.cy(path[0][1])), 0):
+                        sxy = bxy(p.GetPosition())
+                    if p.IsOnLayer(path[-1][0]) and p.GetEffectiveShape(path[-1][0]).Collide(
+                            rt.V(rt.cx(path[-1][2]), rt.cy(path[-1][1])), 0):
+                        exy = bxy(p.GetPosition())
+                rt.commit(code, path, w, ni, start_xy=sxy, end_xy=exy)
+            else:
+                log.append("%s: still open after 60 attempts (%d groups)" % (nm, len(comp)))
+            if not queue and passes < 3:
+                passes += 1
+                ripped = {}
+                for nn in todo:
+                    c_ = net(nn).GetNetCode()
+                    lab_, _ = rt.components(c_)
+                    ks_ = set()
+                    for ref, p in padnets[nn]:
+                        x, y = bxy(p.GetPosition())
+                        i, j = rt.ij(x, y)
+                        ks_.add(max(int(lab_[l][i, j]) for l in R.LAYERS if p.IsOnLayer(l)))
+                    if len(ks_) > 1:
+                        queue.append(nn)
+                if queue:
+                    log.append("pass %d: retry %s" % (passes, list(queue)))
+        # final check
+        for nm in todo:
+            code = net(nm).GetNetCode()
+            lab, n = rt.components(code)
+            ks = set()
+            for ref, p in padnets[nm]:
+                x, y = bxy(p.GetPosition())
+                i, j = rt.ij(x, y)
+                ks.add(max(int(lab[l][i, j]) for l in R.LAYERS if p.IsOnLayer(l)))
+            if len(ks) > 1:
+                log.append("OPEN %s (%d groups)" % (nm, len(ks)))
+
+        open_ = [l_.split(" ", 1)[1].rsplit(" (", 1)[0] for l_ in log if l_.startswith("OPEN ")]
+        print("routing try %d: %d open %s" % (attempt_all + 1, len(open_), open_))
+        if best is None or len(open_) < best[0]:
+            best = (len(open_), _snapshot(rt), list(log), attempt_all + 1)
+        if not open_:
+            break
+        if time.time() >= t_end:
+            print("routing: time budget used up after try %d" % (attempt_all + 1))
+            break
+        if attempt_all < NTRY - 1:
+            rt.rip(set(rt.items) - {gcode0})
+            order = open_ + [n_ for n_ in order if n_ not in open_]
+    if best is not None and best[0] < len(open_):
+        # HW-055: the rip-up attempts do not converge monotonically -> restore the best attempt
+        rt.rip(set(rt.items) - {gcode0})
+        _restore(board, best[1], net)
+        log = best[2]
+        print("routing: restored try %d (%d open)" % (best[3], best[0]))
+    print("RF fence vias:", fence)
+    print("router:", "; ".join(log) or "all nets connected")
+    prune_dangling(board, {net(n_).GetNetCode() for n_ in todo})
+
+
+def prune_dangling(board, codes):
+    """Clean the router / fan-out copper of the given nets (HW-055 rewrite). A track end that touches nothing of its own
+    net is pulled back to the last point where the track still overlaps own-net copper (a T-junction into the middle
+    of a fan-out stub keeps the stub, cut at the junction); a track that touches own copper only at its other end is
+    removed; a via that touches fewer than two own-net items (or only items on one layer) is removed. The old
+    version deleted whole fan-out stubs when the router had joined them mid-length (HW-052 opens: VBUS, USB_D+/-,
+    CC1, +3V3)."""
+    removed = shortened = vias_out = 0
+
+    def touches(item, layer, pt, others):
+        for o in others:
+            if o is item:
+                continue
+            if o.GetClass() == "PCB_VIA" or (o.GetClass() == "PAD" and o.IsOnLayer(layer)) or \
+                    (o.GetClass() not in ("PCB_VIA", "PAD") and o.GetLayer() == layer):
+                if o.GetEffectiveShape(layer).Collide(pt, 0):
+                    return True
+        return False
+
+    for _ in range(40):
+        changed = False
+        per = {}
+        for t_ in board.GetTracks():
+            if t_.GetNetCode() in codes:
+                per.setdefault(t_.GetNetCode(), []).append(t_)
+        for fp in board.GetFootprints():
+            for p in fp.Pads():
+                if p.GetNetCode() in codes:
+                    per.setdefault(p.GetNetCode(), []).append(p)
+        for code, items in per.items():
+            for t_ in [i for i in items if i.GetClass() in ("PCB_TRACK", "PCB_ARC")]:
+                if t_.GetClass() == "PCB_ARC":
+                    continue
+                lay = t_.GetLayer()
+                a, b = t_.GetStart(), t_.GetEnd()
+                ta, tb = touches(t_, lay, a, items), touches(t_, lay, b, items)
+                if ta and tb:
+                    continue
+                if not ta and not tb:
+                    board.Remove(t_); items.remove(t_); removed += 1; changed = True
+                    continue
+                free, fixed = (a, b) if not ta else (b, a)
+                L = (fixed - free).EuclideanNorm()
+                n = max(2, int(ToMM(L) / 0.02))
+                cut = None
+                for k in range(1, n):
+                    q = VECTOR2I(int(free.x + (fixed.x - free.x) * k / n), int(free.y + (fixed.y - free.y) * k / n))
+                    if touches(t_, lay, q, items):
+                        cut = q
+                        break
+                if cut is None or (fixed - cut).EuclideanNorm() < t_.GetWidth() + FromMM(0.05):
+                    board.Remove(t_); items.remove(t_); removed += 1; changed = True
+                    continue
+                if free == a:
+                    t_.SetStart(cut)
+                else:
+                    t_.SetEnd(cut)
+                shortened += 1
+                changed = True
+            for v in [i for i in items if i.GetClass() == "PCB_VIA"]:
+                hits = {}
+                for o in items:
+                    if o is v:
+                        continue
+                    for l in (F, B):
+                        on = (o.GetClass() == "PAD" and o.IsOnLayer(l)) or \
+                             (o.GetClass() == "PCB_VIA") or (o.GetClass() not in ("PAD", "PCB_VIA") and o.GetLayer() == l)
+                        if on and o.GetEffectiveShape(l).Collide(v.GetEffectiveShape(l), 0):
+                            hits.setdefault(l, 0)
+                            hits[l] += 1
+                n_items = sum(hits.values())
+                if len(hits) < 2 and n_items < 2:
+                    board.Remove(v); items.remove(v); vias_out += 1; changed = True
+        if not changed:
+            break
+    print("prune: %d pieces removed, %d shortened, %d vias removed" % (removed, shortened, vias_out))
+
+
+def drop_dangling_gnd_vias(board):
+    """HW-055 (after the zone fill): remove GND vias that are not tied on both layers (inside the GND fill or touching
+    a GND track / pad on that layer); DRC via_dangling otherwise."""
+    gnd = board.GetNetInfo().GetNetItem("GND").GetNetCode()
+    zf = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetCode() == gnd]
+    items = [t for t in board.GetTracks() if t.GetNetCode() == gnd and t.GetClass() != "PCB_VIA"]
+    pads = [p for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetCode() == gnd]
+    out = 0
+    for v in [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetCode() == gnd]:
+        ok = 0
+        for l in (F, B):
+            sh = v.GetEffectiveShape(l)
+            if any(z.IsOnLayer(l) and z.GetFilledPolysList(l).Contains(v.GetPosition()) for z in zf) or \
+                    any(t.GetLayer() == l and t.GetEffectiveShape(l).Collide(sh, 0) for t in items) or \
+                    any(p.IsOnLayer(l) and p.GetEffectiveShape(l).Collide(sh, 0) for p in pads):
+                ok += 1
+        if ok < 2:
+            board.Remove(v)
+            out += 1
+    print("dangling GND vias removed:", out)
+    return out
 
 
 def chamfer_routes(routes, vias, chamfer=0.5):
@@ -573,23 +1052,35 @@ def outline_and_ring(board, fps, net):
     # 0.9 mm neck on the ring centre line (copper 0.6..1.5 from the edge) between the two J1 board locks
     n0, n1, nc = RING_NECK_Y[0], RING_NECK_Y[1], L + c
     u0, u1 = RING_USB
-    segs = [((L + r, c), (u0, c)), ((u1, c), (W - r, c)), ((W - c, r), (W - c, H - r)),
+    g = RING_RIGHT_GAPS
+    segs = [((L + r, c), (u0, c)), ((RING_GAP[1], c), (W - r, c)), ((W - c, r), (W - c, g[0][0])),
+            ((W - c, g[0][1]), (W - c, g[1][0])), ((W - c, g[1][1]), (W - c, H - r)),
             ((W - r, H - c), (L + r, H - c)), ((L + c, H - r), (L + c, n1)), ((L + c, n0), (L + c, r))]
+    # B.Cu (R02): the gaps over U3 and at J7 are F-only (SMD); only the J6 shell tabs (THT) cut both layers, so the
+    # B.Cu ring keeps every F.Cu piece tied to the rest through the stitching vias
+    # HW-056: B.Cu also gapped along the U3 antenna keep-out
+    segs_b = [((L + r, c), (u0, c)), ((RING_GAP[1], c), (W - r, c)), ((W - c, r), (W - c, g[0][0])),
+              ((W - c, g[0][1]), (W - c, H - r)),
+              ((W - r, H - c), (L + r, H - c)), ((L + c, H - r), (L + c, n1)), ((L + c, n0), (L + c, r))]
     kx0 = kx1 = None
     arcs = [((L + c, r), (L + r - m, r - m), (L + r, c)), ((W - r, c), (W - r + m, r - m), (W - c, r)),
             ((W - c, H - r), (W - r + m, H - r + m), (W - r, H - c)),
             ((L + r, H - c), (L + r - m, H - r + m), (L + c, H - r))]
     for layer, mask in ((F, pcbnew.F_Mask), (B, pcbnew.B_Mask)):
+        add_track(board, ch, layer, 0.6, (u0, c), (RING_GAP[0], c))          # HW-033 USB-end neck (R02: ends at U3)
+        gshape(board, mask, 0.6, (u0, c), (RING_GAP[0], c))
         add_track(board, ch, layer, 0.9, (nc, n0), (nc, n1))               # shares the full-width ring end points
+        # HW-057 (user): ring continues under J6 as a 0.6 mm neck 0.2 mm outboard of the ring centre line (>= 0.65 mm
+        # to the J6 front shell tabs, 0.55 mm to the edge), solder-mask covered (J6 silk crosses it)
+        add_track(board, ch, layer, 0.6, (W - c + 0.2, g[0][0]), (W - c + 0.2, g[0][1]))
         gshape(board, mask, 0.9, (nc, n0), (nc, n1))
-        add_track(board, ch, layer, 0.6, (u0, c), (u1, c))                 # HW-033 USB-end neck
-        gshape(board, mask, 0.6, (u0, c), (u1, c))
-        for a, b in segs:
+        for a, b in (segs if layer == F else segs_b):
             add_track(board, ch, layer, w, a, b)
             gshape(board, mask, w, a, b)
         for a, mm, b in arcs:
             add_arc(board, ch, layer, w, a, mm, b)
             gshape(board, mask, w, a, mid=mm, end=b)
+    add_via(board, ch, RING_GAP[0], c, 0.6, 0.3)                          # R02: neck end (no dangling copper)
     # stitching vias every ~3.0 mm along the straight runs, clear of the M3 holes and the antenna gap
     holes = [PLACE[h][:2] for h in ("H1", "H2", "H3", "H4")]
     placed = []
@@ -599,12 +1090,15 @@ def outline_and_ring(board, fps, net):
         for i in range(n + 1):
             x = a[0] + (b[0] - a[0]) * i / n
             y = a[1] + (b[1] - a[1]) * i / n
-            if min(math.hypot(x - hx, y - hy) for hx, hy in holes) < 4.3:
+            gap_end = (i in (0, n)) and ((abs(x - (W - c)) < 0.01 and any(abs(y - e_) < 0.01 for e_ in
+                                                                    sum(RING_RIGHT_GAPS, ())))
+                                         or (abs(x - RING_GAP[1]) < 0.01 and y < 2))
+            if min(math.hypot(x - hx, y - hy) for hx, hy in holes) < 4.3 and not gap_end:
                 continue
             if x < XL + 2 and RING_NECK_Y[0] - 1.0 < y < RING_NECK_Y[1] + 1.0:
                 continue                                              # no 1.3 mm vias on/near the neck
-            if y < 2 and RING_USB[0] - 1.0 < x < RING_USB[1] + 1.0:
-                continue                                              # nor on/near the USB-end neck
+            if y < 2 and RING_USB[0] - 1.0 < x < RING_GAP[1] - 0.1:
+                continue                                              # neither on the USB-end neck nor over U3
             if any(math.hypot(x - px, y - py) < 2.0 for px, py in placed):
                 continue
             add_via(board, ch, x, y, 1.3, 0.8)
@@ -615,7 +1109,8 @@ def outline_and_ring(board, fps, net):
 def pours(board, net):
     g = net("GND")
     e = 2.3                                                           # 0.5 mm gap to the ring inner edge
-    rect = [(XL + e, e), (W - e, e), (W - e, H - e), (XL + e, H - e)]
+    # R02 HW-051: the pour reaches up into the ring gap to tie the U3 top-row GND pads (0.4 mm from the edge)
+    rect = [(XL + e, e), (W - e, e), (W - e, H - e), (XL + e, H - e)]   # HW-056: U3 pads clear of the edge
     zf = poly_zone(board, rect, [F], g)
     zb = poly_zone(board, rect, [B], g)
     zf.SetAssignedPriority(0); zb.SetAssignedPriority(0)
@@ -636,9 +1131,14 @@ def pours(board, net):
                            (XL + 1.2, RING_NECK_Y[1] - 0.85), (XL + 0.4, RING_NECK_Y[1] - 0.85)], [F, B], rule=True)
     rn.SetDoNotAllowZoneFills(False); rn.SetDoNotAllowVias(False); rn.SetZoneName("RING_NECK")
     # HW-033: DRC-only rule area for the 0.6 mm ring neck under the SuperMini USB end (between the full-width caps)
-    ru = poly_zone(board, [(RING_USB[0] + 0.9, 0.85), (RING_USB[1] - 0.9, 0.85), (RING_USB[1] - 0.9, 1.25),
+
+    ru = poly_zone(board, [(RING_USB[0] + 0.9, 0.85), (RING_GAP[0] - 0.9, 0.85), (RING_GAP[0] - 0.9, 1.25),
                            (RING_USB[0] + 0.9, 1.25)], [F, B], rule=True)
     ru.SetDoNotAllowZoneFills(False); ru.SetDoNotAllowVias(False); ru.SetZoneName("RING_NECK_USB")
+    g0, g1 = RING_RIGHT_GAPS[0]
+    rj = poly_zone(board, [(W - 1.0, g0 + 0.9), (W - 0.7, g0 + 0.9), (W - 0.7, g1 - 0.9), (W - 1.0, g1 - 0.9)],
+                   [F, B], rule=True)
+    rj.SetDoNotAllowZoneFills(False); rj.SetDoNotAllowVias(False); rj.SetZoneName("RING_NECK_J6")
     # HW-036 / PCB3-04: no GND fill in the 1 mm2 via-less pocket below J4.3 / J4.4 (above the ESP_RX lane)
     nf = poly_zone(board, [(23.35, 5.75), (25.05, 5.75), (25.05, 6.95), (23.35, 6.95)], [F], rule=True)
     nf.SetDoNotAllowVias(False); nf.SetZoneName("NOFILL_J4")
@@ -674,7 +1174,7 @@ def design_rules(board):
         for pt in pats:
             ns.SetNetclassPatternAssignment(pt, name)
     tb = board.GetTitleBlock()
-    tb.SetTitle("GPS Modul - AselGate APRS iGate (ASELGATE-4021)"); tb.SetRevision("R01"); tb.SetDate(DATE)
+    tb.SetTitle("GPS Modul - AselGate APRS iGate (ASELGATE-4021)"); tb.SetRevision("R02"); tb.SetDate(DATE)
     tb.SetCompany("TA2DOU - Dogu")
 
 
@@ -759,8 +1259,8 @@ TEXTS = [
     # X-10 / F-205 dual-supply warning, 0 deg, directly below the ESP32 module end (antenna keep-out: silk only)
     ("USB takiliyken", 48.85 + DX, 25.2, 0, 0, False), ("telsizi kapat", 48.85 + DX, 27.0, 0, 0, False),
     # PCB-18 / PCB-21 board code, date, signature (bottom strip, right of the logo)
-    ("ASELGATE-4021-R01", 51.6, 51.6, 0, 0, False), (DATE, 51.6, 53.2, 0, 0, False),
-    ("TA2DOU - by Dogu", 51.6, 54.8, 0, 0, False),
+    ("ASELGATE-4021-R02", 24.0, 64.6, 0, 0, False), (DATE, 24.0, 66.2, 0, 0, False),
+    ("TA2DOU - by Dogu", 24.0, 67.8, 0, 0, False),
     ("RADIO DB15", 13.4, 25.0, 90, 0, False),     # J1 label along the J1 body rear (no 0 deg spot left of the module)
     # LAY-06 / X-11 test groups, net label centred below each pad
     ("GND", PLACE["TP9"][0], 55.2, 0, 0, False), ("RTX", PLACE["TP6"][0], 55.2, 0, 0, False),
@@ -768,16 +1268,22 @@ TEXTS = [
     # UART group: label left of each pad (below is the LED designator / label line)
     ("GTX", LEDX - 7.2, LEDY[0] - 0.7875, 0, 1, False), ("ERX", LEDX - 7.2, LEDY[1] - 0.7875, 0, 1, False),
     ("GND", LEDX - 7.2, LEDY[2] - 0.7875, 0, 1, False),
-    ("VIN", PLACE["TP1"][0], 49.25, 0, 0, False), ("3V3", PLACE["TP2"][0], 49.25, 0, 0, False),
+    ("VIN", PLACE["TP1"][0], 60.9, 0, 0, False), ("3V3", PLACE["TP2"][0], 60.9, 0, 0, False),
     ("GND", PLACE["TP3"][0], 49.25, 0, 0, False),
+    # R02 (HW-051): UART0 / 1PPS probe pads (TP3 = their GND), REQ-16 R20 warning between the J2/J3 rows
+    # HW-055: 3-letter labels (4 letters overlapped at the 3.7 mm pitch)
+    ("TX0", PLACE["TP10"][0], 60.9, 0, 0, False), ("RX0", PLACE["TP11"][0], 60.9, 0, 0, False),
+    ("PPS", PLACE["TP12"][0], 60.9, 0, 0, False),
+    ("R20 only w/o ESP32", 50.0, 22.4, 0, 0, False),        # HW-055: one line inside the J2 module silk
+    ("RST", 75.3, 38.9, 0, 1, False), ("BOOT", 79.2, 50.55, 0, 0, False),   # HW-056: left of SW1 / below SW2
     # J5 pin names (PCB2-01: 1.0 / 0.15 mm) in one row above the pins; GND shifted 0.75 mm right (still over pin 3) and
     # TX 0.15 left for >= 1 mm gaps between the words
-    ("TX", 29.35, 52.3, 0, 0, False), ("RX", 32.04, 52.3, 0, 0, False), ("GND", 35.38, 52.3, 0, 0, False),
+    ("TX", 29.35, 69.8, 0, 0, False), ("RX", 32.04, 69.8, 0, 0, False), ("GND", 35.38, 69.8, 0, 0, False),
     # X-08: inverse-contrast LED function labels below each LED (right-aligned to the LED), and the group marking
     ("GPS", LEDX + 0.75, LEDY[0] + 2.35, 0, 1, True), ("RADIO", LEDX + 0.75, LEDY[1] + 2.35, 0, 1, True),
     ("PWR", LEDX + 0.75, LEDY[2] + 2.35, 0, 1, True), ("DEBUG", LEDX - 3.15, LEDY[2] + 4.2, 0, 1, True),   # HW-036: under D4 / PWR, shifted left (>= 1 mm from H2 ref)
 ]
-LOGO_POS = (40.3, 53.2, 0)
+LOGO_POS = (39.0, 66.2, 0)
 REF_REPORT = []
 # fixed designator spots (X-07), each checked by DRC; all others are placed automatically (above -> below -> left)
 REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the resistor
@@ -789,7 +1295,7 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
              # test-point refs above the pads (radio group: in the strip between F1 and the pads); J5 ref above its
              # pin-name row; H3 ref below H3 and J1 ref above the J1 board lock, stacked (no "H3J1" run-together)
              **{t: (PLACE[t][0], 51.58, "above") for t in ("TP9", "TP6", "TP5")},
-             "J5": (27.31, 53.75, "left, 90 deg (above = pin names, below = board edge)"), "R8": (28.45, 10.05, "above (shifted left)"),
+             "J5": (27.31, 71.25, "left, 90 deg (above = pin names, below = board edge)"), "R8": (28.45, 10.05, "above (shifted left)"),
              # buck (HW-033 re-placement): no silk over vias, >= 1 mm between neighbouring refs
              "U1": (24.6, 14.25, "above (shifted left, between R7 and U1)"), "C17": (23.6, 21.95, "below"),
              "C2": (30.6, 14.55, "above (shifted left)"), "L1": (31.85, 22.2, "right (above = U1, below = C3-C5, left = C17 ref)"), "C16": (34.0, 13.75, "above (shifted right)"),
@@ -799,7 +1305,13 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
              "C8": (27.2, 36.3, "right (above/below between C7 and C8 / GND via, left = U2 pins)"),
              "H3": (13.95, 4.0, "right (below = J1 ref, left/above = board edge)"), "J1": (9.6, 8.05, "above the J1 body"),
              # R6: above, shifted left (clear of the TP9 designator by > 1 mm; its GND via sits right of R6.2)
-             "R6": (12.65, 51.15, "above-left (clear of F1 silk, R6.2 pad and the H1 pad)")}
+             "R6": (12.65, 51.15, "above-left (clear of F1 silk, R6.2 pad and the H1 pad)"),
+             # HW-055: R02 parts whose "above" spot is off the board / taken (U3 antenna over the top edge, buttons
+             # under the J2/J3 pin legends, J6 at the H4 corner)
+             "U3": (U3X, 17.7, "below"),
+
+             "C23": (68.4, 34.6 + DYR, "below"), "R19": (77.5, 22.55 + DYR, "above"),
+             "C27": (79.2, 26.1 + DYR, "below (shifted left of L2)"), "J6": (81.8, 19.2 + DYR, "below")}
 # J4 pin legends (footprint rotated 270, PCB2-02): 2.54 mm pitch leaves no 1 mm gap at 0 deg -> 90 deg (X-07), each
 # directly below its pin (inside the module outline, over the masked lanes, no via under them), reading upwards and
 # ending 0.2 mm below the pad (no room above: CHASSIS ring opening 1.8 mm from the edge)
@@ -904,7 +1416,7 @@ def silk(board, fps):
             cands = []
             for side, (px, py) in (("above", (cx, y0 - SILK_GAP - h / 2)), ("below", (cx, y1 + SILK_GAP + h / 2)),
                                    ("left", (x0 - SILK_GAP - w / 2, cy))):
-                for d in (0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.0, -2.0):
+                for d in (0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.0, -2.0, 2.4, -2.4, 2.8, -2.8):
                     # small gap nudges (+0.1 toward / -0.15 away from the part) before giving up a side (X-07)
                     for g in (0, 0.1, -0.15):
                         sg = -g if side == "below" else g
@@ -933,6 +1445,7 @@ def silk(board, fps):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)          # HW-055: progress visible in the log while running
     pro = os.path.join(HW, PRJ + ".kicad_pro")
     with open(pro, encoding="utf8") as fh:
         pro_backup = json.load(fh)
@@ -949,6 +1462,13 @@ def main():
                 add_track(board, n, layer, w or cw(nm), a, b)
         for nm, x, y, d, dr in VIAS:
             add_via(board, net(nm), x, y, d, dr)
+        # R02 (HW-051): fixed RF line + U3 EPAD vias, then the grid router for everything still open
+        for nm, layer, w, pts in [(nm, l, w, [resolve(fps, p) for p in pts]) for nm, l, w, pts in R02_ROUTES]:
+            for a, b in zip(pts, pts[1:]):
+                add_track(board, net(nm), layer, w or cw(nm), a, b)
+        for nm, x, y, d, dr in R02_VIAS:
+            add_via(board, net(nm), x, y, d, dr)
+        route_r02(board, fps, net)
     split_tracks(board)
     silk(board, fps)
     group = pcbnew.PCB_GROUP(board)
@@ -962,13 +1482,26 @@ def main():
     board = pcbnew.LoadBoard(out)
     if ROUTE:
         stitch(board)
+        # HW-057: Wi-Fi / GNSS coexistence - dense GND stitching between the U3 module / antenna and the U6 / J7 RF part
+        stitch(board, step=1.6, box=(U3X - 8.0, U3Y + 6.4, W - 2.6, RFY + 4.0))
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    if ROUTE:
+        for _ in range(3):
+            if not island_vias(board):
+                break
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        for _ in range(4):
+            if not join_gnd_components(board):
+                break
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        if drop_dangling_gnd_vias(board):
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(out, board)
     fix_project(pro_backup, exclusions(board))
     print("saved", out)
 
 
-def stitch(board, step=3.5, d=0.6, drill=0.3):
+def stitch(board, step=3.5, d=0.6, drill=0.3, box=None):
     """GND stitching vias on a grid: only where both GND pours fill around the via, clear of every other copper
     item (>= 0.35 mm), pads, holes, keep-outs and silkscreen text (GND-05, GND-07)."""
     gnd = board.GetNetInfo().GetNetItem("GND")
@@ -998,7 +1531,18 @@ def stitch(board, step=3.5, d=0.6, drill=0.3):
             obst.append((dr.GetEffectiveShape(), r + FromMM(0.5)))
     holes = [PLACE[h][:2] for h in ("H1", "H2", "H3", "H4")]
     cands = []
-    y = 3.4
+    if box:                                          # HW-057: denser local grid
+        xs = [box[0] + k * step for k in range(int((box[2] - box[0]) / step) + 1)]
+        ys = [box[1] + k * step for k in range(int((box[3] - box[1]) / step) + 1)]
+        for y in ys:
+            for x in xs:
+                pt = V(x, y)
+                if min(math.hypot(x - hx, y - hy) for hx, hy in holes) > 4.3 and \
+                        not any(s.Collide(pt, c) for s, c in obst):
+                    cands.append((x, y))
+        y = H                                        # skip the board-wide grid below
+    else:
+        y = 3.4
     while y < H - 3.0:
         x = XL + 3.4
         while x < W - 3.0:
@@ -1030,6 +1574,184 @@ def stitch(board, step=3.5, d=0.6, drill=0.3):
         else:
             board.Remove(v)
     print("stitching vias: %d candidates, %d kept" % (len(vias), kept))
+
+
+def island_vias(board, d=0.6, drill=0.3):
+    """R02 HW-051 (X-09): every GND fill piece on either layer gets at least one via to the other layer (pieces that
+    only touch a pad island would otherwise stay unconnected)."""
+    gnd = board.GetNetInfo().GetNetItem("GND")
+    r = FromMM(d / 2)
+    obst = []
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.GetNetCode() == gnd.GetNetCode() and not p.GetDrillSize().x:
+                for l in (F, B):
+                    if p.IsOnLayer(l):
+                        obst.append((p.GetEffectiveShape(l), r + FromMM(0.1)))     # no via in a GND SMD pad
+                continue
+            for l in (F, B):
+                if p.IsOnLayer(l):
+                    obst.append((p.GetEffectiveShape(l), r + FromMM(0.22)))
+            if p.GetDrillSize().x:
+                obst.append((p.GetEffectiveHoleShape(), r + FromMM(0.5)))
+    for t in board.GetTracks():
+        if t.GetNetCode() == gnd.GetNetCode():
+            if t.GetClass() == "PCB_VIA":
+                obst.append((t.GetEffectiveShape(F), r + FromMM(0.4)))
+            continue
+        if t.GetClass() == "PCB_VIA":
+            obst.append((t.GetEffectiveShape(F), r + FromMM(0.4)))
+        else:
+            obst.append((t.GetEffectiveShape(t.GetLayer()), r + FromMM(0.22)))
+    zf = {l: [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "GND" and z.IsOnLayer(l)]
+          for l in (F, B)}
+    keep = [z for z in board.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowVias()]
+    vias = [v.GetPosition() for v in board.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetCode() == gnd.GetNetCode()]
+    thts = [p.GetPosition() for fp in board.GetFootprints() for p in fp.Pads()
+            if p.GetNetCode() == gnd.GetNetCode() and p.GetDrillSize().x]
+    added = 0
+    for l, o in ((F, B), (B, F)):
+        for z in zf[l]:
+            polys = z.GetFilledPolysList(l)
+            for k in range(polys.OutlineCount()):
+                one = pcbnew.SHAPE_POLY_SET(polys.Outline(k))
+                if any(one.Contains(v) for v in vias + thts):
+                    continue
+                bb = one.BBox()
+                step = FromMM(0.1)
+                done = False
+                y = bb.GetTop() + step
+                while y < bb.GetBottom() and not done:
+                    x = bb.GetLeft() + step
+                    while x < bb.GetRight() and not done:
+                        pt = VECTOR2I(int(x), int(y))
+                        pr = r + FromMM(0.12)
+                        ring = [VECTOR2I(int(x + pr * math.cos(a * math.pi / 4)), int(y + pr * math.sin(a * math.pi / 4)))
+                                for a in range(8)]
+                        if all(one.Contains(q) for q in ring) and                                 any(all(zz.GetFilledPolysList(o).Contains(q) for q in ring) for zz in zf[o]) and                                 not any(s.Collide(pt, c) for s, c in obst) and                                 not any(kz.Outline().Contains(pt) for kz in keep):
+                            v = pcbnew.PCB_VIA(board)
+                            v.SetPosition(pt); v.SetLayerPair(F, B); v.SetWidth(FromMM(d)); v.SetDrill(FromMM(drill))
+                            v.SetNet(gnd)
+                            board.Add(v)
+                            vias.append(pt)
+                            obst.append((v.GetEffectiveShape(F), r + FromMM(0.4)))
+                            added += 1
+                            done = True
+                        x += step
+                    y += step
+                if not done:
+                    c_ = bb.GetCenter()
+                    print("island without via: %s (%.2f, %.2f) %.2f x %.2f mm" % (
+                        "F" if l == F else "B", ToMM(c_.x) - OX, ToMM(c_.y) - OY, ToMM(bb.GetWidth()), ToMM(bb.GetHeight())))
+    print("island vias:", added)
+    return added
+
+
+def gnd_components(board):
+    """HW-055: geometric connectivity of the GND net (fill pieces, tracks, vias, pads) -> list of components, each a
+    list of (layer, SHAPE_POLY_SET) fill pieces; the largest component first."""
+    g = board.GetNetInfo().GetNetItem("GND").GetNetCode()
+    nodes = []
+    for z in board.Zones():
+        if z.GetIsRuleArea() or z.GetNetCode() != g:
+            continue
+        for l in (F, B):
+            if z.IsOnLayer(l):
+                ps = z.GetFilledPolysList(l)
+                for k in range(ps.OutlineCount()):
+                    nodes.append((l, pcbnew.SHAPE_POLY_SET(ps.Outline(k))))
+    items = [(t, {F, B} if t.GetClass() == "PCB_VIA" else {t.GetLayer()}) for t in board.GetTracks()
+             if t.GetNetCode() == g]
+    items += [(p, {l for l in (F, B) if p.IsOnLayer(l)}) for fp in board.GetFootprints() for p in fp.Pads()
+              if p.GetNetCode() == g]
+    n0 = len(nodes)
+    par = list(range(n0 + len(items)))
+
+    def find(a):
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
+        return a
+    bbs = [poly.BBox() for _, poly in nodes]
+    for i, (it, ls) in enumerate(items):
+        for l in ls:
+            sh = it.GetEffectiveShape(l)
+            sb = sh.BBox()
+            for n, (nl, poly) in enumerate(nodes):
+                if nl == l and bbs[n].Intersects(sb) and poly.Collide(sh, 0):
+                    par[find(n0 + i)] = find(n)
+            for j in range(i):
+                it2, ls2 = items[j]
+                if l in ls2 and it2.GetEffectiveShape(l).BBox().Intersects(sb) and it2.GetEffectiveShape(l).Collide(sh, 0):
+                    par[find(n0 + i)] = find(n0 + j)
+    comp = {}
+    for n in range(n0 + len(items)):
+        comp.setdefault(find(n), []).append(n)
+    out = sorted(comp.values(), key=len, reverse=True)
+    return [[nodes[n] for n in c if n < n0] for c in out]
+
+
+def join_gnd_components(board, d=0.6, drill=0.3):
+    """HW-055 (X-09): GND copper enclosed by router tracks forms closed islands (own via, but no path to the main
+    GND); put one via where an island fill on one layer overlaps the main fill on the other layer."""
+    gnd = board.GetNetInfo().GetNetItem("GND")
+    comps = gnd_components(board)
+    if len(comps) < 2:
+        print("GND components: 1")
+        return 0
+    r = FromMM(d / 2)
+    obst = []
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            for l in (F, B):
+                if p.IsOnLayer(l):
+                    obst.append((p.GetEffectiveShape(l), r + FromMM(0.22)))
+            if p.GetDrillSize().x:
+                obst.append((p.GetEffectiveHoleShape(), r + FromMM(0.5)))
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            obst.append((t.GetEffectiveShape(F), r + FromMM(0.4)))
+        elif t.GetNetCode() != gnd.GetNetCode():
+            obst.append((t.GetEffectiveShape(t.GetLayer()), r + FromMM(0.22)))
+    keep = [z for z in board.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowVias()]
+    keep += [z for fp in board.GetFootprints() for z in fp.Zones() if z.GetIsRuleArea()]
+    main = comps[0]
+    added = 0
+    for c in comps[1:]:
+        done = False
+        for l, piece in c:
+            o = B if l == F else F
+            for ml, mpoly in main:
+                if ml != o or not mpoly.BBox().Intersects(piece.BBox()) or done:
+                    continue
+                bb = piece.BBox()
+                step = FromMM(0.1)
+                y = bb.GetTop() + step
+                while y < bb.GetBottom() and not done:
+                    x = bb.GetLeft() + step
+                    while x < bb.GetRight() and not done:
+                        pt = VECTOR2I(int(x), int(y))
+                        pr = r + FromMM(0.12)
+                        ring = [VECTOR2I(int(x + pr * math.cos(a * math.pi / 4)), int(y + pr * math.sin(a * math.pi / 4)))
+                                for a in range(8)]
+                        if all(piece.Contains(q) for q in ring) and all(mpoly.Contains(q) for q in ring) and \
+                                not any(s.Collide(pt, cl) for s, cl in obst) and \
+                                not any(kz.Outline().Contains(pt) for kz in keep):
+                            v = pcbnew.PCB_VIA(board)
+                            v.SetPosition(pt); v.SetLayerPair(F, B); v.SetWidth(FromMM(d)); v.SetDrill(FromMM(drill))
+                            v.SetNet(gnd)
+                            board.Add(v)
+                            obst.append((v.GetEffectiveShape(F), r + FromMM(0.4)))
+                            added += 1
+                            done = True
+                        x += step
+                    y += step
+        if not done:
+            bb = c[0][1].BBox() if c else None
+            print("GND component not joined:", "(%.2f, %.2f)" % (ToMM(bb.GetCenter().x) - OX, ToMM(bb.GetCenter().y) - OY)
+                  if bb else "(no fill)")
+    print("GND components: %d, join vias: %d" % (len(comps), added))
+    return added
 
 
 def exclusions(board):
