@@ -1385,7 +1385,7 @@ TEXTS = [
     ("GTX", LEDX - 8.1, LEDY[0] - 0.4875, 90, 0, False), ("ERX", LEDX - 8.1, LEDY[1] - 0.4875, 90, 0, False),
     ("GND", LEDX - 8.1, LEDY[2] - 0.4875, 90, 0, False),
     ("VIN", PLACE["TP1"][0], 60.9, 0, 0, False), ("3V3", PLACE["TP2"][0], 60.9, 0, 0, False),
-    ("GND", PLACE["TP3"][0], 49.25, 0, 0, False),
+    ("GND", PLACE["TP3"][0], 60.9, 0, 0, False),        # HW-064: under TP3 like the other TP labels (was 49.25)
     # R02 (HW-051): UART0 / 1PPS probe pads (TP3 = their GND), REQ-16 R20 warning between the J2/J3 rows
     # HW-055: 3-letter labels (4 letters overlapped at the 3.7 mm pitch)
     ("TX0", PLACE["TP10"][0], 60.9, 0, 0, False), ("RX0", PLACE["TP11"][0], 60.9, 0, 0, False),
@@ -1422,7 +1422,7 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
              "J3": (42.0, 25.2, "below the J2 outline (HW-060)"),
              "SW1": (85.75, 40.3, "right (HW-061: left = R17)"), "SW2": (77.75, 46.9, "left"),
              "C29": (52.14, 42.9, "above (above the OLED edge)"), "R23": (66.84, 42.9, "above (above the OLED edge)"),
-             "C20": (53.9, 16.25, "below (HW-061: above = R9 silk)"), "C26": (75.95, 38.35, "left-below (HW-061: above = RF line / fence)"), "C25": (82.54 + DXR, 35.56 + DU6, "below"),
+             "D8": (83.5, 24.52, "above, 1.0 mm left (HW-064: clear of the J6 ref)"), "C21": (65.4, 40.75, "left (HW-064: 0.3 mm gap to the U5 ref)"), "U5": (62.4, 40.44, "below, shifted left (HW-064)"), "R17": (75.6, 42.75, "below (HW-064)"), "C20": (53.9, 16.25, "below (HW-061: above = R9 silk)"), "C26": (75.95, 38.35, "left-below (HW-061: above = RF line / fence)"), "C25": (82.54 + DXR, 35.56 + DU6, "below"),
              "TP11": (16.65 + 4 * TPP, 55.95, "above (staggered against the TP10 / TP12 refs)"),
              # R6: above, shifted left (clear of the TP9 designator by > 1 mm; its GND via sits right of R6.2)
              "R6": (12.65, 51.15, "above-left (clear of F1 silk, R6.2 pad and the H1 pad)"),
@@ -1430,7 +1430,7 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
              # under the J2/J3 pin legends, J6 at the H4 corner)
              "U3": (U3X, 17.7, "below"),
 
-             "C23": (68.4 + DXR, 34.6 + DYR + DU6, "below"), "R19": (77.55 + DXR, 30.25 + DU6, "below (above = D8)"),
+             "C23": (71.9, 42.9, "below"), "R19": (77.55 + DXR, 30.25 + DU6, "below (above = D8)"),
              "C27": (80.09 + DXR, 28.31 + DU6, "above (HW-060)"), "J6": (81.8 + DXR, 19.2 + DYR, "below")}
 # J4 pin legends (footprint rotated 270, PCB2-02): 2.54 mm pitch leaves no 1 mm gap at 0 deg -> 90 deg (X-07), each
 # directly below its pin (inside the module outline, over the masked lanes, no via under them), reading upwards and

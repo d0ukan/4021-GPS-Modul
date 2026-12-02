@@ -5735,7 +5735,7 @@
 				)
 			)
 		)
-		(property "Value" "0R DNP"
+		(property "Value" "0R"
 			(at 97.155 76.454 90)
 			(effects
 				(font

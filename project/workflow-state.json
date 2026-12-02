@@ -30,12 +30,12 @@
     "schematic": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG HW-049; netlist of d87b7c3 identical to reviewed",
-      "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #1 (Opus, clean context)",
-      "commit": "d87b7c36a212b85c94f6bc918e114fb9cd4db9e2",
-      "schematic_sha256": "60f8227f5548fe4b6a8e1f1b8843fd81b767fa7f020c7f45199a84d047d7a5e5",
-      "design_sha256": "e65d860e0f22da0ec663fbbb5e0bbe506de401d954577244a79b903ba90f4928"
+      "evidence": "REVIEW_LOG HW-062: schematic delta d87b7c3..3212b58 PASS, ERC 0",
+      "recorded_on": "2026-12-02",
+      "recorded_by": "Reviewer 1 (Opus)",
+      "commit": "3212b58ca0c2dec7c70620af788e7fd8d6927d14",
+      "schematic_sha256": "f3dbee62e28f639d38f913f993bb08a777d454dcdc8bc644075a2c17f7df556f",
+      "design_sha256": "9280bd17373b5346267b93e4dd1216b26883a98cc383284d0462302d0afd38b7"
     },
     "pcb": {
       "status": "PASS",
@@ -61,12 +61,12 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG HW-050; netlist of d87b7c3 identical to reviewed",
-      "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #2 (Sonnet, clean context)",
-      "commit": "d87b7c36a212b85c94f6bc918e114fb9cd4db9e2",
-      "schematic_sha256": "60f8227f5548fe4b6a8e1f1b8843fd81b767fa7f020c7f45199a84d047d7a5e5",
-      "design_sha256": "e65d860e0f22da0ec663fbbb5e0bbe506de401d954577244a79b903ba90f4928"
+      "evidence": "REVIEW_LOG HW-063: schematic delta d87b7c3..3212b58 PASS, ERC 0",
+      "recorded_on": "2026-12-02",
+      "recorded_by": "Reviewer 2 (Sonnet)",
+      "commit": "3212b58ca0c2dec7c70620af788e7fd8d6927d14",
+      "schematic_sha256": "f3dbee62e28f639d38f913f993bb08a777d454dcdc8bc644075a2c17f7df556f",
+      "design_sha256": "9280bd17373b5346267b93e4dd1216b26883a98cc383284d0462302d0afd38b7"
     },
     "pcb_2": {
       "status": "PASS",

@@ -407,7 +407,7 @@ s.label("GPS_TX", 40, 62)
 # R02 (HW-045): GPS_TX also driven by the assembled ATGM336H (sheet GNSS (assembled)); only one GNSS fitted
 s.wire((52, 62), (52, 65), (49, 65))
 s.hlabel("GPS_TX", 49, 65, 180, "input")
-R20 = s.add("Device:R", "R20", "0R DNP", 73, 62, 90, ref_at=(71.5, 60.2, "center"), val_at=(76.5, 60.2, "center"),
+R20 = s.add("Device:R", "R20", "0R", 73, 62, 90, ref_at=(71.5, 60.2, "center"), val_at=(76.5, 60.2, "center"),
             fields=dict(P(FP_R, "0603WAF0000T5E", "UNI-ROYAL", "C21189", "Basic", "RC0603JR-070RL (YAGEO)", "C95177",
                           "JLC 14046044", "Resistor 0 ohm jumper 0603"), Notes="REQ-16 bypass GPS_TX -> T1IN (GPS straight to the radio). FIT ONLY in variants "
                                     "WITHOUT an ESP32 (GPSONLY_MOD / GPSONLY_ASM); never with an ESP32 fitted "
