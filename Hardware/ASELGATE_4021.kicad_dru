@@ -38,6 +38,10 @@
   (condition "(A.Type == 'track' || A.Type == 'arc') && A.NetClass == 'RF'")
   (constraint track_width (min 1.2mm) (max 1.2mm)))
 
+(rule "VBUS width fixed"
+  (condition "(A.Type == 'track' || A.Type == 'arc') && A.NetClass == 'VBUS'")
+  (constraint track_width (min 0.5mm) (max 0.5mm)))
+
 (rule "Neck U2.16 +3V3 0.3"
   (condition "A.Type == 'track' && A.NetName == '+3V3' && A.intersectsCourtyard('U2')")
   (constraint track_width (min 0.3mm) (max 0.3mm)))
@@ -65,6 +69,10 @@
 (rule "Neck ring at J6 CHASSIS_GND 0.6"
   (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_J6')")
   (constraint track_width (min 0.6mm) (max 0.6mm)))
+
+(rule "Neck J6.A5 CC1 0.15"
+  (condition "A.Type == 'track' && A.NetName == 'Net-(J6-CC1)' && A.intersectsArea('CC1_NECK')")
+  (constraint track_width (min 0.15mm) (max 0.15mm)))
 
 # R02 HW-051: stock Hirose U.FL footprint carries its own F.Mask rectangle next to pad 1 (by design)
 (rule "J7 U.FL stock mask opening"

@@ -635,15 +635,14 @@ s = es
 s.text("ESP32-C3-MINI-1 (assembled option, alternative to the SuperMini sockets J2/J3 - fit ONE)", 12, 22, 2, True)
 s.text("USB-C (device, USB 2.0 FS) + ESD", 30, 40, 1.5, True)
 s.text("RESET / EN (RC 10k / 1uF)", 66, 28, 1.5, True)
-U3 = s.add(PROJECT + ":ESP32-C3-MINI-1", "U3", "ESP32-C3-MINI-1-N4", 120, 62, ref_at=(108, 39.5, "left"),
+# HW-060 (HW058-09): -N4 is NRND (DS v2.2 Table 1-1, since v1.5 2024-06-05) -> -H4X (Recommended, JLC C41349510)
+U3 = s.add(PROJECT + ":ESP32-C3-MINI-1", "U3", 'ESP32-C3-MINI-1-H4X', 120, 62, ref_at=(108, 39.5, "left"),
            val_at=(132, 39.5, "right"),
-           fields=P(PROJECT + ":ESP32-C3-MINI-1", "ESP32-C3-MINI-1-N4", "Espressif Systems", "C2838502", "Extended",
-                    "ESP32-C3-MINI-1-H4 (Espressif, 105 C)", "C2934569", "JLC 21198",
-                    "ESP32-C3 Wi-Fi 4 / BLE 5 module, 4 MB flash, PCB antenna, 13.2x16.6x2.4 mm, 53 pads",
-                    ds="https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf",
-                    notes="Datasheet v2.2: Table 3-1 pins, 4 strapping, 9 peripheral schematic, 11.1 land pattern. "
-                          "Antenna end at a board edge, keep-out both layers (footprint zone); MSL 3",
-                    dropin="drop-in (ESP32-C3-MINI-1-H4: same module/pinout, -40..105 C)"), **V_ESP)
+           fields=dict(P(PROJECT + ":ESP32-C3-MINI-1", 'ESP32-C3-MINI-1-H4X', "Espressif Systems", 'C41349510', "Extended",
+                         'ESP32-C3-MINI-1-N4X (Espressif, -40..85 C, Recommended; JLC stock 0 on 2026-12-01)', 'C50390200', 'JLC 3624', 'ESP32-C3 (chip rev. v1.1, ESP32-C3FH4X) Wi-Fi 4 / BLE 5 module, 4 MB flash, -40..105 C, PCB antenna, 13.2x16.6x2.4 mm, 53 pads',
+                         ds="https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf",
+                         notes="Datasheet v2.2: Table 1-1 H4X = Recommended (N4 / H4 / H4-AZ NRND since DS v1.5, 2024-06-05); Table 3-1 pins, 4 strapping, 9 peripheral schematic, 11.1 land pattern (same 13.2x16.6 MINI footprint). Chip rev. v1.1: follow Espressif's compatibility advisory (ESP-IDF release that supports ESP32-C3 v1.1). Antenna end at a board edge, keep-out both layers (footprint zone); MSL 3",
+                         dropin='drop-in (ESP32-C3-MINI-1-N4X: same module / pinout / land pattern, -40..85 C)'), Lifecycle='Active (Espressif Recommended)', Checked="2026-12-01"), **V_ESP)
 assert U3.pin("3V3") == (120, 42) and U3.pin("EN") == (108, 46) and U3.pin("IO5") == (132, 46), U3.pin("EN")
 # 3V3 + decoupling (DS fig. 9-1: 10 uF + 0.1 uF at pin 3)
 s.pwr("+3V3", 120, 30)

@@ -72,35 +72,35 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "pth_inside_courtyard|137130000|102750000|16020919-e244-4467-b58a-8dec079d6d09|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
+          "pth_inside_courtyard|137130000|102750000|0471a3c4-4484-44f0-b3c7-725244af36d1|9dbb55d5-0538-4437-93d3-9da0e9ceae2f",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|105290000|cea31290-0049-433d-a7a8-d87f48b559f2|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
+          "pth_inside_courtyard|137130000|105290000|28aee731-27a9-4117-aded-9562984a99d5|9dbb55d5-0538-4437-93d3-9da0e9ceae2f",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|107830000|b7894df2-f821-4673-b29c-3529742f3a33|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
+          "pth_inside_courtyard|137130000|107830000|5c26c157-bfc7-4648-8540-27814e73bc23|9dbb55d5-0538-4437-93d3-9da0e9ceae2f",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|110370000|a84f67c1-d03b-44af-ba24-bdec55e9480e|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
+          "pth_inside_courtyard|137130000|110370000|1114f08b-3881-4b4c-b595-5f22c54dd3bf|9dbb55d5-0538-4437-93d3-9da0e9ceae2f",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|112910000|095c190a-6c52-4b1a-90b4-9d2b20b62ea2|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
+          "pth_inside_courtyard|137130000|112910000|25561b86-798a-4b3f-8928-76eedf928bbc|9dbb55d5-0538-4437-93d3-9da0e9ceae2f",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|115450000|043db1ed-2e94-4adf-bec2-f6a2f51e26e8|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
+          "pth_inside_courtyard|137130000|115450000|b8aa34ef-19b2-45d2-bde8-a5363ee8a1bc|9dbb55d5-0538-4437-93d3-9da0e9ceae2f",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|117990000|e366ada9-9ceb-4996-ac86-486916bd181d|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
+          "pth_inside_courtyard|137130000|117990000|68d7035f-5bb2-46be-bfe0-4b7224184c95|9dbb55d5-0538-4437-93d3-9da0e9ceae2f",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|120530000|259cb040-db3b-42d3-b770-8f0a8c1bf5e2|e7f7fe2b-548a-4eec-bda8-304f594eaacd",
+          "pth_inside_courtyard|137130000|120530000|547164ff-704b-4334-a8c2-101c8aa5abdc|9dbb55d5-0538-4437-93d3-9da0e9ceae2f",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ]
       ],
@@ -447,6 +447,25 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
+        "name": "VBUS",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "VIN",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
@@ -542,6 +561,10 @@
       {
         "netclass": "RF",
         "pattern": "/GNSS (assembled)/GNSS_RF_IN"
+      },
+      {
+        "netclass": "VBUS",
+        "pattern": "/Power/VBUS_D"
       }
     ]
   },
@@ -557,56 +580,9 @@
     "page_layout_descr_file": ""
   },
   "schematic": {
-    "page_layout_descr_file": "hfa-title-block.kicad_wks",
-    "drawing": {
-      "default_text_size": 50.0
-    },
-    "top_level_sheets": [
-      {
-        "filename": "ASELGATE_4021.kicad_sch",
-        "name": "TOP LEVEL",
-        "uuid": "9c8356e5-074c-457d-ab1a-73db22d635b2"
-      }
-    ]
+    "top_level_sheets": []
   },
-  "sheets": [
-    [
-      "9c8356e5-074c-457d-ab1a-73db22d635b2",
-      "Root"
-    ],
-    [
-      "51815fd5-8ac4-44da-8569-bf47272b94c4",
-      "Cover"
-    ],
-    [
-      "ac6c5575-e3d4-4548-a0d0-e27261c293e8",
-      "Contents"
-    ],
-    [
-      "617d6717-c5f6-4581-91f5-2dbf7ca56c39",
-      "Power"
-    ],
-    [
-      "8cedf786-bfc9-4fa1-b3e0-87cae240a4d5",
-      "RS232 & Modules"
-    ],
-    [
-      "3649cc2b-38ed-4a59-a9cd-c06a02ee5e18",
-      "Connector & Test"
-    ],
-    [
-      "6deb71f4-7434-4976-bfff-41e0a33341b5",
-      "ESP32 (assembled)"
-    ],
-    [
-      "e42c0499-800d-4b36-9e22-3f8eb0a61084",
-      "GNSS (assembled)"
-    ],
-    [
-      "be4f5d45-5041-413d-85c4-badc7d76e906",
-      "Display (OLED)"
-    ]
-  ],
+  "sheets": [],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

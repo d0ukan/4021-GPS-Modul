@@ -11,8 +11,10 @@ import pcbnew
 from pcbnew import FromMM, ToMM, VECTOR2I
 
 G = 0.1                      # grid pitch, mm
+import os as _os
+MAXPOP = int(_os.environ.get("ROUTER_MAXPOP", "3000000"))   # HW-060: search cap (env override for local reroutes)
 CLR = 0.2                    # copper clearance, mm
-SAFETY = 0.07               # raster error margin (0.1 mm grid)
+SAFETY = float(_os.environ.get("ROUTER_SAFETY", "0.07"))  # raster error margin (0.1 mm grid); HW-061 env override for local dense fan-out
 CH_EXTRA = 0.3               # CHASSIS_GND needs 0.5 mm: its copper is grown by 0.3 for everybody else
 VIA_D, VIA_DR = 0.6, 0.3
 F, B = pcbnew.F_Cu, pcbnew.B_Cu
@@ -360,7 +362,7 @@ class Router:
             if best.get(k, 1e18) < g - 1e-9:
                 continue
             n_pop += 1
-            if n_pop > 3000000:
+            if n_pop > MAXPOP:
                 break
             if self.deadline and not (n_pop & 4095) and time.time() > self.deadline:
                 break
