@@ -49,14 +49,14 @@
     },
     "manufacturing": {
       "status": "PASS",
-      "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-044 PASS, MANIFEST.sha256 2db76adb97b1f400daea64e7cba2e2d50163f496d69ef249e0226c947182bf31 (36 files)",
-      "recorded_on": "2026-11-30",
-      "recorded_by": "Manufacturing Reviewer (HW-040/042/044, Opus)",
-      "commit": "2283a599017ecbe38755abd32978126935dbb90b",
-      "manifest_sha256": "2db76adb97b1f400daea64e7cba2e2d50163f496d69ef249e0226c947182bf31",
-      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
-      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
+      "revision": "R02",
+      "evidence": "REVIEW_LOG.md#HW-067: 16/16 manifest hashes, BOM/PnP re-export 0 diff, paste 92/92, drills match; 2 MINOR (THT PnP origin, R01 cover render) 7 INFO",
+      "recorded_on": "2026-12-02",
+      "recorded_by": "Reviewer (independent agent)",
+      "commit": "76585f75c7195ea631e2f0e056a0e60572613a5b",
+      "manifest_sha256": "1ef5cbe51735ed08808991304203244caffa05e742065b43ec2d30a86f7e7f40",
+      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
+      "design_sha256": "714448d8cebd3cbaed5c35678eee7a6b521b767e8638552c62a1397a2ffdc4db"
     },
     "schematic_2": {
       "status": "PASS",

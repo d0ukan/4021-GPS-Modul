@@ -1352,3 +1352,32 @@ Checks run: ERC 0. Netlist diff 3212b58 -> 0ab8743: only R20 value "0R DNP" -> "
 | HW062-07 R20 value | CLOSED ("0R") |
 
 Verdict for commit 0ab8743: schematic **PASS**; PCB **PASS** (0 BLOCKER, 0 MAJOR, 0 MINOR open; 1 NOTE: CC2 0.17 mm overshoot / duplicate segment).
+
+## HW-067 R02 manufacturing-output review (independent) of `Manufacturing/R02/`, variant Full-module, design commit 76585f7
+
+Scope: the 16 files + `MANIFEST.sha256` in `Manufacturing/R02/` (untracked) against `Hardware/ASELGATE_4021.kicad_pcb` / `*.kicad_sch` at 76585f7 (`git diff 0ab8743 76585f7 -- Hardware` empty, `Hardware/` clean). Rules: REL-03..05, DFM-14/16/17. Output files not modified; scratch in `E:\Tools\work\ASELGATE_4021\mfgrev\`.
+
+Checks run:
+- **Manifest:** SHA-256 of all 16 files recomputed = 16 / 16 match, no extra or missing file. `projectctl.py check-bom` = "BOM OK"; `check-export` = "EXPORT READY".
+- **Independent re-export:** `kicad-cli sch export bom --variant Full-module` and `kicad-cli pcb export pos --variant Full-module --exclude-dnp`: fitted set = 44 refs, identical to `_PnP.csv` (X, Y, rotation -90 = 270, all Top); pcbnew script: 0 position / rotation / side mismatches. `_BOM_JLC.csv` 22 lines / 44 parts, designators, values and LCSC numbers equal to the schematic fields; `_BOM_Supplier.csv` same 22 lines with MPN / alternate; `_BOM.csv` 22 fitted + 26 DNP lines (U3-U6 blocks, R20, R21, C25/C26, FC1, M1-M4, W1 all DNP). No DNP or user-supplied part in BOM_JLC / PnP. PnP `.txt` / `.xlsx` same 44 rows; XLSX headers carry project, code, R02, variant, date, designer / checker (REL-05).
+- **Gerber zip (KiCad 10.0.8, X2 ProjectId R02):** F/B Cu, F/B Mask, F/B Silk, F.Paste, Edge.Cuts, PTH + NPTH drill. Edge.Cuts 100.00..184.75 x 100.00..175.50 = **84.75 x 75.50 mm**, 4 x R2 arcs. Drill hits per tool equal to the board: PTH 0.30 x 283, 0.40 x 9, 0.50 x 32, 0.60 x 4 (J6 slots), 0.80 x 61, 1.00 x 27, 1.10 x 15, 1.50 x 2, 3.20 x 6; NPTH 0.65 x 2, 2.20 x 4 = FAB drill table.
+- **F.Paste:** 92 flashes, 0 regions. Design has 263 pads on F.Paste; the 92 pads of the 44 fitted parts each have an opening at their centre (0 missing), 0 of the 171 DNP pads (U3, U4, U5, U6, J6, J7, SW1/SW2, C18-C27, R9-R22, D7, D8, L2) has an opening, 0 orphan openings.
+- **FAB.md / FAB.pdf:** 2 layers, 1.6 mm (board setting 1.6), 1 oz, HASL LF, green / white, Class 2, tented vias except the 61 open ring vias, ring 1.50 mm, outline and hole-to-edge 4.00 mm / 76.75 mm pitch = board; matches G0.5 (README "Approved PCB inputs"). Silk code on board `ASELGATE-4021-R02`.
+- **ASSY.pdf:** rendered; pin 1 / polarity dots for C1, D1, D2, D4-D6, U1, U2, J1-J5, J8 compared with pcbnew pad-1 positions (D1 / D2 / C1 / D4-D6 pad 1 up, U1 pad 1 lower left, U2 pad 1 lower right, connectors at the origin pin): all consistent. DNP / user-supplied areas marked, title block R02 / Full-module.
+- **SCH.pdf:** 9 pages, every title block R02 / Full-module. **STEP:** 3 MB, contains the 44 fitted parts + M1 / M2 / M4 module models + PCB; no DNP part (U3, U6, J6, J7 ...) in the assembly.
+
+| Finding ID | Severity | Stage / revision / location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW067-01 | MINOR | MFG R02 / `_PnP.*` THT parts | PnP Mid X/Y = KiCad footprint origin. For the THT parts the origin is pin 1, not the body centre: pad-centroid offset F1 11.15 mm, J1 (-1.42, -9.70), J2 / J3 8.89 mm, J4 3.81 mm, J5 2.54 mm, J8 3.81 mm (+ standoff holes). JLC treats Mid X/Y as part centre, so the preview will show these parts shifted; the FAB note only asks to check rotation. SMD parts are centred (offset < 0.05 mm). | Either export centroid coordinates for the THT parts or add "THT origin = pin 1; correct position on the JLC preview" to FAB.md / PnP note. Not a fabrication blocker. | OPEN |
+| HW067-02 | MINOR | MFG R02 / `_SCH.pdf` p.1 cover | Confirmed: cover shows the R01 3D render with caption "R01 layout ... source Review/R01/ASELGATE_4021-R01_PCB-3D-cover.png ... update on every revision (SCH-15)". | Replace with the R02 render at the next schematic touch (SCH-15). Documentation only. | OPEN |
+| HW067-03 | INFO | MFG R02 / `_SCH.pdf` p.8 R21 | Confirmed: R21 value text "0R DNP" (R20 was cleaned in HW-064). R21 is DNP in every variant and in the BOM; no output impact. | Value "0R" at next schematic touch. | OPEN |
+| HW067-04 | INFO | MFG R02 / `_BOM.xlsx` | Confirmed: Unit price / Line total empty; the BOM note states "Prices not fetched for R02: see JLC order quote" (REL-03 allows empty + stated). | None / user decision. | ACCEPTED-candidate |
+| HW067-05 | INFO | SCH variant flags M4 | `kicad-cli ... --variant Full-module` lists M4 (OLED, user-supplied) without DNP, while M1 / M2 / M3 / W1 / FC1 are DNP. Output `_BOM.csv` marks M4 DNP / USER-SUPPLIED correctly; M4 has no footprint, so no PnP / Gerber impact. | Set M4 DNP in the schematic at next touch (DFM-16 consistency). | OPEN |
+| HW067-06 | INFO | `_BOM*.csv` J5, U1 | J5 MPN "2.54-1*3PPin" in BOM / BOM_JLC / Supplier vs schematic MPN field "2.54-1*3P" (same LCSC C49257). BOM_JLC footprint text U1 "SOT-23-6" vs KiCad TSOT-23-6 (TI DDC). LCSC number governs; cosmetic. | Align text at next export. | OPEN |
+| HW067-07 | INFO | Gerber `-B_Silkscreen.gbo` | File has only clear-polarity (LPC) mask-clip regions, no dark content = empty bottom legend as FAB states. JLC accepts. | None. | INFO |
+| HW067-08 | INFO | `Project-README.md` G0.5 row PCB-18 | Record still says silk `ASELGATE-4021-R01`; board and FAB say R02 (correct). | Manager: update README row. | OPEN |
+| HW067-09 | INFO | PnP rotations vs JLC library | KiCad rotations (CCW, top) not verifiable against JLC part zero offline (C1 CP_Elec, D1 / D2 SMA, D4-D6 LED, U1, U2, THT). FAB note asks for the JLC preview check. | User checks the JLC placement preview before confirming (pin 1 / polarity per `_ASSY.pdf`). | INFO |
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Manufacturing review | R02 76585f7, variant Full-module, manifest 16 / 16 | Hashes, kicad-cli variant BOM / pos re-export, pcbnew paste / drill / PnP scripts, Gerber / drill parse, PDF render + text, STEP product list, check-bom, check-export | **PASS** (0 CRITICAL, 0 MAJOR; 2 MINOR, 7 INFO open, none blocking fabrication) |

@@ -130,7 +130,7 @@ Evaluate flash, debug and field update requirements separately. Record standard 
 | CHASSIS_GND perimeter ring (Yes / No) | **Yes** (user 2026-11-30): 1.50 mm ring, stitching vias 3.00 mm pitch, 0.80 mm drill, open mask (PCB-12 defaults); separate net CHASSIS_GND joined to GND at **one point next to J1 DB15** through a 0 Ω 0603 resistor (removable, user 2026-11-30); J1 shell and M3 holes on CHASSIS_GND |
 | GND connection / isolation | Reference the approved decision in section 00 |
 | Logo / icon (side) — PCB-17 | DOU stamp logo `Hardware-Library/logos/DOU-02-PCB.svg` (6.00 × 2.20 mm, letters cut out of a filled plate; min stroke ≈ 0.33 mm) on top silkscreen, away from antennas |
-| Board code text: silk/copper, side, date — PCB-18 | Top silkscreen `ASELGATE-4021-R01` + date; plus `TA2DOU - by Dogu` |
+| Board code text: silk/copper, side, date — PCB-18 | Top silkscreen `ASELGATE-4021-R0x` (R01, R02 board) + date; plus `TA2DOU - by Dogu` |
 | Connector label: pin no / net name / both, side — PCB-19 | Top silk net names: J5 TX/RX/GND, J1 "DB15 RADIO", test pad names; warning text "USB takiliyken telsizi kapat" (dual supply) |
 | Designator: visible/hidden, size, inside/edge — PCB-20 | Visible, JLC min (~1.0 mm, 0.15 mm stroke), next to part |
 | **R02 (PCB-4, user 2026-11-30)** — U3/U6 placement (REQ-15) | U3 ESP32-C3-MINI-1 and U6 ATGM336H first between the J2/J3 resp. J4 header rows (inside the module outlines); if they do not fit, directly next to them; board grows only as needed (R02 G0). MINI-1 antenna at a board edge with keep-out per its datasheet |
