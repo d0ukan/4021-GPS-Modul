@@ -30,22 +30,22 @@
     "schematic": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG HW-062: schematic delta d87b7c3..3212b58 PASS, ERC 0",
+      "evidence": "REVIEW_LOG HW-062/HW-065: commit 0ab8743 PASS; DRC 0/0 parity, ERC 0, via-in-pad PASS",
       "recorded_on": "2026-12-02",
       "recorded_by": "Reviewer 1 (Opus)",
-      "commit": "3212b58ca0c2dec7c70620af788e7fd8d6927d14",
-      "schematic_sha256": "f3dbee62e28f639d38f913f993bb08a777d454dcdc8bc644075a2c17f7df556f",
-      "design_sha256": "9280bd17373b5346267b93e4dd1216b26883a98cc383284d0462302d0afd38b7"
+      "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
+      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
+      "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
     },
     "pcb": {
       "status": "PASS",
-      "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-042: reviewer verified the Hardware delta vs 36388b0 is documentation-only (cover image, contents text; netlist identical, board byte-identical, ERC 0); committed as 9151d23",
-      "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #1 (HW-037, Opus)",
-      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
-      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
-      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
+      "revision": "R02",
+      "evidence": "REVIEW_LOG HW-062/HW-065: commit 0ab8743 PASS; DRC 0/0 parity, ERC 0, via-in-pad PASS",
+      "recorded_on": "2026-12-02",
+      "recorded_by": "Reviewer 1 (Opus)",
+      "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
+      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
+      "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
     },
     "manufacturing": {
       "status": "PASS",
@@ -61,33 +61,33 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG HW-063: schematic delta d87b7c3..3212b58 PASS, ERC 0",
+      "evidence": "REVIEW_LOG HW-063/HW-066: commit 0ab8743 PASS; DRC 0/0 parity, ERC 0, via-in-pad PASS",
       "recorded_on": "2026-12-02",
       "recorded_by": "Reviewer 2 (Sonnet)",
-      "commit": "3212b58ca0c2dec7c70620af788e7fd8d6927d14",
-      "schematic_sha256": "f3dbee62e28f639d38f913f993bb08a777d454dcdc8bc644075a2c17f7df556f",
-      "design_sha256": "9280bd17373b5346267b93e4dd1216b26883a98cc383284d0462302d0afd38b7"
+      "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
+      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
+      "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
     },
     "pcb_2": {
       "status": "PASS",
-      "revision": "R01",
-      "evidence": "REVIEW_LOG.md#HW-042: reviewer verified the Hardware delta vs 36388b0 is documentation-only (cover image, contents text; netlist identical, board byte-identical, ERC 0); committed as 9151d23",
-      "recorded_on": "2026-11-30",
-      "recorded_by": "Reviewer #2 (HW-038, Sonnet)",
-      "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
-      "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
-      "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
+      "revision": "R02",
+      "evidence": "REVIEW_LOG HW-063/HW-066: commit 0ab8743 PASS; DRC 0/0 parity, ERC 0, via-in-pad PASS",
+      "recorded_on": "2026-12-02",
+      "recorded_by": "Reviewer 2 (Sonnet)",
+      "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
+      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
+      "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
     }
   },
   "export_approval": {
     "status": "APPROVED",
-    "revision": "R01",
-    "evidence": "User G1 approval 2026-11-30 (chat); user approved release commit 9151d23",
-    "recorded_on": "2026-11-30",
-    "recorded_by": null,
-    "commit": "9151d238e20fc4aa8fa9db758ee75a3690a3ffba",
-    "schematic_sha256": "f194a728c5d935fa0dc57ce21f67ec3f65b039f70c787ed6e301c6e28da9f079",
-    "design_sha256": "c4f9432cb60fbbac2382ab72fd3f4e4ddc1e29fda5a20a4047c779af391e1bd4"
+    "revision": "R02",
+    "evidence": "User approved G1 in chat 2026-12-03 after KiCad PCB check; schematic+PCB PASS x2 (HW-065 Opus, HW-066 Sonnet) on commit 0ab8743",
+    "recorded_on": "2026-12-02",
+    "recorded_by": "DOU",
+    "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
+    "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
+    "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
   },
   "blocking_issues": [],
   "deliverables": [

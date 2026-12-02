@@ -1313,3 +1313,42 @@ Verdicts: **Schematic PASS** (delta d87b7c3..3212b58). **PCB REWORK** for commit
 | :--- | :--- | :--- | :--- |
 | Schematic delta review #1 | R02 `3212b58` vs `d87b7c3` | ERC 0, netlist diff, variant BOMs (6), Espressif DS v2.2 Table 1-1, sheet 7 render | **PASS** |
 | PCB review #1 | R02 `3212b58` | DRC with parity 0 / 0 (1 dangling warning), via-in-pad PASS, widths / B.Cu / keep-out coverage / RF gap / islands / angles / detour / silk scripts, layer images + 3D render | **REWORK** (0 BLOCKER, 0 MAJOR; 4 MINOR, 4 NOTE) |
+
+## HW-066 R02 delta re-check #2 (Reviewer 2) of commit 0ab8743 (HW-064 fixes)
+
+Scope: `git diff 3212b58 0ab8743` (board, interface.kicad_sch, README, generator scripts). Design files not modified; exports in `E:\Tools\work\ASELGATE_4021\rev2\`.
+
+Checks run: `kicad-cli sch erc --severity-all` = 0; `kicad-cli pcb drc --schematic-parity --severity-all --all-track-errors` = 0 errors outside the 8 excluded J3-in-J2 `pth_inside_courtyard`, 0 unconnected, 0 `track_dangling`, 6 BOM-only `missing_footprint` parity warnings; `check_via_in_pad.py` PASS; pcbnew re-measurement and top render crops.
+
+Schematic: the only change is the R20 value text "0R DNP" -> "0R" (DNP stays in the variant flags); ERC 0. PASS.
+
+Unchanged and re-measured: NO_B_SIGNAL_0..3 rule areas intact, B.Cu signal copper in U6 outline 0 mm, B.Cu GND coverage under U6 / RF strip 100 %, U3 centre 100 %; B.Cu signal 802.4 mm (was 804); widths per class constant, only the documented necks (CC1 0.15, VIN 0.5, GND / +3V3 0.3, ring 0.5 / 0.6 / 0.9); RF gap 0.205 mm; via sizes unchanged.
+
+| Finding | Result |
+| :--- | :--- |
+| HW063-01 dangling ESP_TX stub | CLOSED (DRC 0 dangling) |
+| HW063-02 micro segments | CLOSED as NOTE: 112 -> 74 segments < 0.2 mm (GND 55, +3V3 5, ESP_EN 3, ...), 0 zero-length; README records the rest as pad-entry pieces / clearance-limited |
+| HW063-03 silk refs D8/J6, U5/C21, C23/R17 | CLOSED (visible gaps in the render) |
+| HW063-04 X-02 user acceptance | CLOSED (README records the user "Kabul" 2026-12-02 with the condition: B.Cu under U6, RF line / J7 strip and U3 antenna side / centre stays signal-free, which measures 0 mm) |
+| HW063-05 / 08 / 09 notes | unchanged NOTE |
+| HW063-06 USB via count | CLOSED (README: 4 vias per line (2 + 2), D+ 17.5 / D- 22.1 mm) |
+| HW063-07 TP3 label | CLOSED (GND label present under TP3) |
+
+No new findings. Verdict for commit 0ab8743: schematic **PASS**; PCB **PASS** (0 BLOCKER, 0 MAJOR, 0 MINOR open; notes only).
+
+## HW-065 R02 delta re-check #1 (Reviewer 1) of commit 0ab8743 (HW-064 fixes)
+
+Scope: `git diff 3212b58 0ab8743` (board, `interface.kicad_sch` R20 value, `build.py` / `pcb_build.py`, README). Design files not modified; exports in `E:\Tools\work\ASELGATE_4021\rev1\`.
+
+Checks run: ERC 0. Netlist diff 3212b58 -> 0ab8743: only R20 value "0R DNP" -> "0R" (no pin, footprint or component change). DRC (kicad-cli, schematic parity, all severities, all track errors): 0 errors, 0 unconnected, **0 warnings (track_dangling gone)**, only the 8 excluded J3-in-J2 courtyard items and 6 parity items for BOM-only FC1 / M1-M4 / W1. Via-in-pad check PASS (only U3.49). HW-062 scripts re-run: widths per net / class identical (only documented necks), B.Cu signal 802.4 mm, via count unchanged (353), NO_B_SIGNAL_0..3 no B.Cu signal tracks / no signal vias, B.Cu GND coverage 100 / 98.8 / 100 / 100 %, RF gap 0.205 mm and 100 % B.Cu GND under the line (unchanged), footprint positions / rotations / DNP and all zone / rule-area outlines identical to 3212b58. Silk + mask export of the changed area and the TP rows viewed.
+
+| HW-062 item | Result |
+| :--- | :--- |
+| HW062-01 ESP_TX dead stub | CLOSED (stub removed, 0 track_dangling) |
+| HW062-02 TP3 label | CLOSED (`GND` at (18.80, 60.9) under TP3; orphan text in the F1 outline gone; pcb_build.py fixed) |
+| HW062-03 REV-22 artefacts | CLOSED: duplicate F/B segments at R21.1 / U3.23 / SW1.1 replaced by single B.Cu exits from the via; ESP_TX2 hook replaced by a 45 deg exit; CC1 is one 0.15 mm neck run pad -> via; tracks 979 -> 943. Remaining micro segments are pad-entry pieces; detours (CC2 25.4 mm, GPS_RX, RXD0 12 vias, ESP_BOOT 9 vias) kept with the recorded rationale (Freerouting re-run worse) and the X-02 user acceptance - accepted. Residual NOTE: CC2 still has a 0.17 mm overshoot past the junction at (75.724, 16.95) to (75.55, 16.95), plus an overlapping duplicate segment (77.06, 16.95)-(75.72, 16.95) under the first one; harmless, but the README says it was trimmed - clean it at the next board touch |
+| HW062-04 README | CLOSED (pair table 4 / 4 vias, 17.5 / 22.1 mm; U3 courtyard note +0.1) |
+| HW062-05 X-02 | CLOSED (user acceptance 2026-12-02 recorded in README X-02 with the keep-out condition, 802 mm) |
+| HW062-07 R20 value | CLOSED ("0R") |
+
+Verdict for commit 0ab8743: schematic **PASS**; PCB **PASS** (0 BLOCKER, 0 MAJOR, 0 MINOR open; 1 NOTE: CC2 0.17 mm overshoot / duplicate segment).
