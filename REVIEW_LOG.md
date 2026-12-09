@@ -1391,3 +1391,81 @@ Title block geometry: `hfa-title-block.kicad_wks` = 100 x 25 mm at the bottom-ri
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Designer check | R02 working tree on a5cfd1b | `kicad-cli sch erc --severity-all` = 0 errors, 0 warnings; `kicad-cli pcb drc --severity-all --schematic-parity --all-track-errors` = 0 unconnected, 8 excluded `pth_inside_courtyard` (J3 in J2), 6 `missing_footprint` BOM-only FC1, M1-M4, W1; `sch export bom` default + 5 variants: R21 value 0R, DNP in all 6; cover rendered with the KiCad default sheet (before the .kicad_pro fix) and with the restored hfa sheet (project default) - table x 15..174, text to x 152.5, 13 mm left of the 100 x 25 title block (x 187), 3 mm below the 3D box; ERC / DRC re-run after the .kicad_pro fix: same result | PASS (Designer self-check, not a review) |
+
+## HW-070 R02 delta review #2 (Reviewer 2, independent) of commit 605ffcd (HW-068 documentation fixes), base a5cfd1b
+
+Verdict: **schematic PASS, PCB PASS** (commit 605ffcd; no electrical or physical change). Scratch: `E:\Tools\work\ASELGATE_4021\hw068rev2\`.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic | 605ffcd vs a5cfd1b | `git diff` read in full for gnss.kicad_sch (1 line: R21 value "0R DNP" -> "0R"), ASELGATE_4021.kicad_pcb (1 line: R21 Value text), .kicad_pro, cover.kicad_sch, tools. Netlists of both commits exported (`kicad-cli sch export netlist`, kicadsexpr and kicadxml) from `git archive` copies: diff = only source path / date and R21 `(value "0R DNP")` -> `"0R"`; all refs, nets, pins, UUIDs identical. gnss R21 `(dnp yes)` unchanged on both lines (symbol and instance), no variant line touched. cover.kicad_sch has 0 symbols; only graphic items regenerated (new UUIDs on lines / text / image, expected from the generator). | PASS |
+| ERC | 605ffcd | `kicad-cli sch erc --severity-all` = 0 violations | PASS |
+| PCB | 605ffcd vs a5cfd1b | PCB diff = 1 line (R21 Value text on F.Fab); no copper, pad, zone, placement change. DRC `--severity-all --schematic-parity --all-track-errors`: 0 unconnected pads; 8 `pth_inside_courtyard` (known, excluded) + 6 `missing_footprint` (FC1, M1-M4, W1, BOM-only). Nothing else. | PASS |
+| Cover / title blocks (SCH-15) | 605ffcd `kicad-cli sch export pdf` | 9 pages; text extraction gives Sheet 1/9..9/9 once each, all R02, all with the hfa-title-block (100 x 25 mm bottom right, DOU logo; the base commit PDF had the KiCad default block, confirmed). Cover page rendered at 130 dpi: revision table (13 rows + header) ends left of the title block and above its top with clear gap, no overlap with the render box (box ends well above the table) or the title block; render is the R02 angled Full-module view (OLED, ESP32 module, GPS module visible), caption says R02. | PASS |
+| Tools | pcb_build.py `keep_sch_setup` | Read: only edits the in-memory `.kicad_pro` dict inside `fix_project` (schematic section: drawing sheet, default text size, sheet list rebuilt from the root .kicad_sch only if missing). Does not touch .kicad_pcb / .kicad_sch. HW / PRJ globals exist; `py_compile` OK for pcb_build.py, docsheets.py, build.py. Regex rebuild reproduces the same 8 sheet UUID/name pairs as the committed .kicad_pro (order differs, cosmetic fallback only). Root UUID 9c8356e5... matches the root .kicad_sch. | PASS |
+
+| Finding ID | Severity | Stage / revision / location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW070-01 | INFO | SCH.pdf page order | KiCad exports the root (TOP LEVEL, Sheet 3/9) as PDF page 1, then Cover (Sheet 1/9) as page 2, Contents (2/9) page 3. Sheet n/9 values are correct and match the design (cover = 1, contents = 2); only the file order differs. | None; at release the SCH.pdf may be re-ordered (Designer's choice). | INFO |
+| HW070-02 | INFO | Title block date | Cover and all title blocks show date 2026-12-01 although HW-068 is dated 2026-12-09 (revision table has the 12-09 row). | Optional: update title block date at the re-release. | INFO |
+| HW070-03 | INFO | Release state | `Manufacturing/R02` was generated from 76585f7 and not regenerated; SCH.pdf there still has the default title block and R01 render (HW067-02), BOM value text for R21 possibly "0R DNP"/"0R" differs. Manifest / PASS record will need refresh before a re-release (REL-04). | Re-generate SCH.pdf + manifest and run check-release when the Manager re-releases. | OPEN (Manager) |
+
+## HW-069 R02 delta review #1 (Reviewer 1, independent) of commit 605ffcd (HW-068 documentation fixes), base a5cfd1b
+
+Scope: `git diff a5cfd1b 605ffcd` reviewed directly (9 files: `.kicad_pcb` 1 line, `.kicad_pro` schematic section + sheet list, `cover.kicad_sch`, `gnss.kicad_sch` 1 line, `tools/build.py`, `tools/docsheets.py`, `tools/pcb_build.py`, Project-README, REVIEW_LOG). Both commits extracted with `git archive` to `E:\Tools\work\ASELGATE_4021\hw068rev1\{a5cfd1b,605ffcd}`; KiCad 10.0.8 `kicad-cli`. Rules: SCH-14/SCH-15, REV-18, VER-13.
+
+Checks and evidence:
+- **Netlist:** `sch export netlist` (kicadsexpr) of both commits: only difference besides source path / date is `R21 (value "0R DNP")` -> `(value "0R")`. Same components, same nets, same pins.
+- **Schematic files:** root, connector, contents, esp32, interface, oled, power `.kicad_sch` and `hfa-title-block.kicad_wks` byte-identical; `gnss.kicad_sch` identical after substituting the R21 value (`cmp`), so symbol UUIDs, instance paths, references, `(dnp yes)` and variant blocks unchanged; `cover.kicad_sch` sheet UUID `6ca7ecfe...` and title block unchanged, 0 symbols / wires / labels in both versions (text, polyline, image only).
+- **Variants / DNP:** `sch export bom` default + ALL_ASM, ESP_ASM, GPSONLY_ASM, GPSONLY_MOD, GPS_ASM for both commits: the only diff in every file is the R21 value; R21 DNP in all 6; R20 unchanged (fitted only in GPSONLY_*).
+- **PCB:** `.kicad_pcb` of 605ffcd is byte-identical to a5cfd1b after substituting `"0R DNP"` -> `"0R"` (single occurrence, R21 F.Fab Value text); copper, placement, pads, zones, title block unchanged. R21 footprint `(attr smd dnp)`.
+- **ERC** (`--severity-all`): 0 violations. **DRC** (`--severity-all --schematic-parity --all-track-errors`) 605ffcd: 8 excluded `pth_inside_courtyard` (J3 in J2), 0 unconnected, parity only 6 `missing_footprint` (FC1, M1, M2, M3, M4, W1); identical to a5cfd1b; no value-mismatch parity item for R21.
+- **Cover / title blocks:** `sch export pdf` of 605ffcd, 9 pages, page geometry measured with PyMuPDF: every page carries the hfa block (100 x 25 mm at x 187..287, y 175..200; title, sheet name, code, variant, revision R02, Sheet n/9, designer, checked, date; no `KiCad E.D.A.` default block); Sheet labels Cover 1/9, Contents 2/9, TOP LEVEL 3/9, Power 4/9, RS232 & Modules 5/9, Connector & Test 6/9, ESP32 7/9, GNSS 8/9, Display 9/9; no foreign text inside the title block area on any page. Cover: revision table x 15..174, y 148..197 (13 rows + header, last text x 152.5) = 13 mm left of the title block; 3D box x 68.5..228.5, y 85..145 = 3 mm above the table; render image x 111.8..185.2, y 87..143 inside the box; caption says R02 layout, Full-module, source `Review/R02/ASELGATE_4021-R02_PCB-3D-cover.png`; the embedded PNG is bit-identical (sha256 9f8327198528c1a4...) to that file re-encoded with `schgen.mimage` (1200 px, 300 PPI). Visual check of the cover render: R02 board with OLED, SuperMini and GPS module (Full-module). HW-068 row present in the revision table.
+- **Generator `keep_sch_setup()`:** only writes `schematic.page_layout_descr_file` (if empty), `schematic.drawing` (setdefault), and `top_level_sheets` / `sheets` (only if empty); it reads the root schematic, never writes `.kicad_sch` / `.kicad_pcb`, so it cannot change design data. Run (function extracted with `ast`) on the a5cfd1b `.kicad_pro`: schematic section == committed 605ffcd, idempotent on 605ffcd; all other `.kicad_pro` keys unchanged vs a5cfd1b (also in the committed file). A missing regex match raises (loud failure, not silent).
+
+Findings (no BLOCKER / MAJOR / MINOR):
+
+| ID | Severity | Location | Finding / evidence | Expected action |
+| :--- | :--- | :--- | :--- | :--- |
+| HW069-01 | INFO | `pcb_build.py keep_sch_setup()` | Rebuilt `sheets` list is in root-file order (Root, Cover, Contents, Connector & Test, Power, RS232 & Modules, ...) while the committed list is in page order (Power, RS232, Connector). Same 9 UUID/name pairs. Tested in scratch: reordering / emptying `sheets` does not change PDF page order or Sheet n/9. The HW-068 "identical" claim holds for the schematic section, not for the `sheets` order. | Optional: sort by page number, or accept. |
+| HW069-02 | INFO | SCH PDF export | Raw `kicad-cli sch export pdf` puts TOP LEVEL (Sheet 3/9) physically first, then Cover 1/9, Contents 2/9 ...; the same at a5cfd1b (not a regression). The released `ASELGATE_4021-R02_SCH.pdf` is in Cover / Contents / TOP LEVEL order (re-ordered by the release pipeline). | Any re-release must use the same page re-order step (`tools/pdf_pages.py`). |
+| HW069-03 | INFO | `Review/` | `Review/` is git-ignored, so the cover render source PNG is not in the commit; the embedded copy in `cover.kicad_sch` is the record (verified identical after re-encode). | None / note. |
+| HW069-04 | INFO | `Manufacturing/R02` | Released SCH.pdf still shows the KiCad default title block and the R01 render; BOM still shows R21 `0R DNP` (value only, DNP correct). Design files changed after the HW-067 manufacturing PASS, so `check-export` / `check-release` will ask for new records. | Manager: decide on R02 re-release (REL-04) or leave the release as is. |
+| HW069-05 | INFO | cover / title block date | Title block date stays 2026-12-01; the HW-068 revision row is dated 2026-12-09. | Optional, no action needed for a documentation fix. |
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic delta review #1 | R02 605ffcd (base a5cfd1b) | netlist diff, file cmp, 6-variant BOM diff, ERC, PDF title block / cover geometry, generator test | **PASS** (0 BLOCKER, 0 MAJOR, 0 MINOR; 5 INFO) |
+| PCB delta review #1 | R02 605ffcd (base a5cfd1b) | board cmp (only R21 Value text), DRC with schematic parity same as base | **PASS** (0 open) |
+
+## HW-072 R02 manufacturing-output delta review (independent) of `Manufacturing/R02/` for design commit 605ffcd, variant Full-module
+
+Scope: re-release after HW-068 (Designer HW-071: only `_SCH.pdf` and `MANIFEST.sha256` regenerated). Base = HW-067 review of the same folder for 76585f7. Output / design files not modified; no projectctl review / approve; scratch `E:\Tools\work\ASELGATE_4021\mfgrev2\`.
+
+Checks run:
+- **Changed files:** `git diff -- Manufacturing/R02` (working tree vs f2ccf87) = only `ASELGATE_4021-R02_SCH.pdf` (643571 -> 769455 B) and `MANIFEST.sha256` (1 line, SCH.pdf hash 42a6f8a3... -> eb235d6d...). The other 15 files are byte-identical to the HW-067-reviewed versions (no git diff; hashes equal to the HW-067 values). All 16 hashes recomputed = 16 / 16 match the new manifest, no extra / missing file.
+- **SCH.pdf vs 605ffcd:** own `kicad-cli sch export pdf` of 605ffcd. Word-for-word text equal page by page after mapping: released p1 = Cover (1/9), p2 = Contents (2/9), p3 = TOP LEVEL (3/9), p4..p9 = Power, RS232 & Modules, Connector & Test, ESP32, GNSS, Display (4/9..9/9); the raw export has TOP LEVEL first (known KiCad order, HW069-02 / HW070-01), the release is correctly in sheet-number order. hfa title block (GPS Modul - AselGate APRS iGate, DOU logo, R02, Full-module, Designed / Checked TA2DOU - Dogu) on all 9 pages. Cover rendered: R02 Full-module 3D render (OLED, SuperMini, GY-NEO6MV2, DB15), caption "R02 layout ... Review/R02/ASELGATE_4021-R02_PCB-3D-cover.png"; "R01" now appears only in the revision-history rows. "0R DNP" occurs on no page (p8 R21 = "0R", DNP cross).
+- **Unchanged outputs still valid:** `git diff 76585f7 605ffcd -- Hardware/ASELGATE_4021.kicad_pcb` = 1 line, R21 `Value` "0R DNP" -> "0R" on **F.Fab** only; `.kicad_pro` change is the schematic section only (drawing sheet, sheet list). F.Fab is not in the Gerber set; R21 is DNP (no paste, not in BOM_JLC / PnP / STEP); ASSY / FAB / BOM / PnP PDFs contain no "0R DNP" (BOM.csv already had R21 = 0R). Re-run at 605ffcd: `kicad-cli pcb export pos --variant Full-module --exclude-dnp` = identical 44 rows to `_PnP.csv` (0 differences); pcbnew paste script: 0 fitted pad missing paste, 0 DNP pad with paste, 0 orphan openings; outline 84.75 x 75.50 unchanged; `sch export bom --variant Full-module`: R21 "0R" DNP, R20 "0R" DNP. (`projectctl check-bom` read-only run: BOM OK.)
+
+HW-067 finding status:
+
+| Finding | Status at 605ffcd |
+| :--- | :--- |
+| HW067-01 MINOR PnP THT origin = pin 1 (F1, J1-J5, J8) | OPEN (PnP unchanged) - not blocking; user corrects THT positions on the JLC preview |
+| HW067-02 MINOR cover R01 render | **CLOSED** (R02 render + caption, verified in the released PDF) |
+| HW067-03 INFO R21 "0R DNP" | **CLOSED** (schematic, PCB F.Fab and SCH.pdf show "0R"; DNP flag kept) |
+| HW067-04 INFO BOM no prices | unchanged, ACCEPTED-candidate (stated in the BOM note) |
+| HW067-05 INFO M4 not DNP in the Full-module variant flags | OPEN (Full-module BOM export still lists M4 without DNP; `_BOM.csv` correct) |
+| HW067-06 INFO J5 MPN / U1 footprint text | OPEN (unchanged) |
+| HW067-07 INFO empty B silk | INFO |
+| HW067-08 INFO README PCB-18 silk code R01 | **CLOSED** (README now records `ASELGATE-4021-R02` for the R02 board) |
+| HW067-09 INFO JLC rotation offsets | INFO (user preview check) |
+
+| Finding ID | Severity | Stage / revision / location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW072-01 | INFO | `_SCH.pdf` title blocks | Title block date 2026-12-01 on all pages while the HW-068 row and the PDF are 2026-12-09 (same as HW069-05 / HW070-02). | Optional at the next touch. | INFO |
+| HW072-02 | INFO | REVIEW_LOG HW069-04 | HW069-04 says the BOM still shows R21 "0R DNP"; the released `_BOM.csv` / `.pdf` already had R21 = "0R" (DNP Yes). No action. | None. | INFO |
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Manufacturing delta review | R02 605ffcd, variant Full-module, manifest 16 / 16 (SCH.pdf eb235d6d...) | git diff, hash recompute, own SCH PDF export + per-page text compare + cover render, board diff (F.Fab only), PnP / paste / BOM re-export at 605ffcd | **PASS** (0 CRITICAL, 0 MAJOR; 1 MINOR (HW067-01) + INFO open, none blocking) |

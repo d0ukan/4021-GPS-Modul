@@ -30,64 +30,64 @@
     "schematic": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG HW-062/HW-065: commit 0ab8743 PASS; DRC 0/0 parity, ERC 0, via-in-pad PASS",
-      "recorded_on": "2026-12-02",
+      "evidence": "REVIEW_LOG.md#HW-069 (Opus delta review of 605ffcd/HW-068: netlist identical except R21 value, PCB only R21 value text, ERC 0, DRC unchanged, cover+title blocks OK)",
+      "recorded_on": "2026-12-09",
       "recorded_by": "Reviewer 1 (Opus)",
-      "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
-      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
-      "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
+      "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
+      "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
+      "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
     },
     "pcb": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG HW-062/HW-065: commit 0ab8743 PASS; DRC 0/0 parity, ERC 0, via-in-pad PASS",
-      "recorded_on": "2026-12-02",
+      "evidence": "REVIEW_LOG.md#HW-069 (Opus delta review of 605ffcd/HW-068: netlist identical except R21 value, PCB only R21 value text, ERC 0, DRC unchanged, cover+title blocks OK)",
+      "recorded_on": "2026-12-09",
       "recorded_by": "Reviewer 1 (Opus)",
-      "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
-      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
-      "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
+      "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
+      "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
+      "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
     },
     "manufacturing": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG.md#HW-067: 16/16 manifest hashes, BOM/PnP re-export 0 diff, paste 92/92, drills match; 2 MINOR (THT PnP origin, R01 cover render) 7 INFO",
-      "recorded_on": "2026-12-02",
+      "evidence": "REVIEW_LOG.md#HW-072: delta review for 605ffcd, only SCH.pdf+manifest changed, 16/16 hashes, SCH.pdf matches schematic, other outputs valid; HW067-01 MINOR open",
+      "recorded_on": "2026-12-09",
       "recorded_by": "Reviewer (independent agent)",
-      "commit": "76585f75c7195ea631e2f0e056a0e60572613a5b",
-      "manifest_sha256": "1ef5cbe51735ed08808991304203244caffa05e742065b43ec2d30a86f7e7f40",
-      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
-      "design_sha256": "714448d8cebd3cbaed5c35678eee7a6b521b767e8638552c62a1397a2ffdc4db"
+      "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
+      "manifest_sha256": "3887c7815fb2464d024731f08b7e669f651aa5cc3696274e0b7c240b8b71e560",
+      "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
+      "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
     },
     "schematic_2": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG HW-063/HW-066: commit 0ab8743 PASS; DRC 0/0 parity, ERC 0, via-in-pad PASS",
-      "recorded_on": "2026-12-02",
+      "evidence": "REVIEW_LOG.md#HW-070 (Sonnet delta review of 605ffcd/HW-068: netlist identical except R21 value, PCB 1-line value change, ERC 0, DRC unchanged, cover+title blocks OK)",
+      "recorded_on": "2026-12-09",
       "recorded_by": "Reviewer 2 (Sonnet)",
-      "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
-      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
-      "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
+      "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
+      "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
+      "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
     },
     "pcb_2": {
       "status": "PASS",
       "revision": "R02",
-      "evidence": "REVIEW_LOG HW-063/HW-066: commit 0ab8743 PASS; DRC 0/0 parity, ERC 0, via-in-pad PASS",
-      "recorded_on": "2026-12-02",
+      "evidence": "REVIEW_LOG.md#HW-070 (Sonnet delta review of 605ffcd/HW-068: netlist identical except R21 value, PCB 1-line value change, ERC 0, DRC unchanged, cover+title blocks OK)",
+      "recorded_on": "2026-12-09",
       "recorded_by": "Reviewer 2 (Sonnet)",
-      "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
-      "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
-      "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
+      "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
+      "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
+      "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
     }
   },
   "export_approval": {
     "status": "APPROVED",
     "revision": "R02",
-    "evidence": "User approved G1 in chat 2026-12-03 after KiCad PCB check; schematic+PCB PASS x2 (HW-065 Opus, HW-066 Sonnet) on commit 0ab8743",
-    "recorded_on": "2026-12-02",
+    "evidence": "User approved G1 in chat 2026-12-09 for commit 605ffcd (HW-068 doc fix); schematic+PCB PASS x2 HW-069/HW-070",
+    "recorded_on": "2026-12-09",
     "recorded_by": "DOU",
-    "commit": "0ab8743c3d38ad03b2c4df98617497af2db6c4d2",
-    "schematic_sha256": "54201cd9985cbaf5b264057bbc1f23522c3f7975985f383526d118533b03075e",
-    "design_sha256": "ad0645fbd2778a53ef9dbef3f0a8133fe63d54c5fdf6f62ed345377a360b2eb9"
+    "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
+    "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
+    "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
   },
   "blocking_issues": [],
   "deliverables": [
