@@ -3039,7 +3039,7 @@
 				)
 			)
 		)
-		(property "Value" "0R DNP"
+		(property "Value" "0R"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "0baa1ff1-ade1-40ed-b6da-40a7ba9ee0a4")

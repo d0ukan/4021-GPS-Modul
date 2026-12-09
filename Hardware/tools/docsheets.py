@@ -23,6 +23,7 @@ REV_HISTORY = [  # (rev, date, task, change) - newest last
     ("R02", "2026-11-30", "HW-045", "Assembled options: ESP32-C3-MINI-1 + USB-C/LDO (p.7, p.4), ATGM336H + u.FL (p.8); variants"),
     ("R02", "2026-11-30", "HW-048", "REQ-16 GPS via ESP32 (GPIO4/3/10, R20 bypass), review fixes, project ASELGATE_4021"),
     ("R02", "2026-12-01", "HW-052", "REQ-17 OLED (p.9): J8 socket + M2 holes, M4, I2C GPIO0/1, R23/R24, C28/C29; M3/W1"),
+    ("R02", "2026-12-09", "HW-068", "R20/R21 value 0R (DNP by variant/DNP flags); cover: table fit, R02 3D render"),
 ]
 
 CONTENTS = [  # (page, sheet name, content)
@@ -49,16 +50,17 @@ def cover(cv, tb, repo, here):
     g.append(mtext("%s   |   %s" % (tb["comments"][2], tb["date"]), CX, Y0 + 65, 3, h="center", v="center"))
     g.append(mtext("R02: GPS data through the ESP32 (REQ-16); assembled options ESP32-C3-MINI-1 + USB-C and "
                    "ATGM336H-5N + u.FL next to the plug-in module sockets", CX, Y0 + 71, 2.2, h="center", v="center"))
-    # 3D render box 160 x 73 mm, centred, y 75..148 (HW-026: clear of the 10-row revision table)
-    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 140   # HW-048: room for 11 revision rows
+    # 3D render box 160 x 60 mm, centred, y 85..145 (HW-068: 3 mm clear of the 13-row + header revision table)
+    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 135
     g.append(mrect(bx1, by1, bx2, by2))
-    render = os.path.join(repo, "Review", "R01", "ASELGATE_4021-R01_PCB-3D-cover.png")
-    img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 156, 61)
+    render = os.path.join(repo, "Review", "R02", "ASELGATE_4021-R02_PCB-3D-cover.png")
+    img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 156, by2 - by1 - 4)
     g.append(img)
-    g.append(mtext("PCB 3D render, angled view\n(R01 layout, perspective)\nsource: Review/R01/\nASELGATE_4021-R01_PCB-3D-cover.png\n\n"
+    g.append(mtext("PCB 3D render, angled view\n(R02 layout, Full-module\nvariant, perspective)\nsource: Review/R02/\nASELGATE_4021-R02_PCB-3D-cover.png\n\n"
                    "Update after the PCB review PASS\nand on every revision (SCH-15).", bx2 + 3, by1, 1.27))
-    # revision history table, bottom left (left of the 100 x 25 mm title block)
-    cols = [X0 + 5, X0 + 15, X0 + 37, X0 + 52, X0 + 173]
+    # revision history table, bottom left. HW-068: right edge x 174 = 3 mm left of the KiCad default title block
+    # (110 x 34 mm, left x 177, top y 166) and 13 mm left of hfa-title-block.kicad_wks (100 x 25 mm, x 187, y 175)
+    cols = [X0 + 5, X0 + 13, X0 + 30, X0 + 43, X0 + 164]
     rh = 3.5
     ty = Y0 + AH - 3 - rh * (len(REV_HISTORY) + 1)
     rows = [("Rev", "Date", "Task", "Revision history - change")] + REV_HISTORY

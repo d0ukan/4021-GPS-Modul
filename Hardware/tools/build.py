@@ -822,7 +822,7 @@ s.wire((80, 42), (80, 56))
 for nm in ("VCC", "VBAT"):
     s.wire(U6.pin(nm), (80, U6.pin(nm)[1]))
 # HW047-S2-01: pin 7 is reserved (leave floating) on the ATGM336H; R21 (DNP) feeds VCC_IO only for a MAX-M10S
-R21 = s.add("Device:R", "R21", "0R DNP", 84, 60, 90, ref_at=(84, 58.7, "center"), val_at=(84, 61.4, "center"),
+R21 = s.add("Device:R", "R21", "0R", 84, 60, 90, ref_at=(84, 58.7, "center"), val_at=(84, 61.4, "center"),
             fields=dict(R0R4, Notes="Fit ONLY if a u-blox MAX-M10S replaces U6 (pin 7 = VCC_IO). ATGM336H: pin 7 reserved, "
                                     "leave floating (ZKW manual 2.4) -> DNP in every variant"), dnp=True)
 s.wire((80, 56), (80, 60), R21.pin(1))

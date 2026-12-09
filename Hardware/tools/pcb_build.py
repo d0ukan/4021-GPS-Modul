@@ -5,7 +5,7 @@ Reads the schematic netlist (kicad-cli), writes Hardware/ASELGATE_4021-R01.kicad
 sections of the .kicad_pro (the schematic section of the .kicad_pro is preserved). All coordinates in this file
 are board coordinates in mm (origin = top-left board corner, Y down); OX/OY place the board on the sheet.
 """
-import json, math, os, subprocess, sys, tempfile, time
+import json, math, os, re, subprocess, sys, tempfile, time
 import numpy as np
 import xml.etree.ElementTree as ET
 import pcbnew
@@ -1293,6 +1293,25 @@ def design_rules(board):
     tb.SetCompany("TA2DOU - Dogu")
 
 
+def keep_sch_setup(d):
+    """HW-068: the schematic section must keep the SCH-14 drawing sheet and the sheet list. It was lost once (3212b58)
+    when the backup itself came from a .kicad_pro saved without it; then the KiCad default title block was used.
+    Set the drawing sheet and rebuild top_level_sheets / sheets from the root schematic if they are missing."""
+    sch = d.setdefault("schematic", {})
+    if not sch.get("page_layout_descr_file"):
+        sch["page_layout_descr_file"] = "hfa-title-block.kicad_wks"
+    sch.setdefault("drawing", {"default_text_size": 50.0})
+    if sch.get("top_level_sheets") and d.get("sheets"):
+        return
+    root = os.path.join(HW, PRJ + ".kicad_sch")
+    with open(root, encoding="utf8") as fh:
+        txt = fh.read()
+    root_uuid = re.search(r'^\t\(uuid "([^"]+)"\)', txt, re.M).group(1)
+    subs = re.findall(r'^\t\(sheet\n.*?^\t\t\(uuid "([^"]+)"\)\n\t\t\(property "Sheetname" "([^"]*)"', txt, re.M | re.S)
+    sch["top_level_sheets"] = [{"filename": PRJ + ".kicad_sch", "name": "TOP LEVEL", "uuid": root_uuid}]
+    d["sheets"] = [[root_uuid, "Root"]] + [[u, n] for u, n in subs]
+
+
 def fix_project(pro_backup, excl=None):
     """SaveBoard rewrites the .kicad_pro: keep its board/net sections, restore the original schematic section,
     set the LAY-30 silkscreen checks to error and record the by-design DRC exclusions."""
@@ -1309,6 +1328,7 @@ def fix_project(pro_backup, excl=None):
     for k, v in (("bus_aliases", {}), ("legacy_lib_dir", ""), ("legacy_lib_list", [])):
         if sch.get(k, None) == v:
             sch.pop(k)
+    keep_sch_setup(d)
     sev = d.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rule_severities", {})
     for k in ("silk_overlap", "silk_over_copper", "silk_edge_clearance", "text_height", "text_thickness",
               "courtyards_overlap", "lib_footprint_mismatch"):

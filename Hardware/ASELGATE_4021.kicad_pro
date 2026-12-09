@@ -580,9 +580,56 @@
     "page_layout_descr_file": ""
   },
   "schematic": {
-    "top_level_sheets": []
+    "page_layout_descr_file": "hfa-title-block.kicad_wks",
+    "drawing": {
+      "default_text_size": 50.0
+    },
+    "top_level_sheets": [
+      {
+        "filename": "ASELGATE_4021.kicad_sch",
+        "name": "TOP LEVEL",
+        "uuid": "9c8356e5-074c-457d-ab1a-73db22d635b2"
+      }
+    ]
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "9c8356e5-074c-457d-ab1a-73db22d635b2",
+      "Root"
+    ],
+    [
+      "51815fd5-8ac4-44da-8569-bf47272b94c4",
+      "Cover"
+    ],
+    [
+      "ac6c5575-e3d4-4548-a0d0-e27261c293e8",
+      "Contents"
+    ],
+    [
+      "617d6717-c5f6-4581-91f5-2dbf7ca56c39",
+      "Power"
+    ],
+    [
+      "8cedf786-bfc9-4fa1-b3e0-87cae240a4d5",
+      "RS232 & Modules"
+    ],
+    [
+      "3649cc2b-38ed-4a59-a9cd-c06a02ee5e18",
+      "Connector & Test"
+    ],
+    [
+      "6deb71f4-7434-4976-bfff-41e0a33341b5",
+      "ESP32 (assembled)"
+    ],
+    [
+      "e42c0499-800d-4b36-9e22-3f8eb0a61084",
+      "GNSS (assembled)"
+    ],
+    [
+      "be4f5d45-5041-413d-85c4-badc7d76e906",
+      "Display (OLED)"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
