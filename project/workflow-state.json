@@ -4,7 +4,7 @@
   "project_code": "ASELGATE_4021",
   "review_depth": "High",
   "requirements_revision": "REQ-7",
-  "pcb_requirements_revision": "PCB-4",
+  "pcb_requirements_revision": "PCB-5",
   "design_revision": "R03",
   "input_approval": {
     "status": "APPROVED",
@@ -18,24 +18,24 @@
   },
   "pcb_input_approval": {
     "status": "APPROVED",
-    "revision": "PCB-4",
-    "evidence": "User choices 2026-11-30: calculated GCPW, U3/U6 inside module outlines else adjacent, USB-C opposite DB15, u.FL edge nearest GPS; Project-README G0.5 R02 rows",
-    "recorded_on": "2026-11-30",
-    "recorded_by": "TA2DOU - Dogu",
-    "commit": "d87b7c36a212b85c94f6bc918e114fb9cd4db9e2",
-    "schematic_sha256": "60f8227f5548fe4b6a8e1f1b8843fd81b767fa7f020c7f45199a84d047d7a5e5",
-    "design_sha256": "e65d860e0f22da0ec663fbbb5e0bbe506de401d954577244a79b903ba90f4928"
+    "revision": "PCB-5",
+    "evidence": "User approved R03 PCB inputs in chat 2026-12-13: board shrink as much as possible (option A), all other G0.5 inputs as R02, silk yATOLYE + REMOVE FOR MODULE lists",
+    "recorded_on": "2026-12-13",
+    "recorded_by": "DOU",
+    "commit": "a50ab8f8df3ffe9b3ffd45f4cb6536b91a5a6881",
+    "schematic_sha256": "6ef4bce95b0cc9cc05129c04a29a5726b60119a5b7cffbb2ad9b46e6790b833d",
+    "design_sha256": "d8790b49afec4402505bde4e3adda0a46fe45deab9868451d9b813b59b3e54b5"
   },
   "reviews": {
     "schematic": {
       "status": "PASS",
-      "revision": "R02",
-      "evidence": "REVIEW_LOG.md#HW-069 (Opus delta review of 605ffcd/HW-068: netlist identical except R21 value, PCB only R21 value text, ERC 0, DRC unchanged, cover+title blocks OK)",
-      "recorded_on": "2026-12-09",
-      "recorded_by": "Reviewer 1 (Opus)",
-      "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
-      "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
-      "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
+      "revision": "R03",
+      "evidence": "REVIEW_LOG HW-076: R03 schematic at a50ab8f PASS, 0 blocker/major, 4 minor (HW076-01..04 doc/field), ERC 0, REQ-21 isolation check PASS, 6 variant BOMs OK, FB1 C1002 verified",
+      "recorded_on": "2026-12-13",
+      "recorded_by": "hardware-reviewer (Opus) HW-076",
+      "commit": "a50ab8f8df3ffe9b3ffd45f4cb6536b91a5a6881",
+      "schematic_sha256": "6ef4bce95b0cc9cc05129c04a29a5726b60119a5b7cffbb2ad9b46e6790b833d",
+      "design_sha256": "d8790b49afec4402505bde4e3adda0a46fe45deab9868451d9b813b59b3e54b5"
     },
     "pcb": {
       "status": "PASS",
@@ -60,13 +60,13 @@
     },
     "schematic_2": {
       "status": "PASS",
-      "revision": "R02",
-      "evidence": "REVIEW_LOG.md#HW-070 (Sonnet delta review of 605ffcd/HW-068: netlist identical except R21 value, PCB 1-line value change, ERC 0, DRC unchanged, cover+title blocks OK)",
-      "recorded_on": "2026-12-09",
-      "recorded_by": "Reviewer 2 (Sonnet)",
-      "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
-      "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
-      "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
+      "revision": "R03",
+      "evidence": "REVIEW_LOG HW-075: R03 schematic at a50ab8f PASS, 0 blocker/major, 1 minor (HW075-01 sheet titles), ERC 0, independent isolation netlist check PASS, variants OK, FB1 C1002 verified",
+      "recorded_on": "2026-12-13",
+      "recorded_by": "hardware-reviewer (Sonnet) HW-075",
+      "commit": "a50ab8f8df3ffe9b3ffd45f4cb6536b91a5a6881",
+      "schematic_sha256": "6ef4bce95b0cc9cc05129c04a29a5726b60119a5b7cffbb2ad9b46e6790b833d",
+      "design_sha256": "d8790b49afec4402505bde4e3adda0a46fe45deab9868451d9b813b59b3e54b5"
     },
     "pcb_2": {
       "status": "PASS",

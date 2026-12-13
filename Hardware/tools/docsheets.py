@@ -26,6 +26,7 @@ REV_HISTORY = [  # (rev, date, task, change) - newest last
     ("R02", "2026-12-09", "HW-068", "R20/R21 value 0R (DNP by variant/DNP flags); cover: table fit, R02 3D render"),
     ("R03", "2026-12-13", "HW-073", "REQ-18 OLED removed (p.9); REQ-19 default Full-assembled; REQ-21 R25-R33, FB1 isolation"),
     ("R03", "2026-12-13", "HW-074", "REQ-20: sockets J2/J3/J4 fitted (JLC) in the default Full-assembled variant"),
+    ("R03", "2026-12-13", "HW-079", "PCB 84.75 x 64.00 mm routed (OLED area removed); cover: R03 3D render"),
 ]
 
 CONTENTS = [  # (page, sheet name, content)
@@ -52,12 +53,12 @@ def cover(cv, tb, repo, here):
     g.append(mtext("R03: ESP32-C3-MINI-1 + USB-C and ATGM336H-5N + u.FL assembled; module footprints kept, "
                    "removable isolation parts per block (REQ-21)", CX, Y0 + 71, 2.2, h="center", v="center"))
     # 3D render box 160 x 60 mm, centred, y 85..145 (HW-068: 3 mm clear of the 13-row + header revision table)
-    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 131   # HW-073: -4 mm for the 15th table row
+    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 127.5   # HW-073 / HW-079: -4 / -3.5 mm for table rows 15 / 16
     g.append(mrect(bx1, by1, bx2, by2))
-    render = os.path.join(repo, "Review", "R02", "ASELGATE_4021-R02_PCB-3D-cover.png")
+    render = os.path.join(repo, "Review", "R03", "ASELGATE_4021-R03_PCB-3D-cover.png")       # HW-079
     img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 156, by2 - by1 - 4)
     g.append(img)
-    g.append(mtext("PCB 3D render, angled view\n(R02 layout, Full-module\nvariant, perspective;\nR03 render after layout)\nsource: Review/R02/\nASELGATE_4021-R02_PCB-3D-cover.png\n\n"
+    g.append(mtext("PCB 3D render, angled view\n(R03 layout, Full-assembled\nvariant, perspective)\nsource: Review/R03/\nASELGATE_4021-R03_PCB-3D-cover.png\n\n"
                    "Update after the PCB review PASS\nand on every revision (SCH-15).", bx2 + 3, by1, 1.27))
     # revision history table, bottom left. HW-068: right edge x 174 = 3 mm left of the KiCad default title block
     # (110 x 34 mm, left x 177, top y 166) and 13 mm left of hfa-title-block.kicad_wks (100 x 25 mm, x 187, y 175)
@@ -110,6 +111,7 @@ def contents(ct):
         "7. Unlabelled ground symbols = net GND.\n"
         "8. REMOVE FOR MODULE (REQ-21): U3 block R25-R31 (before plugging a SuperMini), U6 block FB1 R32 R33 (before\n"
         "   plugging a GY-NEO6MV2). Then the assembled part is unpowered and off every shared net.\n"
+        "   Caution: a plugged SuperMini powered from its own USB is a second 3V3 source; U5 LDO (J6 USB-C) still feeds +3V3.\n"
         "\n"
         "PCBA VARIANTS (KiCad 10 design variants; default = Full-assembled = release target, REQ-19)\n"
         "Full-assembled (default): U3 + U6 blocks incl. isolation parts + sockets J2/J3/J4 assembled (REQ-20)\n"

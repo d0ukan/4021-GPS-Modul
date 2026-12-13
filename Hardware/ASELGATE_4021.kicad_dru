@@ -74,6 +74,10 @@
   (condition "A.Type == 'track' && A.NetName == 'Net-(J6-CC1)' && A.intersectsArea('CC1_NECK')")
   (constraint track_width (min 0.15mm) (max 0.15mm)))
 
+(rule "Neck J2 gap +3V3_ESP 0.3"
+  (condition "A.Type == 'track' && A.NetName == '+3V3_ESP' && A.intersectsArea('J2_GAP_NECK')")
+  (constraint track_width (min 0.3mm) (max 0.3mm)))
+
 # R02 HW-051: stock Hirose U.FL footprint carries its own F.Mask rectangle next to pad 1 (by design)
 (rule "J7 U.FL stock mask opening"
   (severity ignore)
@@ -98,10 +102,5 @@
 
 (rule "Low parts under J2 module outline"
   (severity ignore)
-  (condition "A.Reference == 'J2' && (B.Reference == 'C11' || B.Reference == 'C12' || B.Reference == 'R20' || B.Reference == 'R2' || B.Reference == 'C18' || B.Reference == 'C19' || B.Reference == 'R10' || B.Reference == 'SW1' || B.Reference == 'SW2' || B.Reference == 'R9' || B.Reference == 'C20')")
-  (constraint courtyard_clearance (min 0mm)))
-
-(rule "Low parts under J8 module outline"
-  (severity ignore)
-  (condition "A.Reference == 'J8' && (B.Reference == 'C28' || B.Reference == 'C29' || B.Reference == 'R23' || B.Reference == 'R24')")
+  (condition "A.Reference == 'J2' && (B.Reference == 'C11' || B.Reference == 'C12' || B.Reference == 'R20' || B.Reference == 'R2' || B.Reference == 'C18' || B.Reference == 'C19' || B.Reference == 'R10' || B.Reference == 'R9' || B.Reference == 'C20')")
   (constraint courtyard_clearance (min 0mm)))

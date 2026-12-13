@@ -3551,119 +3551,119 @@
 		(at 152.4 38.1)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1f146d33-96ff-4fad-8d79-3563e2a45491")
+		(uuid "3ffd6afd-9c78-4095-9f41-2a80df701d74")
 	)
 	(junction
 		(at 157.48 38.1)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6efb7cac-d46f-4cf0-86bf-2d9e72c05e9a")
+		(uuid "86c5187b-ab61-4881-86ed-d7a21eaa0db3")
 	)
 	(junction
 		(at 152.4 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "81098a7b-cbb5-4882-9cf9-879a2735b3ff")
+		(uuid "9f44716c-ac27-4355-8a25-288b5eec4df7")
 	)
 	(junction
 		(at 180.34 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "bfd601f1-81e1-4340-9765-6c5e1d6a3a59")
+		(uuid "26e221d9-ae74-4c5d-b458-3a70deda9f9d")
 	)
 	(junction
 		(at 152.4 104.14)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "3d868f2c-4e5f-4241-81a0-f4ee5445e740")
+		(uuid "44b292fd-ae33-40f5-bb20-a70638797e56")
 	)
 	(junction
 		(at 114.3 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "12773277-3fbf-4ab9-b22e-70ab90019d42")
+		(uuid "56d7930b-0628-481d-8e12-72cb25f85c34")
 	)
 	(junction
 		(at 101.6 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "742d5d75-dc37-4fe0-a93a-8caf7d505fb2")
+		(uuid "77ae89d7-38f0-4a14-9f01-f1e325c6f93d")
 	)
 	(junction
 		(at 172.72 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cdbf7043-fc2a-446c-8d5a-31d7a607caea")
+		(uuid "79ee444d-3854-4dfd-a3e9-587c450d0b05")
 	)
 	(junction
 		(at 198.12 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e4b619f7-1f2b-450f-9874-ea145f089572")
+		(uuid "decb8785-120d-4554-a9d1-6d7aafb06474")
 	)
 	(junction
 		(at 73.66 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c98ef75c-bac4-422d-8d0e-8c2b5f430083")
+		(uuid "fbd5126e-5112-4c57-ac48-a7bcb704228f")
 	)
 	(junction
 		(at 78.74 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4af3896a-36fd-4c11-a4ac-d0f9a3bb73a1")
+		(uuid "9d8599cf-b8bb-4298-9694-1d9b47b8db53")
 	)
 	(junction
 		(at 83.82 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b9b7b2a1-e3a2-48e6-823d-9f5039fe240b")
+		(uuid "58d1023a-c340-4e8a-ac1d-a75a3ff84ef3")
 	)
 	(junction
 		(at 87.63 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0be9a221-0939-493b-b9b3-7e35f7e846e1")
+		(uuid "e97baf54-a4f7-479d-9905-1c7cb4b0e28a")
 	)
 	(junction
 		(at 73.66 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1af13012-7172-4db7-b726-1259aeae5015")
+		(uuid "8c677e3c-8ef3-4313-b7b7-5f23063f1767")
 	)
 	(junction
 		(at 73.66 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b737977b-e7ef-4d43-b253-2ab39a9161d5")
+		(uuid "6e3c16df-403e-48a2-bdd1-12206e4591bb")
 	)
 	(junction
 		(at 58.42 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4847b2f0-3ddd-4279-bd5e-0f58a46a1c15")
+		(uuid "36e30f4e-c1ff-4876-a832-fdbe5a6ad7d1")
 	)
 	(junction
 		(at 50.8 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "81512867-a2c8-4a49-a9bf-681bb787757f")
+		(uuid "a359ced0-a5e4-4b51-8ec3-524e8b694084")
 	)
 	(no_connect
 		(at 137.16 68.58)
-		(uuid "2d07a6fa-87c4-4748-96cc-c2f95bf984f6")
+		(uuid "aa7615d1-1cac-4644-93d1-72ece4dfc13d")
 	)
 	(no_connect
 		(at 137.16 71.12)
-		(uuid "cfd169b4-a946-4cef-b99a-2befd9472009")
+		(uuid "27857269-128d-4206-9ab2-f761172fa2a3")
 	)
 	(no_connect
 		(at 73.66 99.06)
-		(uuid "140bf33c-d9cd-47c1-aa8f-ffd389879c84")
+		(uuid "f596ca8c-bc32-4312-9a4f-89cb40170f6a")
 	)
 	(no_connect
 		(at 73.66 101.6)
-		(uuid "30a260e9-94fb-4fad-a5a9-526fdd88f4ec")
+		(uuid "b75e4324-fdc6-4959-a574-28f17dc34a10")
 	)
 	(wire
 		(pts
@@ -3674,7 +3674,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "162b641e-047b-4543-aae9-1aae82b35918")
+		(uuid "65b3a4bd-1315-434c-bdf9-016f55406c57")
 	)
 	(wire
 		(pts
@@ -3685,7 +3685,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bac4fb99-4e0c-49fd-a5e5-68932e529583")
+		(uuid "8dc2d744-4d56-46b8-9b39-8ef0e377b360")
 	)
 	(wire
 		(pts
@@ -3696,7 +3696,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a4d83da-7ac1-4222-8f1b-3e661388f82a")
+		(uuid "c7cc5274-5be0-447a-856a-4f0d4a2cafdd")
 	)
 	(wire
 		(pts
@@ -3707,7 +3707,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d22d7801-d6fb-445e-8f92-9f4b5bdfea82")
+		(uuid "a38b1879-c40b-4aba-a30c-9714418e44b4")
 	)
 	(wire
 		(pts
@@ -3718,7 +3718,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "08795c9e-da87-4c7c-887d-a9cf0c2f9df9")
+		(uuid "84a47454-021d-4088-8be6-1d441a76dfd4")
 	)
 	(wire
 		(pts
@@ -3729,7 +3729,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "12d2714b-9919-49ba-8b55-eb424d4cedde")
+		(uuid "2c02d59b-42e4-43c1-8bb1-02d13b4d0325")
 	)
 	(wire
 		(pts
@@ -3740,7 +3740,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf495df3-f06a-48e8-9d10-2c4f3c122b73")
+		(uuid "d3112d6f-9d2c-4ea1-8d36-fc03a7c2aa75")
 	)
 	(wire
 		(pts
@@ -3751,7 +3751,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d4f95ac8-b390-4a0b-9c71-356980fb4f96")
+		(uuid "a6699d5b-c438-4dc8-b9a4-7e217179648d")
 	)
 	(wire
 		(pts
@@ -3762,7 +3762,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "05b4d287-b1cb-43d2-842f-f25b3f4ceab1")
+		(uuid "37b332bf-10de-4837-8827-70cf9135f4f1")
 	)
 	(wire
 		(pts
@@ -3773,7 +3773,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5e09ad32-cc77-4298-8957-b08bbc7298f2")
+		(uuid "5c2d491d-b368-460d-bf0e-5cbe080e8ebb")
 	)
 	(wire
 		(pts
@@ -3784,7 +3784,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "719ad120-0bee-49a0-b603-a3c5d1777362")
+		(uuid "24335d9b-4e86-48fa-9c6e-6179b1d96d58")
 	)
 	(wire
 		(pts
@@ -3795,7 +3795,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a6a9a42d-f5ea-4db2-ba6c-65173f649894")
+		(uuid "1a12b257-7bef-4c30-b5d2-dcc8bc5c8bfc")
 	)
 	(wire
 		(pts
@@ -3806,7 +3806,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a410652f-8942-4590-b565-e6ff027dfdf4")
+		(uuid "56054acc-87bc-465d-99c8-72c5532f1ee1")
 	)
 	(wire
 		(pts
@@ -3817,7 +3817,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "93c572f5-d24b-4cc4-a5d2-3de9dcf64100")
+		(uuid "743a149c-4c2a-4fd9-9c30-6ccbb11c3f60")
 	)
 	(wire
 		(pts
@@ -3828,7 +3828,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ce774fce-9a44-4959-81ca-6cd0f7b5e2e6")
+		(uuid "b5efa9ad-9b90-460f-9934-163c710e90e3")
 	)
 	(wire
 		(pts
@@ -3839,7 +3839,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7502a8ca-15d4-4456-9738-e5fa8028d596")
+		(uuid "d1c44f34-9b7e-46f0-aa8e-c6ffdf0e46b7")
 	)
 	(wire
 		(pts
@@ -3850,7 +3850,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e2c49426-8bfa-438a-9d22-93d06934cde7")
+		(uuid "bbc8b545-0738-4b2d-8b02-0d22d7fba44e")
 	)
 	(wire
 		(pts
@@ -3861,7 +3861,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5ad24dd-7ed6-450c-9119-72c5c050276f")
+		(uuid "0f06d034-df12-46b8-ab5f-24f1dc3cc797")
 	)
 	(wire
 		(pts
@@ -3872,7 +3872,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "623db1c2-8d71-471f-8f45-c51e99dcaa37")
+		(uuid "d26a3403-2ccf-43ae-89b3-d890e5a5431a")
 	)
 	(wire
 		(pts
@@ -3883,7 +3883,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7f0886ea-c043-449a-9a15-592d6522de9c")
+		(uuid "d8247dcd-3e1f-4d36-847a-04c26e74e588")
 	)
 	(wire
 		(pts
@@ -3894,7 +3894,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b9559135-659a-43a3-9e45-c0cc5550865d")
+		(uuid "61be91d4-0884-41cb-8761-48caa1f85527")
 	)
 	(wire
 		(pts
@@ -3905,7 +3905,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2bf701cd-10a5-47f2-9bd0-0bc615de819a")
+		(uuid "1782b165-6714-49e2-96ce-94734f13dc9a")
 	)
 	(wire
 		(pts
@@ -3916,7 +3916,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4aaed221-ebc1-4ce3-bd5c-8687dccd3bf9")
+		(uuid "2804a95f-d8ad-4452-b764-7d2ebddf5cd8")
 	)
 	(wire
 		(pts
@@ -3927,7 +3927,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "57a8b0c2-df16-48f2-a3fe-2e6549dabc78")
+		(uuid "8b80ebb5-d59d-482b-9e79-6f3110581231")
 	)
 	(wire
 		(pts
@@ -3938,7 +3938,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6339f236-0eda-47d2-b503-940b095b2318")
+		(uuid "47e1d431-23eb-4585-a2ab-901bc17c1ea7")
 	)
 	(wire
 		(pts
@@ -3949,7 +3949,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "836478ba-3f5f-4780-82c1-9d3c66b16f60")
+		(uuid "5f70eab3-56f2-4853-9140-cef3fbcbc101")
 	)
 	(wire
 		(pts
@@ -3960,7 +3960,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "77543f71-e035-4d1d-a882-ecbcfa427b2e")
+		(uuid "1bfc9bae-8f6b-44a2-aed3-6422e09b8c35")
 	)
 	(wire
 		(pts
@@ -3971,7 +3971,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "22335f34-b844-41ae-96aa-27ed9872c1fa")
+		(uuid "966fb178-c1fe-4937-b6f8-ed4a7f75b7a9")
 	)
 	(wire
 		(pts
@@ -3982,7 +3982,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4ee0ec18-0042-4e0e-92d0-4850894ef674")
+		(uuid "11c13963-6a74-4ef2-9605-9e18fabd8d07")
 	)
 	(wire
 		(pts
@@ -3993,7 +3993,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c07190b-1cac-46b8-ad00-c2e7fc7c1161")
+		(uuid "1c033bae-e86d-4acf-b3ac-6c2036f51f0f")
 	)
 	(wire
 		(pts
@@ -4004,7 +4004,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9a7bbee5-5eeb-410b-8664-2c4b195d799f")
+		(uuid "e1e9c9b0-dd57-4a05-8098-4efd9f7eccc9")
 	)
 	(wire
 		(pts
@@ -4015,7 +4015,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5e8e0839-24e3-44da-a5d5-786f3c7d48a0")
+		(uuid "15e37547-bb28-44d2-b6b7-0822ca33b99d")
 	)
 	(wire
 		(pts
@@ -4026,51 +4026,29 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fbef8d9d-1719-451c-bd9a-64a526ee6172")
+		(uuid "3b3e7f36-5b13-4b1e-aa1b-0d1fa5215eca")
 	)
 	(wire
 		(pts
-			(xy 144.78 127)
-			(xy 156.21 127)
+			(xy 144.78 129.54)
+			(xy 156.21 129.54)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bfee1f3a-7528-44f9-880a-f314de9c8903")
+		(uuid "03dd071a-0226-49f2-b367-b95080e5eb2b")
 	)
 	(wire
 		(pts
-			(xy 163.83 127)
-			(xy 177.8 127)
+			(xy 163.83 129.54)
+			(xy 177.8 129.54)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0e3971ef-0811-46fa-aefe-591edb1ec2d9")
-	)
-	(wire
-		(pts
-			(xy 144.78 132.08)
-			(xy 156.21 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1a6478d-b1a9-4697-a4b4-6beb8b15bd30")
-	)
-	(wire
-		(pts
-			(xy 163.83 132.08)
-			(xy 177.8 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fcdedca1-3e0c-485f-8371-a580c6ec3923")
+		(uuid "aefbb6e8-d497-48e0-8440-e19ffc1ab51e")
 	)
 	(wire
 		(pts
@@ -4081,7 +4059,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f265ccb2-fa9f-453d-adac-8193f926a2e4")
+		(uuid "9cbbdeaf-b27c-4631-87e5-04ba66f22a90")
 	)
 	(wire
 		(pts
@@ -4092,51 +4070,73 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5cee2e6d-46e9-4ff8-9f8c-fb3f9a933b76")
+		(uuid "815a42df-9a77-4980-9a6a-7d161ba2b0fe")
 	)
 	(wire
 		(pts
-			(xy 144.78 142.24)
-			(xy 156.21 142.24)
+			(xy 144.78 144.78)
+			(xy 156.21 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3ced94e4-fe30-47b9-bf7f-ee3c50ce7310")
+		(uuid "ec5ed41d-cc45-4a23-b5fe-d70cc9b72b8d")
 	)
 	(wire
 		(pts
-			(xy 163.83 142.24)
-			(xy 177.8 142.24)
+			(xy 163.83 144.78)
+			(xy 177.8 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fbd6fced-0a3b-4e9a-a74c-b9b631566277")
+		(uuid "23c6bf53-fb55-4138-bc13-ee05a8939059")
 	)
 	(wire
 		(pts
-			(xy 144.78 147.32)
-			(xy 156.21 147.32)
+			(xy 144.78 152.4)
+			(xy 156.21 152.4)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "065d17fb-3c2a-487e-b560-4cd1e37e98fe")
+		(uuid "07a4adf1-d34a-4cf3-93bd-6c30afb5cc92")
 	)
 	(wire
 		(pts
-			(xy 163.83 147.32)
-			(xy 177.8 147.32)
+			(xy 163.83 152.4)
+			(xy 177.8 152.4)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7eff1ea1-7f2a-4e38-b460-c44e6aec4617")
+		(uuid "bc2226e0-7090-4df6-b2ab-7aabc40b6bbd")
+	)
+	(wire
+		(pts
+			(xy 144.78 160.02)
+			(xy 156.21 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7628815-4262-4252-b114-a5b40590f605")
+	)
+	(wire
+		(pts
+			(xy 163.83 160.02)
+			(xy 177.8 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff19662d-78c4-45a0-b83e-cc5d8aa55f20")
 	)
 	(wire
 		(pts
@@ -4147,7 +4147,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5725dd43-02d9-47fe-baa2-4537b63a10db")
+		(uuid "1c123eb6-0f10-4daf-93a9-cfd1d88a98cc")
 	)
 	(wire
 		(pts
@@ -4158,7 +4158,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e015f6aa-640e-4752-80d5-a02b29925294")
+		(uuid "11b83dff-1570-4391-a5c4-597a8dfc14df")
 	)
 	(wire
 		(pts
@@ -4169,7 +4169,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a3b52df7-d3f5-4ec5-8d77-bdb491b1603a")
+		(uuid "96eb868b-2a1c-4fe1-9be9-8f0ebe84f9ee")
 	)
 	(wire
 		(pts
@@ -4180,7 +4180,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1694c82d-d270-4027-a3a9-e6a47e702c2c")
+		(uuid "40b2d31b-822e-45f9-b648-75fd42b1b7bb")
 	)
 	(wire
 		(pts
@@ -4191,7 +4191,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "271c856e-b27a-49c1-9ec5-f11229dc07c4")
+		(uuid "6798998e-3572-4cdc-bc34-5fa0c5451a4b")
 	)
 	(wire
 		(pts
@@ -4202,7 +4202,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8898f1a6-d4fe-4469-b427-2150cd805591")
+		(uuid "cfac405b-aefa-48e5-95e3-516679397bfe")
 	)
 	(wire
 		(pts
@@ -4213,7 +4213,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "76011ac9-0311-4ff6-bd22-82ccd277355a")
+		(uuid "7e5bd8ca-338c-4e7a-9624-b59203e80cc1")
 	)
 	(wire
 		(pts
@@ -4224,7 +4224,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "76e78001-6a7e-414f-be5a-3bfa4089684d")
+		(uuid "eafec759-bf8c-4730-9853-7dbde9440721")
 	)
 	(wire
 		(pts
@@ -4235,7 +4235,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5e3f708f-5e94-46f6-a26f-b01781c25fad")
+		(uuid "a21f8789-8aa0-49e9-9e76-8fa34d23f35c")
 	)
 	(wire
 		(pts
@@ -4246,7 +4246,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8c03745a-89c1-4903-9798-45c825e2a5a2")
+		(uuid "1736c49e-4576-41b5-9b38-1b4e85b65ab3")
 	)
 	(wire
 		(pts
@@ -4257,7 +4257,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c8227d46-e0e0-4be2-b0a0-3890516b76a1")
+		(uuid "b650b382-0b44-40a6-bce2-1843969f7539")
 	)
 	(wire
 		(pts
@@ -4268,7 +4268,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3474cbff-ca63-49c0-a39d-1b748f8023da")
+		(uuid "1157d49b-b1c7-4b85-8bd0-cddfe4ec75fa")
 	)
 	(wire
 		(pts
@@ -4279,7 +4279,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2e309697-1860-4513-82da-3aa01c7580c1")
+		(uuid "9fd1f212-57d3-47f9-972c-03ce8337f8fc")
 	)
 	(wire
 		(pts
@@ -4290,7 +4290,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "50ed2ce3-cbac-4576-ad49-a45f1e995230")
+		(uuid "b052b890-ddc6-4a21-aa4a-8c7d6e770744")
 	)
 	(wire
 		(pts
@@ -4301,7 +4301,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0b18d0ad-6aa4-4c74-b240-a6e61e26c494")
+		(uuid "bf42ab2d-d1b3-45d0-85dc-a317dab877cf")
 	)
 	(wire
 		(pts
@@ -4312,7 +4312,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b6f3aed2-708d-47ce-b5be-e5f763d63732")
+		(uuid "5e1fe7a6-95f4-4bfc-a50e-881f69f28ad2")
 	)
 	(wire
 		(pts
@@ -4323,7 +4323,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6ca3fe07-4c85-4a92-a2ad-5df921a12537")
+		(uuid "c8d34dee-a07d-4dd4-befa-78f7a7aa29ed")
 	)
 	(wire
 		(pts
@@ -4334,7 +4334,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6574ffff-bc5d-433d-8a31-bbda4f993828")
+		(uuid "ed363e6f-9ded-4bc5-aaa1-ca799bcc845a")
 	)
 	(wire
 		(pts
@@ -4345,7 +4345,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f2e2156d-ce9f-4aaf-9825-06389edd9d50")
+		(uuid "e1371bdf-c140-4e81-baa5-f38d4954f9d2")
 	)
 	(wire
 		(pts
@@ -4356,7 +4356,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "54fd0e64-447c-499c-9d2d-15567c444d30")
+		(uuid "50928e8b-d810-4ffe-9108-19a9306e1a5d")
 	)
 	(wire
 		(pts
@@ -4367,7 +4367,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2095255a-7413-4f58-9a3e-8f80a5b4d284")
+		(uuid "f19e5c93-4c66-4264-8a23-eb3a03bdb1b7")
 	)
 	(wire
 		(pts
@@ -4378,7 +4378,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f6d7406-89f4-4c7f-849e-a56849b6f700")
+		(uuid "5eedc9ea-f945-48bf-8146-25cecf845149")
 	)
 	(wire
 		(pts
@@ -4389,7 +4389,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "18b61d61-efe9-4326-9017-59017f2194e6")
+		(uuid "011b3207-444c-43e1-9c6c-697aa7954c08")
 	)
 	(wire
 		(pts
@@ -4400,7 +4400,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "df67d0cb-2a4a-40e0-80a4-68b613b7ea48")
+		(uuid "2f11c1a8-2291-4bf6-81ed-0db5e25316ff")
 	)
 	(wire
 		(pts
@@ -4411,7 +4411,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5d37822c-c8e6-4357-b02d-0b46c6f791c7")
+		(uuid "ca9f4bc7-c8f8-4331-b2a9-27107e94b362")
 	)
 	(wire
 		(pts
@@ -4422,7 +4422,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a8ed639d-afe5-41ad-8ec0-9d074ccfb151")
+		(uuid "11f117ba-cc67-4b5a-a56d-2b3a7cb91880")
 	)
 	(wire
 		(pts
@@ -4433,7 +4433,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "100f995d-5982-429b-b354-449b3f9440ee")
+		(uuid "36d82a49-fd08-481f-9c67-f2364a43ca60")
 	)
 	(wire
 		(pts
@@ -4444,7 +4444,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "51800217-8b7e-491e-b2f1-0efc664d751e")
+		(uuid "ac77d967-7132-4959-aa82-e221b09fc9bc")
 	)
 	(wire
 		(pts
@@ -4455,7 +4455,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e60f3e78-b23f-4db5-b7da-d69c533a0465")
+		(uuid "6713a112-6112-4390-a4db-fbc39cf2985c")
 	)
 	(wire
 		(pts
@@ -4466,7 +4466,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0e8c549b-7a99-4af2-bd0d-bd85b7d3cd13")
+		(uuid "13ccef2f-32a3-4b7d-909f-9af9b73ee9ac")
 	)
 	(wire
 		(pts
@@ -4477,7 +4477,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e7c0309e-714b-48ee-858c-cb553f3bf792")
+		(uuid "45a8b8a6-626f-4be8-8c6d-35554f8f848d")
 	)
 	(wire
 		(pts
@@ -4488,7 +4488,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6e2da91a-5412-4544-b640-620d87448661")
+		(uuid "82e2b3f4-edf0-4c5e-a08b-4053e55d32a8")
 	)
 	(wire
 		(pts
@@ -4499,7 +4499,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e5b43703-d9a7-4765-ad62-38bf28b3963f")
+		(uuid "4a0fa3dc-7ea0-435b-af78-f64bbb4792aa")
 	)
 	(wire
 		(pts
@@ -4510,7 +4510,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ad862e65-4388-4125-b04e-74680f7895de")
+		(uuid "9c7e562b-b7a6-499d-a599-09cb5874c976")
 	)
 	(wire
 		(pts
@@ -4521,7 +4521,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a00075b6-890a-483c-93ce-5fd1b04bca0b")
+		(uuid "af019b1f-992f-44c8-9ca9-f68c11698abb")
 	)
 	(wire
 		(pts
@@ -4532,7 +4532,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e21083f0-b5a4-4ca5-871b-ac7cfdda0bad")
+		(uuid "51180f41-ccaf-4f52-9f35-2e46767756db")
 	)
 	(wire
 		(pts
@@ -4543,7 +4543,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c860955a-ca33-434f-aaa4-0daa81be53a5")
+		(uuid "44d27023-92bf-4cf7-817a-0ddee5340237")
 	)
 	(wire
 		(pts
@@ -4554,7 +4554,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "53c0be59-ef55-48eb-8010-aa5b14d22f83")
+		(uuid "0518b9bc-095b-4a85-9ec6-97667195ad13")
 	)
 	(wire
 		(pts
@@ -4565,7 +4565,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2b65c2be-b7db-4591-9e4a-3089eccc873c")
+		(uuid "602d1bdc-a070-456c-a2d3-59537990d2c6")
 	)
 	(wire
 		(pts
@@ -4576,7 +4576,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "68c63630-7b50-436c-ba9a-10ab8ec7e24a")
+		(uuid "1fd82d43-ebc1-49cb-afef-337b871a1d6c")
 	)
 	(wire
 		(pts
@@ -4587,7 +4587,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d239655-e496-476f-b060-1534e786cd75")
+		(uuid "a281275d-46a2-4184-9415-bac8dd727443")
 	)
 	(wire
 		(pts
@@ -4598,7 +4598,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eef6c989-fab2-4b95-ab1b-4b57189d23bf")
+		(uuid "2ceb4979-6c78-456b-9524-8e0869b77a50")
 	)
 	(wire
 		(pts
@@ -4609,7 +4609,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5a17195-6342-44af-a465-cfdcde99c635")
+		(uuid "c60a95b9-820d-4f1e-9daa-8373f182aa94")
 	)
 	(wire
 		(pts
@@ -4620,7 +4620,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "51665bfc-c53e-4c30-9d7c-083add0d0c3d")
+		(uuid "85c612f8-f56c-440f-896b-33fed2e24b42")
 	)
 	(wire
 		(pts
@@ -4631,7 +4631,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "787b4d93-413a-459c-8715-6cad87db999e")
+		(uuid "3bbb5b05-6982-4595-8c70-3341d4faef9d")
 	)
 	(wire
 		(pts
@@ -4642,7 +4642,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2ed3379c-325c-44b7-a22e-316bdb82d96a")
+		(uuid "a072b8e4-d768-46a8-864a-f667c8d468f0")
 	)
 	(wire
 		(pts
@@ -4653,7 +4653,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f96aef75-d644-4acc-9a9c-47a316124e08")
+		(uuid "6cf50396-fe58-46b0-85fe-2787bbbd0b15")
 	)
 	(label "ESP_EN"
 		(at 119.38 58.42 0)
@@ -4663,7 +4663,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fbc6a4a1-0f78-43b0-8d03-7f92b3122d2e")
+		(uuid "a51bb724-c393-4f94-b0fb-52b2225864e3")
 	)
 	(label "U3_IO3"
 		(at 127 73.66 0)
@@ -4673,7 +4673,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "13abad16-8226-48e6-8a13-011247b1a941")
+		(uuid "f5bb0961-2e62-4a06-b925-1ee6e75d85d8")
 	)
 	(label "U3_IO4"
 		(at 127 76.2 0)
@@ -4683,7 +4683,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a17889be-4bb2-4762-a3a0-7e9af4a7b425")
+		(uuid "1d8e5818-bd1c-467c-83e0-8fc2b6891783")
 	)
 	(label "U3_IO10"
 		(at 127 78.74 0)
@@ -4693,7 +4693,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d2afb1e9-6041-4672-9648-67cbf25353fc")
+		(uuid "e4c76e50-6996-4837-a21a-93d89e8bfb13")
 	)
 	(label "U3_IO5"
 		(at 172.72 58.42 0)
@@ -4703,7 +4703,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "02b74dbd-354f-4a4c-919e-39ebcf0d36ab")
+		(uuid "4a66ad4a-b3bf-4f19-97f7-29a55ad2ae33")
 	)
 	(label "U3_IO6"
 		(at 172.72 60.96 0)
@@ -4713,7 +4713,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5d51b8a1-39a7-4cdb-aa08-d0aebff4c187")
+		(uuid "df10094b-3df7-4c70-b490-44a155681135")
 	)
 	(label "U3_IO7"
 		(at 172.72 63.5 0)
@@ -4723,7 +4723,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7cad1d14-f899-4530-8dc7-808163a5b514")
+		(uuid "abba0694-fb78-4999-afc0-f29cd4924b67")
 	)
 	(label "U3_IO3"
 		(at 144.78 121.92 0)
@@ -4733,7 +4733,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "04627706-35d9-48fa-aaf9-2e5c996fb35b")
+		(uuid "89b0c608-e9dd-443a-8100-a27dafda9a59")
 	)
 	(hierarchical_label "ESP_TX"
 		(shape output)
@@ -4744,51 +4744,30 @@
 			)
 			(justify left)
 		)
-		(uuid "fece9b3f-8629-4eed-8f9d-725d76590390")
+		(uuid "684c5ca5-ffe2-4917-9bd3-f61f6f62c2e2")
 	)
 	(label "U3_IO4"
-		(at 144.78 127 0)
+		(at 144.78 129.54 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "4b4781a9-9afe-40c4-8e7e-100d1b691a7b")
+		(uuid "46eec61a-5502-4108-aed4-1f4976061e4e")
 	)
 	(hierarchical_label "GPS_TX"
 		(shape input)
-		(at 177.8 127 0)
+		(at 177.8 129.54 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "a726a170-194c-4a44-9d2c-dfb475eeccce")
+		(uuid "0c2fe5b1-d190-41e9-a395-68785943b704")
 	)
 	(label "U3_IO5"
-		(at 144.78 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "372147d1-16f5-4ee3-819b-834a82ed57c9")
-	)
-	(hierarchical_label "ESP_RX"
-		(shape input)
-		(at 177.8 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "79afb847-60b5-4fe8-bc65-bbcbf8b9831d")
-	)
-	(label "U3_IO6"
 		(at 144.78 137.16 0)
 		(effects
 			(font
@@ -4796,10 +4775,10 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ab6b2916-4202-4880-82ef-c7ab18f7482d")
+		(uuid "97f69acd-bc7d-45bf-a4b2-fd5d4dc3d8c9")
 	)
-	(hierarchical_label "ESP_TX2"
-		(shape output)
+	(hierarchical_label "ESP_RX"
+		(shape input)
 		(at 177.8 137.16 0)
 		(effects
 			(font
@@ -4807,49 +4786,70 @@
 			)
 			(justify left)
 		)
-		(uuid "756a223f-bb3c-4007-81f8-d843db479b20")
+		(uuid "d856003c-5de9-4cf2-b358-0b21c763dcfc")
 	)
-	(label "U3_IO7"
-		(at 144.78 142.24 0)
+	(label "U3_IO6"
+		(at 144.78 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "e4d230b8-a55a-490c-8180-6716661f890d")
+		(uuid "96f97ef5-d9d5-436a-9ef6-a7cfa739c00e")
+	)
+	(hierarchical_label "ESP_TX2"
+		(shape output)
+		(at 177.8 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "afeecb6e-88ef-4ec0-afe7-4b64bb0d85e8")
+	)
+	(label "U3_IO7"
+		(at 144.78 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0b3840c-2b4c-4c54-9e67-4d27f6a749ae")
 	)
 	(hierarchical_label "ESP_RX2"
 		(shape input)
-		(at 177.8 142.24 0)
+		(at 177.8 152.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "825597ad-b03a-4c96-ac8b-53e8c8182504")
+		(uuid "584402dc-d58a-459f-9b70-3a782172d985")
 	)
 	(label "U3_IO10"
-		(at 144.78 147.32 0)
+		(at 144.78 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "dfeb8173-62e5-43f2-97d9-f5e3d00e9e3d")
+		(uuid "fd6def47-c06d-4b05-aeb4-8a2274457a62")
 	)
 	(hierarchical_label "GPS_RX"
 		(shape output)
-		(at 177.8 147.32 0)
+		(at 177.8 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "251306a0-0182-41b3-8a44-8d568477f450")
+		(uuid "2090702f-a142-4d37-a2ff-eeb25b7211b7")
 	)
 	(label "ESP_BOOT"
 		(at 172.72 86.36 90)
@@ -4859,7 +4859,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1c7cf817-d453-4638-978d-2e68217bd931")
+		(uuid "4e2d1558-04f8-4445-9717-455c4d0336a1")
 	)
 	(label "USB_D-"
 		(at 76.2 86.36 0)
@@ -4869,7 +4869,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5e732cbe-e048-4f2f-8b65-aac02b3c197e")
+		(uuid "d7c3263a-1216-4d43-a0c1-dadef70c352a")
 	)
 	(label "USB_D+"
 		(at 76.2 88.9 0)
@@ -4879,7 +4879,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fc5a37fe-616f-404f-aa14-bb9885ec830c")
+		(uuid "7afa55fb-6a67-4012-b6c0-280b322b42d4")
 	)
 	(label "USB_ESD_D-"
 		(at 97.79 86.36 0)
@@ -4889,7 +4889,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7b6cedc5-ddfa-4c3d-bc2e-3aee00db1554")
+		(uuid "33d2e221-831b-4c1c-8081-c7f81e65b8ee")
 	)
 	(label "USB_ESD_D+"
 		(at 97.79 88.9 0)
@@ -4899,7 +4899,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d99ad473-a100-49a9-96c5-b16a2fa23134")
+		(uuid "e5b2c830-7b52-496c-a2ef-3c784dcba623")
 	)
 	(label "ESP_D-"
 		(at 127 83.82 0)
@@ -4909,7 +4909,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2b505f8d-29b1-415a-8243-be416be7a8a6")
+		(uuid "822be0e2-5a3b-46e1-ae82-1a72ffc4b35c")
 	)
 	(label "ESP_D+"
 		(at 127 88.9 0)
@@ -4919,9 +4919,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e51167a4-ca38-4e73-af7b-dede68bea720")
+		(uuid "3cc02a55-799c-4062-ba36-662cbfddb22f")
 	)
-	(text "ESP32-C3-MINI-1 (assembled by default; SuperMini sockets J2/J3 = alternative - fit ONE)"
+	(text "ESP32-C3-MINI-1 (assembled by default; J2/J3 sockets fitted too - plug a SuperMini only after REMOVE FOR MODULE)"
 		(exclude_from_sim no)
 		(at 15.24 27.94 0)
 		(effects
@@ -4931,7 +4931,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e96dbe7d-50a3-4eec-8884-6e030e4ae7b9")
+		(uuid "1c9dfe70-339c-440c-9b73-8f4ac1ecd6e2")
 	)
 	(text "USB-C (device, USB 2.0 FS) + ESD"
 		(exclude_from_sim no)
@@ -4943,7 +4943,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "90b42e4a-2843-4999-ae7d-580490b7df93")
+		(uuid "e2c80a67-97ee-43d0-8ec2-a1b363a38ce1")
 	)
 	(text "RESET / EN (RC 10k / 1uF)"
 		(exclude_from_sim no)
@@ -4955,7 +4955,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "f680c31e-377d-4359-8ea5-0f5ce5bb94a3")
+		(uuid "019dfecc-b1bf-4f8d-bde1-db7b9f118946")
 	)
 	(text "REMOVABLE ISOLATION - REMOVE FOR MODULE (REQ-21)"
 		(exclude_from_sim no)
@@ -4967,18 +4967,18 @@
 			)
 			(justify left top)
 		)
-		(uuid "a95ad89d-1938-40c1-a520-689fb09474bc")
+		(uuid "005b9323-0cc4-4a8e-a0ae-9a1a5ee4bac4")
 	)
 	(text "U3 side -> shared nets; all 0R 0603 (C21189), next to U3"
 		(exclude_from_sim no)
-		(at 142.24 151.765 0)
+		(at 142.24 167.005 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "99f631fa-6e14-4dd6-8162-a095ecdbe447")
+		(uuid "cbc18f1c-9f83-4dd6-af94-7575317ef9eb")
 	)
 	(text "REMOVE FOR MODULE (silkscreen list U3 block):\nR25 R26 R27 R28 R29 R30 R31\n\nRemove these 7 parts before plugging an ESP32-C3\nSuperMini into J2/J3: U3 is then unpowered and has\nno link to +3V3 or any shared net (no back-feed\nthrough its I/O ESD diodes). All U3 strap / EN\npull-ups sit on +3V3_ESP behind R25.\nUSB-C J6 / U4 / D7 / D8 / U5 LDO may stay: J6\nthen only feeds +3V3 through U5 (source-only OR,\nPower note 12); remove D7 to disable it."
 		(exclude_from_sim no)
@@ -4989,7 +4989,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "54d1bec8-f0e1-4996-b884-e07eda456712")
+		(uuid "e0140962-56e2-4e94-a6e6-57dcb562aca9")
 	)
 	(text "R15/R16 0R (D-/D+ series)"
 		(exclude_from_sim no)
@@ -5000,7 +5000,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "22e2b094-896f-4f5b-acb3-023efabbb2ef")
+		(uuid "c95dd693-1dce-4966-a36e-731cd4702c28")
 	)
 	(text "USB D+/D- pair: USB 2.0 Full Speed 12 Mbit/s,\n90 ohm diff nominal, net class USB (DIF-08: FS,\n< 50 mm -> coupled pair, no controlled impedance)"
 		(exclude_from_sim no)
@@ -5011,7 +5011,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "af4511bc-9374-4520-a917-3bf47f9a6032")
+		(uuid "2db08741-d5d6-488d-bd59-1930a2fdd468")
 	)
 	(text "NOTES (assembled ESP32, REQ-12/REQ-13) - ESP32-C3-MINI-1 datasheet v2.2 (Espressif)\n1. U3 fitted in the default Full-assembled and ESP_ASM; SuperMini sockets J2/J3 in FULL_MOD / GPS_ASM\n   (or by hand after removing R25-R31, REQ-20/21); no ESP32 in GPSONLY_*.\n   U3 uses the SuperMini GPIOs: GPIO5 = UART RX from R1OUT (ESP_RX), GPIO6/7 = port 2 TX2/RX2\n   (REQ-11), GPIO4 = UART RX from the GPS (GPS_TX), GPIO3 = UART TX -> T1IN radio RX (ESP_TX), GPIO10 = GPS RX\n   (GPS_RX, REQ-16). 3 serial links on 2 HW UARTs -> one is a software UART (9600). GPIO20/21 free (boot log).\n   U3 reaches the shared nets only through R26-R31 and +3V3 only through R25 (REQ-21). GPIO0/GPIO1 unused (NC).\n2. Strapping (DS 4, Table 4-3): GPIO9 R10 10k pull-up + SW2 BOOT to GND (0 = download); GPIO8 R11 10k pull-up\n   (must be 1 for download); GPIO2 R12 10k pull-up (recommended). EN: R9 10k + C20 1 uF (DS 9) + SW1 RESET.\n3. Programming / debug: native USB-Serial-JTAG on GPIO18 (D-) / GPIO19 (D+) via J6 USB-C; hold BOOT, tap RESET\n   for download mode. U0TXD/U0RXD (boot log) on TP10/TP11. CC1/CC2 5.1k Rd each = USB device, 5 V only.\n4. U4 USBLC6-2SC6 at the connector (ESD on D+/D-/VBUS); J6 shell on GND (shell tabs 0.27 mm from GND pads).\n   USB pair segments USB_D+/-, USB_ESD_D+/-, ESP_D+/- = net class USB (diff pair, 90 ohm nominal).\n5. VBUS powers the board through D7 + U5 LDO (+ D8 TVS) on the Power sheet (REQ-13, notes 11-16 there); radio\n   and USB may be connected together (no back-feed beyond D7 leakage).\n6. Antenna: U3 antenna end at a board edge, copper keep-out both layers (footprint zone), no parts/traces\n   under the antenna; RS232 and buck away from the antenna (RF-B, PCB notes)."
 		(exclude_from_sim no)
@@ -5022,7 +5022,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "446df7a2-00de-47ad-b2b8-3d46c96def95")
+		(uuid "9becfce3-abd1-4c3c-bee6-1b78c29495dc")
 	)
 	(symbol
 		(lib_id "ASELGATE_4021:ESP32-C3-MINI-1")
@@ -5043,7 +5043,7 @@
 			)
 		)
 		(property "Value" "ESP32-C3-MINI-1-H4X"
-			(at 167.64 50.165 0)
+			(at 150.495 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5178,163 +5178,163 @@
 			)
 		)
 		(pin "3"
-			(uuid "6e07ba5f-fb5b-4417-8741-788a334b2365")
+			(uuid "249a19cb-f529-49c3-a513-7b5252e51655")
 		)
 		(pin "8"
-			(uuid "45f28fe7-a54b-4be1-b82b-1ea338c4942b")
+			(uuid "e86750cf-68a0-488b-98d4-66b122b52d3a")
 		)
 		(pin "5"
-			(uuid "bc9a43b5-ffe2-4785-ae60-e3a0c007d31b")
+			(uuid "89bfbe40-31bc-4179-9e63-baa27de5a06f")
 		)
 		(pin "12"
-			(uuid "fca78288-9d7b-44ea-9924-5ba865a425b9")
+			(uuid "70dfc75b-bb44-4897-b9e7-7c7d75dad4fc")
 		)
 		(pin "13"
-			(uuid "6763eb41-0b86-49ae-96e6-fdc2a3048b1b")
+			(uuid "ffd17d6d-e27c-4e9e-9218-a72bd35f4291")
 		)
 		(pin "6"
-			(uuid "fb7aa386-e139-4767-9f56-9f8a33e87707")
+			(uuid "b41acaad-3cd5-4e10-9684-dd5ec9b3568a")
 		)
 		(pin "18"
-			(uuid "b1464ab2-ec6a-4215-9aac-5618bce9eb01")
+			(uuid "ac232889-cf7c-403e-aa01-b42d23d79193")
 		)
 		(pin "16"
-			(uuid "c14bd318-5f60-469a-8129-11663f0a5ebf")
+			(uuid "e66ba0b4-8513-47c2-82ed-b94ea8507831")
 		)
 		(pin "26"
-			(uuid "a1d5f361-a96f-4ae3-9711-50766d725bbf")
+			(uuid "f05968ae-58b3-4264-88a6-b77088ee672d")
 		)
 		(pin "27"
-			(uuid "360cacf8-fdd9-48f1-9b0b-cac0c4cad412")
+			(uuid "95b2b441-2729-42b9-a4e5-dd3b59ae1605")
 		)
 		(pin "19"
-			(uuid "1f5489d3-e90b-453a-80db-3258007df48a")
+			(uuid "69a8e4d3-6231-4535-bb22-7700b68f6dce")
 		)
 		(pin "20"
-			(uuid "fbdb8591-5d3e-4fbb-a575-b65a75821bf3")
+			(uuid "95d42783-86db-4048-a644-bca0225c8753")
 		)
 		(pin "21"
-			(uuid "e735fa3f-e623-4d0b-a3c6-19121626858f")
+			(uuid "a14dead7-8aa0-461a-9cf0-7096d0e74a7d")
 		)
 		(pin "31"
-			(uuid "fda9c2fd-da53-4d42-8507-a552b1034c69")
+			(uuid "e7a48343-f625-42f6-b6bb-3f12406d168c")
 		)
 		(pin "30"
-			(uuid "74898817-f6bf-426b-9d23-27eb0132e2b2")
+			(uuid "d6151da6-41ad-4b9a-9a23-3a007796bbbb")
 		)
 		(pin "22"
-			(uuid "a18cc24f-055b-42d5-9fe2-d30c341cc5c0")
+			(uuid "a052dad0-d757-4e9d-aa11-bef79304528a")
 		)
 		(pin "23"
-			(uuid "8f1cd5b3-ea75-4086-a2fd-88f51727fec1")
+			(uuid "47f1245f-502f-4731-98ad-33bb9ddf0408")
 		)
 		(pin "1"
-			(uuid "41774ac7-f986-4747-98a3-8748946e4aba")
+			(uuid "91b86c81-0d99-49fd-b4bd-a9634543e673")
 		)
 		(pin "2"
-			(uuid "f66d1a39-98cc-4bdb-a453-8cdcbc6d692d")
+			(uuid "2460538f-a5d1-4204-be8f-47fb93a6b33f")
 		)
 		(pin "11"
-			(uuid "c1da6884-69a7-4829-ab3f-fb30ebb2101e")
+			(uuid "fef7abdb-4728-490b-873a-2e449f684eec")
 		)
 		(pin "14"
-			(uuid "bf82249b-0d3b-463d-9756-d2a3c93a9596")
+			(uuid "22ba8b2f-b9e8-40ab-8152-eba2a22e902d")
 		)
 		(pin "36"
-			(uuid "bd9f0e05-67ed-4eb3-9f0f-90e199fa48f8")
+			(uuid "b780206c-2eb9-4869-b5e0-24c23a8b33a8")
 		)
 		(pin "37"
-			(uuid "780882e0-5a4b-441e-8317-8e172b565426")
+			(uuid "36804997-ff0d-409e-975c-e9cbb860b099")
 		)
 		(pin "38"
-			(uuid "f924fc16-290d-4f6c-a30a-8793bda35f61")
+			(uuid "74c5f533-e7b0-49f7-bf2d-86dfb237f18f")
 		)
 		(pin "39"
-			(uuid "6ba3d652-0115-44f2-9a9c-c6c55a4ae7fd")
+			(uuid "9c59e558-70b5-4fbf-a894-38943d4997af")
 		)
 		(pin "40"
-			(uuid "0775c5fe-aa22-49c8-aaf1-7eb4027b4613")
+			(uuid "8299aa3b-7d39-4daf-980f-64e027aed552")
 		)
 		(pin "41"
-			(uuid "51c8c3a9-ba0d-48d0-9f71-5cc6348be88e")
+			(uuid "9d0ded5d-df12-4bcb-bc69-9698322088e9")
 		)
 		(pin "42"
-			(uuid "d37ee7f8-0ab9-4f24-b07e-884ab688b4c5")
+			(uuid "1ab04b41-835d-4545-87cc-393729db56af")
 		)
 		(pin "43"
-			(uuid "64916cca-addf-403e-8276-d3552c91c101")
+			(uuid "40f3f770-5e3c-4649-b0fe-79586d99fc1f")
 		)
 		(pin "44"
-			(uuid "408f86ef-8c7a-400f-8f5c-8ecd854698f2")
+			(uuid "6d36c68f-3f4b-44cd-b226-ca1d37c8ed17")
 		)
 		(pin "45"
-			(uuid "5d15743f-646c-41aa-b407-acb8da5ade93")
+			(uuid "0115f323-34bb-4962-be37-c420e3633069")
 		)
 		(pin "46"
-			(uuid "2cf2e51d-4f1b-465b-a2a8-95d4f755a1e9")
+			(uuid "b6c5ba0e-c9b2-4bb0-845a-e24d67bca819")
 		)
 		(pin "47"
-			(uuid "996d0e35-a7e3-4d84-9a63-59416d48fdab")
+			(uuid "237a5b65-57fd-4822-9b96-2581bc924c82")
 		)
 		(pin "48"
-			(uuid "9f664f3a-3a6f-4950-88e5-6ef166c75f74")
+			(uuid "14b6e563-638e-491c-ba42-1e95bafc1497")
 		)
 		(pin "49"
-			(uuid "8631a0fe-b488-4e7a-9ab4-3de3cfd4249b")
+			(uuid "a5520a49-8a7c-4e5f-943a-f4927f048519")
 		)
 		(pin "50"
-			(uuid "1de2b135-3ed0-4bf9-a904-a034a15b3df9")
+			(uuid "0808634a-afdc-44cc-803c-e20242e1a006")
 		)
 		(pin "51"
-			(uuid "4e915572-2693-4097-a574-50a364b303fd")
+			(uuid "a2352a83-d164-4145-bc06-4b1ee9a8c097")
 		)
 		(pin "52"
-			(uuid "4143a7ae-edf8-479f-a43b-b9f029f97d43")
+			(uuid "c59ef0a1-cb9c-45a0-bc08-37958e72f726")
 		)
 		(pin "53"
-			(uuid "f5c307dc-eec7-4076-b4c8-98e7b8623c41")
+			(uuid "084f3e59-c1d0-451f-aaf5-42338ed45e8d")
 		)
 		(pin "4"
-			(uuid "3214bdbc-5995-4b6b-861c-0800473a8611")
+			(uuid "5d9ec85d-0487-451b-bb66-62371bb599dd")
 		)
 		(pin "7"
-			(uuid "ed8f1be7-15bd-4bdf-8a65-3e39be7d64ab")
+			(uuid "1bde9ddd-24cc-43d6-a4e6-866f0c3a2bd3")
 		)
 		(pin "9"
-			(uuid "8e3e5338-5d0b-4c34-8912-e49c0d1d0b24")
+			(uuid "11c91a13-3094-4ecf-803e-107d4848cf65")
 		)
 		(pin "10"
-			(uuid "933eaa1d-bf69-4734-adbc-55edba70d9c4")
+			(uuid "e811cec7-952d-4c93-b486-7db78ed6d35e")
 		)
 		(pin "15"
-			(uuid "5d25a8d7-f20f-469b-aa47-4080c440fb40")
+			(uuid "9d27801b-6d24-4c4f-a99c-65905da8cffc")
 		)
 		(pin "17"
-			(uuid "2c2db5c8-fc38-4b64-b027-a98e31b24b4a")
+			(uuid "971db443-27b6-4a01-ab93-e20f3706f121")
 		)
 		(pin "24"
-			(uuid "8e6bf32d-29b3-4933-a7a9-b650bbfebd0e")
+			(uuid "804a15ff-0bf7-405a-92df-55871c3cc8b0")
 		)
 		(pin "25"
-			(uuid "a8aa26d7-b273-4160-b6ae-d6ff1741367a")
+			(uuid "205d2c80-cc15-4e87-9409-30e644e8157c")
 		)
 		(pin "28"
-			(uuid "221682a4-0a8a-4853-9d31-d600e80d941e")
+			(uuid "f12467ce-ff58-4897-af4e-6b4e002a248f")
 		)
 		(pin "29"
-			(uuid "42e29ea2-7673-4a0c-aa41-28f7a64ee994")
+			(uuid "310c9873-f9d4-49b8-a6d3-d4da6069504d")
 		)
 		(pin "32"
-			(uuid "d9368adf-43d5-4a44-8e47-8eb082b6ad24")
+			(uuid "efb8a749-3dcd-4c38-bb64-0a9af4aea963")
 		)
 		(pin "33"
-			(uuid "a0a12377-8f00-4bf5-be88-98f149010b7b")
+			(uuid "8895c8b9-0fec-4096-87b0-435bd3a93611")
 		)
 		(pin "34"
-			(uuid "971f7b27-2cc5-48ba-8398-aab17218e347")
+			(uuid "8057bdaf-37d7-4eaf-aa06-2ce813479661")
 		)
 		(pin "35"
-			(uuid "1897a5cd-4b12-4d7c-a7db-e491f6764b87")
+			(uuid "9ac23ca2-1cbe-4769-aab8-329e88161bd4")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -5369,7 +5369,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eff814fd-1c31-4b99-9448-8d4375b7fbba")
+		(uuid "071f606f-4148-4bad-8d98-fbae824ca878")
 		(property "Reference" "#PWR56"
 			(at 134.62 34.29 0)
 			(effects
@@ -5416,7 +5416,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "055e00de-f441-4641-bb87-368e901ceda1")
+			(uuid "d5f24feb-dcdf-4c66-bcfa-24e95fc8ee4d")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -5579,10 +5579,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "be53d193-e5c2-4a02-a1f3-7873118c921a")
+			(uuid "076c79b5-951c-4b9f-aeb1-19c78ba81304")
 		)
 		(pin "2"
-			(uuid "b7e106fa-ec65-42f2-908a-3d2d8649eca1")
+			(uuid "c005f773-d4aa-4da7-a1e4-edec2632baaf")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -5617,7 +5617,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b8c7ce7f-cf3d-4e41-8810-9781889e1729")
+		(uuid "d25f7f94-b136-4bad-9d89-2a449d084c51")
 		(property "Reference" "#PWR57"
 			(at 165.1 34.29 0)
 			(effects
@@ -5664,7 +5664,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "6444b555-d6c9-47ca-8743-9804d497c19e")
+			(uuid "bd5a12b3-6271-49ad-8391-0f213ed68d6e")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -5683,7 +5683,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c20040bc-e9dc-46c8-b06a-3d28d58d3f42")
+		(uuid "cf67dab6-909b-4047-a63e-3609cc45dfee")
 		(property "Reference" "#FLG58"
 			(at 160.02 36.83 0)
 			(effects
@@ -5730,7 +5730,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b98093c7-ad29-42dc-a1fa-65355538c1cd")
+			(uuid "522b8c3a-097a-4c04-9983-11f045a4a740")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -5895,10 +5895,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b8379c8d-c9bd-4fe8-9284-fb378b34ebe5")
+			(uuid "699a1ab6-d1a5-4633-b2e5-3f5ff0fadabb")
 		)
 		(pin "2"
-			(uuid "61e65278-6bdd-4b1c-bc95-80e95ce843e0")
+			(uuid "0e400d49-a697-4c9d-93d0-2febc8ca3d35")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6079,10 +6079,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "90fe36f6-a69b-47ba-9c72-1976f976b1d3")
+			(uuid "a6f3ea76-838a-4212-a75d-638f0d7f58e7")
 		)
 		(pin "2"
-			(uuid "09c73fee-b4a6-491c-b72d-e08189dfa15d")
+			(uuid "4cc6204b-e000-477e-a936-84618afb5d71")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6117,7 +6117,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9843a1fc-8ff9-43d4-b465-7c7ee5171c65")
+		(uuid "a7708210-c895-40de-a9ce-f745624e5e43")
 		(property "Reference" "#PWR59"
 			(at 182.88 52.07 0)
 			(effects
@@ -6165,7 +6165,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7b50ab92-077d-4722-ae0d-c0e2994b07b7")
+			(uuid "ca37e1c6-950e-4613-a460-8fcae9594b6a")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6184,7 +6184,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "dd3a8ef6-cb43-45d5-ab79-d465e61bd6f5")
+		(uuid "f1ca6988-703a-4ffd-b1d0-cbc643dea0ff")
 		(property "Reference" "#PWR60"
 			(at 193.04 52.07 0)
 			(effects
@@ -6232,7 +6232,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "329d3bdf-d8c1-4ade-b56b-434f07a228c8")
+			(uuid "7dd8df14-f697-4866-8cf8-ce41bcbc2524")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6251,7 +6251,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "253fe233-bfa0-445c-84c6-581b0350c2af")
+		(uuid "b1044c98-aaaa-4833-a073-72f082e0317e")
 		(property "Reference" "#PWR61"
 			(at 154.94 105.41 0)
 			(effects
@@ -6298,7 +6298,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0c004fcd-8a0c-4393-8b71-89f377481217")
+			(uuid "734d520a-b947-4240-98fc-6b65f4a090f3")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6317,7 +6317,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cbffcc8a-8324-4ce6-bcee-07c742a3aa24")
+		(uuid "d5e5081b-cb1b-4596-909a-e597b1443ab1")
 		(property "Reference" "#PWR62"
 			(at 116.84 43.18 0)
 			(effects
@@ -6364,7 +6364,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "36cf3d43-d169-4071-88e9-40df6d942943")
+			(uuid "8b4f27f6-a56e-46c0-aed5-6ca8b8b82fd3")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6529,10 +6529,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "323170dd-9d3b-4166-a265-84f2f929f990")
+			(uuid "2f9ef77a-560b-4c7d-9451-69bb8f589e30")
 		)
 		(pin "2"
-			(uuid "c8b776d9-3169-499f-a8d0-5a05e7c4ed85")
+			(uuid "3771b7c9-0bd6-486e-85fb-aadc11bf256e")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6713,10 +6713,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "819c414e-1651-408e-8015-bfaef07e6ce0")
+			(uuid "d33c78f3-1d7f-4bf7-be52-e27c34468350")
 		)
 		(pin "2"
-			(uuid "8c25e35e-cec9-46de-bf35-300ae6dd9bb8")
+			(uuid "d0820ffc-0b8c-4315-bce7-3c8e762fee31")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6751,7 +6751,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bd8ef68f-e80f-4b7a-bc98-83a217cec410")
+		(uuid "77a4de20-1292-43e1-b740-a1db3b6b4d66")
 		(property "Reference" "#PWR63"
 			(at 97.79 71.12 0)
 			(effects
@@ -6799,7 +6799,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "358728be-3f68-4cdd-b9cd-0584328b5fd8")
+			(uuid "f1cca0a1-1986-4b76-8321-ba5b231fd68a")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -6962,10 +6962,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "de220011-8e08-4a18-9115-0aee5f3c9f0f")
+			(uuid "525035f4-8f54-45a6-8008-4f40ba96de65")
 		)
 		(pin "2"
-			(uuid "8531258e-7b2e-43ca-9e2c-f5d4184bfa18")
+			(uuid "fb725620-ecfc-41cf-8a4d-f0d158a64b5a")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -7000,7 +7000,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9f537245-a888-41fb-ae7e-615d1cfe2ce0")
+		(uuid "b05248ef-3048-44a7-8909-f37d366610e8")
 		(property "Reference" "#PWR64"
 			(at 114.3 67.31 0)
 			(effects
@@ -7048,7 +7048,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "209e8e50-9b6f-4954-8f11-5ebcfdad4dfb")
+			(uuid "edb58b21-1a13-45c9-ac3e-484eb0b84569")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -7211,10 +7211,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9f777660-177b-45b1-badd-f0164720b287")
+			(uuid "f1c9aadc-eac0-4958-96a3-f53a7a1dd04d")
 		)
 		(pin "2"
-			(uuid "e5a4a4db-f00b-4067-a47f-a9f52284e7ef")
+			(uuid "f3dad294-05fe-4fb3-af8b-0a3c14c87d44")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -7249,7 +7249,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9f15c8f2-31c6-4cac-b0bd-f804f0bdea54")
+		(uuid "a6c58f04-020a-4e9d-81de-c82e696a2155")
 		(property "Reference" "#PWR65"
 			(at 123.19 62.23 90)
 			(effects
@@ -7260,7 +7260,7 @@
 			)
 		)
 		(property "Value" "+3V3_ESP"
-			(at 120.65 60.452 90)
+			(at 118.11 60.452 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7295,7 +7295,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9882f823-7b87-4128-8cf8-107bf9c12380")
+			(uuid "8a0cfda3-d54d-4fe8-b7e2-8c7edd2964cf")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -7329,7 +7329,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -7459,10 +7458,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "83d09f1d-2964-4fc5-9c2e-ccd5b9237d09")
+			(uuid "92f92b7c-11df-49dd-95c4-bfa001a3cc22")
 		)
 		(pin "2"
-			(uuid "c47d7261-9369-4213-b09f-ea768fd6e621")
+			(uuid "98536f37-e6af-41bd-b83a-c1922b8abe77")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -7491,7 +7490,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 160.02 127 90)
+		(at 160.02 129.54 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7499,7 +7498,7 @@
 		(dnp no)
 		(uuid "ea73cc5b-5f9a-5a15-9226-83f3e7c250f6")
 		(property "Reference" "R27"
-			(at 160.02 124.587 90)
+			(at 160.02 127.127 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7507,16 +7506,15 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 160.02 129.413 90)
+			(at 160.02 131.953 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7525,7 +7523,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7534,7 +7532,7 @@
 			)
 		)
 		(property "Description" "Resistor 0 ohm jumper 0603"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7543,7 +7541,7 @@
 			)
 		)
 		(property "MPN" "0603WAF0000T5E"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7552,7 +7550,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7561,7 +7559,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7570,7 +7568,7 @@
 			)
 		)
 		(property "JLC_Type" "Basic"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7579,7 +7577,7 @@
 			)
 		)
 		(property "Alt_MPN" "RC0603JR-070RL (YAGEO)"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7588,7 +7586,7 @@
 			)
 		)
 		(property "Alt_LCSC" "C95177"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7597,7 +7595,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7606,7 +7604,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7615,7 +7613,7 @@
 			)
 		)
 		(property "Stock" "JLC 14046044"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7624,7 +7622,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7633,7 +7631,7 @@
 			)
 		)
 		(property "Notes" "REMOVE FOR MODULE (REQ-21): series link U3 GPIO4 <-> shared net GPS_TX; remove with R25 when a SuperMini is plugged"
-			(at 160.02 127 0)
+			(at 160.02 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7642,198 +7640,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "98bb4d43-4cab-48ae-a1b5-fa9e833ab292")
+			(uuid "b3b4836a-bc69-40f4-8924-ed9c8f74389f")
 		)
 		(pin "2"
-			(uuid "2efeaff7-634d-4507-acfe-309821b04250")
+			(uuid "9d9353c3-0a1d-41bc-961b-01f74f1bd94e")
 		)
 		(instances
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/6deb71f4-7434-4976-bfff-41e0a33341b5"
 					(reference "R27")
-					(unit 1)
-					(variant
-						(name "FULL_MOD")
-						(dnp yes)
-					)
-					(variant
-						(name "GPS_ASM")
-						(dnp yes)
-					)
-					(variant
-						(name "GPSONLY_MOD")
-						(dnp yes)
-					)
-					(variant
-						(name "GPSONLY_ASM")
-						(dnp yes)
-					)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 160.02 132.08 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e6fe0229-c46a-53b0-a316-a81be9f1c1aa")
-		(property "Reference" "R28"
-			(at 160.02 129.667 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 160.02 134.493 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor 0 ohm jumper 0603"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0603WAF0000T5E"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C21189"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "JLC_Type" "Basic"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_MPN" "RC0603JR-070RL (YAGEO)"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_LCSC" "C95177"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Lifecycle" "Active"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "JLC 14046044"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Checked" "2026-11-30"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Notes" "REMOVE FOR MODULE (REQ-21): series link U3 GPIO5 <-> shared net ESP_RX; remove with R25 when a SuperMini is plugged"
-			(at 160.02 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0ff77b67-5405-4865-b1b3-becb5e903a5e")
-		)
-		(pin "2"
-			(uuid "bf96ad38-2ece-4599-8347-afb7a03c5f09")
-		)
-		(instances
-			(project "ASELGATE_4021"
-				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/6deb71f4-7434-4976-bfff-41e0a33341b5"
-					(reference "R28")
 					(unit 1)
 					(variant
 						(name "FULL_MOD")
@@ -7863,8 +7678,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d0a84037-fb39-5e24-b2b8-f28253fb692f")
-		(property "Reference" "R29"
+		(uuid "e6fe0229-c46a-53b0-a316-a81be9f1c1aa")
+		(property "Reference" "R28"
 			(at 160.02 134.747 90)
 			(effects
 				(font
@@ -7878,7 +7693,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -7998,7 +7812,7 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "REMOVE FOR MODULE (REQ-21): series link U3 GPIO6 <-> shared net ESP_TX2; remove with R25 when a SuperMini is plugged"
+		(property "Notes" "REMOVE FOR MODULE (REQ-21): series link U3 GPIO5 <-> shared net ESP_RX; remove with R25 when a SuperMini is plugged"
 			(at 160.02 137.16 0)
 			(effects
 				(font
@@ -8008,10 +7822,192 @@
 			)
 		)
 		(pin "1"
-			(uuid "e81146f7-ae63-422a-b3f4-ce251fa89d03")
+			(uuid "d47babe4-a2bf-4211-8dd2-c8c4e77fb388")
 		)
 		(pin "2"
-			(uuid "ab5a28a4-96cc-420c-b1c0-3892f87f7876")
+			(uuid "21894e1c-cbb2-468d-9c5f-c5ecba57d9b6")
+		)
+		(instances
+			(project "ASELGATE_4021"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/6deb71f4-7434-4976-bfff-41e0a33341b5"
+					(reference "R28")
+					(unit 1)
+					(variant
+						(name "FULL_MOD")
+						(dnp yes)
+					)
+					(variant
+						(name "GPS_ASM")
+						(dnp yes)
+					)
+					(variant
+						(name "GPSONLY_MOD")
+						(dnp yes)
+					)
+					(variant
+						(name "GPSONLY_ASM")
+						(dnp yes)
+					)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 160.02 144.78 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d0a84037-fb39-5e24-b2b8-f28253fb692f")
+		(property "Reference" "R29"
+			(at 160.02 142.367 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 160.02 147.193 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 0 ohm jumper 0603"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC_Type" "Basic"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_MPN" "RC0603JR-070RL (YAGEO)"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_LCSC" "C95177"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Lifecycle" "Active"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "JLC 14046044"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Checked" "2026-11-30"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "REMOVE FOR MODULE (REQ-21): series link U3 GPIO6 <-> shared net ESP_TX2; remove with R25 when a SuperMini is plugged"
+			(at 160.02 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "343967c0-6ded-4237-aa44-7362e2830ac0")
+		)
+		(pin "2"
+			(uuid "3ca261f9-0289-4938-9991-831a6565f70c")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -8040,7 +8036,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 160.02 142.24 90)
+		(at 160.02 152.4 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8048,7 +8044,7 @@
 		(dnp no)
 		(uuid "81aefb6a-61f6-54e8-b910-bd90bbe7ecee")
 		(property "Reference" "R30"
-			(at 160.02 139.827 90)
+			(at 160.02 149.987 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8056,16 +8052,15 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 160.02 144.653 90)
+			(at 160.02 154.813 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8074,7 +8069,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8083,7 +8078,7 @@
 			)
 		)
 		(property "Description" "Resistor 0 ohm jumper 0603"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8092,7 +8087,7 @@
 			)
 		)
 		(property "MPN" "0603WAF0000T5E"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8101,7 +8096,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8110,7 +8105,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8119,7 +8114,7 @@
 			)
 		)
 		(property "JLC_Type" "Basic"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8128,7 +8123,7 @@
 			)
 		)
 		(property "Alt_MPN" "RC0603JR-070RL (YAGEO)"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8137,7 +8132,7 @@
 			)
 		)
 		(property "Alt_LCSC" "C95177"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8146,7 +8141,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8155,7 +8150,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8164,7 +8159,7 @@
 			)
 		)
 		(property "Stock" "JLC 14046044"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8173,7 +8168,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8182,7 +8177,7 @@
 			)
 		)
 		(property "Notes" "REMOVE FOR MODULE (REQ-21): series link U3 GPIO7 <-> shared net ESP_RX2; remove with R25 when a SuperMini is plugged"
-			(at 160.02 142.24 0)
+			(at 160.02 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8191,10 +8186,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0a730616-e06b-4653-a273-ec72a211a4a1")
+			(uuid "86054a0a-cd68-40cb-9ff8-eaf87f43d96d")
 		)
 		(pin "2"
-			(uuid "f5562565-2ca8-40d4-b914-ceeb7a1f3536")
+			(uuid "32247344-80cb-4534-a87d-ffaaf634f85d")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -8223,7 +8218,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 160.02 147.32 90)
+		(at 160.02 160.02 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8231,7 +8226,7 @@
 		(dnp no)
 		(uuid "2d4de8de-0496-54a4-825d-3f78c3d1a94f")
 		(property "Reference" "R31"
-			(at 160.02 144.907 90)
+			(at 160.02 157.607 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8239,16 +8234,15 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 160.02 149.733 90)
+			(at 160.02 162.433 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8257,7 +8251,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8266,7 +8260,7 @@
 			)
 		)
 		(property "Description" "Resistor 0 ohm jumper 0603"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8275,7 +8269,7 @@
 			)
 		)
 		(property "MPN" "0603WAF0000T5E"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8284,7 +8278,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8293,7 +8287,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8302,7 +8296,7 @@
 			)
 		)
 		(property "JLC_Type" "Basic"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8311,7 +8305,7 @@
 			)
 		)
 		(property "Alt_MPN" "RC0603JR-070RL (YAGEO)"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8320,7 +8314,7 @@
 			)
 		)
 		(property "Alt_LCSC" "C95177"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8329,7 +8323,7 @@
 			)
 		)
 		(property "Alt_DropIn" "drop-in (same package, equal or better rating)"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8338,7 +8332,7 @@
 			)
 		)
 		(property "Lifecycle" "Active"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8347,7 +8341,7 @@
 			)
 		)
 		(property "Stock" "JLC 14046044"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8356,7 +8350,7 @@
 			)
 		)
 		(property "Checked" "2026-11-30"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8365,7 +8359,7 @@
 			)
 		)
 		(property "Notes" "REMOVE FOR MODULE (REQ-21): series link U3 GPIO10 <-> shared net GPS_RX; remove with R25 when a SuperMini is plugged"
-			(at 160.02 147.32 0)
+			(at 160.02 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8374,10 +8368,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "69e8a5b7-dfaa-469e-8baf-700b3318fd60")
+			(uuid "bef13ce8-fbbc-4812-b350-cb408c6a99f4")
 		)
 		(pin "2"
-			(uuid "7d8d5401-c3aa-4338-bea9-08c07adba91d")
+			(uuid "2855aec6-cea5-4f42-be6a-18832b4b1747")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -8457,7 +8451,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5f173ed3-771b-4856-8db0-7d376b7fc911")
+			(uuid "bb747521-3927-4e37-9224-28ef98aee0bc")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -8521,7 +8515,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9e3b0df9-ebec-439a-936d-6a824253e7c6")
+			(uuid "470f20ef-7170-4a2f-8f4e-61e58cd9cf97")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -8684,10 +8678,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea4925fa-dfa4-4261-928a-3a0f888e0cf6")
+			(uuid "f4fdf19f-430e-4e64-9dd5-79c14024683f")
 		)
 		(pin "2"
-			(uuid "f66261a7-1a27-4050-9164-fd5adc5c711f")
+			(uuid "032601a9-d330-409a-9522-7f8f7aa800f1")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -8866,10 +8860,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b549b23c-bab4-4072-8147-8ad1a09a04ba")
+			(uuid "7e2f9277-2333-4c40-8bcb-64ac61c6fea6")
 		)
 		(pin "2"
-			(uuid "a4aabf31-933a-40de-89c2-40d59ed92e00")
+			(uuid "d670b132-4915-468b-8a88-2ce6813ee343")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -8904,7 +8898,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "11a96690-9c71-4a52-9e7a-ee3c9291973d")
+		(uuid "aecbc044-df2f-4b39-a788-8dde85e672ca")
 		(property "Reference" "#PWR66"
 			(at 200.66 72.39 0)
 			(effects
@@ -8951,7 +8945,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "18f226e1-b922-4897-b1d5-39739e75b8c8")
+			(uuid "d5b4dac0-2a93-4c28-8940-6e6ef84ee92f")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -9114,10 +9108,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "717a17e2-c314-4f43-9a46-612ad2c42200")
+			(uuid "9bca5587-e954-430f-9cb8-8bebb74c9f2d")
 		)
 		(pin "2"
-			(uuid "18165fb8-dbc7-4fd4-9013-72ed7988ced5")
+			(uuid "81393080-09ce-40bb-8225-de441f6e207b")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -9152,7 +9146,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "55cd1f9a-98b0-44d2-be3f-4eb7c3e54e4a")
+		(uuid "9e11cfc3-509e-4928-9bfc-87a935b87738")
 		(property "Reference" "#PWR67"
 			(at 175.26 102.87 0)
 			(effects
@@ -9200,7 +9194,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7b8f6114-4f37-4afc-b70b-c1835e3226da")
+			(uuid "f48a474f-5e56-42ef-b6d5-efdac59b20ab")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -9365,55 +9359,55 @@
 			)
 		)
 		(pin "A1"
-			(uuid "f36f4ee2-0a44-4d1c-a566-cc0cbdd51a66")
+			(uuid "3b6dfb96-34d5-4afb-ab69-df9c6fc60e9d")
 		)
 		(pin "A4"
-			(uuid "bdb60aea-3f1c-4a6d-b387-7784ae8e81d9")
+			(uuid "aa2f398c-b4fb-404d-b97f-adfb51d073fb")
 		)
 		(pin "A5"
-			(uuid "695645d7-6419-48d2-833d-4f2c48ab41ce")
+			(uuid "8aeb9841-592b-47db-ae3c-80e341949ec7")
 		)
 		(pin "A6"
-			(uuid "efff0e31-2c70-4df3-9fbf-0b5680d3c894")
+			(uuid "47495db5-b95c-473e-96d6-6c39e9d0debc")
 		)
 		(pin "A7"
-			(uuid "92270e35-7813-4e5b-8ae6-cdaf36ccf844")
+			(uuid "ad146c2c-a402-4eaf-bd13-4029d9d87c9f")
 		)
 		(pin "A8"
-			(uuid "b94f623b-2571-4abe-b0c4-6e57d8506452")
+			(uuid "01411cee-b5ae-4a33-b9b1-707a05d15a8b")
 		)
 		(pin "A9"
-			(uuid "7aa8383b-519c-49f2-ba56-d3b2adf21b80")
+			(uuid "2144481e-2413-4425-8f32-1736769a7a15")
 		)
 		(pin "A12"
-			(uuid "4d43ba16-3e8a-4636-b483-5994751f5ad8")
+			(uuid "63cd725f-a146-40cf-a5c9-305311d47c98")
 		)
 		(pin "B1"
-			(uuid "25423729-c02e-4632-8e54-70683524a3c0")
+			(uuid "e9318dab-c5a2-4fc1-b0bc-9fd04ee3d6c9")
 		)
 		(pin "B4"
-			(uuid "8fda617b-9428-4a46-b39a-77c3875cf7f5")
+			(uuid "936c66cd-2e0f-49d0-83af-342e951f90ba")
 		)
 		(pin "B5"
-			(uuid "8bb2dca7-e9d3-4d60-b50b-5caee8abbe52")
+			(uuid "27bb1c8d-9842-4e13-b66a-7e1716049df2")
 		)
 		(pin "B6"
-			(uuid "4e867739-f78b-42ec-8920-c04994f01214")
+			(uuid "37d6d315-2619-45aa-b1af-ad00dcde3de9")
 		)
 		(pin "B7"
-			(uuid "09e352b8-c138-4d8b-b027-89458573b159")
+			(uuid "667bceab-cdf7-4124-95bb-669e07225aa5")
 		)
 		(pin "B8"
-			(uuid "0ba061ce-86b5-483b-a011-500808b76e4e")
+			(uuid "3500cbdf-7518-4f57-9971-e83747c4beca")
 		)
 		(pin "B9"
-			(uuid "afb8f9ab-c636-40bd-84b7-0b8370d15332")
+			(uuid "215bf75d-a437-42be-92a9-2137f3b9e673")
 		)
 		(pin "B12"
-			(uuid "eae7adac-a01c-4fe7-9d0c-8f4592b622e0")
+			(uuid "af46ace6-bae0-4151-8519-dc371b397d43")
 		)
 		(pin "SH"
-			(uuid "da23f895-0db6-4c5a-ab2b-760346b624f3")
+			(uuid "293bed20-0eba-4f0e-96c6-14643837d7fa")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -9448,7 +9442,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c46387af-26b7-45bb-8f9d-114ce7216e3c")
+		(uuid "a09322a3-a106-49e9-aa9f-a2c77f25a0ab")
 		(property "Reference" "#PWR68"
 			(at 86.36 57.15 0)
 			(effects
@@ -9495,7 +9489,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d41ebc7-3ca2-4278-a457-452bac458d3f")
+			(uuid "8536968e-df33-47d0-bcb1-d45e35035405")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -9514,7 +9508,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d33a902b-efa6-4ba4-a185-3ed465c3b152")
+		(uuid "608eef7f-2915-4fde-a6ae-1a7a9dac2fe3")
 		(property "Reference" "#FLG69"
 			(at 81.28 62.23 0)
 			(effects
@@ -9560,7 +9554,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d673fbd4-5578-472d-97d1-b03d5160f163")
+			(uuid "0c0067ea-ea75-4229-ba9d-e272deb85153")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -9723,10 +9717,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ccd7331d-9038-41bc-b946-c2c14f79a310")
+			(uuid "85ede1aa-ab37-4484-ba15-cb83264a615d")
 		)
 		(pin "2"
-			(uuid "daf1a54f-b85f-4f91-86ce-c384c7f3d852")
+			(uuid "1c844957-6225-4e5a-9375-ab30c5c30d16")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -9905,10 +9899,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "fbe2126e-12e5-4aa5-807e-990dfc622e4e")
+			(uuid "d808a44e-787b-4d89-8df6-6967d5bbe666")
 		)
 		(pin "2"
-			(uuid "a3bfa86c-19b5-47fb-808f-7c5003fda8ae")
+			(uuid "a40ffe1f-81c6-4b04-a934-36cb920ea4b8")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -9943,7 +9937,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9378f880-8634-48dc-ac00-6dd6880f094b")
+		(uuid "f90e9d09-6c70-4201-a835-13ea7c1fdaa5")
 		(property "Reference" "#PWR70"
 			(at 90.17 72.39 0)
 			(effects
@@ -9990,7 +9984,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "583f0ff1-6abe-4db9-a1b3-69091c9d240f")
+			(uuid "06d628cf-e32d-485f-bcb8-5355923d068e")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -10009,7 +10003,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cf29cce9-04e4-4c3f-85cd-a3b2ca2cd07f")
+		(uuid "7e053cf2-0ca7-4bb8-add9-43342dc53963")
 		(property "Reference" "#PWR71"
 			(at 60.96 110.49 0)
 			(effects
@@ -10056,7 +10050,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fe733dd1-80fc-4cd9-9ea3-01de11951675")
+			(uuid "619a9d56-575a-4e9b-854a-ed2a436f671b")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -10221,22 +10215,22 @@
 			)
 		)
 		(pin "1"
-			(uuid "50e907c7-b4dc-4df4-bc09-45a7cdce8f5b")
+			(uuid "840d25b6-d677-439e-bfad-760165eb50a1")
 		)
 		(pin "2"
-			(uuid "af140a97-f8c4-43ef-a078-22ef1fac90c5")
+			(uuid "6c7da652-db4b-4cc3-ac0e-9ba7b8e1f81f")
 		)
 		(pin "3"
-			(uuid "21befed2-2983-45c8-a239-8dd822c68727")
+			(uuid "e6145023-a71e-478e-8afd-e2c56047803a")
 		)
 		(pin "4"
-			(uuid "304acb0d-ea76-4d15-8f56-38cd0cc9e016")
+			(uuid "b7853ccf-6c14-4a00-b85d-b2ef1c6cf5ee")
 		)
 		(pin "5"
-			(uuid "77aaa47d-5130-41c3-ba81-d7e0ba74bff7")
+			(uuid "256f2404-83fa-4767-a2de-4e81ba8d089b")
 		)
 		(pin "6"
-			(uuid "cf721188-b7dd-4e17-970e-63249a619b8b")
+			(uuid "b6a1639c-ccba-4250-a1b1-e453496a9038")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -10271,7 +10265,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b47b5351-7761-4d9c-8f25-188c09651059")
+		(uuid "5e2ad14a-7f68-4a62-bd79-99588b6aa458")
 		(property "Reference" "#PWR72"
 			(at 93.98 97.79 0)
 			(effects
@@ -10319,7 +10313,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6399021-4766-430b-84f1-c75e844dfe85")
+			(uuid "28056119-9406-44d8-96ab-8eb699f0a05f")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -10483,10 +10477,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "01565342-4d17-4f37-8b3b-ae47220e6173")
+			(uuid "052fa65c-bcf8-443b-a2dc-6b4d125a02f9")
 		)
 		(pin "2"
-			(uuid "f964d62f-39e7-4943-9cdb-b8d5b1427312")
+			(uuid "9687bc2f-cefc-49ea-b3bc-d229fdc4f4de")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -10666,10 +10660,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e77fef47-79ca-4aec-bc8d-5580a8f96dd9")
+			(uuid "add37b58-b6af-4bb2-8a8b-efba5226787b")
 		)
 		(pin "2"
-			(uuid "d5c784c1-54d8-41c9-b346-6a3be8eccac5")
+			(uuid "f7617667-6fc2-4a33-8753-a6377977eed3")
 		)
 		(instances
 			(project "ASELGATE_4021"

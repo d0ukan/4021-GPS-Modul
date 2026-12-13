@@ -294,7 +294,7 @@ def esp32c3_mini1():
     s = s[:s.rstrip().rfind(")")]
     s += "\n" + rect(-6.7, -11.1, 6.7, 5.7, "F.CrtYd", 0.05)   # HW-051: module + 0.1 mm (clear of the J2/J3 pads)
     s += keepout("ESP32-C3 antenna keep-out", [(-8.6, -16.0), (8.6, -16.0), (8.6, -5.6), (-8.6, -5.6)], False)
-    return name, s + end("${KICAD10_3DMODEL_DIR}/RF_Module.3dshapes/ESP32-C6-MINI-1.step")
+    return name, s + end(PRJ3D + "WIFIM-SMD_ESP32-C3-MINI-1.step", offset=(0, 2.715, 0))   # HW-078: LCSC C41349510 model, shield on the pad field
 
 
 # ------------------------------------------------------------------ 0.96" SSD1306 OLED socket + M2 holes (HW-052)

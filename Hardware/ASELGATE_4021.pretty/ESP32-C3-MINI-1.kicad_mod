@@ -593,8 +593,8 @@
 		(polygon (pts (xy -8.6 -16) (xy 8.6 -16) (xy 8.6 -5.6) (xy -8.6 -5.6)))
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/RF_Module.3dshapes/ESP32-C6-MINI-1.step"
-		(offset (xyz 0 0 0))
+	(model "${KIPRJMOD}/ASELGATE_4021.3dshapes/WIFIM-SMD_ESP32-C3-MINI-1.step"
+		(offset (xyz 0 2.715 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))
 	)

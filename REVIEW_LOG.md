@@ -1491,3 +1491,112 @@ Scope: schematic only. `Hardware/tools/build.py` (V_ESP_SOCK / V_GPS_SOCK: base 
 | Designer check | R03 working tree | `kicad-cli sch erc --severity-all` 0 errors 0 warnings; BOM drafts: default J2/J3/J4 DNP empty (fitted); FULL_MOD all fitted; ESP_ASM J2/J3 DNP; GPS_ASM J4 DNP; GPSONLY_MOD J2/J3 DNP; GPSONLY_ASM J2/J3/J4 DNP; PDF in `E:\Tools\work\ASELGATE_4021\hw074\` | PASS (needs review) |
 
 Note: with the sockets fitted in the default, a module must not be plugged while the REQ-21 isolation parts are fitted (note 8). The PCB footprints are unchanged, but DNP flags on the board (pcb_build.py) were not updated; sync at the next board step.
+
+## HW-075 Reviewer 2 of 2 (independent, clean context): R03 schematic at a50ab8f (REQ-18..22 delta vs b84eaca + overall sanity)
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic review (High, reviewer 2/2) | R03 a50ab8f | `kicad-cli sch erc --severity-all` 0 / 0; own netlist (kicad-cli XML + script, `E:\Tools\work\ASELGATE_4021\rev_sch_r03_b\`): +3V3_ESP = {R25, C18, C19, R9-R12, U3.3} only, +3V3_GNSS = {FB1, C23, C24, R17, R21, R22, U6.6/8} only, U3 IO3/4/5/6/7/10 reach the shared nets only via R26-R31, U6 TXD/RXD only via R32/R33 (R22 pull-up on the U6 side); U3 EN/BOOT/IO2/IO8 straps, U6 ON/OFF, 1PPS (TP12), VCC_RF/antenna bias and USB D+/D- (J6/U4 only) have no shared-net path; J2/J3/J4 pinout vs SuperMini / GY-NEO6M OK; GPIO0/1 and J2.7/J2.8 no-connect; per-variant DNP flags parsed from the 6 variants (DEF / FULL_MOD / ESP_ASM / GPS_ASM / GPSONLY_MOD / GPSONLY_ASM) match the README / Contents tables; leftover OLED text only in the revision history rows | **PASS** (0 BLOCKER, 0 MAJOR, 3 MINOR/INFO) |
+
+| Finding ID | Severity | Location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW075-01 | MINOR | `esp32` / `gnss` sheet titles | Titles still say "alternative - fit ONE" while R03 fits J2/J3/J4 together with U3/U6 by default (REQ-20). | Reword ("sockets fitted, plug only after removing the REMOVE FOR MODULE parts"). | OPEN |
+| HW075-02 | INFO | U5 / J6 (Power) | After R25-R31 removal U5 (AP2112K, VBUS) still feeds +3V3 (source-only OR, documented in esp32 note and Power note 12). Acceptable, but USB-C J6 plus the SuperMini's own USB are then two USB sources on the module 3V3 pin. | Optional: one sentence in note 8 / interface note 5. | INFO |
+| HW075-03 | INFO | FB1 | GZ1608D601TF = LCSC / JLC **C1002** confirmed (JLC page `Sunlord-GZ1608D601TF/C1002`, LCSC datasheet `2310301640_Sunlord-GZ1608D601TF_C1002.pdf`): 0603, 600R @100 MHz, 200 mA, DCR 0.45 ohm, JLC Basic. 76 mA worst (26 mA + 50 mA antenna limit) gives 34 mV drop, 2.6x current margin: suitable. The Datasheet field holds the JLC page, not the PDF. | Optional: point Datasheet to the LCSC PDF. | INFO |
+
+## HW-076 Reviewer 1 of 2 (independent): R03 schematic at a50ab8f (REQ-18..22 delta vs b84eaca + overall sanity)
+
+Scope: schematic only, design files not modified, no projectctl record. Work dir `E:\Tools\work\ASELGATE_4021\rev_sch_r03_a\` (KiCad 10 `kicad-cli`; b84eaca extracted with `git archive`). Rules: SCH-05/07/09..12, REV-15/16/18, VER-13. Findings written before reading HW-075.
+
+Checks and evidence:
+- **ERC** `sch erc --severity-all` at a50ab8f: 0 violations (ignored-check list unchanged vs R02).
+- **Netlist delta** (own pin-connectivity diff b84eaca -> a50ab8f): only J8 / R23 / R24 / C28 / C29 / I2C_SDA / I2C_SCL removed (J2.7 / J2.8 / U3.12 / U3.13 now NC-flagged single-pin nets), new rails `+3V3_ESP` (U3.3, C18, C19, R9-R12 via R25) and `+3V3_GNSS` (U6.6/8, C23, C24, R17, R21, R22 via FB1), U3 IO3/4/5/6/7/10 via R26-R31, U6 TXD/RXD via R32/R33 (R22 moved to U6_RXD). No other net change.
+- **Isolation (REQ-21)** own flood script: with R25-R31 removed nothing from U3 reaches `+3V3` or a shared net through passives; with FB1/R32/R33 removed U6 reaches nothing, even with U1/U2/U4/U5 treated as conducting. Only U3 path left = ESP_D+/- -> R15/R16 -> U4 -> VBUS -> D7 -> U5 -> +3V3: D7 blocks +3V3 -> VBUS, so a plugged SuperMini cannot back-power U3; EN/BOOT/IO2/IO8 straps, TXD0/RXD0 TPs, 1PPS TP12, ON/OFF, VBAT, VCC_RF are block-local. Control with parts fitted reaches all shared nets.
+- **Straps:** IO9 R10 + SW2, IO8 R11, IO2 R12, EN R9/C20 all on +3V3_ESP; GPIO0/1 NC. OK.
+- **BOM, 6 variants** (`sch export bom --variant`): default = U3 + U6 blocks incl. R25-R33/FB1 + J2/J3/J4 fitted, DNP M1/M2/R20/R21/C25/C26/FC1; FULL_MOD / ESP_ASM / GPS_ASM / GPSONLY_MOD / GPSONLY_ASM fit/DNP exactly as the README R03 table and Contents note; isolation parts follow their block.
+- **FB1:** JLC part API (2026-12-13): **C1002** = Sunlord GZ1608D601TF, Basic, stock 939378, 0603, 600R +-25 % @100 MHz, 200 mA, DCR 450 mOhm (LCSC catalogue page for C1002 returns "not found", the JLC listing is valid; ignore duplicate C9900102346, stock 0). Load 26 mA + antenna <= 20 mA (limit 50 mA) -> 46..76 mA, 2.6x margin, drop 21..34 mV. OK.
+- **0R:** C21189 0603WAF0000T5E Basic (stock 21 M), 0603 jumper (UNI-ROYAL spec 1 A) vs R25 ~0.35 A Wi-Fi peak. OK.
+- **Generator:** `build.py` run on a copy of a50ab8f: all files equal except random wire/text UUIDs; 105 symbol UUIDs kept.
+- **Leftover OLED:** only in revision history and the cover render caption (R02 render).
+
+| Finding ID | Severity | Location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW076-01 | MINOR | esp32 R26-R31, gnss R32/R33 | Value "0R" hidden (`hide yes`) on all 8 new series parts (R25 and FB1 shown); gnss sheet has no "0R" note near R32/R33. SCH-11. | Show the values. | OPEN |
+| HW076-02 | MINOR | esp32 sheet, R12 / U3 | New `+3V3_ESP` power-symbol text at R12 touches the R12 reference; U3 value text is crossed by the pin-3 wire. SCH-11. | Move the fields / symbol. | OPEN |
+| HW076-03 | MINOR | esp32 / gnss sheet titles | "SuperMini sockets J2/J3 = alternative - fit ONE" / "GY-NEO6MV2 socket J4 = alternative - fit ONE" conflict with REQ-20 (sockets fitted with U3/U6). | Reword e.g. "plug a module only after REMOVE FOR MODULE". | OPEN |
+| HW076-04 | MINOR | FB1 Datasheet field | Field = JLC part page, not a datasheet (designer: PDF not downloaded). | Set the Sunlord / LCSC datasheet URL. | OPEN |
+| HW076-05 | INFO | Power note 16(a) | "USB-only cold start with the J4 GPS module and U6 fitted" (R02 text) now reads as both GPS on GPS_TX. | "J4 module or U6". | INFO |
+| HW076-06 | INFO | Antenna bias | Buck low corner 3.141 V - FB1 ~0.02 V - R19 10R x 20 mA = ~2.92 V at the antenna, under the REQ-14 3.0 V antenna minimum at a 20 mA antenna (mostly from R19, already in R02). | Check at bring-up, or pick an antenna rated 2.8 V+. | INFO |
+| HW076-07 | INFO | connector note 4, cover | "variants Full/A/B" R01 naming; cover render still R02 with OLED (documented, update after layout). | At the next doc change. | INFO |
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic review #1 (High, reviewer 1 of 2) | R03 a50ab8f (base b84eaca) | ERC 0; netlist delta; isolation flood; 6-variant BOM; FB1 / 0R JLC API check; generator rerun; PDF readability | **PASS** (0 BLOCKER, 0 MAJOR, 4 MINOR, 3 INFO) |
+
+## HW-077 Designer: R03 schematic review fixes + PCB placement only (no routing, LAY-35)
+
+Scope: Part A schematic fixes from HW-075 / HW-076 (`build.py`, `docsheets.py`, regenerated via `export.sh`, keepuuid); Part B placement in `Hardware/tools/pcb_build.py` (run `--noroute`) -> `Hardware/ASELGATE_4021.kicad_pcb`, `.kicad_dru`, `.kicad_pro` (board section). Not committed. Work files / images `E:\Tools\work\ASELGATE_4021\hw077\`.
+
+Part A: HW076-01 R26-R33 "0R" shown (esp32 isolation rows 6 mm pitch); HW076-02 +3V3_ESP text off the R12 ref, U3 value moved below-left of the GND pin; HW076-03 / HW075-01 esp32 / gnss sheet titles reworded to REQ-20; HW076-04 / HW075-03 FB1 Datasheet = LCSC PDF (C1002); HW076-05 note 16(a) "J4 GPS module or U6"; HW076-07 connector note 4 / 5 R03 variant names; HW075-02 Contents note 8 caution (plugged SuperMini on its own USB = second 3V3 source, U5 still feeds +3V3).
+
+Part B: OLED J8 / M2 holes / R23 / R24 / C28 / C29 / I2C removed (board rebuilt from the R03 netlist); R25-R33 / FB1 placed; board 84.75 x 75.50 -> **84.75 x 64.00 mm** (R2 corners, H1-H4 at the corners); KiCad design variants (FULL_MOD, ESP_ASM, GPS_ASM, GPSONLY_MOD, GPSONLY_ASM) written to the footprints from the schematic, J2/J3/J4 fitted in the default; +3V3_ESP / +3V3_GNSS in net class 3V3. Blocks unchanged: J1 / F1 / power / RS232 / J4 / J2-J3 / U3 / J6 / U6 + RF chain / J7, HW-061 channel x 59.5..64.7 free. Moved: R11 (left of U3), R13 / R14 (below U4), LDO D7 / C22 / U5 / C21, SW1 / SW2 (former OLED area), LED column D5 / D6 / D4 + UART TPs up under J7, J5, text block.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree (base a50ab8f) | `kicad-cli sch erc --severity-all` 0 errors 0 warnings; `pcb drc --schematic-parity --severity-all`: 0 courtyard / edge / silk / text errors, 138 unconnected (unrouted, expected), 8 pth_inside_courtyard (excluded, J3 in J2, HW-010), parity only the 5 BOM-only parts without footprint (FC1, M1, M2, M3, W1); variant DNP flags in the board = schematic; images `ASELGATE_4021-R03_placement_*.png` | Placement PASS for user check; routing after the user placement OK |
+
+Open: user placement OK (LAY-35); fixed copper in `pcb_build.py` (R02_ROUTES GND stubs at R14 / U4, R01 ROUTES / VIAS for the moved TP / J5 / LED area) must be updated in the routing step; stock KiCad 10 3D models for U3 / U6 / J6 / SW1 / SW2 are missing in the installation (pads only in the render, as R02).
+
+## HW-078 Designer: R03 placement stage, 3D models + silk (no routing)
+
+Scope: user feedback on the HW-077 placement (fitted ICs / connectors missing in the 3D render, board must look fully assembled; R26 / R12 refs hard to read). `Hardware/tools/pcb_build.py --noroute` re-run (source of truth for placement / models), not committed. Work files / images `E:\Tools\work\ASELGATE_4021\hw078\`.
+
+3D models (untrusted EasyEDA / LCSC downloads, read as model data only; STEP copied into `Hardware/ASELGATE_4021.3dshapes/`, `${KIPRJMOD}` paths, set in `pcb_build.py` `MODELS_3D` / `apply_models`; U3 also in `footprints.py` and `ASELGATE_4021.pretty/ESP32-C3-MINI-1.kicad_mod`). Offsets in KiCad file convention (offset +Y = footprint -Y), checked with top / iso / bottom close-up renders and a STEP-vs-WRL pixel diff:
+
+| Ref | Model (LCSC) | Offset xyz mm | Rotate z | Check |
+| :--- | :--- | :--- | :--- | :--- |
+| U3 | `WIFIM-SMD_ESP32-C3-MINI-1.step` (C41349510) | 0, 2.715, 0 | 0 | shield centred on the pad field, antenna end at the board top edge (module PCB 13.2 wide = silk frame), identical to the WRL at offset 0 |
+| U6 | `GPS-SMD_18P-L10.1-W9.7-P1.10-TL.step` (C5117921) | 0, 0, 0 | 0 | body 9.7 x 10.1 on the pad rows, pin-1 dot = pad 1 (top-left) |
+| J6 | `USB-C_SMD-TYPE-C-31-M-12_1.step` (C165948) | 0, -0.85, 0 | 180 | model is mirrored in y vs the footprint: turned 180, pins on the A1..B12 pad row (inside the 1.45 mm pads), shell tabs in the SH slots (bottom view), opening at the +x board edge (front 0.2 mm short of the edge) |
+| SW1 / SW2 | `SW_Push_1P1T_XKB_TS-1187A.step` (R02 simplified model) | 0, 0, 0 | 0 | leads on the 4 pads |
+
+Module models: J2 SuperMini and J4 GY-NEO6MV2 are user-supplied and not fitted; their `*_Module.wrl` envelopes are dropped from the J2 / J3 / J4 board footprints (`SHOW_MODULE_MODELS = False`), so only the empty PinSocket models show with the fitted U3 / U6 (KiCad 10 variants have no per-variant model visibility). Library footprints still carry the envelopes.
+
+Silk: R12 / R26 refs stay left, 90 deg, but each is shifted 0.4 mm toward the free gap (R12 ends at its own part, R26 starts at its own part), 1.07 mm clear of each other (were 0.27 mm, read as one string). Horizontal / above / below placements fail the 0.15 mm silk clearance (R0603 body silk, U3 silk frame, J2 outline, 1.0 mm minimum text). Only these two refs moved (compared against the HW-077 board: all footprint positions / DNP flags identical).
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree (base a50ab8f) | `pcb drc --schematic-parity --severity-all`: 0 courtyard / silk / edge / text errors, 138 unconnected (unrouted, expected), 8 pth_inside_courtyard (J3 in J2, HW-010), parity only FC1 / M1 / M2 / M3 / W1 (no footprint); images `placement_top.png`, `3D_top.png`, `3D_iso.png`, `closeup_U3 / U6 / J6 / SW1_SW2.png` | Placement PASS for user check; routing after the user placement OK (LAY-35) |
+
+## HW-079 Designer: R03 routing, cover render, antenna BOM fields
+
+Scope: route the approved R03 placement (HW-077 / HW-078), keep `Hardware/tools/pcb_build.py` as the source of placement / rules / fixed copper, cover render R03, user-supplied antenna BOM fields (coordinator add-on). Not committed. Work files / images `E:\Tools\work\ASELGATE_4021\hw079\` (backup of the pre-HW-079 board / pro / dru / pcb_build.py in `before\`).
+
+Method (LAY-14 hybrid): `PRE_FR=1 pcb_build.py` (placement, rules, fixed copper: RF GCPW + fence, USB pair, buck loop, VIN / +3V3 trunks at class width, CHASSIS ring + R6, REQ-21 feeds) -> Specctra DSN with all tracks locked, `via_at_smd off` and a via keep-out over every SMD pad (U3 EPAD excepted) -> Freerouting 2.6.0 (`-mp 40 -inc GND,Chassis`) -> SES merged at net-class width (FR copper on RF / USB / VBUS / VIN / CC dropped) -> stitching / coexistence vias / fills / islands / fragments (`finish.py` = pcb_build tail) -> board-level fixes below.
+
+pcb_build.py fixed copper updated for R03: VIN TP1 branch (B.Cu hop), RS232_TX2 / RX2 lanes to J5, +3V3 TP2 drop, U4.2 / R14.2 old GND stubs removed, CC1 / CC2 to the moved R13 / R14, new SuperMini-side +3V3 (C11/C12 -> J2.3 -> B.Cu x 65.53 -> FB1.1), +3V3_ESP R25 feed (J2.3/J2.4 gap neck `J2_GAP_NECK`, DRU rule 0.3 mm), USB D+/D- fixed (D+ B.Cu hop east of the D- via; the grid router's D+ loop around U4 closed a GND island), U4.2 GND vias (between the pin rows + below the pad, CC1 0.2 mm lower), R13.2 GND via, GND escape skips, C20 placement, R11 / C20 silk spots.
+
+Board-only edits (after FR, not reproduced by the generator; the .kicad_pcb is the routing source as in R02): FR router copper; ESP_EN re-tie to the moved C20 (via 60.25 / 14.6, B.Cu join to the x 61.38 run); IO8 via moved 0.85 mm down (63.70 / 16.30, clear of the R11 ref); +3V3 dangling end trimmed at (53.0, 29.55); USB_D- 0.13 mm FR stub removed; old U4.2 escape stub removed.
+
+Placement change (minimal, route impossible otherwise): **C20** (EN RC 1 uF) from (53.9, 14.8) between the J2 / J3 rows to (60.5, 15.82) east of the J2 pins, 0.5 mm courtyard gap to R11 kept. Its old spot was enclosed on F.Cu by the +3V3_ESP feed, the J2 pins (0.84 mm gaps < 0.9 mm pour minimum) and GPS_RX, on B.Cu by GPS_TX / ESP_BOOT / ESP_RX2 and the J2 antenna keep-out: no GND path. New spot: C20.2 in the main F.Cu pour, ~5 mm of ESP_EN to U3 pin 8 (closer than before).
+
+| Item | Result |
+| :--- | :--- |
+| DRC `kicad-cli pcb drc --schematic-parity --severity-all` | 0 errors, 0 unconnected; only documented items: 8 pth_inside_courtyard (J3 in J2, HW-010), 5 parity (FC1 / M1 / M2 / M3 / W1, BOM-only) |
+| Via-in-pad check | PASS (U3.49 EPAD only) |
+| GND | 1 connected component; 21 pour pieces, all >= 2 vias (X-09) |
+| B.Cu signal | 697 mm total; top: GPS_TX 93, ESP_RX 82, RXD0 80, +3V3 78, TXD0 67, 1PPS 52, ESP_BOOT 50, GPS_RX 41, ESP_TX2 41, ESP_EN 33 mm; **0 mm in the NO_B areas** (U6 + 0.25, RF line / J7 strip + fence, U3 top row, U3 centre); U3 antenna keep-out copper-free F + B |
+| REQ-21 | U3/U6-side stubs: R26 2.2, R27 3.4, R28 2.4, R29 2.3, R30 3.0, R31 3.8, R32 2.6, R33 5.2 mm (incl. R22 pull-up), no vias; +3V3_ESP reached only via R25, +3V3_GNSS only via FB1; C23/C24 next to U6 |
+| USB pair | D+ 9.98 mm / 2 vias, D- 8.77 mm / 2 vias (J6 pin order vs USBLC6 pins: one crossing), 0.3 mm, FS 12 Mbit/s |
+| Widths | constant per class; documented necks only (CC1 0.15 at J6, +3V3_ESP 0.3 in the J2 gap, CHASSIS ring necks) plus the pre-existing R01 U2 / U1 fan-out pieces (+3V3 / GND 0.3 at U2, VIN 0.5 at U1.5) |
+| Silk | no silk on pads, no silk overlap (DRC); R11 ref below-right, C20 ref below-right |
+| Schematic | `export.sh`: ERC 0 errors / 0 warnings; cover render = `Review/R03/ASELGATE_4021-R03_PCB-3D-cover.png`, revision row HW-079 |
+| Antenna BOM (coordinator) | M3 = Taoglas AA.162.301111 (Ulysses, 1.8-5.5 V, 5-23 mA, IP67, supplier DigiKey / Mouser, no distributor number guessed); W1 = Taoglas CAB.011 (U.FL -> SMA(F) bulkhead, 1.13 mm, 95 mm, DigiKey 931-1098-ND); both USER-SUPPLIED, DNP for PCBA, not in PnP; REQ-14 text updated; no netlist change |
+
+Deviations for user acceptance: (1) +3V3_ESP 0.3 mm neck ~2.4 mm in the J2.3/J2.4 gap; (2) C18/C19 stay between the J2/J3 rows, ~11 mm of 0.6 mm track to U3.3 (approved placement); (3) C20 moved east of J2; (4) USB D+/D- 2 vias each; (5) B.Cu used for 697 mm of signal outside the protected areas (dense channel x 63-68 under the U3 / U6 column, Wi-Fi/GNSS bench check).
+
+Images: `HW079_routed_top_FCu.png`, `HW079_routed_bottom_BCu.png`, `HW079_routed_both.png`, `HW079_3D_top.png`, `HW079_3D_iso.png`.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree (base a50ab8f, not committed) | DRC / via-in-pad / X-09 / B.Cu scripts above, ERC 0/0 | Routed, ready for the independent PCB review |

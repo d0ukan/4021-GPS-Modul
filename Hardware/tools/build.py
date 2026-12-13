@@ -89,7 +89,7 @@ FB600 = dict(
     P("Inductor_SMD:L_0603_1608Metric", "GZ1608D601TF", "Sunlord", "C1002", "Basic",
       "BLM18KG601SN1D (Murata, 1.3 A, 150 mohm)", "C85833", "JLC 940149",
       "Ferrite bead 600 ohm @ 100 MHz, 200 mA, DCR 0.45 ohm, 0603",
-      ds="https://jlcpcb.com/partdetail/C1002",
+      ds="https://datasheet.lcsc.com/lcsc/2310301640_Sunlord-GZ1608D601TF_C1002.pdf",
       dropin="drop-in (BLM18KG601SN1D: 0603, 600 ohm @ 100 MHz, higher current / lower DCR)"), Checked="2026-12-13")
 TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-12-13", rev="R03", company="",
           comments=["ASELGATE_4021", "Full-assembled (+5 PCBA variants)", "TA2DOU - Dogu",
@@ -329,7 +329,7 @@ s.text(
     "    caps (~0.6 mC total) exceed the USB 10 uF / 50 uC guideline; limited by the U5 current limit (hobby use).\n"
     "15. D8 SMF5.0A clamps VBUS hot-plug ringing (cable L + C21 ceramic) toward AP2112 VIN abs max 6.5 V\n"
     "    (D8 breakdown 6.4-7.0 V, then -0.3 V over D7); confirm on the scope. U4 VBUS pin is ESD only.\n"
-    "16. BRING-UP CHECKS (REQ-13): (a) USB-only cold start with the J4 GPS module and U6 fitted: +3V3 rises\n"
+    "16. BRING-UP CHECKS (REQ-13): (a) USB-only cold start with the J4 GPS module or U6: +3V3 rises\n"
     "    monotonic, ESP32 boots; (b) VBUS at U5 VIN on hot-plug (scope, < 6.5 V); (c) sustained Wi-Fi TX + GNSS on\n"
     "    USB only: U5 case temperature, no thermal shutdown; (d) VBUS current at enumeration (host limit);\n"
     "    (e) radio only, USB cable to an unpowered host: J6 VBUS voltage / current (D7 leakage, bleed R if needed).\n"
@@ -636,19 +636,19 @@ s.text(
     "1. J1 shell (SH) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1); R6 0R bonds it to GND at one point.\n"
     "2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n"
     "3. TP1-TP9: 1.5x1.5 mm SMD probe pads, top side, no BOM line. No probe pads on J5 lines (J5 pins are probe points).\n"
-    "4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants Full/A/B).\n"
-    "5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (variant A). J5 TX/RX are board-side\n"
+    "4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n"
+    "5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (GPSONLY_*). J5 TX/RX are board-side\n"
     "   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302).",
     12, 116, 1.27)
 
 # ======================= ESP32 (ASSEMBLED) SHEET - R02 (HW-045, REQ-12/13) =======================
 s = es
-s.text("ESP32-C3-MINI-1 (assembled by default; SuperMini sockets J2/J3 = alternative - fit ONE)", 12, 22, 2, True)
+s.text("ESP32-C3-MINI-1 (assembled by default; J2/J3 sockets fitted too - plug a SuperMini only after REMOVE FOR MODULE)", 12, 22, 2, True)
 s.text("USB-C (device, USB 2.0 FS) + ESD", 30, 40, 1.5, True)
 s.text("RESET / EN (RC 10k / 1uF)", 66, 28, 1.5, True)
 # HW-060 (HW058-09): -N4 is NRND (DS v2.2 Table 1-1, since v1.5 2024-06-05) -> -H4X (Recommended, JLC C41349510)
 U3 = s.add(PROJECT + ":ESP32-C3-MINI-1", "U3", 'ESP32-C3-MINI-1-H4X', 120, 62, ref_at=(108, 39.5, "left"),
-           val_at=(132, 39.5, "right"),
+           val_at=(118.5, 83, "right"),
            fields=dict(P(PROJECT + ":ESP32-C3-MINI-1", 'ESP32-C3-MINI-1-H4X', "Espressif Systems", 'C41349510', "Extended",
                          'ESP32-C3-MINI-1-N4X (Espressif, -40..85 C, Recommended; JLC stock 0 on 2026-12-01)', 'C50390200', 'JLC 3624', 'ESP32-C3 (chip rev. v1.1, ESP32-C3FH4X) Wi-Fi 4 / BLE 5 module, 4 MB flash, -40..105 C, PCB antenna, 13.2x16.6x2.4 mm, 53 pads',
                          ds="https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf",
@@ -701,7 +701,7 @@ s.pwr("GND", 88, 54, hide_val=True)
 R12 = s.add("Device:R", "R12", "10k", 100, 50, 90, ref_at=(100, 48, "center"), val_at=(100, 52.2, "center"),
             fields=dict(R10K, Notes="GPIO2 strap pull-up (DS Table 4-3 note 2: pull up against glitches)"), **V_ESP)
 s.wire(R12.pin(2), U3.pin("IO2"))
-s.pwr("+3V3_ESP", 95, 50, 90, va=(95, 47.6, "center"))
+s.pwr("+3V3_ESP", 95, 50, 90, va=(93, 47.6, "center"))
 s.wire((95, 50), R12.pin(1))
 # R03 (HW-073, REQ-18): GPIO0 / GPIO1 unused after the OLED removal -> no-connect (free in firmware)
 for nm in ("IO0", "IO1"):
@@ -720,16 +720,16 @@ for nm, net, shape, ref in ISO_U3[3:]:
     s.label("U3_" + nm, 136, pt[1])
 s.text("REMOVABLE ISOLATION - REMOVE FOR MODULE (REQ-21)", 112, 90, 1.5, True)
 for i, (nm, net, shape, ref) in enumerate(sorted(ISO_U3, key=lambda t: int(t[0][2:]))):
-    y = 96 + 4 * i
+    y = 96 + 6 * i
     r = s.add("Device:R", ref, "0R", 126, y, 90, ref_at=(126, y - 1.9, "center"), val_at=(126, y + 1.9, "center"),
-              hide_val=True, fields=dict(R0R, Notes="REMOVE FOR MODULE (REQ-21): series link U3 GPIO%s <-> shared net "
+              fields=dict(R0R, Notes="REMOVE FOR MODULE (REQ-21): series link U3 GPIO%s <-> shared net "
                                                     "%s; remove with R25 when a SuperMini is plugged" % (nm[2:], net)),
               **V_ESP)
     s.wire((114, y), r.pin(1))
     s.label("U3_" + nm, 114, y)
     s.wire(r.pin(2), (140, y))
     s.hlabel(net, 140, y, 0, {"output": "output", "input": "input"}[shape])
-s.text("U3 side -> shared nets; all 0R 0603 (C21189), next to U3", 112, 119.5, 1.27)
+s.text("U3 side -> shared nets; all 0R 0603 (C21189), next to U3", 112, 131.5, 1.27)
 s.text(
     "REMOVE FOR MODULE (silkscreen list U3 block):\n"
     "R25 R26 R27 R28 R29 R30 R31\n"
@@ -848,7 +848,7 @@ s.text(
 
 # ======================= GNSS (ASSEMBLED) SHEET - R02 (HW-045, REQ-14) =======================
 s = gn
-s.text("ATGM336H-5N GNSS (assembled by default; GY-NEO6MV2 socket J4 = alternative - fit ONE)", 12, 22, 2, True)
+s.text("ATGM336H-5N GNSS (assembled by default; J4 socket fitted too - plug a GY-NEO6MV2 only after REMOVE FOR MODULE)", 12, 22, 2, True)
 s.text("ACTIVE-ANTENNA BIAS + RF (50 ohm) -> u.FL", 110, 40, 1.5, True)
 U6 = s.add(PROJECT + ":ATGM336H-5N", "U6", "ATGM336H-5NR32", 100, 64, ref_at=(88, 46.5, "left"), val_at=(112, 46.5, "right"),
            fields=P("RF_GPS:ublox_MAX", "ATGM336H-5NR32", "ZHONGKEWEI", "C5117921", "Extended",
@@ -900,7 +900,7 @@ s.nc(U6.pin("~{RESET}"))
 # R03 (HW-073, REQ-21): R33 (RXD) / R32 (TXD) series 0R, removable; U6 side = local nets U6_RXD / U6_TXD
 s.wire(U6.pin("RXD"), (49, 68))
 s.label("U6_RXD", 51, 68)
-R33 = s.add("Device:R", "R33", "0R", 46, 68, 90, ref_at=(46, 66.1, "center"), val_at=(46, 66.1, "center"), hide_val=True,
+R33 = s.add("Device:R", "R33", "0R", 46, 68, 90, ref_at=(46, 64.4, "center"), val_at=(46, 66.1, "center"),
             fields=dict(R0R, Notes="REMOVE FOR MODULE (REQ-21): series link shared GPS_RX (ESP32 GPIO10) -> U6 RXD; "
                                    "remove with FB1 / R32 when a GY-NEO6MV2 is plugged into J4"), **V_GPS)
 s.wire(R33.pin(1), (38, 68))
@@ -916,12 +916,12 @@ s.add("Connector:TestPoint", "TP12", "1PPS", 80, 70, 90, ref_at=(74.0, 70, "righ
       in_bom=False, fields=TPF2)
 s.wire(U6.pin("TXD"), (49, 72))
 s.label("U6_TXD", 51, 72)
-R32 = s.add("Device:R", "R32", "0R", 46, 72, 90, ref_at=(46, 70.1, "center"), val_at=(46, 70.1, "center"), hide_val=True,
+R32 = s.add("Device:R", "R32", "0R", 46, 72, 90, ref_at=(46, 73.9, "center"), val_at=(46, 75.6, "center"),
             fields=dict(R0R, Notes="REMOVE FOR MODULE (REQ-21): series link U6 TXD -> shared GPS_TX (ESP32 GPIO4, D5, "
                                    "R20); remove with FB1 / R33 when a GY-NEO6MV2 is plugged into J4"), **V_GPS)
 s.wire(R32.pin(1), (38, 72))
 s.hlabel("GPS_TX", 38, 72, 180, "output")
-s.text("NMEA 9600 -> ESP32 GPIO4 (REQ-16; R20 bypass to T1IN\nonly without ESP32); shared with J4 pin 3 / pin 2", 34, 75, 1.27)
+s.text("NMEA 9600 -> ESP32 GPIO4 (REQ-16; R20 bypass to T1IN\nonly without ESP32); shared with J4 pin 3 / pin 2", 34, 78.5, 1.27)
 s.text(
     "REMOVE FOR MODULE (silkscreen list U6 block):\n"
     "FB1 R32 R33\n"
@@ -1006,22 +1006,21 @@ s.text(
     12, 96, 1.27)
 # R02 (user 2026-12-01): user-supplied antenna items for the assembled-GNSS variants (BOM-only, no pins / footprint)
 s.text("USER-SUPPLIED ANTENNA (Full-assembled / GPS_ASM / GPSONLY_ASM)", 120, 96, 1.5, True)
-s.add(PROJECT + ":Module_UserSupplied", "M3", "Active GPS L1 antenna SMA", 135, 104, ref_at=(128, 100.5, "left"),
+s.add(PROJECT + ":Module_UserSupplied", "M3", "Taoglas AA.162.301111", 135, 104, ref_at=(128, 100.5, "left"),
       val_at=(135, 104, "center"), **V_GPS,
-      fields=dict(P("", "Active GPS L1 antenna, SMA male, ~28 dB, 3 m cable (generic)", "generic", "", "USER-SUPPLIED",
-                    "-", "", "AliExpress / local",
-                    "Active GNSS L1 (1575.42 MHz) antenna, SMA male plug, LNA gain ~28 dB, 3 m RG174 cable, "
-                    "magnetic / screw mount",
-                    notes="USER-SUPPLIED - not assembled; DNP in the PCBA BOM, not in PnP (DFM-16). CHECK BEFORE "
-                          "BUYING: supply range must include 3.0-3.3 V (U6 VCC_RF = 3.3 V, typical 3-5 V types OK) "
-                          "and current <= 20 mA (ATGM336H limits VCC_RF at 50 mA)",
+      fields=dict(P("", "AA.162.301111", "Taoglas", "", "USER-SUPPLIED", "-", "", "DigiKey / Mouser",
+                    "Active GPS/GLONASS antenna Taoglas Ulysses AA.162.301111, magnetic mount, 3 m RG174, SMA(M) "
+                    "plug; supply 1.8-5.5 V, 5-23 mA (Mouser range), IP67, -40..85 C",
+                    notes="USER-SUPPLIED - not assembled; DNP in the PCBA BOM, not in PnP (DFM-16). Fitted in the "
+                          "variants with U6. 1.8 V minimum supply covers the HW076-06 bias margin (~2.92 V worst "
+                          "case at the antenna). Check the current in the datasheet at bring-up (ATGM336H VCC_RF "
+                          "limit 50 mA)",
                     lifecycle="n/a", dropin="-")))
-s.add(PROJECT + ":Module_UserSupplied", "W1", "u.FL - SMA-F pigtail", 135, 114, ref_at=(128, 110.5, "left"),
+s.add(PROJECT + ":Module_UserSupplied", "W1", "Taoglas CAB.011", 135, 114, ref_at=(128, 110.5, "left"),
       val_at=(135, 114, "center"), **V_GPS,
-      fields=dict(P("", "u.FL (IPEX1) to SMA female bulkhead pigtail, RG1.13, 10-15 cm (generic)", "generic", "",
-                    "USER-SUPPLIED", "-", "", "AliExpress / local",
-                    "RF pigtail: u.FL / IPEX gen-1 plug (mates J7) to SMA female bulkhead (panel) jack, RG1.13 "
-                    "cable, 10-15 cm, 50 ohm",
+      fields=dict(P("", "CAB.011", "Taoglas", "", "USER-SUPPLIED", "-", "", "DigiKey 931-1098-ND",
+                    "RF pigtail Taoglas CAB.011: U.FL (I-PEX MHF1) plug (mates J7) to SMA(F) bulkhead jack, "
+                    "1.13 mm cable, 95 mm, 50 ohm",
                     notes="USER-SUPPLIED - hand-fitted into the enclosure; DNP in the PCBA BOM, not in PnP (DFM-16). "
                           "Carries the 3.3 V antenna bias (DC-through, no DC block)",
                     lifecycle="n/a", dropin="-")))
