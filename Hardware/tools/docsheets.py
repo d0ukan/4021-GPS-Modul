@@ -24,18 +24,19 @@ REV_HISTORY = [  # (rev, date, task, change) - newest last
     ("R02", "2026-11-30", "HW-048", "REQ-16 GPS via ESP32 (GPIO4/3/10, R20 bypass), review fixes, project ASELGATE_4021"),
     ("R02", "2026-12-01", "HW-052", "REQ-17 OLED (p.9): J8 socket + M2 holes, M4, I2C GPIO0/1, R23/R24, C28/C29; M3/W1"),
     ("R02", "2026-12-09", "HW-068", "R20/R21 value 0R (DNP by variant/DNP flags); cover: table fit, R02 3D render"),
+    ("R03", "2026-12-13", "HW-073", "REQ-18 OLED removed (p.9); REQ-19 default Full-assembled; REQ-21 R25-R33, FB1 isolation"),
+    ("R03", "2026-12-13", "HW-074", "REQ-20: sockets J2/J3/J4 fitted (JLC) in the default Full-assembled variant"),
 ]
 
 CONTENTS = [  # (page, sheet name, content)
     ("1", "Cover", "Logo, project name, code / revision / variant, designer, PCB 3D render (angled), revision history"),
     ("2", "Contents", "This sheet list, board description, general notes, assembly variants"),
     ("3", "TOP LEVEL", "Block diagram: one sheet symbol per block, interface nets, power flow, power tree"),
-    ("4", "Power", "F1/FC1, D1, TVS D2, LMR51420 buck U1 -> +3V3, LED D4; R02: USB D7/D8 + LDO U5"),
+    ("4", "Power", "F1/FC1, D1, TVS D2, LMR51420 buck U1 -> +3V3, LED D4; USB D7/D8 + LDO U5"),
     ("5", "RS232 & Modules", "SP3232E U2 (2 ch), GPS socket J4, SuperMini J2/J3, LEDs D5/D6, R20 GPS bypass"),
     ("6", "Connector & Test", "J1 DA-15 radio, J5 RS232 port 2, CHASSIS_GND + R6 bond, H1-H4, test pads, M1/M2"),
-    ("7", "ESP32 (assembled)", "R02 option: U3 ESP32-C3-MINI-1, USB-C J6 + ESD U4, RESET/BOOT SW1/SW2 (LDO U5: p.4)"),
-    ("8", "GNSS (assembled)", "R02 option: U6 ATGM336H-5N, active-antenna bias R19/L2, pi match, u.FL J7, M3/W1"),
-    ("9", "Display (OLED)", "R02: 0.96in SSD1306 OLED socket J8 (+4x M2), I2C pull-ups R23/R24, C28/C29, M4 display"),
+    ("7", "ESP32 (assembled)", "U3 ESP32-C3-MINI-1, USB-C J6 + ESD U4, SW1/SW2; R03: R25-R31 isolation"),
+    ("8", "GNSS (assembled)", "U6 ATGM336H-5N, antenna bias R19/L2, pi match, u.FL J7, M3/W1; R03: FB1, R32/R33 isolation"),
 ]
 
 
@@ -45,18 +46,18 @@ def cover(cv, tb, repo, here):
     img, _ = mimage(os.path.join(here, "DOU-02-Logo.png"), X0 + 5 + 20, Y0 + 5 + 12.5, 40, 25)
     g.append(img)
     g.append(mtext(tb["title"], CX, Y0 + 45, 8, bold=True, h="center", v="center"))
-    g.append(mtext("%s   Rev %s   Variant Full-module (+ 5 PCBA variants, p.2)" % (tb["comments"][0], tb["rev"]), CX, Y0 + 57, 4,
+    g.append(mtext("%s   Rev %s   Variant Full-assembled (+ 5 PCBA variants, p.2)" % (tb["comments"][0], tb["rev"]), CX, Y0 + 57, 4,
                    h="center", v="center"))
     g.append(mtext("%s   |   %s" % (tb["comments"][2], tb["date"]), CX, Y0 + 65, 3, h="center", v="center"))
-    g.append(mtext("R02: GPS data through the ESP32 (REQ-16); assembled options ESP32-C3-MINI-1 + USB-C and "
-                   "ATGM336H-5N + u.FL next to the plug-in module sockets", CX, Y0 + 71, 2.2, h="center", v="center"))
+    g.append(mtext("R03: ESP32-C3-MINI-1 + USB-C and ATGM336H-5N + u.FL assembled; module footprints kept, "
+                   "removable isolation parts per block (REQ-21)", CX, Y0 + 71, 2.2, h="center", v="center"))
     # 3D render box 160 x 60 mm, centred, y 85..145 (HW-068: 3 mm clear of the 13-row + header revision table)
-    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 135
+    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 131   # HW-073: -4 mm for the 15th table row
     g.append(mrect(bx1, by1, bx2, by2))
     render = os.path.join(repo, "Review", "R02", "ASELGATE_4021-R02_PCB-3D-cover.png")
     img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 156, by2 - by1 - 4)
     g.append(img)
-    g.append(mtext("PCB 3D render, angled view\n(R02 layout, Full-module\nvariant, perspective)\nsource: Review/R02/\nASELGATE_4021-R02_PCB-3D-cover.png\n\n"
+    g.append(mtext("PCB 3D render, angled view\n(R02 layout, Full-module\nvariant, perspective;\nR03 render after layout)\nsource: Review/R02/\nASELGATE_4021-R02_PCB-3D-cover.png\n\n"
                    "Update after the PCB review PASS\nand on every revision (SCH-15).", bx2 + 3, by1, 1.27))
     # revision history table, bottom left. HW-068: right edge x 174 = 3 mm left of the KiCad default title block
     # (110 x 34 mm, left x 177, top y 166) and 13 mm left of hfa-title-block.kicad_wks (100 x 25 mm, x 187, y 175)
@@ -89,35 +90,35 @@ def contents(ct):
             g.append(mtext(cell, cols[c] + 1.5, ty + r * rh + rh / 2, 2.5, bold=(r == 0), v="center"))
     g.append(mtext(
         "BOARD\n"
-        "ASELGATE_4021-R02 GPS Modul - AselGate APRS iGate carrier for the ASELSAN 4021 radio (DB15 option port).\n"
-        "R02 (REQ-16): GPS NMEA -> ESP32-C3 GPIO4; ESP32 GPIO3 -> radio RS232 RX; radio RS232 TX -> ESP32 GPIO5 (APRS\n"
-        "iGate); ESP32 GPIO10 -> GPS RX; RS232 port 2 on J5. ESP32 = SuperMini (sockets) or assembled ESP32-C3-MINI-1\n"
-        "+ USB-C (p.7); GPS = GY-NEO6MV2 (socket) or assembled ATGM336H-5N + u.FL (p.8). Without ESP32: R20 bypass.\n"
+        "ASELGATE_4021-R03 GPS Modul - AselGate APRS iGate carrier for the ASELSAN 4021 radio (DB15 option port).\n"
+        "REQ-16: GPS NMEA -> ESP32-C3 GPIO4; ESP32 GPIO3 -> radio RS232 RX; radio RS232 TX -> ESP32 GPIO5 (APRS iGate);\n"
+        "ESP32 GPIO10 -> GPS RX; RS232 port 2 on J5. R03 default: ESP32-C3-MINI-1 U3 + USB-C (p.7) and ATGM336H-5N U6 +\n"
+        "u.FL (p.8) assembled; SuperMini (J2/J3) / GY-NEO6MV2 (J4) sockets fitted too (REQ-20). Without ESP32: R20 bypass.\n"
         "\n"
         "GENERAL NOTES\n"
         "1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n"
         "2. Fields: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Alt_DropIn, Lifecycle, Stock, Checked, Datasheet.\n"
-        "3. Programming: SuperMini via its own USB-C (radio power off while USB in use); assembled U3 via J6 USB-C\n"
-        "   (native USB, BOOT/RESET buttons; USB and radio may be connected together, OR-ed supply on p.4).\n"
+        "3. Programming: assembled U3 via J6 USB-C (native USB, BOOT/RESET; USB and radio may be connected together,\n"
+        "   OR-ed supply on p.4); a hand-fitted SuperMini via its own USB-C (radio power off while its USB is in use).\n"
         "4. RF: module antennas (GNSS patch, 2.4 GHz PCB antennas) + assembled GNSS 50 ohm line to u.FL J7 (RF-B).\n"
-        "5. Net names (SCH-09): one name per net. Power rails are power symbols (VIN_RAW, VIN, +3V3, GND, CHASSIS_GND).\n"
-        "   Inter-sheet signals use hierarchical ports, named on TOP LEVEL: RADIO_TX_232, RADIO_RX_232, RS232_TX2, RS232_RX2;\n"
-        "   R02: ESP_RX, ESP_TX2, ESP_RX2, ESP_TX, GPS_TX, GPS_RX keep RS232 & Modules sheet names (ports to p.7 / p.8);\n"
-        "   I2C_SDA / I2C_SCL (ESP32 GPIO0 / GPIO1 -> OLED J8, p.9) are named on TOP LEVEL.\n"
+        "5. Net names (SCH-09): one name per net. Power rails are power symbols (VIN_RAW, VIN, +3V3, GND, CHASSIS_GND;\n"
+        "   R03 local rails +3V3_ESP behind R25 and +3V3_GNSS behind FB1). Inter-sheet signals use hierarchical ports,\n"
+        "   named on TOP LEVEL: RADIO_TX_232, RADIO_RX_232, RS232_TX2, RS232_RX2; ESP_RX, ESP_TX2, ESP_RX2, ESP_TX, GPS_TX,\n"
+        "   GPS_RX keep RS232 & Modules sheet names (ports to p.7 / p.8). U3_IOx / U6_TXD / U6_RXD = local (isolated) side.\n"
         "6. One differential pair: USB_D+/- -> USB_ESD_D+/- -> ESP_D+/-, USB 2.0 FS, 90 ohm nominal, net class USB (p.7);\n"
         "   RF: GNSS_ANT / GNSS_RF_IN net class RF, 50 ohm GCPW (p.8).\n"
         "7. Unlabelled ground symbols = net GND.\n"
+        "8. REMOVE FOR MODULE (REQ-21): U3 block R25-R31 (before plugging a SuperMini), U6 block FB1 R32 R33 (before\n"
+        "   plugging a GY-NEO6MV2). Then the assembled part is unpowered and off every shared net.\n"
         "\n"
-        "PCBA VARIANTS (KiCad 10 design variants; default = Full-module = release target)\n"
-        "Full-module (default): sockets J2/J3/J4 fitted, user plugs M1 SuperMini / M2 GY-NEO6MV2; p.7/p.8 parts + D7/C21/U5/C22 DNP\n"
-        "ESP_ASM : U3 ESP32-C3-MINI-1 + USB-C + LDO assembled, J2/J3 DNP; GPS module on the J4 socket\n"
-        "GPS_ASM : U6 ATGM336H + u.FL assembled, J4 DNP; ESP32 SuperMini on the J2/J3 sockets\n"
-        "ALL_ASM : U3 + U6 assembled, J2/J3/J4 DNP\n"
+        "PCBA VARIANTS (KiCad 10 design variants; default = Full-assembled = release target, REQ-19)\n"
+        "Full-assembled (default): U3 + U6 blocks incl. isolation parts + sockets J2/J3/J4 assembled (REQ-20)\n"
+        "FULL_MOD : sockets J2/J3/J4 fitted, user plugs M1 SuperMini / M2 GY-NEO6MV2; p.7/p.8 parts + D7/D8/C21/U5/C22 DNP\n"
+        "ESP_ASM : U3 block + USB-C + LDO assembled, J2/J3 DNP; GPS module on the J4 socket (U6 block DNP)\n"
+        "GPS_ASM : U6 block + u.FL assembled, J2/J3 fitted, J4 DNP; ESP32 SuperMini on the J2/J3 sockets (U3 block DNP)\n"
         "GPSONLY_MOD : GY-NEO6MV2 on J4, no ESP32 (J2/J3 DNP), R20 GPS -> radio bypass FITTED\n"
-        "GPSONLY_ASM : U6 ATGM336H assembled, no ESP32, J4 DNP, R20 FITTED. R20 is DNP in all variants with an ESP32.\n"
-        "OLED J8 / R23 / R24 / C28 / C29 / M4: fitted in every variant with an ESP32, DNP in GPSONLY_*.\n"
-        "C25/C26 (RF pi shunts) and R21 (MAX-M10S VCC_IO) DNP in every variant. Full-module without a plugged\n"
-        "SuperMini sends no GPS data to the radio unless R20 is fitted by hand. Never fit both options of one function.",
+        "GPSONLY_ASM : U6 block assembled, no ESP32, J4 DNP, R20 FITTED. R20 is DNP in all variants with an ESP32.\n"
+        "C25/C26 (RF pi shunts) and R21 (MAX-M10S VCC_IO) DNP in every variant. Never fit both options of one function.",
         X0 + 5, ty + rh * len(rows) + 8, 1.27))
 
 
@@ -126,7 +127,7 @@ LINKS = [("RADIO_RX_232", "input", "output", 60), ("RADIO_TX_232", "output", "in
          ("RS232_TX2", "input", "output", 68), ("RS232_RX2", "output", "input", 72)]
 
 
-def top_level(s, cv, ct, pw, it, cn, root_uuid, es=None, gn=None, ol=None):
+def top_level(s, cv, ct, pw, it, cn, root_uuid, es=None, gn=None):
     U = 1.27
     s.text("TOP LEVEL - BLOCK DIAGRAM (one sheet symbol per functional sheet)", 12, 15, 2, True)
     s.text("Solid wires = interface nets through sheet pins (hierarchical ports); the net name is the global label "
@@ -144,15 +145,12 @@ def top_level(s, cv, ct, pw, it, cn, root_uuid, es=None, gn=None, ol=None):
            ("ESP_RX2", "output", "input", 50, 90), ("ESP_TX", "input", "output", 52, 92)]
     # REQ-16 (HW-048): GPS nets reach the RS232 & Modules sheet (J4, J2/J3), ESP32 (assembled) and GNSS (assembled)
     G3 = [("GPS_TX", "input", "input", "output", 56, 94, 110, 216), ("GPS_RX", "output", "output", "input", 58, 96, 112, 219)]
-    # R02 (HW-052, REQ-17): I2C to the OLED sheet; ports on the left of RS232 & Modules (y 74/76) and ESP32 (y 92/94)
-    I2C = [("I2C_SDA", 74, 92, 150, 136, -2), ("I2C_SCL", 76, 94, 153, 140, 2)]
+    # R03 (HW-073, REQ-18): OLED sheet and the I2C_SDA / I2C_SCL ports removed
     extra.append(sheet_symbol(it, ITX, BY, 44, 42, root_uuid,
-                              [(n, "bidirectional", "L", yi) for n, yi, ye, xv, xl, d in I2C] +
                               [(n, b, "L", y) for n, a, b, y in LINKS] +
                               [(n, a, "R", y) for n, a, b, y, y2 in R2L] + [(n, a, "R", y) for n, a, b, c, y, ye, yg, x in G3]))
     # R02 (HW-045) assembled options: ports to the existing RS232 & Modules nets (names kept there, no root label)
     extra.append(sheet_symbol(es, ITX, 82, 44, 18, root_uuid,
-                              [(n, "bidirectional", "L", ye) for n, yi, ye, xv, xl, d in I2C] +
                               [(n, b, "R", y2) for n, a, b, y, y2 in R2L] +
                               [(n, b, "R", ye) for n, a, b, c, y, ye, yg, x in G3]))
     extra.append(sheet_symbol(gn, ITX, 106, 44, 12, root_uuid, [(n, c, "R", yg) for n, a, b, c, y, ye, yg, x in G3]))
@@ -161,19 +159,9 @@ def top_level(s, cv, ct, pw, it, cn, root_uuid, es=None, gn=None, ol=None):
     for n, a, b, c, y, ye, yg, x in G3:
         s.wire((ITX + 44, y), (x, y), (x, yg), (ITX + 44, yg))
         s.wire((ITX + 44, ye), (x, ye))
-    OLX = 100
-    extra.append(sheet_symbol(ol, OLX, 88, 30, 10, root_uuid,
-                              [(n, "bidirectional", "R", ye) for n, yi, ye, xv, xl, d in I2C]))
-    for n, yi, ye, xv, xl, d in I2C:
-        s.wire((OLX + 30, ye), (xv, ye), (ITX, ye))
-        s.wire((xv, ye), (xv, yi), (ITX, yi))
-        s.wire((xl, ye), (xl, ye + d))
-        s.glabel(n, xl, ye + d, 0, "bidirectional")
-    s.text("J8 OLED + 4x M2\nR23/R24, C28/C29\nM4 OLED (user)",
-           OLX + 1.5, 90, 1.27)
-    s.text("U3 ESP32-C3-MINI-1, J6 USB-C + U4 ESD,\nSW1 RESET / SW2 BOOT, straps R9-R12,\nTP10/TP11 (USB LDO U5: Power)",
+    s.text("U3 ESP32-C3-MINI-1, J6 USB-C + U4 ESD,\nSW1 RESET / SW2 BOOT, straps R9-R12,\nTP10/TP11 (USB LDO U5: Power)\nremovable: R25 3V3, R26-R31 signals",
            ITX + 1.5, 84, 1.27)
-    s.text("U6 ATGM336H-5N, R19/L2 antenna bias,\nR18/C25/C26 pi, J7 u.FL, R21/R22, TP12", ITX + 1.5, 108, 1.27)
+    s.text("U6 ATGM336H-5N, R19/L2 antenna bias,\nR18/C25/C26 pi, J7 u.FL, R21/R22, TP12\nremovable: FB1 VCC, R32/R33 TXD/RXD", ITX + 1.5, 108, 1.27)
     s.text("J1 DA-15 male (radio option port):\n pin 2 SW 13.2 V, 7 TX, 15 RX, 1 GND\nJ5 RS232 port 2 (TX, RX, GND)\n"
            "R6 0R GND-CHASSIS_GND bond, H1-H4\nTP1-TP3, TP5, TP6, TP8, TP9; M1/M2 BOM items", CNX + 1.5, BY + 2, 1.27)
     s.text("F1/FC1 500 mA fuse -> D1 SS34 -> VIN\nD2 SMAJ18A input TVS\nU1 LMR51420 1.1 MHz buck -> +3V3\n (<= 0.5 A; L1 3.3 uH, C3-C5 3x22 uF)\n"
@@ -201,13 +189,12 @@ def top_level(s, cv, ct, pw, it, cn, root_uuid, es=None, gn=None, ol=None):
             ("RS232_RX2", "J5-2 port 2 RX in -> U2 R2IN (ch2 RX)"),
             ("VIN_RAW", "power symbol: J1-2 SW 13.2 V -> F1/FC1 fuse"),
             ("VIN", "power symbol: after D1 -> U1 (VIN, EN), D2, C1/C15/C16/C2, TP1"),
-            ("+3V3", "power symbol: U1 (+ U5 USB LDO) -> U2, J4, J2/J3, U3, U6, LEDs, TP2"),
+            ("+3V3", "power symbol: U1 (+ U5 USB LDO) -> U2, J4, J2/J3, R25 -> +3V3_ESP (U3), FB1 -> +3V3_GNSS (U6), LEDs, TP2"),
             ("VBUS", "power symbol (R02): J6 USB-C -> U4, D7 -> U5 LDO (assembled ESP32 option)"),
-            ("ESP_RX/TX2/RX2", "U2 R1OUT / T2IN / R2OUT <-> SuperMini J3 or U3 GPIO5/6/7 (one fitted)"),
-            ("ESP_TX", "ESP32 GPIO3 (J2 IO3 / U3) -> U2 T1IN (ch1 TX), R2 pull-up (REQ-16)"),
-            ("GPS_TX", "J4 pin 3 or U6 TXD -> ESP32 GPIO4 (J2 IO4 / U3), D5, TP4; R20 (DNP) -> T1IN"),
-            ("GPS_RX", "ESP32 GPIO10 (J3 IO10 / U3) -> J4 pin 2 or U6 RXD, R22 pull-up"),
-            ("I2C_SDA/SCL", "ESP32 GPIO0/GPIO1 (J2 IO0/IO1, U3 pins 12/13) -> J8 OLED, R23/R24 pull-ups"),
+            ("ESP_RX/TX2/RX2", "U2 R1OUT / T2IN / R2OUT <-> SuperMini J3 or U3 GPIO5/6/7 via R28-R30 (one fitted)"),
+            ("ESP_TX", "ESP32 GPIO3 (J2 IO3 / U3 via R26) -> U2 T1IN (ch1 TX), R2 pull-up (REQ-16)"),
+            ("GPS_TX", "J4 pin 3 or U6 TXD via R32 -> ESP32 GPIO4 (J2 IO4 / U3 via R27), D5, TP4; R20 (DNP) -> T1IN"),
+            ("GPS_RX", "ESP32 GPIO10 (J3 IO10 / U3 via R31) -> J4 pin 2 or U6 RXD via R33 (R22 pull-up on U6 side)"),
             ("GND / CHASSIS_GND", "power symbols: common ground / J1 shell + H1-H4, bonded by R6 0R")]
     s.text("\n".join(n for n, d in nets), 12, 87, 1.27)
     s.text("\n".join(d for n, d in nets), 30, 87, 1.27)
@@ -218,8 +205,7 @@ def top_level(s, cv, ct, pw, it, cn, root_uuid, es=None, gn=None, ol=None):
         "       worst-case DC 3.166..3.404 V within REQ-02 +-5 %; internal 4 ms soft start, no sequencing needed\n"
         "+3V3 loads: ESP32-C3 (SuperMini or U3 MINI-1) <= 350 mA peak (Wi-Fi TX), GPS: NEO-6M module ~50 mA or U6\n"
         "            ATGM336H < 26 mA + active antenna <= 50 mA (limit; typ 10-20 mA), VCC 3.3 V +-10 %; SP3232E ~1 mA +\n"
-        "            RS232 loads 2 x ~1.5 mA, LEDs 3 x 0.6 mA, R02 OLED J8/M4 ~20-30 mA (REQ-17) -> ~0.46 A peak,\n"
-        "            ~0.20 A avg (one ESP32 + one GPS + OLED fitted)\n"
+        "            RS232 loads 2 x ~1.5 mA, LEDs 3 x 0.6 mA -> ~0.43 A peak, ~0.18 A avg (one ESP32 + one GPS)\n"
         "Margin: regulator 2 A, L1 Isat 6 A vs ~1.0 A peak incl. ripple. Input ~0.2 A peak at 11 V (eta >= 80 %).\n"
         "R02 USB: J6 VBUS 5 V (D8 TVS) -> D7 SS34 -> U5 AP2112K-3.3 (600 mA, ~0.3 A continuous thermal) -> +3V3,\n"
         "         source-only OR with U1 (Power notes 11-17).",

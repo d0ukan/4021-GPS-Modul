@@ -1469,3 +1469,25 @@ HW-067 finding status:
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Manufacturing delta review | R02 605ffcd, variant Full-module, manifest 16 / 16 (SCH.pdf eb235d6d...) | git diff, hash recompute, own SCH PDF export + per-page text compare + cover render, board diff (F.Fab only), PnP / paste / BOM re-export at 605ffcd | **PASS** (0 CRITICAL, 0 MAJOR; 1 MINOR (HW067-01) + INFO open, none blocking) |
+
+## HW-073 Designer: R03 schematic (REQ-18 OLED removed, REQ-19 default Full-assembled, REQ-20 module footprints kept, REQ-21 removable isolation) on top of b84eaca
+
+Scope: schematic stage only (G0 REQ-7). Changed: `Hardware/tools/build.py`, `docsheets.py`, `projlib.py`, `schgen.py`, `export.sh`, new `keepuuid.py`; regenerated `Hardware/*.kicad_sch`, `ASELGATE_4021.kicad_sym`, `.kicad_pro` (sheet list only); `Hardware/oled.kicad_sch` deleted. `ASELGATE_4021.kicad_pcb` and `Manufacturing/` not touched (the board still holds the R02 layout incl. J8 / R23 / R24 / C28 / C29; update from the schematic in the R03 layout stage).
+
+Changes: OLED sheet / J8 / M4 / R23 / R24 / C28 / C29 / I2C nets removed, U3 GPIO0/1 and J2.7/J2.8 no-connect; default variant = Full-assembled (U3 + U6 blocks fitted, J2/J3/J4 DNP), variants FULL_MOD / ESP_ASM / GPS_ASM / GPSONLY_MOD / GPSONLY_ASM (ALL_ASM dropped = default); isolation R25 (+3V3 -> +3V3_ESP), R26-R31 (GPIO3/4/5/6/7/10 series), FB1 GZ1608D601TF C1002 (+3V3 -> +3V3_GNSS), R32 / R33 (U6 TXD / RXD series); U3 straps / EN pull-ups and U6 R17 / R22 / R21 moved to the local rails; "REMOVE FOR MODULE" notes on sheets 7 / 8; title block R03, cover row HW-073, Contents 8 sheets. Generator keeps schematic UUIDs (keepuuid.py) and merges the .kicad_pro.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree on b84eaca | `kicad-cli sch erc --severity-all` = 0 errors, 0 warnings; UUID / field compare old vs new: 95 unchanged symbols keep UUID, sheet path, position and all fields, removed C28 C29 J8 M4 R23 R24, added FB1 R25-R33 (sheet UUIDs kept); REQ-21 netlist script (`E:\Tools\work\ASELGATE_4021\hw073\check\iso_check.py`, default-variant netlist): delete R25-R31 -> U3 nets reach no +3V3 / shared net; delete FB1 R32 R33 -> U6 likewise (control with parts fitted reaches them) = PASS; BOM default + 5 variants exported (default: U3 / U6 blocks incl. isolation fitted, J2/J3/J4 / R20 / R21 / C25 / C26 DNP) | Designer check PASS; independent schematic review needed (High: 2 reviewers) |
+
+Open for the user / Manager: FB1 datasheet PDF not downloaded (values from the JLC part API, C1002); keep or drop the 5 non-default variants; board size after the OLED removal (layout stage); cover 3D render is still R02 (update after the R03 layout).
+
+## HW-074 Designer: REQ-20 sockets J2/J3/J4 fitted in default Full-assembled (R03, on top of HW-073)
+
+Scope: schematic only. `Hardware/tools/build.py` (V_ESP_SOCK / V_GPS_SOCK: base fitted; J2/J3 DNP in ESP_ASM, GPSONLY_MOD, GPSONLY_ASM; J4 DNP in GPS_ASM, GPSONLY_ASM; FULL_MOD fitted all, so other variants keep their previous fit), `docsheets.py` (cover board text, variants table, revision row HW-074), schematic note 5; regenerated `Hardware/*.kicad_sch` via `export.sh` (keepuuid.py keeps UUIDs); `Project-README.md` R03 notes and variant table. PCB and Manufacturing untouched.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree | `kicad-cli sch erc --severity-all` 0 errors 0 warnings; BOM drafts: default J2/J3/J4 DNP empty (fitted); FULL_MOD all fitted; ESP_ASM J2/J3 DNP; GPS_ASM J4 DNP; GPSONLY_MOD J2/J3 DNP; GPSONLY_ASM J2/J3/J4 DNP; PDF in `E:\Tools\work\ASELGATE_4021\hw074\` | PASS (needs review) |
+
+Note: with the sockets fitted in the default, a module must not be plugged while the REQ-21 isolation parts are fitted (note 8). The PCB footprints are unchanged, but DNP flags on the board (pcb_build.py) were not updated; sync at the next board step.

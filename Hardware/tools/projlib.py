@@ -165,11 +165,12 @@ def build():
                                         "GY-NEO6MV2 GPS module socket 1x4 2.54 mm (VCC RX TX GND)",
                                         PROJECT + ":GY-NEO6MV2_Socket_1x04_Outline_UNVERIFIED"),
         "Module_UserSupplied": module_sym(),
-        # R02 (HW-052, REQ-17): 0.96" SSD1306 OLED socket, front view left to right VCC GND SCL SDA (LCDwiki MC096VB)
-        "OLED_096_Socket": header_sym("OLED_096_Socket", ["VCC", "GND", "SCL", "SDA"],
-                                      "0.96in SSD1306 I2C OLED socket 1x4 2.54 mm (VCC GND SCL SDA) + 4x M2 holes",
-                                      PROJECT + ":OLED-096_MC096VB_Socket_1x04_M2"),
         "VIN": vin_sym(),
+        # R03 (HW-073, REQ-21): local supply rails behind the removable isolation parts (R25 / FB1)
+        "+3V3_ESP": vin_sym("+3V3_ESP", "Power symbol creates a global label with name \"+3V3_ESP\" (U3 ESP32-C3-MINI-1 "
+                            "supply behind R25 0R, removable for a SuperMini)", "+3V3"),
+        "+3V3_GNSS": vin_sym("+3V3_GNSS", "Power symbol creates a global label with name \"+3V3_GNSS\" (U6 ATGM336H "
+                             "supply behind FB1, removable for a GY-NEO6MV2)", "+3V3"),
         "CHASSIS_GND": vin_sym("CHASSIS_GND", "Power symbol creates a global label with name \"CHASSIS_GND\" (J1 shell, M3 holes, perimeter ring)", "Earth_Protective"),
         "VIN_RAW": vin_sym("VIN_RAW", "Power symbol creates a global label with name \"VIN_RAW\" (DB15-2 switched 13.2 V, before fuse)"),
         # HW-027: LMR51420 = pin-compatible copy of the KiCad LMR51430 symbol (SLUSEF6C Table 6-1: 1 GND, 2 SW,

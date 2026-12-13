@@ -73,20 +73,26 @@ CDNP4 = P(FP_C4, "-", "-", "", "DNP", "-", "", "-", "Capacitor 0402 position, no
 SW_TACT = P("Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", "TS-1187A-B-A-B", "XKB Connection", "C318884", "Basic",
             "TS-1187A-B-B-B (XKB)", "C528026", "JLC 578299", "Tactile switch SPST-NO 5.1x5.1 mm SMD, 1.5 mm stem, 1.6 N",
             dropin="drop-in (same XKB TS-1187A body/pads, 1.6 mm stem)")
-# R02 (HW-052, REQ-17): OLED I2C pull-ups (JLC API 2026-12-01: C23162 Basic, stock 17.3 M; C99782 stock 7.7 M)
-R4K7 = P(FP_R, "0603WAF4701T5E", "UNI-ROYAL", "C23162", "Basic", "RC0603FR-074K7L (YAGEO)", "C99782",
-         "JLC 17335006", "Resistor 4.7k 1% 0603")
-VAR_NAMES = ("ESP_ASM", "GPS_ASM", "ALL_ASM", "GPSONLY_MOD", "GPSONLY_ASM")
-# default variant = Full-module (SuperMini + GY-NEO6MV2 on sockets, all assembled-option parts DNP; release target).
-# HW-048 (REQ-16): GPSONLY_MOD = GY-NEO6MV2 on J4, no ESP32; GPSONLY_ASM = U6 assembled, no ESP32; both fit R20.
-V_ESP = dict(dnp=True, variants={"ESP_ASM": False, "ALL_ASM": False})     # assembled ESP32 + USB-C option
-V_GPS = dict(dnp=True, variants={"GPS_ASM": False, "ALL_ASM": False, "GPSONLY_ASM": False})  # assembled GNSS
-V_ESP_SOCK = dict(variants={"ESP_ASM": True, "ALL_ASM": True, "GPSONLY_MOD": True, "GPSONLY_ASM": True})  # J2/J3
-V_GPS_SOCK = dict(variants={"GPS_ASM": True, "ALL_ASM": True, "GPSONLY_ASM": True})           # GY-NEO6MV2 socket J4
-V_OLED = dict(variants={"GPSONLY_MOD": True, "GPSONLY_ASM": True})   # HW-052: OLED parts with every ESP32 option
-
-TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-12-01", rev="R02", company="",
-          comments=["ASELGATE_4021", "Full-module (+5 PCBA variants)", "TA2DOU - Dogu",
+# R03 (HW-073, REQ-19): default variant = Full-assembled (U3 ESP32-C3-MINI-1 + U6 ATGM336H blocks fitted by JLC, module
+# sockets J2/J3/J4 FITTED too (REQ-20, HW-074)). The R02 default Full-module becomes the variant FULL_MOD; the
+# R02 ALL_ASM variant is the new default (no separate variant). HW-048 (REQ-16): GPSONLY_* fit R20, no ESP32.
+VAR_NAMES = ("FULL_MOD", "ESP_ASM", "GPS_ASM", "GPSONLY_MOD", "GPSONLY_ASM")
+V_ESP = dict(variants={"FULL_MOD": True, "GPS_ASM": True, "GPSONLY_MOD": True, "GPSONLY_ASM": True})  # U3 block
+V_GPS = dict(variants={"FULL_MOD": True, "ESP_ASM": True, "GPSONLY_MOD": True})                       # U6 block
+V_ESP_SOCK = dict(variants={"ESP_ASM": True, "GPSONLY_MOD": True, "GPSONLY_ASM": True})                 # J2/J3 (fitted in default, HW-074)
+V_GPS_SOCK = dict(variants={"GPS_ASM": True, "GPSONLY_ASM": True})                                      # J4 (fitted in default, HW-074)
+# R03 (HW-073, REQ-21): removable isolation parts (0603, hand-removable); they follow their block's variants
+R0R = P(FP_R, "0603WAF0000T5E", "UNI-ROYAL", "C21189", "Basic", "RC0603JR-070RL (YAGEO)", "C95177",
+        "JLC 14046044", "Resistor 0 ohm jumper 0603")
+# JLC API 2026-12-13: C1002 Basic, stock 940149, 600 ohm +-25 % @ 100 MHz, 200 mA, DCR 450 mohm, 1 line, 0603
+FB600 = dict(
+    P("Inductor_SMD:L_0603_1608Metric", "GZ1608D601TF", "Sunlord", "C1002", "Basic",
+      "BLM18KG601SN1D (Murata, 1.3 A, 150 mohm)", "C85833", "JLC 940149",
+      "Ferrite bead 600 ohm @ 100 MHz, 200 mA, DCR 0.45 ohm, 0603",
+      ds="https://jlcpcb.com/partdetail/C1002",
+      dropin="drop-in (BLM18KG601SN1D: 0603, 600 ohm @ 100 MHz, higher current / lower DCR)"), Checked="2026-12-13")
+TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-12-13", rev="R03", company="",
+          comments=["ASELGATE_4021", "Full-assembled (+5 PCBA variants)", "TA2DOU - Dogu",
                     "TA2DOU - Dogu"])
 
 # Sheet order (SCH-15, v1.64): 1 Cover, 2 Contents, 3 TOP LEVEL, 4 Power, 5 RS232 & Modules, 6 Connector & Test.
@@ -102,7 +108,12 @@ it = Sheet("RS232 & Modules", "interface.kicad_sch", 5)
 cn = Sheet("Connector & Test", "connector.kicad_sch", 6)
 es = Sheet("ESP32 (assembled)", "esp32.kicad_sch", 7)     # R02 (HW-045)
 gn = Sheet("GNSS (assembled)", "gnss.kicad_sch", 8)       # R02 (HW-045)
-ol = Sheet("Display (OLED)", "oled.kicad_sch", 9)         # R02 (HW-052, REQ-17)
+# R03 (HW-073, REQ-18): sheet 9 "Display (OLED)" removed with the OLED block
+# HW-073: keep the UUIDs of the current Hardware/*.kicad_sch (schematic <-> board link survives a regeneration)
+import keepuuid
+OLD = keepuuid.load(os.path.join(REPO, "Hardware"), PROJECT + ".kicad_sch")
+keepuuid.apply_sheets(OLD, (root, cv, ct, pw, it, cn, es, gn))
+root_uuid = root.file_uuid
 
 # ======================= POWER SHEET =======================
 s = pw
@@ -296,7 +307,7 @@ s.pwr("GND", 172, 87, hide_val=True)
 s.pwr("+3V3", 180, 74)
 s.wire((180, 74), (180, 78))
 s.text(
-    "NOTES (USB power path, REQ-13) - assembled ESP32 option only (DNP in Full-module)\n"
+    "NOTES (USB power path, REQ-13) - assembled ESP32 option (DNP in FULL_MOD / GPS_ASM / GPSONLY_*)\n"
     "11. Why not VBUS -> diode -> buck VIN: LMR51420 VIN UVLO rising is up to 4.5 V (SLUSEF6C 7.5); USB VBUS min\n"
     "    4.75 V at the host (4.4 V at the device after cable drop) minus 0.3-0.45 V Schottky = 3.95-4.45 V -> buck\n"
     "    would not start reliably. A separate LDO from VBUS is used instead.\n"
@@ -322,7 +333,8 @@ s.text(
     "    monotonic, ESP32 boots; (b) VBUS at U5 VIN on hot-plug (scope, < 6.5 V); (c) sustained Wi-Fi TX + GNSS on\n"
     "    USB only: U5 case temperature, no thermal shutdown; (d) VBUS current at enumeration (host limit);\n"
     "    (e) radio only, USB cable to an unpowered host: J6 VBUS voltage / current (D7 leakage, bleed R if needed).\n"
-    "17. Full-module variant (SuperMini): D7/D8/C21/U5/C22 DNP; SuperMini USB back-feed rule (note 10) still applies.",
+    "17. FULL_MOD / GPS_ASM (SuperMini): D7/D8/C21/U5/C22 DNP; SuperMini USB back-feed rule (note 10) applies.\n"
+    "    Default Full-assembled with a SuperMini plugged by hand (R25-R31 removed): U5 may stay (source-only, note 12).",
     118, 92, 1.27)
 
 # ======================= INTERFACE SHEET =======================
@@ -488,11 +500,9 @@ for c in (C11, C12):
     s.pwr("GND", c.pin(2)[0], 128, hide_val=True)
     s.wire(c.pin(2), (c.pin(2)[0], 128))
 s.nc(J2.pin(6))
-# R02 (HW-052, REQ-17): J2.7 = SuperMini IO1 -> I2C_SCL, J2.8 = IO0 -> I2C_SDA (OLED, sheet Display (OLED))
-s.wire(J2.pin(7), (36, 128))
-s.hlabel("I2C_SCL", 36, 128, 0, "bidirectional")
-s.wire(J2.pin(8), (36, 130))
-s.hlabel("I2C_SDA", 36, 130, 0, "bidirectional")
+# R03 (HW-073, REQ-18): OLED removed -> J2.7 (IO1) / J2.8 (IO0) unused again
+s.nc(J2.pin(7))
+s.nc(J2.pin(8))
 # REQ-16: J2.4 = SuperMini IO4 (UART RX from the GPS), J2.5 = IO3 (UART TX -> T1IN, radio RX)
 s.wire(J2.pin(4), (31, 122))
 s.label("GPS_TX", 31, 122)
@@ -512,7 +522,8 @@ s.text(
     "   J5-2 RX -> R2IN -> R2OUT -> ESP32 GPIO7 (UART RX). R5 10k holds T2IN high (GPIO6 high-Z at reset, absent in\n"
     "   variant A) -> port 2 idles at mark. R2IN internal ~5k pull-down. C6-C9 = 0.1uF for 3.0-3.6 V VCC.\n"
     "4. Data LEDs sink from the idle-high TTL line through 2.2k: off at idle, blink on data, ~0.6 mA load when low.\n"
-    "5. ESP32-C3 SuperMini is fed on its 3V3 pin from this board's buck; its 5V pin is NOT connected.\n"
+    "5. ESP32-C3 SuperMini is fed on its 3V3 pin from this board's buck; its 5V pin is NOT connected. R03: J2/J3/J4\n"
+    "   fitted by default with U3 / U6 (HW-074); plug a module only after removing its REMOVE FOR MODULE parts (REQ-21).\n"
     "   Do not power the radio side while USB-C is plugged in (dual supply). Antenna end of module at board edge.\n"
     "6. C13/C14 decouple the GPS socket supply (HW002-F04); C11/C12 the ESP32 socket supply.\n"
     "7. SuperMini (local shop A0755) seen from component side, USB-C up: J2 5V..IO0 = RIGHT row, J3 IO5..IO21 = LEFT\n"
@@ -632,7 +643,7 @@ s.text(
 
 # ======================= ESP32 (ASSEMBLED) SHEET - R02 (HW-045, REQ-12/13) =======================
 s = es
-s.text("ESP32-C3-MINI-1 (assembled option, alternative to the SuperMini sockets J2/J3 - fit ONE)", 12, 22, 2, True)
+s.text("ESP32-C3-MINI-1 (assembled by default; SuperMini sockets J2/J3 = alternative - fit ONE)", 12, 22, 2, True)
 s.text("USB-C (device, USB 2.0 FS) + ESD", 30, 40, 1.5, True)
 s.text("RESET / EN (RC 10k / 1uF)", 66, 28, 1.5, True)
 # HW-060 (HW058-09): -N4 is NRND (DS v2.2 Table 1-1, since v1.5 2024-06-05) -> -H4X (Recommended, JLC C41349510)
@@ -645,8 +656,18 @@ U3 = s.add(PROJECT + ":ESP32-C3-MINI-1", "U3", 'ESP32-C3-MINI-1-H4X', 120, 62, r
                          dropin='drop-in (ESP32-C3-MINI-1-N4X: same module / pinout / land pattern, -40..85 C)'), Lifecycle='Active (Espressif Recommended)', Checked="2026-12-01"), **V_ESP)
 assert U3.pin("3V3") == (120, 42) and U3.pin("EN") == (108, 46) and U3.pin("IO5") == (132, 46), U3.pin("EN")
 # 3V3 + decoupling (DS fig. 9-1: 10 uF + 0.1 uF at pin 3)
-s.pwr("+3V3", 120, 30)
+# R03 (HW-073, REQ-21): U3 supply through R25 0R (remove for a SuperMini) -> local rail +3V3_ESP
+s.pwr("+3V3", 104, 28)
+s.wire((104, 28), (104, 30))
+R25 = s.add("Device:R", "R25", "0R", 110, 30, 90, ref_at=(110, 27.8, "center"), val_at=(110, 32.2, "center"),
+            fields=dict(R0R, Notes="REMOVE FOR MODULE (REQ-21): U3 3V3 supply link +3V3 -> +3V3_ESP; remove when a "
+                                   "SuperMini is plugged into J2/J3 (U3 then unpowered, R26-R31 removed too)"), **V_ESP)
+s.wire((104, 30), R25.pin(1))
+s.wire(R25.pin(2), (128, 30))
 s.wire((120, 30), U3.pin("3V3"))
+s.wire((128, 30), (128, 28))
+s.pwr("+3V3_ESP", 128, 28)
+s.pwr("PWR_FLAG", 124, 30)
 s.wire((120, 34), (150, 34))
 C18 = s.add("Device:C", "C18", "10uF", 142, 37, ref_at=(144, 36, "left"), val_at=(144, 38, "left"),
             fields=dict(C10U, Notes="U3 3V3 bulk (DS fig. 9-1 C1 10 uF), at pin 3"), **V_ESP)
@@ -660,7 +681,7 @@ s.pwr("GND", 120, 84)
 # EN: R9 10k pull-up + C20 1 uF (DS 9: RC delay R = 10k, C = 1 uF) + SW1 RESET to GND
 s.wire(U3.pin("EN"), (75, 46))
 s.label("ESP_EN", 94, 46)
-s.pwr("+3V3", 90, 35)
+s.pwr("+3V3_ESP", 90, 35)
 R9 = s.add("Device:R", "R9", "10k", 90, 41, ref_at=(92, 40, "left"), val_at=(92, 42, "left"),
            fields=dict(R10K, Notes="EN pull-up of the RC delay (ESP32-C3-MINI-1 DS 9: R = 10k)"), **V_ESP)
 s.wire((90, 35), R9.pin(1))
@@ -680,24 +701,47 @@ s.pwr("GND", 88, 54, hide_val=True)
 R12 = s.add("Device:R", "R12", "10k", 100, 50, 90, ref_at=(100, 48, "center"), val_at=(100, 52.2, "center"),
             fields=dict(R10K, Notes="GPIO2 strap pull-up (DS Table 4-3 note 2: pull up against glitches)"), **V_ESP)
 s.wire(R12.pin(2), U3.pin("IO2"))
-s.pwr("+3V3", 95, 50, 90, va=(91, 50, "center"))
+s.pwr("+3V3_ESP", 95, 50, 90, va=(95, 47.6, "center"))
 s.wire((95, 50), R12.pin(1))
-# R02 (HW-052, REQ-17): GPIO0 = I2C_SDA (pin 12), GPIO1 = I2C_SCL (pin 13), DS v2.2 Fig. 3-1; not strapping pins
-for nm, net in (("IO0", "I2C_SDA"), ("IO1", "I2C_SCL")):
+# R03 (HW-073, REQ-18): GPIO0 / GPIO1 unused after the OLED removal -> no-connect (free in firmware)
+for nm in ("IO0", "IO1"):
+    s.nc(U3.pin(nm))
+# R03 (HW-073, REQ-21): every shared U3 signal goes through a series 0R (block "REMOVABLE ISOLATION" below); the U3
+# side of each link is a local net U3_IOx, the shared side keeps its hierarchical port name (REQ-16 GPIO map)
+ISO_U3 = (("IO3", "ESP_TX", "output", "R26"), ("IO4", "GPS_TX", "input", "R27"), ("IO10", "GPS_RX", "output", "R31"),
+          ("IO5", "ESP_RX", "input", "R28"), ("IO6", "ESP_TX2", "output", "R29"), ("IO7", "ESP_RX2", "input", "R30"))
+for nm, net, shape, ref in ISO_U3[:3]:
     pt = U3.pin(nm)
     s.wire(pt, (100, pt[1]))
-    s.hlabel(net, 100, pt[1], 180, "bidirectional")
-# REQ-16 (HW-048): GPS through the ESP32 - same GPIOs as on the SuperMini sockets (J2 IO4/IO3, J3 IO10)
-for nm, net, shape in (("IO3", "ESP_TX", "output"), ("IO4", "GPS_TX", "input"), ("IO10", "GPS_RX", "output")):
+    s.label("U3_" + nm, 100, pt[1])
+for nm, net, shape, ref in ISO_U3[3:]:
     pt = U3.pin(nm)
-    s.wire(pt, (100, pt[1]))
-    s.hlabel(net, 100, pt[1], 180, shape)
-# right side: shared UART / port-2 nets -> SP3232E (same nets as the SuperMini J3 pins 1..3)
-for nm, net, shape in (("IO5", "ESP_RX", "input"), ("IO6", "ESP_TX2", "output"), ("IO7", "ESP_RX2", "input")):
-    pt = U3.pin(nm)
-    s.wire(pt, (172, pt[1]))
-    s.hlabel(net, 172, pt[1], 0, shape)
-s.text("to SP3232E (shared with SuperMini J3\nIO5/IO6/IO7; one ESP32 option fitted)", 160, 52, 1.27)
+    s.wire(pt, (136, pt[1]))
+    s.label("U3_" + nm, 136, pt[1])
+s.text("REMOVABLE ISOLATION - REMOVE FOR MODULE (REQ-21)", 112, 90, 1.5, True)
+for i, (nm, net, shape, ref) in enumerate(sorted(ISO_U3, key=lambda t: int(t[0][2:]))):
+    y = 96 + 4 * i
+    r = s.add("Device:R", ref, "0R", 126, y, 90, ref_at=(126, y - 1.9, "center"), val_at=(126, y + 1.9, "center"),
+              hide_val=True, fields=dict(R0R, Notes="REMOVE FOR MODULE (REQ-21): series link U3 GPIO%s <-> shared net "
+                                                    "%s; remove with R25 when a SuperMini is plugged" % (nm[2:], net)),
+              **V_ESP)
+    s.wire((114, y), r.pin(1))
+    s.label("U3_" + nm, 114, y)
+    s.wire(r.pin(2), (140, y))
+    s.hlabel(net, 140, y, 0, {"output": "output", "input": "input"}[shape])
+s.text("U3 side -> shared nets; all 0R 0603 (C21189), next to U3", 112, 119.5, 1.27)
+s.text(
+    "REMOVE FOR MODULE (silkscreen list U3 block):\n"
+    "R25 R26 R27 R28 R29 R30 R31\n"
+    "\n"
+    "Remove these 7 parts before plugging an ESP32-C3\n"
+    "SuperMini into J2/J3: U3 is then unpowered and has\n"
+    "no link to +3V3 or any shared net (no back-feed\n"
+    "through its I/O ESD diodes). All U3 strap / EN\n"
+    "pull-ups sit on +3V3_ESP behind R25.\n"
+    "USB-C J6 / U4 / D7 / D8 / U5 LDO may stay: J6\n"
+    "then only feeds +3V3 through U5 (source-only OR,\n"
+    "Power note 12); remove D7 to disable it.", 156, 94, 1.27)
 # U0TXD/U0RXD probe pads (boot log, UART download fallback)
 TPF2 = {"Footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm", "Description": "SMD probe pad 1.5x1.5 mm (no BOM part)"}
 s.wire(U3.pin("TXD0/IO21"), (140, 54))
@@ -714,7 +758,7 @@ R10 = s.add("Device:R", "R10", "10k", 141, 70, 90, ref_at=(141, 68, "center"), v
 s.wire(U3.pin("IO8"), R11.pin(1))
 s.wire(U3.pin("IO9"), (136, 66), (136, 70), R10.pin(1))
 s.wire(R11.pin(2), (156, 62), (156, 70), R10.pin(2))
-s.pwr("+3V3", 156, 58)
+s.pwr("+3V3_ESP", 156, 58)
 s.wire((156, 58), (156, 62))
 s.label("ESP_BOOT", 136, 68, 90)
 SW2 = s.add("Switch:SW_Push", "SW2", "BOOT", 136, 76, 90, ref_at=(139.5, 75, "center"), val_at=(139.5, 77.5, "center"),
@@ -784,11 +828,12 @@ s.text("USB D+/D- pair: USB 2.0 Full Speed 12 Mbit/s,\n90 ohm diff nominal, net 
        "< 50 mm -> coupled pair, no controlled impedance)", 50, 96, 1.27)
 s.text(
     "NOTES (assembled ESP32, REQ-12/REQ-13) - ESP32-C3-MINI-1 datasheet v2.2 (Espressif)\n"
-    "1. Fit EITHER U3 (variants ESP_ASM / ALL_ASM) OR the SuperMini sockets J2/J3 (Full-module, GPS_ASM); no ESP32\n"
-    "   in GPSONLY_*. U3 uses the SuperMini GPIOs: GPIO5 = UART RX from R1OUT (ESP_RX), GPIO6/7 = port 2 TX2/RX2\n"
+    "1. U3 fitted in the default Full-assembled and ESP_ASM; SuperMini sockets J2/J3 in FULL_MOD / GPS_ASM\n"
+    "   (or by hand after removing R25-R31, REQ-20/21); no ESP32 in GPSONLY_*.\n"
+    "   U3 uses the SuperMini GPIOs: GPIO5 = UART RX from R1OUT (ESP_RX), GPIO6/7 = port 2 TX2/RX2\n"
     "   (REQ-11), GPIO4 = UART RX from the GPS (GPS_TX), GPIO3 = UART TX -> T1IN radio RX (ESP_TX), GPIO10 = GPS RX\n"
     "   (GPS_RX, REQ-16). 3 serial links on 2 HW UARTs -> one is a software UART (9600). GPIO20/21 free (boot log).\n"
-    "   An unfitted option loads nothing: empty sockets / missing U3 pads; all U3-only parts sit on U3-only nets.\n"
+    "   U3 reaches the shared nets only through R26-R31 and +3V3 only through R25 (REQ-21). GPIO0/GPIO1 unused (NC).\n"
     "2. Strapping (DS 4, Table 4-3): GPIO9 R10 10k pull-up + SW2 BOOT to GND (0 = download); GPIO8 R11 10k pull-up\n"
     "   (must be 1 for download); GPIO2 R12 10k pull-up (recommended). EN: R9 10k + C20 1 uF (DS 9) + SW1 RESET.\n"
     "3. Programming / debug: native USB-Serial-JTAG on GPIO18 (D-) / GPIO19 (D+) via J6 USB-C; hold BOOT, tap RESET\n"
@@ -803,7 +848,7 @@ s.text(
 
 # ======================= GNSS (ASSEMBLED) SHEET - R02 (HW-045, REQ-14) =======================
 s = gn
-s.text("ATGM336H-5N GNSS (assembled option, alternative to the GY-NEO6MV2 socket J4 - fit ONE)", 12, 22, 2, True)
+s.text("ATGM336H-5N GNSS (assembled by default; GY-NEO6MV2 socket J4 = alternative - fit ONE)", 12, 22, 2, True)
 s.text("ACTIVE-ANTENNA BIAS + RF (50 ohm) -> u.FL", 110, 40, 1.5, True)
 U6 = s.add(PROJECT + ":ATGM336H-5N", "U6", "ATGM336H-5NR32", 100, 64, ref_at=(88, 46.5, "left"), val_at=(112, 46.5, "right"),
            fields=P("RF_GPS:ublox_MAX", "ATGM336H-5NR32", "ZHONGKEWEI", "C5117921", "Extended",
@@ -817,8 +862,17 @@ U6 = s.add(PROJECT + ":ATGM336H-5N", "U6", "ATGM336H-5NR32", 100, 64, ref_at=(88
                            "its datasheet); MAX-M10S (pin map from the KiCad symbol only; needs R21 fitted for VCC_IO "
                            "and an external antenna current limiter - VCC_RF has none); L76K not checked"), **V_GPS)
 assert U6.pin("VCC") == (88, 54) and U6.pin("RF_IN") == (112, 72) and U6.pin("TXD") == (88, 72), U6.pin("TXD")
-s.pwr("+3V3", 80, 42)
-s.wire((80, 42), (80, 56))
+# R03 (HW-073, REQ-21): U6 supply through FB1 600 ohm bead (filter + removable link) -> local rail +3V3_GNSS
+s.pwr("+3V3", 80, 31)
+FB1 = s.add("Device:FerriteBead", "FB1", "600R@100MHz", 80, 37, ref_at=(78, 36, "right"), val_at=(78, 38, "right"),
+            fields=dict(FB600, Notes="REMOVE FOR MODULE (REQ-21): U6 VCC supply link +3V3 -> +3V3_GNSS and GNSS supply "
+                                     "filter (buck ripple / ESP32 Wi-Fi noise). 200 mA rating >= 2x U6 worst case 76 mA "
+                                     "(26 mA module + 50 mA VCC_RF antenna limit); DC drop <= 34 mV at 76 mA"), **V_GPS)
+s.wire((80, 31), FB1.pin(1))
+s.wire(FB1.pin(2), (80, 56))
+s.wire((80, 43), (96, 43), (96, 41))
+s.pwr("+3V3_GNSS", 96, 41)
+s.pwr("PWR_FLAG", 90, 43)
 for nm in ("VCC", "VBAT"):
     s.wire(U6.pin(nm), (80, U6.pin(nm)[1]))
 # HW047-S2-01: pin 7 is reserved (leave floating) on the ATGM336H; R21 (DNP) feeds VCC_IO only for a MAX-M10S
@@ -838,25 +892,43 @@ for c in (C23, C24):
 R17 = s.add("Device:R", "R17", "10k", 78, 64, 90, ref_at=(78, 62.5, "center"), val_at=(78, 65.8, "center"),
             fields=dict(R10K, Notes="ON/OFF pull-up: module always on (pin 5 active-low shutdown); EXTINT on MAX-M10S"),
             **V_GPS)
-s.pwr("+3V3", 73, 64, 90, va=(69, 64, "center"))
+s.pwr("+3V3_GNSS", 73, 64, 90, va=(66.5, 64, "center"))
 s.wire((73, 64), (75, 64))
 s.wire(R17.pin(2), U6.pin("ON/~{OFF}"))
 s.nc(U6.pin("~{RESET}"))
 # REQ-16: RXD driven by ESP32 GPIO10 (GPS_RX); R22 pull-up keeps it idle when the ESP32 boots or is absent (R1-07)
-s.wire(U6.pin("RXD"), (56, 68))
-s.hlabel("GPS_RX", 56, 68, 180, "input")
+# R03 (HW-073, REQ-21): R33 (RXD) / R32 (TXD) series 0R, removable; U6 side = local nets U6_RXD / U6_TXD
+s.wire(U6.pin("RXD"), (49, 68))
+s.label("U6_RXD", 51, 68)
+R33 = s.add("Device:R", "R33", "0R", 46, 68, 90, ref_at=(46, 66.1, "center"), val_at=(46, 66.1, "center"), hide_val=True,
+            fields=dict(R0R, Notes="REMOVE FOR MODULE (REQ-21): series link shared GPS_RX (ESP32 GPIO10) -> U6 RXD; "
+                                   "remove with FB1 / R32 when a GY-NEO6MV2 is plugged into J4"), **V_GPS)
+s.wire(R33.pin(1), (38, 68))
+s.hlabel("GPS_RX", 38, 68, 180, "input")
 R22 = s.add("Device:R", "R22", "10k", 60, 65, ref_at=(58, 64, "right"), val_at=(58, 66, "right"),
             fields=dict(R10K, Notes="U6 RXD idle pull-up (GPIO10 high-Z at boot, no ESP32 in GPSONLY_ASM; ZKW manual "
                                     "gives no internal pull-up)"), **V_GPS)
-s.pwr("+3V3", 60, 59)
+s.pwr("+3V3_GNSS", 60, 59)
 s.wire((60, 59), R22.pin(1))
 s.wire(R22.pin(2), (60, 68))
 s.wire(U6.pin("1PPS"), (80, 70))
 s.add("Connector:TestPoint", "TP12", "1PPS", 80, 70, 90, ref_at=(74.0, 70, "right"), val_at=(69.5, 70, "right"),
       in_bom=False, fields=TPF2)
-s.wire(U6.pin("TXD"), (56, 72))
-s.hlabel("GPS_TX", 56, 72, 180, "output")
+s.wire(U6.pin("TXD"), (49, 72))
+s.label("U6_TXD", 51, 72)
+R32 = s.add("Device:R", "R32", "0R", 46, 72, 90, ref_at=(46, 70.1, "center"), val_at=(46, 70.1, "center"), hide_val=True,
+            fields=dict(R0R, Notes="REMOVE FOR MODULE (REQ-21): series link U6 TXD -> shared GPS_TX (ESP32 GPIO4, D5, "
+                                   "R20); remove with FB1 / R33 when a GY-NEO6MV2 is plugged into J4"), **V_GPS)
+s.wire(R32.pin(1), (38, 72))
+s.hlabel("GPS_TX", 38, 72, 180, "output")
 s.text("NMEA 9600 -> ESP32 GPIO4 (REQ-16; R20 bypass to T1IN\nonly without ESP32); shared with J4 pin 3 / pin 2", 34, 75, 1.27)
+s.text(
+    "REMOVE FOR MODULE (silkscreen list U6 block):\n"
+    "FB1 R32 R33\n"
+    "Remove these 3 parts before plugging a GY-NEO6MV2\n"
+    "into J4: U6 is then unpowered and has no link to\n"
+    "+3V3 or GPS_TX / GPS_RX. VCC_RF / antenna bias\n"
+    "(R19, L2, J7) is fed from U6 itself: no other path.", 12, 30, 1.27)
 for pin in (13, 15, 16, 17, 18):
     s.nc(U6.pin(pin))
 s.wire(U6.pin("GND"), (100, 80))
@@ -914,10 +986,12 @@ s.pwr("GND", 150, 80, hide_val=True)
 s.text("50 ohm GCPW: 1.2 mm / 0.2 mm gap on 1.6 mm FR-4 (est.),\nas short as possible (< 10 mm), RF-03..07", 112, 84, 1.27)
 s.text(
     "NOTES (assembled GNSS, REQ-14) - ZHONGKEWEI ATGM336H-5NR32 user manual v1.0 (2020-07-30)\n"
-    "1. Fit EITHER U6 (GPS_ASM / ALL_ASM / GPSONLY_ASM) OR the GY-NEO6MV2 on J4 (Full-module, ESP_ASM, GPSONLY_MOD).\n"
+    "1. U6 fitted in the default Full-assembled, GPS_ASM, GPSONLY_ASM; GY-NEO6MV2 on J4 in FULL_MOD / ESP_ASM /\n"
+    "   GPSONLY_MOD (or by hand after removing FB1 / R32 / R33, REQ-20/21).\n"
     "   REQ-16: U6 TXD -> GPS_TX -> ESP32 GPIO4 (like J4 pin 3); ESP32 GPIO10 -> GPS_RX -> U6 RXD (like J4 pin 2),\n"
     "   R22 idles RXD high. Without ESP32 (GPSONLY_*) R20 bridges GPS_TX to T1IN. Never two drivers on GPS_TX.\n"
-    "2. VCC 3V3 + C23 10 uF / C24 100 nF (ref. 2.7.1; ripple < 50 mVpp, 2.8: buck ripple < 10 mVpp OK).\n"
+    "2. VCC = +3V3_GNSS behind FB1 + C23 10 uF / C24 100 nF (ref. 2.7.1; ripple < 50 mVpp, 2.8). R17 / R22 / R21 on\n"
+    "   +3V3_GNSS too, so removing FB1 / R32 / R33 leaves U6 unpowered and off every shared net (REQ-21).\n"
     "   VBAT (pin 6) tied to VCC: no backup battery (REQ-14). Pin 7 reserved on the ATGM336H -> floating; R21 (DNP)\n"
     "   would feed VCC_IO for an unverified u-blox MAX-M10S alternate only. VCC 3.3 V +-10 % (ZKW 2.4).\n"
     "3. ON/OFF (pin 5, active-low shutdown) held high by R17; nRESET (pin 9) open (manual: leave floating if unused);\n"
@@ -931,7 +1005,7 @@ s.text(
     "   below, via fence; keep the buck (SW node, L1) and the ESP32 antenna away. RF not measured (RF-09).",
     12, 96, 1.27)
 # R02 (user 2026-12-01): user-supplied antenna items for the assembled-GNSS variants (BOM-only, no pins / footprint)
-s.text("USER-SUPPLIED ANTENNA (GPS_ASM / ALL_ASM / GPSONLY_ASM)", 120, 96, 1.5, True)
+s.text("USER-SUPPLIED ANTENNA (Full-assembled / GPS_ASM / GPSONLY_ASM)", 120, 96, 1.5, True)
 s.add(PROJECT + ":Module_UserSupplied", "M3", "Active GPS L1 antenna SMA", 135, 104, ref_at=(128, 100.5, "left"),
       val_at=(135, 104, "center"), **V_GPS,
       fields=dict(P("", "Active GPS L1 antenna, SMA male, ~28 dB, 3 m cable (generic)", "generic", "", "USER-SUPPLIED",
@@ -952,86 +1026,15 @@ s.add(PROJECT + ":Module_UserSupplied", "W1", "u.FL - SMA-F pigtail", 135, 114, 
                           "Carries the 3.3 V antenna bias (DC-through, no DC block)",
                     lifecycle="n/a", dropin="-")))
 
-# ======================= DISPLAY (OLED) SHEET - R02 (HW-052, REQ-17) =======================
-s = ol
-s.text("0.96in SSD1306 I2C OLED (LCDwiki MC096VB, user-supplied) on socket J8", 12, 22, 2, True)
-J8 = s.add(PROJECT + ":OLED_096_Socket", "J8", "OLED socket 1x4", 40, 60, ref_at=(34, 56.5, "left"),
-           val_at=(34, 69, "left"), **V_OLED,
-           fields=P(PROJECT + ":OLED-096_MC096VB_Socket_1x04_M2", "2.54-1*4PFemale", "BOOMELE", "C2718488", "Extended",
-                    "PM2.54-1x4PZZ-H8.5 (SHOU HAN)", "C54876726", "JLC 139433",
-                    "Female header 1x4 2.54mm THT for the 0.96in OLED (VCC GND SCL SDA), footprint incl. 4x M2 NPTH",
-                    notes="Same part as J4 (JLC API 2026-12-01: C2718488 stock 139433). Footprint per the user package "
-                          "oled-096 (LCDwiki MC096VB drawing / PartReel CC BY 4.0 derived): pin 1 VCC 9.84 mm from the "
-                          "module left edge, 1.50 mm from the top edge; 4x M2 NPTH 2.2 mm at the module holes "
-                          "(23.30 x 23.80), nylon standoffs ~11 mm, not on CHASSIS_GND",
-                    dropin="drop-in (1x4 2.54 mm socket, 8.5 mm)"))
-assert J8.pin(1) == (44, 60) and J8.pin(4) == (44, 66), J8.pin(4)
-# VCC from +3V3 with C28 10 uF + C29 100 nF at J8
-s.wire(J8.pin(1), (48, 60), (48, 46), (64, 46))
-s.pwr("+3V3", 48, 42)
-s.wire((48, 42), (48, 46))
-C28 = s.add("Device:C", "C28", "10uF", 56, 49, ref_at=(58, 48, "left"), val_at=(58, 50, "left"), **V_OLED,
-            fields=dict(C10U, Notes="OLED module supply bulk at J8 (module charge pump / LDO)"))
-C29 = s.add("Device:C", "C29", "100nF", 64, 49, ref_at=(66, 48, "left"), val_at=(66, 50, "left"), **V_OLED,
-            fields=dict(C100N, Notes="OLED module supply HF decoupling, at J8 pin 1"))
-for c in (C28, C29):
-    s.wire(c.pin(2), (c.pin(2)[0], 55))
-    s.pwr("GND", c.pin(2)[0], 55, hide_val=True)
-s.wire(J8.pin(2), (47, 62))
-s.pwr("GND", 47, 62, 90)
-# I2C: SCL (J8.3) / SDA (J8.4) with 4.7k pull-ups to +3V3
-s.wire(J8.pin(3), (100, 64))
-s.hlabel("I2C_SCL", 100, 64, 0, "bidirectional")
-s.wire(J8.pin(4), (54, 66), (54, 78), (100, 78))
-s.hlabel("I2C_SDA", 100, 78, 0, "bidirectional")
-R24 = s.add("Device:R", "R24", "4.7k", 74, 59, ref_at=(76, 58, "left"), val_at=(76, 60, "left"), **V_OLED,
-            fields=dict(R4K7, Notes="I2C_SCL pull-up (REQ-17); module boards may carry their own 4.7-10k pull-ups"))
-s.pwr("+3V3", 74, 52)
-s.wire((74, 52), R24.pin(1))
-s.wire(R24.pin(2), (74, 64))
-R23 = s.add("Device:R", "R23", "4.7k", 82, 75, ref_at=(84, 74, "left"), val_at=(84, 76, "left"), **V_OLED,
-            fields=dict(R4K7, Notes="I2C_SDA pull-up (REQ-17); module boards may carry their own 4.7-10k pull-ups"))
-s.pwr("+3V3", 82, 70)
-s.wire((82, 70), R23.pin(1))
-assert R23.pin(2) == (82, 78), R23.pin(2)   # pin 2 sits on the SDA wire
-s.text("ESP32 GPIO1 (SuperMini J2 IO1 / U3 pin 13)", 110, 63, 1.27)
-s.text("ESP32 GPIO0 (SuperMini J2 IO0 / U3 pin 12)", 110, 77, 1.27)
-s.text("USER-SUPPLIED DISPLAY", 120, 40, 1.5, True)
-s.add(PROJECT + ":Module_UserSupplied", "M4", "OLED 0.96in SSD1306 I2C", 135, 48, ref_at=(128, 44.5, "left"),
-      val_at=(128, 52, "left"), **V_OLED,     # HW-055: value below the dashed outline (too long for the box)
-      fields=dict(P("", "0.96in SSD1306 I2C OLED module 128x64, 4-pin VCC GND SCL SDA (LCDwiki MC096VB type)",
-                    "generic", "", "USER-SUPPLIED", "-", "", "Local (TLS Robotik AL-AA139 or similar) / AliExpress",
-                    "OLED display module 0.96in 128x64 SSD1306, I2C (0x3C), 27.30x27.80 mm, 1x4 2.54 mm header, "
-                    "4x 2.0 mm holes, plugs into J8",
-                    ds="https://www.lcdwiki.com/0.96inch_OLED_Module_SKU:MC096VX",
-                    notes="USER-SUPPLIED - hand-plugged into J8; not in PnP (no footprint, DFM-16). VCC/GND order "
-                          "varies by vendor - check before plugging (this board: pin 1 VCC, pin 2 GND). TLS AL-AA139 "
-                          "is listed as 27.5x27.5 mm: check the hole pattern against 23.30 x 23.80 mm",
-                    lifecycle="n/a", dropin="-")))
-s.text(
-    "NOTES (OLED, REQ-17) - user package oled-096 (LCDwiki MC096VB / MC096-015 drawing, OKU-BENI.md)\n"
-    "1. I2C bus: ESP32 GPIO0 = SDA, GPIO1 = SCL (not strapping pins; ESP32-C3-MINI-1 DS v2.2 Fig. 3-1: IO0 = pin 12,\n"
-    "   IO1 = pin 13; SuperMini J2 pins 8 / 7). Same GPIOs on both ESP32 options; only one ESP32 is fitted.\n"
-    "2. R23/R24 4.7k pull-ups to +3V3 (100 / 400 kHz, bus < 100 pF). Many OLED boards also carry 4.7-10k:\n"
-    "   in parallel 2.4-3.2k, still < 3 mA sink (I2C spec). SSD1306 address 0x3C (module jumper may set 0x3D).\n"
-    "3. Module VCC from +3V3 (on-module regulator / charge pump, ~20 mA typ); C28 10 uF + C29 100 nF at J8.\n"
-    "4. J8 = 1x4 2.54 mm female socket (same part as J4); module seats on the socket (8.5 mm), module PCB underside\n"
-    "   ~11.0 mm, glass top ~13.7 mm above the board. 4x M2 NPTH 2.2 mm at the module holes (23.30 x 23.80 mm),\n"
-    "   nylon M2 standoffs ~11 mm; holes isolated (no copper, NOT CHASSIS_GND: the module holes may be tied to the\n"
-    "   module GND -> a metal screw to the ring would make a 2nd GND-chassis bond besides R6).\n"
-    "5. Pin order front view VCC, GND, SCL, SDA (silk legends at J8). Some vendors swap VCC/GND: CHECK BEFORE PLUGGING.\n"
-    "6. Variants: J8, R23/R24, C28/C29 and M4 fitted with every ESP32 option (Full-module, ESP_ASM, GPS_ASM, ALL_ASM),\n"
-    "   DNP in GPSONLY_MOD / GPSONLY_ASM (no ESP32 to drive the display).",
-    12, 96, 1.27)
-
 # Cover, Contents and TOP LEVEL (SCH-15) are drawn by docsheets.py
 import docsheets
 docsheets.cover(cv, TB, REPO, HERE)
 docsheets.contents(ct)
-extra = docsheets.top_level(root, cv, ct, pw, it, cn, root_uuid, es, gn, ol)
+extra = docsheets.top_level(root, cv, ct, pw, it, cn, root_uuid, es, gn)
 
 # ======================= WRITE =======================
-for sh in (cv, ct, pw, it, cn, es, gn, ol):
+print("uuids kept/new:", keepuuid.apply_comps(OLD, (root, cv, ct, pw, it, cn, es, gn)))
+for sh in (cv, ct, pw, it, cn, es, gn):
     with open(os.path.join(OUT, sh.filename), "w", encoding="utf8", newline="\n") as fh:
         fh.write(dump(sh.sexp(root_uuid, TB)) + "\n")
 with open(os.path.join(OUT, root.filename), "w", encoding="utf8", newline="\n") as fh:
@@ -1045,14 +1048,25 @@ with open(os.path.join(OUT, "sym-lib-table"), "w", encoding="utf8", newline="\n"
 with open(os.path.join(OUT, "fp-lib-table"), "w", encoding="utf8", newline="\n") as fh:
     fh.write('(fp_lib_table\n  (version 7)\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.pretty")(options "")(descr "ASELGATE_4021 project footprints"))\n)\n'
              % (PROJECT, PROJECT))
+# HW-073: merge into the existing .kicad_pro (keeps the board / net-class sections written by pcb_build.py)
+pro_path = os.path.join(OUT, PROJECT + ".kicad_pro")
+if not os.path.exists(pro_path) and os.path.exists(os.path.join(REPO, "Hardware", PROJECT + ".kicad_pro")):
+    pro_path_src = os.path.join(REPO, "Hardware", PROJECT + ".kicad_pro")
+else:
+    pro_path_src = pro_path
+pro_old = json.load(open(pro_path_src, encoding="utf8")) if os.path.exists(pro_path_src) else {}
 pro = {"meta": {"filename": PROJECT + ".kicad_pro", "version": 3},
        "schematic": {"page_layout_descr_file": "hfa-title-block.kicad_wks",
                      "drawing": {"default_text_size": 50.0},
                      # one top-level sheet (the root = TOP LEVEL, HW-021); a second top-level sheet would rename
                      # every local net (/TOP LEVEL/...), so Cover/Contents are hierarchical sheets instead
                      "top_level_sheets": [{"filename": root.filename, "name": root.name, "uuid": root_uuid}]},
-       "sheets": [[root_uuid, "Root"]] + [[sh.uuid, sh.name] for sh in (cv, ct, pw, it, cn, es, gn, ol)],
+       "sheets": [[root_uuid, "Root"]] + [[sh.uuid, sh.name] for sh in (cv, ct, pw, it, cn, es, gn)],
        "text_variables": {}}
-with open(os.path.join(OUT, PROJECT + ".kicad_pro"), "w", encoding="utf8", newline="\n") as fh:
-    json.dump(pro, fh, indent=2)
+sch_old = pro_old.get("schematic", {})
+sch_old.update(pro["schematic"])
+pro_old.update(pro, schematic=sch_old)
+with open(pro_path, "w", encoding="utf8", newline="\n") as fh:
+    json.dump(pro_old, fh, indent=2)
+    fh.write("\n")
 print("ok")

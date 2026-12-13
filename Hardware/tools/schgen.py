@@ -161,7 +161,8 @@ class Sheet:
         PWR.n += 1
         va_o = va
         lib = {"GND": "power:GND", "+3V3": "power:+3V3", "VIN": PROJECT + ":VIN", "VIN_RAW": PROJECT + ":VIN_RAW", "CHASSIS_GND": PROJECT + ":CHASSIS_GND",
-               "PWR_FLAG": "power:PWR_FLAG", "VBUS": "power:VBUS"}[kind]
+               "PWR_FLAG": "power:PWR_FLAG", "VBUS": "power:VBUS",
+               "+3V3_ESP": PROJECT + ":+3V3_ESP", "+3V3_GNSS": PROJECT + ":+3V3_GNSS"}[kind]
         ref = ("#FLG%02d" if kind == "PWR_FLAG" else "#PWR%02d") % PWR.n
         if kind == "GND":
             va = (x, y + 3.2, "center")
