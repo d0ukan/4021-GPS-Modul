@@ -1600,3 +1600,11 @@ Images: `HW079_routed_top_FCu.png`, `HW079_routed_bottom_BCu.png`, `HW079_routed
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Designer check | R03 working tree (base a50ab8f, not committed) | DRC / via-in-pad / X-09 / B.Cu scripts above, ERC 0/0 | Routed, ready for the independent PCB review |
+
+## HW-080 - "yATÖLYE" on the schematics (Designer, R03 working tree, base 279a105, not committed)
+
+Title block company field set to "yATÖLYE" on all 8 sheets (build.py TB company; hfa-title-block.kicad_wks prints ${COMPANY}), and the cover designer line now reads "TA2DOU - Dogu | yATÖLYE | date" (docsheets.py). Applied as a minimal in-place edit of the .kicad_sch files so wire/junction UUIDs stay unchanged. PCB, .kicad_pro, .kicad_dru untouched.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree | ERC 0 errors / 0 warnings; netlist identical except the company field; PDF p.3 crop shows "yATÖLYE" with Ö in the title block (E:\Tools\work\ASELGATE_4021\hw080\tb.png) | Done |

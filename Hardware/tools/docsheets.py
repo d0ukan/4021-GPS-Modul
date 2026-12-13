@@ -49,7 +49,7 @@ def cover(cv, tb, repo, here):
     g.append(mtext(tb["title"], CX, Y0 + 45, 8, bold=True, h="center", v="center"))
     g.append(mtext("%s   Rev %s   Variant Full-assembled (+ 5 PCBA variants, p.2)" % (tb["comments"][0], tb["rev"]), CX, Y0 + 57, 4,
                    h="center", v="center"))
-    g.append(mtext("%s   |   %s" % (tb["comments"][2], tb["date"]), CX, Y0 + 65, 3, h="center", v="center"))
+    g.append(mtext("%s   |   %s   |   %s" % (tb["comments"][2], tb["company"], tb["date"]), CX, Y0 + 65, 3, h="center", v="center"))
     g.append(mtext("R03: ESP32-C3-MINI-1 + USB-C and ATGM336H-5N + u.FL assembled; module footprints kept, "
                    "removable isolation parts per block (REQ-21)", CX, Y0 + 71, 2.2, h="center", v="center"))
     # 3D render box 160 x 60 mm, centred, y 85..145 (HW-068: 3 mm clear of the 13-row + header revision table)

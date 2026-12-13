@@ -8,7 +8,7 @@
 		(title "GPS Modul - AselGate APRS iGate")
 		(date "2026-12-13")
 		(rev "R03")
-		(company "")
+		(company "yATÖLYE")
 		(comment 1 "ASELGATE_4021")
 		(comment 2 "Full-assembled (+5 PCBA variants)")
 		(comment 3 "TA2DOU - Dogu")
@@ -43,7 +43,7 @@
 		)
 		(uuid "95f70a4e-6b7e-4104-a5e0-cd284dd9f759")
 	)
-	(text "TA2DOU - Dogu   |   2026-12-13"
+	(text "TA2DOU - Dogu   |   yATÖLYE   |   2026-12-13"
 		(exclude_from_sim no)
 		(at 148.5 75 0)
 		(effects

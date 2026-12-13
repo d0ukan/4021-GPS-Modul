@@ -91,7 +91,7 @@ FB600 = dict(
       "Ferrite bead 600 ohm @ 100 MHz, 200 mA, DCR 0.45 ohm, 0603",
       ds="https://datasheet.lcsc.com/lcsc/2310301640_Sunlord-GZ1608D601TF_C1002.pdf",
       dropin="drop-in (BLM18KG601SN1D: 0603, 600 ohm @ 100 MHz, higher current / lower DCR)"), Checked="2026-12-13")
-TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-12-13", rev="R03", company="",
+TB = dict(title="GPS Modul - AselGate APRS iGate", date="2026-12-13", rev="R03", company="yATÖLYE",
           comments=["ASELGATE_4021", "Full-assembled (+5 PCBA variants)", "TA2DOU - Dogu",
                     "TA2DOU - Dogu"])
 
