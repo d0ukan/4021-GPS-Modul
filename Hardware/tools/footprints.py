@@ -357,6 +357,27 @@ def oled096():
     return name, s + "\t(embedded_fonts no)\n" + m + ")\n"
 
 
+# ------------------------------------------------------------------ F1 1206 PPTC (R03 HW-086, REQ-23)
+def ptc1206():
+    """Resettable PPTC 1206, land pattern covering both approved parts (datasheets in hw086/ds):
+    Jinrui JK-nSMD050-30 (C720075): pads 1.0 x 1.9, gap 2.0 (centres 3.0), body 3.0-3.5 x 1.5-1.8;
+    BHFUSE BSMD1206-050-30V (C883126): pads 1.0 x 1.8, gap 1.8 (centres 2.8), body 3.0-3.6 x 1.5-1.9.
+    Common pattern: pads 1.1 x 1.9 at +-1.45 (gap 1.8 = BHFUSE, outer span 4.0 = Jinrui), courtyard +0.25."""
+    name = "Fuse_PTC_1206_3216Metric_JK-nSMD"
+    s = header(name, "PPTC resettable fuse 1206 (3216 metric); land pattern per Jinrui JK-nSMD050-30 (pads 1.0x1.9, "
+               "gap 2.0) and BHFUSE BSMD1206 (pads 1.0x1.8, gap 1.8): pads 1.1x1.9 at +-1.45",
+               "fuse PTC PPTC polyfuse resettable 1206", (0, -2.0), (0, 2.0), attr="smd")
+    for num, x in (("1", -1.45), ("2", 1.45)):
+        s += ('\t(pad "%s" smd roundrect (at %s 0) (size 1.1 1.9) (layers "F.Cu" "F.Mask" "F.Paste") '
+              '(roundrect_rratio 0.15) (uuid "%s"))\n' % (num, f(x), U()))
+    s += rect(-1.6, -0.8, 1.6, 0.8, "F.Fab")
+    s += text("${REFERENCE}", 0, 0, "F.Fab", 0.8, 0.12)
+    s += line(-0.6, -1.1, 0.6, -1.1, "F.SilkS")
+    s += line(-0.6, 1.1, 0.6, 1.1, "F.SilkS")
+    s += rect(-2.25, -1.2, 2.25, 1.2, "F.CrtYd", 0.05)
+    return name, s + end("${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step")
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
@@ -367,7 +388,7 @@ if __name__ == "__main__":
                 fh.write(s)
             print(n)
         sys.exit(0)
-    for fn in (dsub15_xunpu, blx_a_eats, supermini, supermini_io_row, neo6m, esp32c3_mini1, oled096):
+    for fn in (dsub15_xunpu, blx_a_eats, supermini, supermini_io_row, neo6m, esp32c3_mini1, oled096, ptc1206):
         n, s = fn()
         with open(os.path.join(out, n + ".kicad_mod"), "w", encoding="utf8", newline="\n") as fh:
             fh.write(s)

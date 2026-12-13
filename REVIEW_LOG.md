@@ -1697,3 +1697,106 @@ Scope: silk and documentation only on base 73a0866 (reviews HW-081 / HW-082 PASS
 | Images | `top_silk_full.png`, `top_silk_right.png`, `c_r13r14.png`, `c_gps_label.png`, `c_esp_label.png` (3D top render + crops), cover `cover-p1.png` |
 
 Open: SCH.pdf under `Review/R03/` not regenerated (cover table changed; Manager decision with the next review).
+
+## HW-084 Reviewer 1 of 2 (independent): R03 DELTA review ce89807 vs 73a0866 (HW-083 silk / doc)
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_delta_r03_a\` (git archive of both commits, KiCad 10.0 kicad-cli / pcbnew). Not coordinated with Reviewer 2.
+
+| Check | Evidence | Result |
+| :--- | :--- | :--- |
+| Board diff | `git diff 73a0866..ce89807 -- Hardware`: .kicad_pcb only R13 / R14 / D7 `Reference` offsets + GPS `gr_text` (2 texts -> 4, justify right, 2 new UUIDs); 0 track / via / zone / pad / footprint-position / net lines | PASS |
+| Schematic | only `cover.kicad_sch` changed; kicadxml netlist 73a0866 vs ce89807 identical (header excluded) | PASS |
+| DRC `--schematic-parity --severity-all` | `drc_new.rpt` = `drc_old.rpt` apart from the date: 8 pth_inside_courtyard (documented J3 in J2), 0 unconnected, 5 missing_footprint (FC1/M1/M2/M3/W1 BOM-only); silk_over_copper / silk_overlap / text_height = error severity, 0 hits | PASS |
+| ERC | `erc_new.rpt` 0 violations | PASS |
+| Silk (3D render top + crops `c_r13r14.png`, `c_gps.png`) | R13 ref (175.65, 123.35) beside R13, R14 ref (175.72, 127.50) starts at R14, separate and readable; D7 ref right of body (154.40, 136.30) readable; GPS label "GPS: REMOVE / FOR MODULE / FB1 R32 / R33", right edge 155.40, text correct, no silk on pads | PASS |
+| Cover (`sch_new.pdf` sheet 1/8, `cover_p1.png`) | 18 rows incl. HW-080 / HW-083, table x 42.5-493.2 pt, title block starts about x 530 pt, bottom 558.4 pt inside the frame (566.9); no overlap with the title block or render image | PASS |
+| `pcb_build.py` vs board | R13 / R14 ref spots + OX 94.75 = board exactly; D7 59.6 -> 154.35 vs board 154.40 (0.05 mm, negligible); GPS label see D-1 | see D-1 |
+
+Findings:
+
+| ID | Severity | Location | Finding / expected action |
+| :--- | :--- | :--- | :--- |
+| HW084-D1 | MINOR (doc) | `pcb_build.py` TEXTS, GPS label | x 61.15 -> V() = 155.90, board has 155.40 (HW-083 text also says 155.4). A rebuild moves the label 0.5 mm right (gap to R33 / R22 / FB1 refs 0.97 -> about 0.47 mm). Set x 60.65 at the next script touch. |
+| HW084-D2 | MINOR | silk GPS label | Label lines "FB1 R32" / "R33" end about 1 mm left of the R33 / R22 / FB1 refs on the same rows; can be read as "R33 R22" (R22 not to be removed, HW082-F2). Readable; no change required. |
+| HW084-D3 | INFO (pre-existing) | cover render box | Box bottom edge 369.92 pt coincides with the table top line (also at 73a0866, 389.8 pt); `docsheets.py` comment still says "3 mm clear" (HW-068). No overlap of content; cosmetic. |
+
+No BLOCKER or MAJOR. SCH.pdf under `Review/R03/` not regenerated (as HW-083 states; Manager decision).
+
+| Stage | Revision | Result |
+| :--- | :--- | :--- |
+| PCB delta (Reviewer 1) | ce89807 | PASS (D1 / D2 minor) |
+| Schematic delta (Reviewer 1) | ce89807 | PASS |
+
+## HW-085 Reviewer 2 of 2 (independent): R03 DELTA review ce89807 vs 73a0866 (HW-083 silk/doc), id HW-084 left free for Reviewer 1
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_delta_r03_b\`. KiCad 10.0.8 kicad-cli.
+
+| Check | Evidence | Result |
+| :--- | :--- | :--- |
+| Board diff 73a0866..ce89807 | only R13/R14/D7 `Reference` property offsets + `gr_text` GPS label (1 text -> 4 texts, justify right); 0 track/via/zone/pad/footprint-position/net lines | PASS |
+| Schematic netlist | kicadxml old vs new: 105 nets, identical pins; only cover.kicad_sch differs (table rows, render box, polylines) | PASS |
+| DRC `--schematic-parity --severity-all` | 8 pth_inside_courtyard (documented J3 in J2), 0 unconnected, 5 missing_footprint parity (FC1/M1/M2/M3/W1 BOM-only), 0 silk_over_copper/silk_overlap | PASS |
+| ERC | 0 violations | PASS |
+| Silk render close-ups | R13/R14 refs rotated, separate, each beside own part, readable; D7 ref right of body readable; GPS label 4 lines readable, text correct ("GPS: REMOVE / FOR MODULE / FB1 R32 / R33"), no silk on pads | PASS |
+| Cover export (cover.kicad_sch PDF) | table 17 rows + HW-080/HW-083 rows ends above frame; right edge (x<=753 px) does not reach title block (x>=765 px), no overlap; render box shortened, no overlap with table | PASS |
+
+Findings:
+
+| ID | Severity | Location | Finding |
+| :--- | :--- | :--- | :--- |
+| D-1 | MINOR (doc) | `pcb_build.py` GPS label | Script texts at x 61.15 (+OX 94.75 = 155.90) but board has right edge x 155.40 (should be 60.65). A rebuild would put the label 0.5 mm right (toward the refs, still not on pads but gap shrinks). R13/R14/D7 ref values match the board (80.9/23.35, 80.97/27.5, 59.6/36.3). Fix: set 60.65 in the four label entries. |
+| D-2 | MINOR | silk GPS label | Lines "FB1 R32" / "R33" sit directly left of the real refs R32/R33/R22/FB1 (gap about 2.5 mm); can be misread as duplicated refs. Readable and acceptable, no change required. |
+
+No BLOCKER or MAJOR. Cover table is close to the sheet frame and title block (about 3 mm); acceptable.
+
+| Stage | Revision | Result |
+| :--- | :--- | :--- |
+| PCB delta (Reviewer 2) | ce89807 | PASS (D-1/D-2 minor) |
+| Schematic delta (Reviewer 2) | ce89807 | PASS |
+
+## HW-086 Designer: R03 REQ-23 PTC fuse, REQ-25 test pads, REQ-24 board shrink (placement only, no routing, LAY-35)
+
+Scope: base ce89807 + uncommitted README REQ-23..25. Not committed. Work files / images `E:\Tools\work\ASELGATE_4021\hw086\` (pre-HW-086 board / pro / dru / pcb_build.py in `before\`, datasheets in `ds\` as untrusted downloads).
+
+Part A schematic (`build.py`, `docsheets.py`, `footprints.py`; build into a scratch dir, only the changed sheets taken over: root, power, interface, connector, gnss, cover, contents; `esp32.kicad_sch` unchanged, symbol UUIDs kept 97/0):
+- **F1** = Device:Polyfuse, Jinrui **JK-nSMD050-30** (LCSC C720075, JLC Extended, stock 558 415). Datasheet (LCSC PDF): Vmax 30 V, Imax 100 A, Ihold 0.50 A / Itrip 1.00 A @ 25 C, Pd 0.6 W, trip <= 0.10 s @ 8 A, Ri 0.15-0.30 ohm, R1max 1.00 ohm, -40..85 C, pads 1.0 x 1.9 / gap 2.0. No derating table in the Jinrui sheet -> alternate **BHFUSE BSMD1206-050-30V** (C883126, Extended, stock 135 696; R1max 0.85 ohm, Imax 40 A, pads 1.0 x 1.8 / gap 1.8): Ihold 0.42 A @ 40 C, 0.35 A @ 60 C, 0.31 A @ 70 C, 0.25 A @ 85 C vs load <= 0.2 A at 11 V (>= 1.5x at 70 C); drop <= 0.2 V. New footprint `ASELGATE_4021:Fuse_PTC_1206_3216Metric_JK-nSMD` (pads 1.1 x 1.9 at +-1.45: gap 1.8 / outer span 4.0, covers both land patterns; courtyard +-2.25 x +-1.2; 3D stock `Fuse_1206_3216Metric.step`). FC1 removed. Power notes 1 / 2 / 4, Contents / TOP LEVEL texts updated (VIN 10.45-14.65 V incl. F1 drop).
+- **TP4-TP9, TP12 removed** (nets kept); U6 1PPS now an explicit no-connect; connector note 3 / test-group text updated. Cover revision row HW-086, cover render box 4.5 mm lower (1 mm clear of the 19-row table). `bom_build.py` F1 / FC1 entries updated.
+
+Part B placement (`pcb_build.py --noroute`): board **84.75 x 64.00 -> 84.75 x 57.10 mm** (H1/H2 at y 53.1: J1 courtyard bottom 49.06 + 0.5 + H1 courtyard r 3.49; width set by the top row J1 / J4 / J2-J3 / HW-061 channel / U3 / J6, unchanged). Unchanged: J1, J2/J3/J4 + outlines/keep-outs, U3 + antenna keep-out, J6, U6/J7 RF chain + NO_B areas, buck, U2, REQ-21 parts + labels, CHASSIS ring (follows the new edge), 4 x M3 corners. Moved: F1 (16.0, 41.5) below the J4 outline next to J1; test group TP1/TP2/TP3/TP10/TP11 one row y 45.6 pitch 4.5 (labels VIN/3V3/GND/TX0/RX0); LEDs D5 GPS / D6 RADIO / D4 PWR + R3/R4/R1 one row along the bottom-left edge (y 51.6, x 21.0 / 29.5 / 36.8), inverse labels + DEBUG on the label line; R6 (14.05, 51.5) right of H1; J5 bottom edge x 47.0; logo / yATOLYE / board code / date / signature block 4.5 mm up (above J5); SW1/SW2 3 mm up (y 48.0). Silk: H1 ref right of the J1 silk end, J1 ref 90 deg under RADIO DB15, F1 ref right of F1, GPS remove label x 60.65 (HW084-D1 fixed; line 1 0.02 mm up, float rounding), date 2026-12-14. Fixed copper of the bottom strip (F1 / TP / LED column / old J5 lanes) deleted from `pcb_build.py` ROUTES / VIAS; to be redefined at routing.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree (base ce89807) | ERC `--severity-all` 0 / 0; kicadxml netlist old vs new: removed only FC1, TP4-TP9, TP12; changed only F1 fields / footprint / value; only net change Net-(U6-1PPS) -> unconnected-(U6-1PPS-Pad4); 105 nets. `pcb drc --schematic-parity --severity-all`: 0 courtyard / silk / edge / text errors, 133 unconnected (unrouted, expected), 8 pth_inside_courtyard (excluded, J3 in J2), parity only M1/M2/M3/W1 (BOM-only). Images `placement_top.png`, `3D_top.png`, `3D_iso.png` | Placement ready for the user check; routing after the user OK (LAY-35) |
+
+Open: user placement OK; routing (bottom-strip fixed copper, VIN_RAW J1.2 -> F1 -> D1, RS232 port-2 lanes to J5, LED / TP feeds); cover 3D render still shows the 84.75 x 64 board (update after routing); `drawings.py` assembly-drawing text still mentions FC1 (release stage); old holder footprint / models left unused in the project library.
+
+## HW-087 Designer: R03 routing of the HW-086 placement (84.75 x 57.10 mm), cover render (not committed)
+
+Scope: route the user-approved HW-086 placement (uncommitted, base ce89807) with the HW-079 method; no part moved. Work files / images `E:\Tools\work\ASELGATE_4021\hw087\` (pre-HW-087 board / pro / dru / prl / pcb_build.py / cover in `before\`).
+
+Method (LAY-14 hybrid): `PRE_FR=1 pcb_build.py` (placement, rules, fixed copper, grid-router USB / VBUS / GND escapes, NO_B rule areas) -> Specctra DSN (all copper locked, net classes from the .kicad_pro, `via_at_smd off`, via keep-out over every SMD pad except U3 EPAD) -> Freerouting 2.6.0 (`-mp 40 -inc GND,Chassis`) -> SES merged at net-class width (FR copper on RF / USB / VBUS / VIN dropped) -> 2nd Freerouting pass for GPS_TX / GPS_RX only with an added B.Cu keep-out over the buck block (x 22.5..37.6 / y 11..30; the 1st pass ran GPS_TX diagonally on B.Cu under U1 / L1 / C3-C5) -> `finish.py` (= pcb_build tail: stitching + Wi-Fi/GNSS coexistence vias, islands, fragments, GND joins) -> board-only edits.
+
+New fixed copper in `pcb_build.py` (ROUTES / VIAS): VIN_RAW J1.2 -> J1 pin-row channel x 9.5 -> F1.1 (VIN_RAW class 0.6); VIN_F F1.2 -> y 41.5 -> 45 deg into D1.2 (VIN class 0.8); TP1 VIN branch from the D1.1 -> C1 link down x 44.65 east of D1, west at y 43.2 into TP1 (0.8, F.Cu); +3V3 B.Cu drop x 21.15 from the y 38.9 line under VIN_F / TP1 line to TP2, from TP2 west / down x 15.8 and along y 53.75 below the LED row into R3.1 / R4.1 / R1.1 (0.6); RS232_TX2 / RX2 F.Cu down x 28.0 / 28.65 to vias north of VIN_F, then B.Cu 45 deg into J5.1 / J5.2 (one VIN_F crossing is unavoidable: U2 sits inside the VIN_RAW - F1 - VIN_F - D1 - VIN chain); R6.2 GND stub + via. LED cathodes (GPS_TX / ESP_RX) and TP10 / TP11 (U3 TXD0 / RXD0) by Freerouting.
+
+Board-only edits (not reproduced by the generator; the .kicad_pcb is the routing source as in R02 / HW-079): FR copper (pass 1 all open nets, pass 2 GPS_TX / GPS_RX); +3V3 east-branch end trimmed from x 54.75 to the FR junction x 52.461 (y 29.55); ESP_TX lane end trimmed to the FR via (39.268, 7.9) and the via snapped 0.055 mm onto the lane (FR micro-jog removed); USB_D- 0.13 mm grid-router stub removed. All other pre-FR copper is in the final board unchanged (check: 677 items, missing only these 3 + 1 GND via removed by the fragment step).
+
+| Item | Result |
+| :--- | :--- |
+| DRC `kicad-cli pcb drc --schematic-parity --severity-all` | 0 errors, **0 unconnected**; only documented items: 8 pth_inside_courtyard (J3 in J2, excluded, HW-010), 4 parity M1 / M2 / M3 / W1 (BOM-only) |
+| Via-in-pad check | PASS (U3.49 EPAD only) |
+| GND | 1 connected component; 18 pour pieces, all >= 2 vias (X-09); 264 vias (139 GND, 49 CHASSIS, 76 signal / power) |
+| B.Cu signal | **664.5 mm** total (HW-079: 697); top: GPS_TX 110.1, TXD0 59.3, ESP_TX2 57.9, GPS_RX 56.6, ESP_BOOT 55.2, +3V3 53.6, ESP_RX 48.8, ESP_EN 33.2, RXD0 29.4, ESP_TX 26.4, RS232_RX2 26.3, ESP_RX2 26.2, RS232_TX2 24.7 mm; **0 mm in the NO_B areas** (U6 + 0.25, RF line / J7 strip + fence, U3 top row, U3 centre); buck block B.Cu signal-free (except the fixed CB / EN / +3V3 hops); U3 antenna keep-out copper-free F + B |
+| REQ-21 | U3/U6-side stubs: R26 2.16, R27 3.35, R28 2.41, R29 2.26, R30 3.00, R31 3.80, R32 2.64, R33 5.15 mm (incl. R22), R12 IO2 4.39 mm, no vias; +3V3_ESP only via R25, +3V3_GNSS only via FB1 (fixed copper unchanged) |
+| USB pair (unchanged fixed copper) | D+ 17.1 mm / 4 vias (USB_D+ 10.0 + USB_ESD_D+ 5.3 + ESP_D+ 1.8), D- 19.7 mm / 4 vias (8.8 + 8.8 + 2.1), 0.3 mm, FS 12 Mbit/s |
+| Widths | constant per class; only the documented necks (CC1 0.15 at J6, +3V3_ESP 0.3 J2 gap, CHASSIS ring necks 0.5 / 0.6 / 0.9, R01 U2 fan-out +3V3 / GND 0.3, VIN 0.5 at U1.5). F1: VIN_RAW 0.6 (class), VIN_F 0.8 (VIN class) |
+| Silk | no silk on pads / overlaps (DRC); +3V3 LED feed runs under the inverse GPS / RADIO / PWR labels (silk over copper only) |
+| Schematic | cover render `Review/R03/ASELGATE_4021-R03_PCB-3D-cover.png` = this board; revision row HW-087, render box -3.5 mm (row 20, 1 mm clear of the table); cover spliced into `cover.kicad_sch` keeping the existing item UUIDs (114 of 119 items), other sheets untouched; ERC `--severity-all` 0 / 0; `drawings.py` FC1 / fuse-holder mentions removed |
+
+Deviations HW-079 (accepted 2026-12-13), status: (1) +3V3_ESP 0.3 mm J2-gap neck - unchanged, valid; (2) C18 / C19 between the J2 / J3 rows, ~11 mm to U3.3 - unchanged, valid; (3) C20 east of J2 - unchanged, valid (ESP_EN now FR-routed directly, the HW-079 re-tie edit no longer needed); (4) USB D+ / D- 4 vias each, 17.1 / 19.7 mm - unchanged, valid; (5) B.Cu signal outside the NO_B areas - now 664.5 mm (less), valid.
+New items for user acceptance: (6) RS232 port 2 to J5 on B.Cu (TX2 24.7 / RX2 26.3 mm, 1 via each) under VIN_F and the bottom strip; (7) +3V3 TP2 / LED feed: 5.3 mm B.Cu hop under VIN_F + TP1 line; (8) GPS_TX 168.8 mm / 6 vias (110 mm B.Cu, 9600 baud UART; HW-079 128 mm) and two long B.Cu runs across the middle (ESP_RX / GPS_TX at y ~32.3 / 36.5, x 21-60) - the B.Cu GND plane is cut into strips there, tied by stitching vias; (9) VIN_RAW stays at its own class width 0.6 (J1 pin-row channel: 0.32 mm to the pads), VIN_F 0.8.
+
+Images: `routed_both.png`, `routed_top_FCu.png`, `routed_bottom_BCu.png`, `3D_top.png`, `3D_iso.png`, `cover_render.png`.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree (base ce89807 + HW-086, not committed) | DRC / via-in-pad / X-09 / B.Cu / width / REQ-21 scripts above, ERC 0/0 | Routed, ready for the user check and the independent PCB review |

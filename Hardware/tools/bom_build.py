@@ -34,8 +34,7 @@ DESC = {
     'D1': ('DIODE_SCHOTTKY_40V_3A_SMA', 'SMA'),
     'D2': ('DIODE_TVS_18V_400W_UNI_SMA', 'SMA'),
     'D4': ('LED_RED_20mA_0603', '0603'),
-    'F1': ('FUSEHOLDER_5x20mm_6.3A_250V_THT', 'THT P22.3'),
-    'FC1': ('FUSE_GLASS_500mA_250V_FAST_5x20mm', '5x20mm'),
+    'F1': ('FUSE_PTC_RESETTABLE_0.5A_1A_30V_1206', '1206'),          # R03 HW-086 (REQ-23)
     'J1': ('CONN_DSUB_DA-15_MALE_RA_THT', 'THT'),
     'J2': ('CONN_SOCKET_1x8_2.54mm_H8.5_THT', 'THT'),
     'J4': ('CONN_SOCKET_1x4_2.54mm_H8.5_THT', 'THT'),
@@ -73,8 +72,7 @@ SHORT_NOTE = {
     'D1': 'Reverse-polarity series diode',
     'D2': 'Input TVS',
     'D4': 'Status LEDs: D4 PWR, D5 GPS, D6 RADIO',
-    'F1': 'Holds FC1. No alternate (none verified drop-in)',
-    'FC1': 'Hand-inserted into F1 (not placed by JLC)',
+    'F1': 'Input PTC fuse, resettable (REQ-23)',
     'J1': 'Radio option port. No alternate (none verified drop-in)',
     'J2': 'ESP32-C3 SuperMini sockets',
     'J4': 'GY-NEO6MV2 socket',
@@ -243,7 +241,7 @@ def build(out_dir, prices):
         ws.auto_filter.ref = f'A9:R{last}'
         ws.print_area = f'A1:R{t + 1}'
         ws.cell(t + 1, 1, f'Prices: JLCPCB parts API {DATE}, price break for {BUILD_QTY} boards; excl. PCB, '
-                          'assembly and extended-part fees, shipping, VAT. FC1 and the user-supplied modules M1/M2 (DNP) are '
+                          'assembly and extended-part fees, shipping, VAT. The user-supplied modules M1/M2 (DNP) are '
                           'excluded from the cost. Grey = DNP.')
         a4(ws, one_page=True)
         wb.save(os.path.join(out_dir, f'{prefix}_BOM.xlsx'))

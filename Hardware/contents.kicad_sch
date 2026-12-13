@@ -25,7 +25,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "b565dfd6-4693-4c5f-9e64-b3382bed7be0")
+		(uuid "4d062d02-8e85-4cf6-9228-6891f6c443c7")
 	)
 	(polyline
 		(pts
@@ -36,7 +36,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "94c25bc7-ac29-4bc0-ae26-6688491db9ee")
+		(uuid "5437d38a-776b-4403-bb7e-60d99d4bb1b4")
 	)
 	(polyline
 		(pts
@@ -47,7 +47,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "cad8c9c7-292d-4f7d-818a-675d98ad195c")
+		(uuid "52999273-983c-4092-9dfb-d0832f138376")
 	)
 	(polyline
 		(pts
@@ -58,7 +58,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "3a9f6e04-3b82-46e0-957e-023a028917f1")
+		(uuid "06f5c19e-de0d-48db-9090-814a923cfc3d")
 	)
 	(polyline
 		(pts
@@ -69,7 +69,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "00ca29f6-de16-49be-8d5a-ac05cb0b4c19")
+		(uuid "78fe2646-fd29-49c2-bf14-b1d2aefcc8e4")
 	)
 	(polyline
 		(pts
@@ -80,7 +80,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "aa05455a-7ba5-4e1a-8a95-5f7c82862341")
+		(uuid "e6540c30-723e-47ce-93bc-9debcac993e2")
 	)
 	(polyline
 		(pts
@@ -91,7 +91,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "5b663beb-bee7-42e6-8f13-42ec1178e0f6")
+		(uuid "0e3d0d28-2bbf-4279-9687-bc911d86fd3c")
 	)
 	(polyline
 		(pts
@@ -102,7 +102,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "bbde2f60-bd45-4d96-a204-fb31190f864f")
+		(uuid "b2648515-4ea0-4966-a1f7-230ed42f9582")
 	)
 	(polyline
 		(pts
@@ -113,7 +113,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "a8036c48-093e-4672-b706-a4c8064177d8")
+		(uuid "72bd015a-2b57-420f-91bd-33a837bf1a8a")
 	)
 	(polyline
 		(pts
@@ -124,7 +124,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "ce7ccd1d-83e5-4d42-b2a0-154e76a47812")
+		(uuid "b7af4f3c-3594-42f4-ae34-25339c2287a2")
 	)
 	(polyline
 		(pts
@@ -135,7 +135,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "e0d3bb5d-d2d4-475a-81f4-cf176f42a2fe")
+		(uuid "e6d4b4ec-137c-491c-8828-8889a3eeca27")
 	)
 	(polyline
 		(pts
@@ -146,7 +146,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "4329f121-c568-4bc1-8a37-403230f8c3de")
+		(uuid "abaf6165-427d-4e16-aa6d-b3ab7e163958")
 	)
 	(polyline
 		(pts
@@ -157,7 +157,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "5bb9b620-b725-4fd8-88f2-270a2faa227f")
+		(uuid "497e2a72-5687-46e2-b781-ff58e19ab02d")
 	)
 	(polyline
 		(pts
@@ -168,7 +168,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "4f5654fc-bd61-4beb-af67-4a8703b02c7d")
+		(uuid "1e40a14c-d40e-4f5d-8393-210bad94c0e7")
 	)
 	(polyline
 		(pts
@@ -179,7 +179,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "96e5c8dd-759f-40ae-9ca2-86e083910906")
+		(uuid "fe41649e-863a-40e4-998f-d5a50f9c78a1")
 	)
 	(text "Sheet"
 		(exclude_from_sim no)
@@ -191,7 +191,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b24d6e00-6fdc-4744-a5bb-0e4bfba2bcf3")
+		(uuid "10655243-ded4-4fb4-85ac-80bf51620883")
 	)
 	(text "Sheet name"
 		(exclude_from_sim no)
@@ -203,7 +203,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0fac12be-e2cf-4386-bfaa-1fe73232bce3")
+		(uuid "8d0005b5-cfac-45f8-83e8-60d94deee017")
 	)
 	(text "Content"
 		(exclude_from_sim no)
@@ -215,7 +215,7 @@
 			)
 			(justify left)
 		)
-		(uuid "19e247e4-23eb-44c8-9f94-6ddeb7dd0fce")
+		(uuid "e158e120-b5d6-4365-a3a2-a85f6ed1e322")
 	)
 	(text "1"
 		(exclude_from_sim no)
@@ -226,7 +226,7 @@
 			)
 			(justify left)
 		)
-		(uuid "26fa31b8-54c3-4209-ae92-8653b00425d4")
+		(uuid "ab15e0f6-0782-4dcf-86b9-41cae45cbae1")
 	)
 	(text "Cover"
 		(exclude_from_sim no)
@@ -237,7 +237,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a39d496f-5cf7-44a1-acdb-9c3dad5b2c8c")
+		(uuid "75c4ed07-a60d-4577-970e-ec611bacda47")
 	)
 	(text "Logo, project name, code / revision / variant, designer, PCB 3D render (angled), revision history"
 		(exclude_from_sim no)
@@ -248,7 +248,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3b8f3d60-c590-4e00-a4c3-af7f8a7cfdd4")
+		(uuid "235a164a-08af-4cea-8ee7-63a8c3799f80")
 	)
 	(text "2"
 		(exclude_from_sim no)
@@ -259,7 +259,7 @@
 			)
 			(justify left)
 		)
-		(uuid "da2fd13c-3456-4acf-bde6-f6536bc0b640")
+		(uuid "a701f0eb-01bc-4d5f-b62b-dd0dbb0412c7")
 	)
 	(text "Contents"
 		(exclude_from_sim no)
@@ -270,7 +270,7 @@
 			)
 			(justify left)
 		)
-		(uuid "eaf4affb-7b99-4444-b68a-401ea5423115")
+		(uuid "5ee1c9d6-39a8-4099-bfbe-18a3007f5d0a")
 	)
 	(text "This sheet list, board description, general notes, assembly variants"
 		(exclude_from_sim no)
@@ -281,7 +281,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b23cd59e-90f4-40b0-9347-3a88070bda1a")
+		(uuid "24c185e8-416c-404a-95a7-5f790d50d234")
 	)
 	(text "3"
 		(exclude_from_sim no)
@@ -292,7 +292,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ed8f6d20-e956-40d5-bbd0-71bb3c0ef010")
+		(uuid "d094c286-e7fd-4a0c-a060-eda010fce6df")
 	)
 	(text "TOP LEVEL"
 		(exclude_from_sim no)
@@ -303,7 +303,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b7f7e546-1f8a-4833-aedb-96a7a3260b00")
+		(uuid "bebacaf1-9eee-482f-b602-081e3bcf6e2f")
 	)
 	(text "Block diagram: one sheet symbol per block, interface nets, power flow, power tree"
 		(exclude_from_sim no)
@@ -314,7 +314,7 @@
 			)
 			(justify left)
 		)
-		(uuid "97ea1915-6535-456d-9ac5-00fd5bfa77de")
+		(uuid "2426657b-fad1-4441-9bdd-c54016400150")
 	)
 	(text "4"
 		(exclude_from_sim no)
@@ -325,7 +325,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4f6ee943-0cfc-45bc-82a4-8e2a0531d6ba")
+		(uuid "b1d30c74-a143-4849-9705-808f94c09186")
 	)
 	(text "Power"
 		(exclude_from_sim no)
@@ -336,9 +336,9 @@
 			)
 			(justify left)
 		)
-		(uuid "7bd4414b-c0a1-4947-89cd-033604694c69")
+		(uuid "153dcd62-cbc7-45b3-8a2d-725552c6b908")
 	)
-	(text "F1/FC1, D1, TVS D2, LMR51420 buck U1 -> +3V3, LED D4; USB D7/D8 + LDO U5"
+	(text "F1 PTC, D1, TVS D2, LMR51420 buck U1 -> +3V3, LED D4; USB D7/D8 + LDO U5"
 		(exclude_from_sim no)
 		(at 84.5 50 0)
 		(effects
@@ -347,7 +347,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bed1f7f2-cb57-4f2e-a70d-68c731b7ddc6")
+		(uuid "59eb09a1-2962-48fb-9fd5-a642ea7ff611")
 	)
 	(text "5"
 		(exclude_from_sim no)
@@ -358,7 +358,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cdadda28-2c86-45a7-9bdb-324d436c027e")
+		(uuid "efab749a-9266-4947-9f8c-f5f662fd6a38")
 	)
 	(text "RS232 & Modules"
 		(exclude_from_sim no)
@@ -369,7 +369,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f280fd9a-ee95-40e3-a4ea-eb2cc4ec12a5")
+		(uuid "eff54396-3b4a-4e2a-bdfa-2b5a43ea7e82")
 	)
 	(text "SP3232E U2 (2 ch), GPS socket J4, SuperMini J2/J3, LEDs D5/D6, R20 GPS bypass"
 		(exclude_from_sim no)
@@ -380,7 +380,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c0c481ca-6377-4007-acda-092c134d596f")
+		(uuid "2aabc96e-2839-4741-a9d9-a82bb66554a1")
 	)
 	(text "6"
 		(exclude_from_sim no)
@@ -391,7 +391,7 @@
 			)
 			(justify left)
 		)
-		(uuid "fb0c4319-d893-4652-9e0b-e2a58605caae")
+		(uuid "0f22881e-6ad5-4637-807b-64182603b8aa")
 	)
 	(text "Connector & Test"
 		(exclude_from_sim no)
@@ -402,7 +402,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e59f127e-1261-427d-a46a-f01a39ae0328")
+		(uuid "51d80db2-4547-46c0-af11-c4a309ba0a49")
 	)
 	(text "J1 DA-15 radio, J5 RS232 port 2, CHASSIS_GND + R6 bond, H1-H4, test pads, M1/M2"
 		(exclude_from_sim no)
@@ -413,7 +413,7 @@
 			)
 			(justify left)
 		)
-		(uuid "92dd5cff-51bb-4648-b3ee-71fa1d5d05af")
+		(uuid "e5bfab92-dc5b-4905-8136-a8d05fac5135")
 	)
 	(text "7"
 		(exclude_from_sim no)
@@ -424,7 +424,7 @@
 			)
 			(justify left)
 		)
-		(uuid "87abc7c3-f430-4c12-8eb5-6c72d4aef990")
+		(uuid "6ad858ae-4dbb-4c9d-9f4c-b021a2427774")
 	)
 	(text "ESP32 (assembled)"
 		(exclude_from_sim no)
@@ -435,7 +435,7 @@
 			)
 			(justify left)
 		)
-		(uuid "1e344eca-a7f7-46e5-8e4b-cdb76f67e977")
+		(uuid "92e8ae54-c407-435c-a82f-88a45e79c201")
 	)
 	(text "U3 ESP32-C3-MINI-1, USB-C J6 + ESD U4, SW1/SW2; R03: R25-R31 isolation"
 		(exclude_from_sim no)
@@ -446,7 +446,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5a02dbf8-d886-4f57-8188-18226494ecc8")
+		(uuid "5c5e2c73-3470-4b4f-b77b-45fa5f9ccf5f")
 	)
 	(text "8"
 		(exclude_from_sim no)
@@ -457,7 +457,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e1111aab-900e-47d4-a7be-5d88b835c16c")
+		(uuid "8ac3bf5c-0fca-420b-94b6-c981ef9ac025")
 	)
 	(text "GNSS (assembled)"
 		(exclude_from_sim no)
@@ -468,7 +468,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b2046362-0dca-4dd5-935f-ae626cf01658")
+		(uuid "717cdef9-f1e8-48f4-9b60-68fdefe1b823")
 	)
 	(text "U6 ATGM336H-5N, antenna bias R19/L2, pi match, u.FL J7, M3/W1; R03: FB1, R32/R33 isolation"
 		(exclude_from_sim no)
@@ -479,7 +479,7 @@
 			)
 			(justify left)
 		)
-		(uuid "275136e5-0b7b-4616-9b86-53dd6e483baf")
+		(uuid "9f5a628b-6378-4dbc-92a1-c36a87433f7a")
 	)
 	(text "BOARD\nASELGATE_4021-R03 GPS Modul - AselGate APRS iGate carrier for the ASELSAN 4021 radio (DB15 option port).\nREQ-16: GPS NMEA -> ESP32-C3 GPIO4; ESP32 GPIO3 -> radio RS232 RX; radio RS232 TX -> ESP32 GPIO5 (APRS iGate);\nESP32 GPIO10 -> GPS RX; RS232 port 2 on J5. R03 default: ESP32-C3-MINI-1 U3 + USB-C (p.7) and ATGM336H-5N U6 +\nu.FL (p.8) assembled; SuperMini (J2/J3) / GY-NEO6MV2 (J4) sockets fitted too (REQ-20). Without ESP32: R20 bypass.\n\nGENERAL NOTES\n1. Hobby profile, cost first, JLCPCB PCBA, 2 layers, all parts top side.\n2. Fields: MPN, Manufacturer, LCSC, JLC_Type, Alt_MPN, Alt_LCSC, Alt_DropIn, Lifecycle, Stock, Checked, Datasheet.\n3. Programming: assembled U3 via J6 USB-C (native USB, BOOT/RESET; USB and radio may be connected together,\n   OR-ed supply on p.4); a hand-fitted SuperMini via its own USB-C (radio power off while its USB is in use).\n4. RF: module antennas (GNSS patch, 2.4 GHz PCB antennas) + assembled GNSS 50 ohm line to u.FL J7 (RF-B).\n5. Net names (SCH-09): one name per net. Power rails are power symbols (VIN_RAW, VIN, +3V3, GND, CHASSIS_GND;\n   R03 local rails +3V3_ESP behind R25 and +3V3_GNSS behind FB1). Inter-sheet signals use hierarchical ports,\n   named on TOP LEVEL: RADIO_TX_232, RADIO_RX_232, RS232_TX2, RS232_RX2; ESP_RX, ESP_TX2, ESP_RX2, ESP_TX, GPS_TX,\n   GPS_RX keep RS232 & Modules sheet names (ports to p.7 / p.8). U3_IOx / U6_TXD / U6_RXD = local (isolated) side.\n6. One differential pair: USB_D+/- -> USB_ESD_D+/- -> ESP_D+/-, USB 2.0 FS, 90 ohm nominal, net class USB (p.7);\n   RF: GNSS_ANT / GNSS_RF_IN net class RF, 50 ohm GCPW (p.8).\n7. Unlabelled ground symbols = net GND.\n8. REMOVE FOR MODULE (REQ-21): U3 block R25-R31 (before plugging a SuperMini), U6 block FB1 R32 R33 (before\n   plugging a GY-NEO6MV2). Then the assembled part is unpowered and off every shared net.\n   Caution: a plugged SuperMini powered from its own USB is a second 3V3 source; U5 LDO (J6 USB-C) still feeds +3V3.\n\nPCBA VARIANTS (KiCad 10 design variants; default = Full-assembled = release target, REQ-19)\nFull-assembled (default): U3 + U6 blocks incl. isolation parts + sockets J2/J3/J4 assembled (REQ-20)\nFULL_MOD : sockets J2/J3/J4 fitted, user plugs M1 SuperMini / M2 GY-NEO6MV2; p.7/p.8 parts + D7/D8/C21/U5/C22 DNP\nESP_ASM : U3 block + USB-C + LDO assembled, J2/J3 DNP; GPS module on the J4 socket (U6 block DNP)\nGPS_ASM : U6 block + u.FL assembled, J2/J3 fitted, J4 DNP; ESP32 SuperMini on the J2/J3 sockets (U3 block DNP)\nGPSONLY_MOD : GY-NEO6MV2 on J4, no ESP32 (J2/J3 DNP), R20 GPS -> radio bypass FITTED\nGPSONLY_ASM : U6 block assembled, no ESP32, J4 DNP, R20 FITTED. R20 is DNP in all variants with an ESP32.\nC25/C26 (RF pi shunts) and R21 (MAX-M10S VCC_IO) DNP in every variant. Never fit both options of one function."
 		(exclude_from_sim no)
@@ -490,7 +490,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9e7d884e-32ba-4738-9d3a-16a147028a71")
+		(uuid "dec8011f-ca08-48d2-8f3e-0e0fe75078b6")
 	)
 	(embedded_fonts no)
 )

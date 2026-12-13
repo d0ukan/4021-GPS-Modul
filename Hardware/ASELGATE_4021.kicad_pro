@@ -72,35 +72,35 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "pth_inside_courtyard|137130000|102750000|24865ab4-23e3-4b38-8a97-3844db224760|5c46f0a8-a805-4805-858f-0f56da84baf5",
+          "pth_inside_courtyard|137130000|102750000|72026e94-8b47-4ba0-b297-f0c8ff75f390|b8a37962-1cfb-4a1c-aaf3-49693c2ef0cb",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|105290000|ec0beeaa-aa09-4372-a242-af2134f02a62|5c46f0a8-a805-4805-858f-0f56da84baf5",
+          "pth_inside_courtyard|137130000|105290000|b84622bb-f7d4-4717-b118-3b05de186a09|b8a37962-1cfb-4a1c-aaf3-49693c2ef0cb",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|107830000|8f09dd03-55e3-4150-b745-e635f63f6eca|5c46f0a8-a805-4805-858f-0f56da84baf5",
+          "pth_inside_courtyard|137130000|107830000|e0956f4b-39b8-49fe-93d3-1612cf083fa6|b8a37962-1cfb-4a1c-aaf3-49693c2ef0cb",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|110370000|45c94dac-9788-4070-873d-6ce02c62a989|5c46f0a8-a805-4805-858f-0f56da84baf5",
+          "pth_inside_courtyard|137130000|110370000|5720c05d-6f53-4ff6-88b9-7ea51d05ea01|b8a37962-1cfb-4a1c-aaf3-49693c2ef0cb",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|112910000|da61fc96-3e3e-46c6-a4b8-b7d5e698ca6b|5c46f0a8-a805-4805-858f-0f56da84baf5",
+          "pth_inside_courtyard|137130000|112910000|a1c77e04-e230-497e-890c-0c8a38748b42|b8a37962-1cfb-4a1c-aaf3-49693c2ef0cb",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|115450000|daee51f9-2e37-4904-a70d-0fe9e7d93bac|5c46f0a8-a805-4805-858f-0f56da84baf5",
+          "pth_inside_courtyard|137130000|115450000|8b241834-3f03-415d-9bfc-656e43e704e1|b8a37962-1cfb-4a1c-aaf3-49693c2ef0cb",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|117990000|4841d90e-eeee-42e0-834d-f4c5a67bfee1|5c46f0a8-a805-4805-858f-0f56da84baf5",
+          "pth_inside_courtyard|137130000|117990000|cec0e2b1-b71f-4da6-89c8-d9dc2552d332|b8a37962-1cfb-4a1c-aaf3-49693c2ef0cb",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ],
         [
-          "pth_inside_courtyard|137130000|120530000|cc568562-3f4b-4b49-9986-da0e3c06db05|5c46f0a8-a805-4805-858f-0f56da84baf5",
+          "pth_inside_courtyard|137130000|120530000|eccb0f8d-5e36-4c01-80cb-837927ef14b2|b8a37962-1cfb-4a1c-aaf3-49693c2ef0cb",
           "J3 = SuperMini IO row of the same module; J2 courtyard is the whole module (by design, HW-010)"
         ]
       ],

@@ -3,49 +3,49 @@
   "project_name": "GPS Modül",
   "project_code": "ASELGATE_4021",
   "review_depth": "High",
-  "requirements_revision": "REQ-7",
-  "pcb_requirements_revision": "PCB-5",
+  "requirements_revision": "REQ-8",
+  "pcb_requirements_revision": "PCB-6",
   "design_revision": "R03",
   "input_approval": {
     "status": "APPROVED",
-    "revision": "REQ-7",
-    "evidence": "User approved R03 requirements in chat 2026-12-13: REQ-18 OLED removed, REQ-19 all assembled default, REQ-20 module footprints kept unfitted, REQ-21 removable isolation (supply 0R/ferrite + series 0R on signals)",
+    "revision": "REQ-8",
+    "evidence": "User approved in chat 2026-12-14: REQ-23 PTC 0.5A/30V/1206 replaces F1/FC1 (1A), REQ-24 board shrink with LEDs movable (2B), REQ-25 test pads VIN/3V3/GND/TX0/RX0 only (3B)",
     "recorded_on": "2026-12-13",
     "recorded_by": "DOU",
-    "commit": "b84eaca676f64dbefcb250c5109eb798e22d1689",
-    "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
-    "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
+    "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
+    "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
+    "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
   },
   "pcb_input_approval": {
     "status": "APPROVED",
-    "revision": "PCB-5",
-    "evidence": "User approved R03 PCB inputs in chat 2026-12-13: board shrink as much as possible (option A), all other G0.5 inputs as R02, silk yATOLYE + REMOVE FOR MODULE lists",
+    "revision": "PCB-6",
+    "evidence": "User 2026-12-14: shrink board further after F1 removal, LED column may move (REQ-24); other G0.5 inputs as PCB-5",
     "recorded_on": "2026-12-13",
     "recorded_by": "DOU",
-    "commit": "a50ab8f8df3ffe9b3ffd45f4cb6536b91a5a6881",
-    "schematic_sha256": "6ef4bce95b0cc9cc05129c04a29a5726b60119a5b7cffbb2ad9b46e6790b833d",
-    "design_sha256": "d8790b49afec4402505bde4e3adda0a46fe45deab9868451d9b813b59b3e54b5"
+    "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
+    "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
+    "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
   },
   "reviews": {
     "schematic": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-081: schematic delta a50ab8f..73a0866 PASS, netlist identical, ERC 0",
+      "evidence": "REVIEW_LOG HW-084: R03 schematic delta ce89807 vs 73a0866 PASS (silk/cover only, copper+netlist identical, DRC/ERC unchanged)",
       "recorded_on": "2026-12-13",
-      "recorded_by": "hardware-reviewer (Opus) HW-081",
-      "commit": "73a08668d5bbfaeb4576863d95c797cd1a21d9af",
-      "schematic_sha256": "ec7388ff1166889f4ff6685332608a473f6ade6c2c2b385401bdec5829860501",
-      "design_sha256": "870a0d79283bc24f21563946317bd4dda2f0c73cf8129c1388dc79aff2ea588f"
+      "recorded_by": "hardware-reviewer (Opus) HW-084",
+      "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
+      "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
+      "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
     },
     "pcb": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-081: R03 PCB at 73a0866 PASS, 0 blocker/major, 2 minor (R13/R14 ref stacking, REMOVE label distance), DRC 0/0",
+      "evidence": "REVIEW_LOG HW-084: R03 pcb delta ce89807 vs 73a0866 PASS (silk/cover only, copper+netlist identical, DRC/ERC unchanged)",
       "recorded_on": "2026-12-13",
-      "recorded_by": "hardware-reviewer (Opus) HW-081",
-      "commit": "73a08668d5bbfaeb4576863d95c797cd1a21d9af",
-      "schematic_sha256": "ec7388ff1166889f4ff6685332608a473f6ade6c2c2b385401bdec5829860501",
-      "design_sha256": "870a0d79283bc24f21563946317bd4dda2f0c73cf8129c1388dc79aff2ea588f"
+      "recorded_by": "hardware-reviewer (Opus) HW-084",
+      "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
+      "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
+      "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
     },
     "manufacturing": {
       "status": "PASS",
@@ -61,22 +61,22 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-082: schematic delta a50ab8f..73a0866 PASS, netlist identical, ERC 0",
+      "evidence": "REVIEW_LOG HW-085: R03 schematic delta ce89807 vs 73a0866 PASS (silk/cover only, copper+netlist identical, DRC/ERC unchanged)",
       "recorded_on": "2026-12-13",
-      "recorded_by": "hardware-reviewer (Sonnet) HW-082",
-      "commit": "73a08668d5bbfaeb4576863d95c797cd1a21d9af",
-      "schematic_sha256": "ec7388ff1166889f4ff6685332608a473f6ade6c2c2b385401bdec5829860501",
-      "design_sha256": "870a0d79283bc24f21563946317bd4dda2f0c73cf8129c1388dc79aff2ea588f"
+      "recorded_by": "hardware-reviewer (Sonnet) HW-085",
+      "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
+      "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
+      "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
     },
     "pcb_2": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-082: R03 PCB at 73a0866 PASS, 0 blocker/major, 3 minor, DRC 0/0, strict DRC clean",
+      "evidence": "REVIEW_LOG HW-085: R03 pcb delta ce89807 vs 73a0866 PASS (silk/cover only, copper+netlist identical, DRC/ERC unchanged)",
       "recorded_on": "2026-12-13",
-      "recorded_by": "hardware-reviewer (Sonnet) HW-082",
-      "commit": "73a08668d5bbfaeb4576863d95c797cd1a21d9af",
-      "schematic_sha256": "ec7388ff1166889f4ff6685332608a473f6ade6c2c2b385401bdec5829860501",
-      "design_sha256": "870a0d79283bc24f21563946317bd4dda2f0c73cf8129c1388dc79aff2ea588f"
+      "recorded_by": "hardware-reviewer (Sonnet) HW-085",
+      "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
+      "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
+      "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
     }
   },
   "export_approval": {

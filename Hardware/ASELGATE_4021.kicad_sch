@@ -19,37 +19,37 @@
 		(at 274.32 119.38)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "95417419-fd41-4224-8b7c-56cfbb59e2f8")
+		(uuid "682758ad-ef06-41d5-9ad1-74c4f3aa08d7")
 	)
 	(junction
 		(at 278.13 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1b2c5a04-a193-4a00-ae9a-39ce83b4ace3")
+		(uuid "ad7785b0-68b4-4fc6-8d9e-cf1a242bca5d")
 	)
 	(junction
 		(at 177.8 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "948a5a20-d098-470a-98fd-4231b09eb961")
+		(uuid "4da94041-1f40-49b8-a5c2-f7d3f1a2e59a")
 	)
 	(junction
 		(at 177.8 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2865075d-d309-4f15-b743-914068752a28")
+		(uuid "08a0de81-17f6-475d-8e48-a8b0d176337d")
 	)
 	(junction
 		(at 177.8 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "83c36d66-294d-463c-8734-3fc1844fc05b")
+		(uuid "82ebee14-573e-4e79-93db-301fb69e23a1")
 	)
 	(junction
 		(at 177.8 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5242b0cf-87d3-4bd9-95c3-cfedf783b77d")
+		(uuid "31587ae8-df34-44c2-8c6f-493fe463aecd")
 	)
 	(wire
 		(pts
@@ -60,7 +60,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4595bb63-5b68-4ccc-82d5-f6d0db0875a2")
+		(uuid "c974319e-02ba-42f4-8fce-75d02b42ebfb")
 	)
 	(wire
 		(pts
@@ -71,7 +71,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0e7a06e7-c5b7-4471-aae9-cd2dfb14295b")
+		(uuid "5ab45c7b-a16f-4664-b064-b5441ac76ab3")
 	)
 	(wire
 		(pts
@@ -82,7 +82,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ab9a8e3e-ef88-4bb6-b688-2673ae3b62c9")
+		(uuid "497c8a2f-210a-4343-a597-1df270d2e21a")
 	)
 	(wire
 		(pts
@@ -93,7 +93,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2c35ebe3-c604-44f8-b7b8-7fa2d213facc")
+		(uuid "692ad253-428a-423a-919e-6e878426efcf")
 	)
 	(wire
 		(pts
@@ -104,7 +104,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf63f88c-f0d3-42bf-8860-2a684e69213b")
+		(uuid "3c0e0cc6-ad87-4fb3-977b-1e2024aef51b")
 	)
 	(wire
 		(pts
@@ -115,7 +115,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ec8db273-ac25-4035-ba0d-6747f48c4183")
+		(uuid "0d661f89-2b38-456a-886e-b07fbe540cf5")
 	)
 	(wire
 		(pts
@@ -126,7 +126,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4afa73ab-9043-45a8-a906-1a9e23ca990c")
+		(uuid "4ac57beb-0c87-45d3-8bc2-3f9bcfa9f679")
 	)
 	(wire
 		(pts
@@ -137,7 +137,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bb747799-4f52-449c-b8e2-6ee76502f39d")
+		(uuid "31f6ba82-89ab-4193-8b53-f72f4b19be46")
 	)
 	(wire
 		(pts
@@ -148,7 +148,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6eceedf0-b0ed-4cca-8379-044cd480326e")
+		(uuid "e113a0de-c4d5-490c-b1cc-4d78041aee87")
 	)
 	(wire
 		(pts
@@ -159,7 +159,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ab8ed7bc-2b7c-4eea-b328-e9194df978c3")
+		(uuid "2b88de8f-e35e-4915-ac6c-75cea3ff1f23")
 	)
 	(wire
 		(pts
@@ -170,7 +170,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a607c388-ce98-455b-9f4c-41e67bb7386c")
+		(uuid "8b3c55ea-53b0-4a79-aab8-e851f953834d")
 	)
 	(wire
 		(pts
@@ -181,7 +181,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2a7e3228-71b1-4cef-9b54-c5fc4be159c2")
+		(uuid "4449a124-85f4-48ca-aa23-913cbdbbdb30")
 	)
 	(wire
 		(pts
@@ -192,7 +192,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "97323ee5-6dd9-43d7-b4ed-595616063b20")
+		(uuid "34da4dd7-6724-41ce-a46a-fc15f2d81185")
 	)
 	(wire
 		(pts
@@ -203,7 +203,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d4bef1d-9231-4650-a8f9-d9c1333e6ec1")
+		(uuid "b953acca-dc3c-4bf4-9104-75e3999ba5ee")
 	)
 	(wire
 		(pts
@@ -214,7 +214,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f296e3f2-7645-46b5-b430-62a0052d98d5")
+		(uuid "41c613ff-d42b-444b-bf40-7d7d041c5488")
 	)
 	(wire
 		(pts
@@ -225,7 +225,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "19d076a1-0651-47f5-b0ac-a7d5529d1a1c")
+		(uuid "d02bff61-49c8-4598-b984-a0b94975a443")
 	)
 	(wire
 		(pts
@@ -236,7 +236,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "233470aa-12c1-4262-ad2b-9bef5b454a0b")
+		(uuid "d0f424ae-c2d4-4a61-a8e2-3dcb1fe1bb49")
 	)
 	(wire
 		(pts
@@ -247,7 +247,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c38228d8-0744-4cb6-b9dc-4ad1c0ca2308")
+		(uuid "7696c0f1-45a9-4039-b5cf-c10f157d3d4e")
 	)
 	(wire
 		(pts
@@ -258,7 +258,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7526ff9d-cd3d-41a4-99f5-0dfc4d4b9351")
+		(uuid "cf878d34-088c-4a0a-818c-1d3245ac69f9")
 	)
 	(wire
 		(pts
@@ -269,7 +269,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "63b1e207-3b8e-43dc-8e23-2425262f88aa")
+		(uuid "07af3b64-4e84-4edc-acf7-d407e3a83e6c")
 	)
 	(wire
 		(pts
@@ -280,7 +280,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "06b5df8e-341a-4074-a348-3b3c40042de8")
+		(uuid "3a839681-6c5e-49c4-b330-88c8841d3e7f")
 	)
 	(wire
 		(pts
@@ -291,7 +291,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ee31c9f8-322c-47af-b5d8-0294e157f1e6")
+		(uuid "8bc13090-7b32-496d-a898-4c930e601a54")
 	)
 	(wire
 		(pts
@@ -302,7 +302,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e6526d03-5d6e-4045-9c2f-b49e04b17c70")
+		(uuid "322a910e-6171-4ff9-9d52-20f906072f85")
 	)
 	(wire
 		(pts
@@ -313,7 +313,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "52acbff8-f290-4666-8a74-b5a4119cd592")
+		(uuid "86343826-4802-4352-bfeb-63b55b5931e2")
 	)
 	(wire
 		(pts
@@ -324,7 +324,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3201e375-c7e2-4dfb-9e52-cbe9e6cacebd")
+		(uuid "09175235-d4b2-4a6c-9904-224d1b95899e")
 	)
 	(wire
 		(pts
@@ -335,7 +335,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c4dfff8a-1837-4075-9f23-947796667e8a")
+		(uuid "0dfa6106-efe5-4b04-bbfe-7fb3373998ef")
 	)
 	(wire
 		(pts
@@ -346,7 +346,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b560555f-ab64-4308-8469-47803840728e")
+		(uuid "d33f27bb-21bc-49d2-8b65-1a0a11c88915")
 	)
 	(wire
 		(pts
@@ -357,7 +357,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "68ef3239-af0e-4749-bb5e-b267dec6803f")
+		(uuid "2b6fb588-816c-43c4-872f-e2d5fe7cb77a")
 	)
 	(wire
 		(pts
@@ -368,7 +368,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "56029b17-e110-4991-a16b-6057e855858d")
+		(uuid "e2788d8a-9c2f-4d56-91a8-402206a251b5")
 	)
 	(wire
 		(pts
@@ -379,7 +379,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "55b3f1ec-5098-40a2-a00b-f76fa89c73a6")
+		(uuid "37798a6d-0b77-4cae-bab2-8523a51110a0")
 	)
 	(wire
 		(pts
@@ -390,7 +390,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d0930d60-1f31-4fe6-a793-d5d84ceaada1")
+		(uuid "57eda9a9-58d2-497f-a745-34f16774b35f")
 	)
 	(wire
 		(pts
@@ -401,7 +401,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "984436c0-27fe-4b5e-9443-fa0f47cd8977")
+		(uuid "196af399-3bbf-4931-80ba-3365ae99c1ca")
 	)
 	(wire
 		(pts
@@ -412,7 +412,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "412a7e29-f538-463c-b684-4e84b2974d1d")
+		(uuid "28c95316-cffc-4a57-b1cb-aa7223e7fb76")
 	)
 	(wire
 		(pts
@@ -423,7 +423,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6171779b-2158-423c-af0e-8030a807f04b")
+		(uuid "756efd4b-530c-4e18-9dd7-a6176ed3f9d8")
 	)
 	(global_label "RADIO_RX_232"
 		(shape passive)
@@ -435,7 +435,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f29db7f4-fd56-49c6-9872-e1fba133fac0")
+		(uuid "2bdea549-db2a-46f1-8cc3-865525e47d68")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 73.66 0)
 			(effects
@@ -457,7 +457,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3820ed6d-681b-47ee-9cce-57c4b465c8bf")
+		(uuid "e60ee5c0-77a5-4024-8746-7eebb8786694")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 78.74 0)
 			(effects
@@ -479,7 +479,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9e4deb9e-b2d4-4c50-9925-a91606e01173")
+		(uuid "3a5b6691-769d-4e2f-9e28-0494a9ebcf46")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 83.82 0)
 			(effects
@@ -501,7 +501,7 @@
 			)
 			(justify left)
 		)
-		(uuid "6975f36d-cde1-4430-9644-ed678403ae64")
+		(uuid "0b7cd3bc-30bb-413c-a6cc-c75002af5b2c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 88.9 0)
 			(effects
@@ -523,7 +523,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9895e031-c20b-4f4c-89e5-1545e0ed649f")
+		(uuid "7deed88d-7172-471c-8620-ce13fcac86b9")
 	)
 	(text "Solid wires = interface nets through sheet pins (hierarchical ports); the net name is the global label on the link.\nDashed arrows = power flow; rails connect through global power symbols on each sheet (SCH-10), not through ports.\nCover and Contents (top right) are documentation sheets without ports (pages 1 and 2)."
 		(exclude_from_sim no)
@@ -534,7 +534,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "efe09330-fdde-434f-843a-8194592e4ccb")
+		(uuid "66b2a9fb-ee22-495f-b2df-e388a45b52ca")
 	)
 	(text "U3 ESP32-C3-MINI-1, J6 USB-C + U4 ESD,\nSW1 RESET / SW2 BOOT, straps R9-R12,\nTP10/TP11 (USB LDO U5: Power)\nremovable: R25 3V3, R26-R31 signals"
 		(exclude_from_sim no)
@@ -545,9 +545,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "7a197348-eede-4746-b866-e56b8d6899f7")
+		(uuid "0a9faded-4772-46f4-8c7c-37a358df22e6")
 	)
-	(text "U6 ATGM336H-5N, R19/L2 antenna bias,\nR18/C25/C26 pi, J7 u.FL, R21/R22, TP12\nremovable: FB1 VCC, R32/R33 TXD/RXD"
+	(text "U6 ATGM336H-5N, R19/L2 antenna bias,\nR18/C25/C26 pi, J7 u.FL, R21/R22\nremovable: FB1 VCC, R32/R33 TXD/RXD"
 		(exclude_from_sim no)
 		(at 205.105 137.16 0)
 		(effects
@@ -556,9 +556,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "9b0fb387-3b3b-4a5b-a824-59c6daffcc58")
+		(uuid "02f0a4fc-2bbe-4a58-8a58-44d7ee797c40")
 	)
-	(text "J1 DA-15 male (radio option port):\n pin 2 SW 13.2 V, 7 TX, 15 RX, 1 GND\nJ5 RS232 port 2 (TX, RX, GND)\nR6 0R GND-CHASSIS_GND bond, H1-H4\nTP1-TP3, TP5, TP6, TP8, TP9; M1/M2 BOM items"
+	(text "J1 DA-15 male (radio option port):\n pin 2 SW 13.2 V, 7 TX, 15 RX, 1 GND\nJ5 RS232 port 2 (TX, RX, GND)\nR6 0R GND-CHASSIS_GND bond, H1-H4\nTP1-TP3 (VIN, 3V3, GND); M1/M2 BOM items"
 		(exclude_from_sim no)
 		(at 32.385 48.26 0)
 		(effects
@@ -567,9 +567,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "b03a7899-02ab-421a-a8ae-66dd0b92fa6f")
+		(uuid "c13e9c87-83f1-461e-86e9-2fc83dfef83e")
 	)
-	(text "F1/FC1 500 mA fuse -> D1 SS34 -> VIN\nD2 SMAJ18A input TVS\nU1 LMR51420 1.1 MHz buck -> +3V3\n (<= 0.5 A; L1 3.3 uH, C3-C5 3x22 uF)\nD4 power LED"
+	(text "F1 0.5 A PTC fuse -> D1 SS34 -> VIN\nD2 SMAJ18A input TVS\nU1 LMR51420 1.1 MHz buck -> +3V3\n (<= 0.5 A; L1 3.3 uH, C3-C5 3x22 uF)\nD4 power LED"
 		(exclude_from_sim no)
 		(at 118.745 48.26 0)
 		(effects
@@ -578,9 +578,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "a98e04fa-cda9-48f4-96c1-410230ca1c30")
+		(uuid "85bd40a2-3401-4dea-a941-244a7bb9e3b0")
 	)
-	(text "U2 SP3232E RS232 transceiver @ 3.3 V\n ch1: ESP32 GPIO3 -> radio RX (GPS via\n      ESP32 GPIO4), radio TX -> GPIO5\n ch2: ESP32 GPIO6/7 <-> J5 port 2\nJ4 GY-NEO6MV2 socket\nJ2/J3 ESP32-C3 SuperMini sockets\nD5 GPS / D6 RADIO data LEDs, TP4, TP7"
+	(text "U2 SP3232E RS232 transceiver @ 3.3 V\n ch1: ESP32 GPIO3 -> radio RX (GPS via\n      ESP32 GPIO4), radio TX -> GPIO5\n ch2: ESP32 GPIO6/7 <-> J5 port 2\nJ4 GY-NEO6MV2 socket\nJ2/J3 ESP32-C3 SuperMini sockets\nD5 GPS / D6 RADIO data LEDs"
 		(exclude_from_sim no)
 		(at 205.105 48.26 0)
 		(effects
@@ -589,7 +589,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "96f13f0c-51c9-4495-b0dd-9794ea08be5c")
+		(uuid "b9c32710-19e6-4155-93e9-0da338e10a61")
 	)
 	(text "+3V3 and VIN also reach the test pads TP2 / TP1 on Connector & Test; GND is common to all sheets."
 		(exclude_from_sim no)
@@ -600,7 +600,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "02195585-0ddc-4c1c-a85b-1af556168089")
+		(uuid "89ed2539-b989-442a-ae72-c32f67ee6bb1")
 	)
 	(text "INTERFACE NETS (SCH-09: one name per net)"
 		(exclude_from_sim no)
@@ -611,7 +611,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "77fc31c7-2cff-4211-9c14-83b87487dba3")
+		(uuid "addfb02d-7952-4697-9044-3a1b251cdc55")
 	)
 	(text "RADIO_TX_232\nRADIO_RX_232\nRS232_TX2\nRS232_RX2\nVIN_RAW\nVIN\n+3V3\nVBUS\nESP_RX/TX2/RX2\nESP_TX\nGPS_TX\nGPS_RX\nGND / CHASSIS_GND"
 		(exclude_from_sim no)
@@ -622,9 +622,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "b015b610-436d-4217-bb67-061a2947fd6f")
+		(uuid "95ce215a-9213-4a1e-8825-f31d693fa53e")
 	)
-	(text "J1-7 radio TX (RS232) -> U2 R1IN (ch1 RX), TP6\nU2 T1OUT (ch1 TX) -> J1-15 radio RX (RS232), TP5\nU2 T2OUT (ch2 TX) -> J5-1 port 2 TX out\nJ5-2 port 2 RX in -> U2 R2IN (ch2 RX)\npower symbol: J1-2 SW 13.2 V -> F1/FC1 fuse\npower symbol: after D1 -> U1 (VIN, EN), D2, C1/C15/C16/C2, TP1\npower symbol: U1 (+ U5 USB LDO) -> U2, J4, J2/J3, R25 -> +3V3_ESP (U3), FB1 -> +3V3_GNSS (U6), LEDs, TP2\npower symbol (R02): J6 USB-C -> U4, D7 -> U5 LDO (assembled ESP32 option)\nU2 R1OUT / T2IN / R2OUT <-> SuperMini J3 or U3 GPIO5/6/7 via R28-R30 (one fitted)\nESP32 GPIO3 (J2 IO3 / U3 via R26) -> U2 T1IN (ch1 TX), R2 pull-up (REQ-16)\nJ4 pin 3 or U6 TXD via R32 -> ESP32 GPIO4 (J2 IO4 / U3 via R27), D5, TP4; R20 (DNP) -> T1IN\nESP32 GPIO10 (J3 IO10 / U3 via R31) -> J4 pin 2 or U6 RXD via R33 (R22 pull-up on U6 side)\npower symbols: common ground / J1 shell + H1-H4, bonded by R6 0R"
+	(text "J1-7 radio TX (RS232) -> U2 R1IN (ch1 RX)\nU2 T1OUT (ch1 TX) -> J1-15 radio RX (RS232)\nU2 T2OUT (ch2 TX) -> J5-1 port 2 TX out\nJ5-2 port 2 RX in -> U2 R2IN (ch2 RX)\npower symbol: J1-2 SW 13.2 V -> F1 PTC fuse\npower symbol: after D1 -> U1 (VIN, EN), D2, C1/C15/C16/C2, TP1\npower symbol: U1 (+ U5 USB LDO) -> U2, J4, J2/J3, R25 -> +3V3_ESP (U3), FB1 -> +3V3_GNSS (U6), LEDs, TP2\npower symbol (R02): J6 USB-C -> U4, D7 -> U5 LDO (assembled ESP32 option)\nU2 R1OUT / T2IN / R2OUT <-> SuperMini J3 or U3 GPIO5/6/7 via R28-R30 (one fitted)\nESP32 GPIO3 (J2 IO3 / U3 via R26) -> U2 T1IN (ch1 TX), R2 pull-up (REQ-16)\nJ4 pin 3 or U6 TXD via R32 -> ESP32 GPIO4 (J2 IO4 / U3 via R27), D5; R20 (DNP) -> T1IN\nESP32 GPIO10 (J3 IO10 / U3 via R31) -> J4 pin 2 or U6 RXD via R33 (R22 pull-up on U6 side)\npower symbols: common ground / J1 shell + H1-H4, bonded by R6 0R"
 		(exclude_from_sim no)
 		(at 38.1 110.49 0)
 		(effects
@@ -633,9 +633,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "b0cfadfd-2493-4423-be26-5b977ede1fbe")
+		(uuid "018c8e88-519a-4504-874d-6c4aa5ee06b0")
 	)
-	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1/FC1 500 mA -> D1 SS34 -> VIN (10.6-14.6 V), D2 SMAJ18A TVS\nVIN -> U1 LMR51420YDDCR (2 A rated, 1.1 MHz), L1 3.3 uH, Cout 3x22 uF -> +3V3 3.267 V nominal, ripple < 10 mVpp,\n       worst-case DC 3.166..3.404 V within REQ-02 +-5 %; internal 4 ms soft start, no sequencing needed\n+3V3 loads: ESP32-C3 (SuperMini or U3 MINI-1) <= 350 mA peak (Wi-Fi TX), GPS: NEO-6M module ~50 mA or U6\n            ATGM336H < 26 mA + active antenna <= 50 mA (limit; typ 10-20 mA), VCC 3.3 V +-10 %; SP3232E ~1 mA +\n            RS232 loads 2 x ~1.5 mA, LEDs 3 x 0.6 mA -> ~0.43 A peak, ~0.18 A avg (one ESP32 + one GPS)\nMargin: regulator 2 A, L1 Isat 6 A vs ~1.0 A peak incl. ripple. Input ~0.2 A peak at 11 V (eta >= 80 %).\nR02 USB: J6 VBUS 5 V (D8 TVS) -> D7 SS34 -> U5 AP2112K-3.3 (600 mA, ~0.3 A continuous thermal) -> +3V3,\n         source-only OR with U1 (Power notes 11-17)."
+	(text "POWER TREE (SCH-03)\nDB15-2 SW 13.2 V (11-15 V, radio limit 1 A) -> F1 PTC 0.5 A -> D1 SS34 -> VIN (10.45-14.65 V), D2 SMAJ18A TVS\nVIN -> U1 LMR51420YDDCR (2 A rated, 1.1 MHz), L1 3.3 uH, Cout 3x22 uF -> +3V3 3.267 V nominal, ripple < 10 mVpp,\n       worst-case DC 3.166..3.404 V within REQ-02 +-5 %; internal 4 ms soft start, no sequencing needed\n+3V3 loads: ESP32-C3 (SuperMini or U3 MINI-1) <= 350 mA peak (Wi-Fi TX), GPS: NEO-6M module ~50 mA or U6\n            ATGM336H < 26 mA + active antenna <= 50 mA (limit; typ 10-20 mA), VCC 3.3 V +-10 %; SP3232E ~1 mA +\n            RS232 loads 2 x ~1.5 mA, LEDs 3 x 0.6 mA -> ~0.43 A peak, ~0.18 A avg (one ESP32 + one GPS)\nMargin: regulator 2 A, L1 Isat 6 A vs ~1.0 A peak incl. ripple. Input ~0.2 A peak at 11 V (eta >= 80 %).\nR02 USB: J6 VBUS 5 V (D8 TVS) -> D7 SS34 -> U5 AP2112K-3.3 (600 mA, ~0.3 A continuous thermal) -> +3V3,\n         source-only OR with U1 (Power notes 11-17)."
 		(exclude_from_sim no)
 		(at 15.24 142.24 0)
 		(effects
@@ -644,7 +644,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "b620453b-ba81-4f6f-a423-fb63ac913b00")
+		(uuid "02510558-b83e-479b-a340-13e6667f7423")
 	)
 	(polyline
 		(pts
@@ -655,7 +655,7 @@
 			(width 0)
 			(type dash)
 		)
-		(uuid "3c5ee67a-cc88-491f-bb84-e4da5b49f49b")
+		(uuid "0d1a20d4-c190-4517-a6bc-187a6fed440c")
 	)
 	(polyline
 		(pts
@@ -667,7 +667,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "67e97d1b-3af6-448f-a73e-6b9161f9032b")
+		(uuid "55a3f7b5-3028-4c91-bf43-b909e219608b")
 	)
 	(text "VIN_RAW (power)"
 		(exclude_from_sim no)
@@ -678,7 +678,7 @@
 			)
 			(justify bottom)
 		)
-		(uuid "15de016e-c8a8-4e49-bf2a-6d7977d22ce4")
+		(uuid "7e75d0e1-dc47-42b5-93ac-d40e29d0aa68")
 	)
 	(polyline
 		(pts
@@ -689,7 +689,7 @@
 			(width 0)
 			(type dash)
 		)
-		(uuid "8399f9bc-eac1-4095-ba76-6ea8cc739d49")
+		(uuid "cfce9935-b706-45c3-b5e2-af5139bda78e")
 	)
 	(polyline
 		(pts
@@ -701,7 +701,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "c94a7db4-ada6-4d68-872e-5fce069391d7")
+		(uuid "b926633e-acd3-4f92-b722-9bdc7726dc61")
 	)
 	(text "+3V3 (power)"
 		(exclude_from_sim no)
@@ -712,7 +712,7 @@
 			)
 			(justify bottom)
 		)
-		(uuid "8cff4f38-5f47-4f51-a56a-ad2790f77dd8")
+		(uuid "28729aa5-72d5-4029-a965-6d032c70ca9a")
 	)
 	(sheet
 		(at 218.44 17.78)
@@ -834,7 +834,7 @@
 		)
 		(pin "RADIO_RX_232" input
 			(at 81.28 76.2 0)
-			(uuid "94c522e3-74c9-41db-94e7-d17fed4df53e")
+			(uuid "1c07a5b2-0e39-45d0-969b-f57311190f62")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -844,7 +844,7 @@
 		)
 		(pin "RADIO_TX_232" output
 			(at 81.28 81.28 0)
-			(uuid "9ba29107-86ab-41a9-86a5-00f9a408b71a")
+			(uuid "a385cd3f-1809-4997-82f7-54599b4744b0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -854,7 +854,7 @@
 		)
 		(pin "RS232_TX2" input
 			(at 81.28 86.36 0)
-			(uuid "73e832a7-07b4-4091-9d47-bfd812cd3583")
+			(uuid "c4f5b201-6458-4b11-9cb3-9a7dcf4be528")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -864,7 +864,7 @@
 		)
 		(pin "RS232_RX2" output
 			(at 81.28 91.44 0)
-			(uuid "a5928975-7360-47b2-afa9-28852d9e4887")
+			(uuid "40827603-8586-4f4e-a141-59bf94439bed")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -958,7 +958,7 @@
 		)
 		(pin "RADIO_RX_232" output
 			(at 203.2 76.2 180)
-			(uuid "8ae4307f-8204-4688-b9e9-728c3ccfdd0a")
+			(uuid "3f7693a7-7a83-4b6c-b4bb-45845d547d57")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -968,7 +968,7 @@
 		)
 		(pin "RADIO_TX_232" input
 			(at 203.2 81.28 180)
-			(uuid "d1b7719a-bfd5-47bb-8b60-c752fdde527e")
+			(uuid "e26f773c-ae0f-4461-82b2-748fed5db8f0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -978,7 +978,7 @@
 		)
 		(pin "RS232_TX2" output
 			(at 203.2 86.36 180)
-			(uuid "da62c339-9db0-4c6c-8938-bfea90d5aff4")
+			(uuid "9f999971-8d02-4a2b-9a5b-42e7cda3b51b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -988,7 +988,7 @@
 		)
 		(pin "RS232_RX2" input
 			(at 203.2 91.44 180)
-			(uuid "518b5d79-eee9-40da-90a0-6a5cefddf535")
+			(uuid "99dde51a-13f8-4e14-8914-0aeda6df98bc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -998,7 +998,7 @@
 		)
 		(pin "ESP_RX" output
 			(at 259.08 58.42 0)
-			(uuid "863cdce2-2a7a-404a-b52f-353ff0747165")
+			(uuid "10201100-c3bf-4490-acb6-61f20ee5638b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1008,7 +1008,7 @@
 		)
 		(pin "ESP_TX2" input
 			(at 259.08 60.96 0)
-			(uuid "c8100649-933b-470b-bae7-bb199f59daf4")
+			(uuid "3ead4b4e-8c54-4895-99ad-67972a54868c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1018,7 +1018,7 @@
 		)
 		(pin "ESP_RX2" output
 			(at 259.08 63.5 0)
-			(uuid "00554316-9153-4459-82bc-6fde268fae9e")
+			(uuid "273e4dba-77a8-47e2-bee3-875f62b93b9b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1028,7 +1028,7 @@
 		)
 		(pin "ESP_TX" input
 			(at 259.08 66.04 0)
-			(uuid "15702cb2-d708-47d9-bf12-9c364900fc7b")
+			(uuid "0830eeb4-153c-47c1-a8d9-df5f9ab5cbcf")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1038,7 +1038,7 @@
 		)
 		(pin "GPS_TX" input
 			(at 259.08 71.12 0)
-			(uuid "6c371707-2679-427f-8001-7a460752130c")
+			(uuid "6b4f6cd3-9277-47f0-8277-2a8c2c5e97e3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1048,7 +1048,7 @@
 		)
 		(pin "GPS_RX" output
 			(at 259.08 73.66 0)
-			(uuid "c6464770-d677-44eb-9722-a17f4849f2ed")
+			(uuid "f0e07db0-ace0-48fe-887e-752bed182d91")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1100,7 +1100,7 @@
 		)
 		(pin "ESP_RX" input
 			(at 259.08 109.22 0)
-			(uuid "16090ce0-c681-4b5f-a388-f2b371bc452c")
+			(uuid "47590975-a02e-49c4-9321-fb90a69d03f8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1110,7 +1110,7 @@
 		)
 		(pin "ESP_TX2" output
 			(at 259.08 111.76 0)
-			(uuid "24303e25-fb49-43e1-87fc-724754124b47")
+			(uuid "6c35064b-381f-477c-8aa4-4c27131ac02c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1120,7 +1120,7 @@
 		)
 		(pin "ESP_RX2" input
 			(at 259.08 114.3 0)
-			(uuid "e4690c06-72cf-4f47-b97e-c3c27f8a1a9a")
+			(uuid "0a671abe-c124-4ab1-96d9-5bfd5aca40bb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1130,7 +1130,7 @@
 		)
 		(pin "ESP_TX" output
 			(at 259.08 116.84 0)
-			(uuid "8a59521c-9b1d-4e17-b587-466b2c482a0c")
+			(uuid "2a65dedb-f1a7-4f2e-9575-aa3fed2e0997")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1140,7 +1140,7 @@
 		)
 		(pin "GPS_TX" input
 			(at 259.08 119.38 0)
-			(uuid "d68c9d39-e9d5-44df-95d5-4fdf4625ea66")
+			(uuid "2bbe9c77-3f0a-4194-86cb-0cbc555a233c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1150,7 +1150,7 @@
 		)
 		(pin "GPS_RX" output
 			(at 259.08 121.92 0)
-			(uuid "1ef88d7d-05cf-4f40-bdf9-ac7b5a3c678d")
+			(uuid "0f884948-81c4-4461-a80c-a6c4fb469619")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1202,7 +1202,7 @@
 		)
 		(pin "GPS_TX" output
 			(at 259.08 139.7 0)
-			(uuid "a65a526f-ab35-47a0-b41f-72a8c2680c71")
+			(uuid "0819e7e2-1538-4f07-a03f-7d91ac2e8c26")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1212,7 +1212,7 @@
 		)
 		(pin "GPS_RX" input
 			(at 259.08 142.24 0)
-			(uuid "e0a49141-885c-4f5d-adf7-a0557961daa5")
+			(uuid "2bed2d39-3982-4753-9a13-dfa18c3f095e")
 			(effects
 				(font
 					(size 1.27 1.27)

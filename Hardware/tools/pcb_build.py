@@ -21,11 +21,14 @@ DXR = 4.0                           # HW-061 (user option c): +4 mm between the 
 #                                     (whole right-hand group shifts right; HW-055's 8 mm widening was withdrawn in HW-056)
 DYR = 5.3                           # HW-056: U3 fully on the board (antenna end flush with the top edge) -> the
 #                                     right strip below it moves down 5.3 mm
-W, H, RC = 86.0 + DXR, 64.0, 2.0          # right / bottom edge, corner radius (HW-033: +1.15 for the real GY-NEO6MV2 width;
+W, H, RC = 86.0 + DXR, 57.1, 2.0          # right / bottom edge, corner radius (HW-033: +1.15 for the real GY-NEO6MV2 width;
 #                                     R02 HW-051: +18.45 mm right strip for J6 USB-C, U6 GNSS + J7, LDO, buttons;
 #                                     R02 HW-055 (user: option B): +30.3 mm bottom strip for the 0.96" OLED J8)
 #                                     R03 HW-077 (REQ-18, PCB-5 option A): OLED J8 removed -> bottom edge 75.5 -> 64.0;
 #                                     governed by the right-edge LED column (X-05) below J7 + the H2 corner hole
+#                                     R03 HW-086 (REQ-23/24/25): F1 holder, 7 TPs and the right-edge LED column gone ->
+#                                     64.0 -> 57.1, governed by J1 (courtyard bottom y 49.06) + 0.5 mm + H1 courtyard
+#                                     (r 3.49) = H1 centre 53.1, 4.0 mm from the bottom edge
 H0 = 57.9                           # HW-055: old bottom edge (R01 / HW-051 bottom strip content stays above it)
 # HW-033 / OPEN-02 real module geometry (SnapEDA): GY-NEO6MV2 26.08 wide -> J4 courtyard 26.58 between the J1 body
 # (courtyard x 12.85) and the SuperMini courtyard needs 27.58 -> the ESP32 pair and everything right of it moved
@@ -42,7 +45,7 @@ DY = ESPY - 3.2                     # -0.45: J2/J3 pin rows moved up
 XL = 5.25
 OX, OY = 100.0 - XL, 100.0          # board top-left corner stays at sheet (100, 100)
 J1Y = 19.255                        # J1 pin-1 Y (J1 on the LEFT edge, rot 270: flange line = x 0 = XL - overhang)
-DATE = "2026-12-13"
+DATE = "2026-12-14"
 ROUTE = "--noroute" not in sys.argv
 PRE_FR = os.environ.get("PRE_FR") == "1"      # HW-061: hybrid flow, stop before the autorouter (see main)
 
@@ -84,10 +87,20 @@ def bk(x, y):
 # SP3232E cluster, TVS, pull-ups, decoupling) sit under the GPS module outline (8.5 mm socket height, X-rules:
 # no tall parts / TPs / LEDs / holes there). Right block (RB): D1, C1, LED rows, UART + power test groups.
 # Bottom strip below F1: radio test group, J5, board texts.
-LEDX, LEDY = W - 3.9, (40.8, 47.05, 53.3)    # R03 HW-077: column right below J7 (was 52.8..65.3)    # HW-030 status LED column (D5 GPS, D6 RADIO, D4 PWR); HW-033 pitch 6.25
+# R03 HW-086 (REQ-24): status LEDs leave the right edge -> one row along the bottom edge (bottom-left strip freed by
+# the F1 holder). Per unit (as the old column unit): LED vertical (cathode north), its resistor left on the anode line,
+# R ref above the R, LED ref + inverse function label below the LED. Unit x pitch from the label widths (>= 1 mm silk
+# gap between units): GPS / RADIO / PWR, then the DEBUG group label right of PWR.
+LEDROW_Y = 51.6                                        # LED centre y (labels end ~1.6 mm above the bottom ring)
+LEDXS = {"D5": 21.0, "D6": 29.5, "D4": 36.8}           # GPS, RADIO, PWR
+LEDR = {"D5": "R3", "D6": "R4", "D4": "R1"}
+LEDLBL = {"D5": ("GPS", 2.95, 2.05), "D6": ("RADIO", 4.33, 2.05), "D4": ("PWR", 3.09, 2.2)}   # text, width, ref dy
 # R02 HW-051: LED / UART-TP block moved with the right edge (X-05 outermost), 1.0 mm lower (U6 above it)
 # (designator above each LED, function label below it)
 TPP = 3.7                                # HW-033 test-point pitch (designators >= 1 mm apart)
+# R03 HW-086 (REQ-25): one test group TP1 VIN / TP2 3V3 / TP3 GND / TP10 TX0 / TP11 RX0 in a row below F1, pitch 4.5
+# (4-character refs TP10 / TP11 >= 1 mm apart without staggering), refs above, net labels below each pad
+TPG_X, TPG_Y, TPG_P = 16.65, 45.6, 4.5
 RFY = 27.3 + DYR + DU6                               # R02 HW-051: GNSS RF line centre (U6 pin 11 -> J7 pin 1)
 J6X, J6Y = 82.35 + DXR, 13.4 + DYR                   # R02 HW-051: USB-C (rot 90, receptacle face flush with the right edge)
 U3X, U3Y = 67.4 + DXR, 11.0                    # R02 HW-051: ESP32-C3-MINI-1 origin (antenna end 0.1 mm inside the top edge)
@@ -99,7 +112,8 @@ PLACE = {
     "J4": (30.72, 5.55, 270),
     "J2": (56.47 + DX, ESPY, 0),           # ESP32-C3 SuperMini 5V row (right row, USB-C face flush with the top edge)
     "J3": (41.23 + DX, ESPY, 0),           # IO row, exactly 15.24 mm left of J2, same Y
-    "F1": (16.77, 45.7, 0),               # fuse holder below the GPS module (courtyard 0.52 below J4), F1.1 (VIN_RAW) left
+    "F1": (16.0, 41.5, 0),                # R03 HW-086 (REQ-23): 1206 PTC right below the GPS module outline (0.52 mm)
+    #                                       and right of J1 (0.86 mm), F1.1 (VIN_RAW) west next to the J1.2 channel exit
     # SP3232E: west column 9..16 faces J1 (radio pins 13/14 -> J1.7/J1.15), logic 9..12 go north to J3/J4,
     # east column 1..8: charge pump caps (old proven cluster rotated +90 deg), 7/8 -> J5 (south)
     "U2": (19.6, 32.15, 180),
@@ -151,20 +165,16 @@ PLACE = {
     "C24": (65.0, 32.4, 270), "C23": (67.4, 32.4, 270), "R17": (69.8, 32.4, 270),
     "R21": (62.6, 26.2, 0),                                                 # DNP MAX-M10S VCC_IO link right at U6.7
     "R22": (67.4, 37.1, 270),              # HW-055: room for the C23 designator below C23
-    # UART0 / 1PPS probe pads continue the power test row (TP3 = GND of the group, X-11)
-    "TP10": (16.65 + 3 * TPP, 59.0, 0), "TP11": (16.65 + 4 * TPP, 59.0, 0), "TP12": (16.65 + 5 * TPP, 59.0, 0),
-    # X-05 status LEDs outermost at the right edge (HW-030, rows 5.5 mm): LED vertical (cathode north, anode south,
-    # courtyard 3.1 / pads 3.4 mm from the edge), its resistor right behind on the anode line, the UART test group
-    # (TP4 GTX / TP7 ERX / TP8 GND, pitch 5.5) inward on the cathode line; 3V3 feeds the resistors from x 53.6
-    "D5": (LEDX, LEDY[0], 270), "R3": (LEDX - 2.8, LEDY[0] + 0.7875, 0), "TP4": (LEDX - 6.15, LEDY[0] - 0.7875, 0),
-    "D6": (LEDX, LEDY[1], 270), "R4": (LEDX - 2.8, LEDY[1] + 0.7875, 0), "TP7": (LEDX - 6.15, LEDY[1] - 0.7875, 0),
-    "D4": (LEDX, LEDY[2], 270), "R1": (LEDX - 2.8, LEDY[2] + 0.7875, 0), "TP8": (LEDX - 6.15, LEDY[2] - 0.7875, 0),
+    # UART0 probe pads continue the power test row (TP3 = GND of the group, X-11)
+    "TP10": (TPG_X + 3 * TPG_P, TPG_Y, 0), "TP11": (TPG_X + 4 * TPG_P, TPG_Y, 0),     # R03 HW-086: TP12 removed
+    # R03 HW-086: LED row (see LEDXS); TP4 / TP7 / TP8 removed (REQ-25)
+    **{d: (x, LEDROW_Y, 270) for d, x in LEDXS.items()},
+    **{LEDR[d]: (x - 2.8, LEDROW_Y + 0.7875, 0) for d, x in LEDXS.items()},
     # LAY-06 / X-11 power group (pitch TPP) below C1 (HW-033: lower row, clear of the UART group labels)
-    "TP1": (16.65, 59.0, 0), "TP2": (16.65 + TPP, 59.0, 0), "TP3": (16.65 + 2 * TPP, 59.0, 0),   # HW-056
-    # bottom strip: radio group TP9 GND / TP6 RTX / TP5 RRX (pitch TPP), J5 at the bottom edge
-    "TP9": (16.65, 53.3, 0), "TP6": (16.65 + TPP, 53.3, 0), "TP5": (16.65 + 2 * TPP, 53.3, 0),
-    "J5": (41.0, H - 3.5, 90),             # R03 HW-077: bottom edge right of the TP rows (pins 3.5 mm from the edge as R02)
-    "R6": (14.05, 53.37, 90),              # single GND-CHASSIS bond between H1 and the radio test group (R6.1 south)
+    "TP1": (TPG_X, TPG_Y, 0), "TP2": (TPG_X + TPG_P, TPG_Y, 0), "TP3": (TPG_X + 2 * TPG_P, TPG_Y, 0),   # R03 HW-086
+    # R03 HW-086: radio group TP5 / TP6 / TP9 removed (REQ-25); J5 at the bottom edge right of the LED row
+    "J5": (47.0, H - 3.5, 90),             # R03 HW-086: bottom edge right of the LED row (pins 3.5 mm from the edge as R02)
+    "R6": (14.05, 51.5, 90),               # single GND-CHASSIS bond right of H1 (0.54 mm), R6.1 south to the bottom ring
     # R03 HW-077 (REQ-18): OLED J8 / C28 / C29 / R23 / R24 removed
 }
 for _r, (_x, _y, _a) in BUCK_LOCAL.items():
@@ -211,10 +221,10 @@ PLACE.update({
     "R32": (66.0, 29.4, 0), "R33": (66.0, 31.5, 0), "R22": (66.0, 33.6, 0), "FB1": (66.0, 35.7, 0),
     "R21": (66.3, 37.6, 0),
     "D7": (56.8, 36.3, 90), "C22": (60.0, 41.4, 90), "U5": (63.6, 41.4, 0), "C21": (67.4, 41.4, 90),
-    "SW1": (65.1, 51.0, 0), "SW2": (73.5, 51.0, 0),
+    "SW1": (65.1, 48.0, 0), "SW2": (73.5, 48.0, 0),    # R03 HW-086: 3 mm up (bottom edge 57.1), 2.0 mm below C21
     "C20": (60.5, 15.82, 0),      # HW-079: EN RC cap east of the J2 pins (GND reachable), next to the ESP_EN feed to U3
 })
-LOCKED = {"H1", "H2", "H3", "H4", "J1", "J2", "J3", "J4", "J5", "F1"}
+LOCKED = {"H1", "H2", "H3", "H4", "J1", "J2", "J3", "J4", "J5"}      # R03 HW-086: F1 is a 1206 SMD now
 FULL_CONNECT = set()          # R02: filled below with the assembled-option parts (fine-pitch GND pads, no starved spokes)
 # high-current / hot-loop GND pads: solid zone connection (GND-06)
 SOLID_PADS = {("C11", "2"), ("C12", "2"), ("U1", "1"), ("C16", "2"), ("C15", "2"), ("C2", "2"), ("C1", "2"), ("C3", "2"), ("C4", "2"), ("C5", "2"),
@@ -490,22 +500,28 @@ RING_GAP = (U3X - 9.3, U3X + 9.5)   # HW-056: no ring along the U3 antenna keep-
 RING_RIGHT_GAPS = ((7.2 + DYR, 20.05 + DYR), (24.05 + DYR + DU6, 30.55 + DYR + DU6))   # HW-055: gap-end via 3.7 mm from H4 (outside its keep-out)
 E3 = (38.4, 28.95)                      # +3V3 east branch hop end (0.3 mm left of the antenna keep-out, x < 39.0)
 RISER = 62.0                            # (R01 only; R02 HW-051: riser removed, U6 / J6 strip)
-V3X = LEDX - 4.5                        # R02: +3V3 feed of the LED resistors on B.Cu between TP and R column
+# R03 HW-086 (REQ-23/24/25, placement only): fixed copper of the bottom strip that referenced the removed / moved parts
+# (F1 holder VIN_RAW / VIN_F, TP1 / TP2 drops, TP4-TP9 branches, RS232 port-2 lanes to the old J5 spot, LED column
+# GND / cathode links and their vias) is deleted; the routing step after the user's placement OK defines it anew.
+# R03 HW-087 (routing): new bottom-strip fixed copper = VIN_RAW J1.2 -> F1.1, VIN_F F1.2 -> D1.2, TP1 VIN branch,
+# TP2 / LED-resistor +3V3 feed, RS232 port 2 to J5 (B.Cu under VIN_F), R6.2 GND via. The LED cathodes (GPS_TX /
+# ESP_RX) and TP10 / TP11 (U3 TXD0 / RXD0) are routed by Freerouting (DSN with an extra B.Cu keep-out over the buck,
+# x 22.5..37.6 / y 11..30: solid B.Cu GND return under U1 / L1 / C2-C5 / C15-C17 / D2).
 ROUTES = [
     # --- input: J1.2 -> channel between the two J1 pin rows (x 9.5, 0.32 mm to the pads) -> F1.1; F1.2 -> D1 (VIN_F)
-    ("VIN_RAW", F, 0, ["J1.2", (9.5, 23.445), (9.5, 40.0), (12.2, 42.7), (13.77, 42.7), "F1.1"]),
-    ("/Power/VIN_F", F, 0, ["F1.2", (39.07, 40.73), "D1.2"]),
+    # R03 HW-087 (REQ-23): PTC F1 below the J4 outline. VIN_RAW at its class width 0.6 (the J1 pin-row channel takes
+    # no wider track), VIN_F at the VIN class width 0.8 straight east at the F1 pad line y 41.5, 45 deg into D1.2
+    ("VIN_RAW", F, 0, ["J1.2", (9.5, 23.445), (9.5, 39.9), (11.1, 41.5), "F1.1"]),
+    ("/Power/VIN_F", F, 0, ["F1.2", (38.3, 41.5), "D1.2"]),
+    # R03 HW-087 (REQ-25): TP1 VIN probe - branch of the D1.1 -> C1 link, down east of D1 (x 44.65, 0.65 mm to the
+    # D1.2 pad), west at y 43.2 between VIN_F and the TP row into TP1 (F.Cu only, VIN class 0.8)
+    ("VIN", F, 0, [(44.15, 33.45), (44.65, 33.95), (44.65, 42.7), (44.15, 43.2), (17.6, 43.2), (16.65, 44.15),
+                   "TP1.1"]),
     # --- VIN: D1.K -> up the buck feed (x 37.3) -> C15/C16/C2 -> U1.3; D2 TVS; C1; TP1
     ("VIN", F, 0, ["D1.1", (38.1, 33.45), (37.3, 32.65), (37.3, 18.175), "C15.1", "C16.1", (31.7875, 18.175), "C2.1",
                    "U1.3"]),
     ("VIN", F, 0, ["D2.1", (37.3, 21.1)]),
     ("VIN", F, 0, ["D1.1", (44.15, 33.45), (45.55, 32.05), "C1.1"]),
-    # HW-057: VIN to TP1 (bottom-left TP row): F.Cu with a B.Cu hop under the RS232 port-2 lanes
-    # R03 HW-079: J5 moved to the bottom edge right of the TP rows -> the lanes turn east at y 53.35 / 54.0; VIN runs
-    # west above them (y 52.3), hops under the two vertical lanes (x 28.0 / 28.65) and drops to TP1 below the TP5 row
-    ("VIN", F, 0, [(44.15, 33.45), (44.15, 52.3), (29.6, 52.3)]),
-    ("VIN", B, 0, [(29.6, 52.3), (27.0, 52.3)]),
-    ("VIN", F, 0, [(27.0, 52.3), (27.0, 55.6), (26.3, 56.3), (17.45, 56.3), (16.65, 57.1), "TP1.1"]),
     # EN (U1.5) tied to VIN: 0.5 mm neck (EN_NECK) to a VIN via, B.Cu hop under U1 to the U1.3 - C2.1 VIN track
     ("VIN", F, 0.5, ["U1.5", (28.0, 13.85)]),
     ("VIN", B, 0, [(28.0, 13.85), (28.0, 15.4375), (30.0, 17.4375)]),
@@ -533,10 +549,6 @@ ROUTES = [
     ("+3V3", F, 0, [(26.7, 31.2), (26.7, 38.9), (16.738, 38.9), "C10.2"]),
     ("+3V3", F, 0, ["C10.2", (16.738, 35.3)]),
     ("+3V3", F, 0.3, [(16.738, 35.3), "U2.16"]),
-    # R03 HW-079: TP2 (3V3 probe) fed from the y 38.9 line by a B.Cu drop at x 20.35 (the VIN TP1 branch at y 56.3
-    # closes the TP row from the north on F.Cu)
-    ("+3V3", B, 0, [(20.35, 38.9), (20.35, 57.6)]),
-    ("+3V3", F, 0, [(20.35, 57.6), "TP2.1"]),
     # east: hop under the VIN feed, y 29.55 (0.25 below the antenna keep-out end) -> LED resistors / TP2, right edge
     ("+3V3", B, 0, [(36.1, 28.95), E3]),
     ("+3V3", F, 0, [E3, (39.0, 29.55), (54.75, 29.55)]),       # HW-057: rest of the east branch by the router
@@ -566,14 +578,8 @@ ROUTES = [
     # --- radio RS232 (J1): straight west from the U2 west column; TX hops under RX for its test-pad branch
     # (HW-030: RX reaches J1.15 on B.Cu between J1.7 / J1.8, so TX and the VIN_RAW pin-row channel stay on F.Cu)
     ("RADIO_TX_232", F, 0, ["U2.13", (12.6, 32.475), (12.6, 35.875), "J1.7"]),
-    ("RADIO_TX_232", F, 0, [(12.6, 35.875), (12.6, 40.3), (16.65 + TPP, 40.3), "TP6.1"]),
     ("RADIO_RX_232", F, 0, ["U2.14", (13.4, 33.125), (13.4, 37.26)]),
     ("RADIO_RX_232", B, 0, [(13.4, 37.26), "J1.15"]),
-    ("RADIO_RX_232", F, 0, [(13.4, 37.26), (13.4, 39.65), (16.65 + 2 * TPP, 39.65), "TP5.1"]),
-    # --- RS232 port 2 (J5 at the bottom edge)
-    # R03 HW-079: J5 at (41.0, 60.5) -> lanes down x 28.0 / 28.65, east above the TP10-12 row, down into J5.1 / J5.2
-    ("RS232_TX2", F, 0, ["U2.7", (28.0, 30.525), (28.0, 54.0), (40.4, 54.0), (41.0, 54.6), "J5.1"]),
-    ("RS232_RX2", F, 0, ["U2.8", (28.65, 29.875), (28.65, 53.35), (42.0, 53.35), (43.54, 54.89), "J5.2"]),
     # --- logic lanes to the ESP32 (J3) and GPS (J4 TX via the hop above); J3 pin n at y ESPY + (n - 1) * 2.54.
     # ESP_RX2 enters J3.3 with one 45-degree segment (P1-10: no short kink)
     ("/RS232 & Modules/ESP_RX2", F, 0, ["U2.9", (14.45, 29.875), (14.45, 9.3), (41.23 + DX - (9.3 - ESPY - 5.08), 9.3),
@@ -584,38 +590,53 @@ ROUTES = [
     ("/RS232 & Modules/ESP_TX2", B, 0, [(35.825, 9.95), (35.825, 8.6)]),
     # R02 (REQ-16): the R01 GPS_TX lane from U2.11 (T1IN) now carries ESP_TX and ends at x 39.75 (R2 / router)
     ("/RS232 & Modules/ESP_TX", F, 0, ["U2.11", (13.15, 31.175), (13.15, 7.9), (38.6 + DX, 7.9)]),
-    ("/RS232 & Modules/GPS_TX", F, 0, ["D5.1", "TP4.1"]),
     ("/RS232 & Modules/ESP_RX", F, 0, ["U2.12", (12.5, 31.825), (12.5, 7.2), (37.9 + DX, 7.2), (37.9 + DX, ESPY), "J3.1"]),
     # ESP_RX LED / test-pad branch: from J3.1 through the J3/J2 pin gap, down the right edge outside the LED column
     # (east of D5, all F.Cu, HW-033: no B.Cu hop) into the D6 cathode, then on to TP7
 
-    ("/RS232 & Modules/ESP_RX", F, 0, ["D6.1", "TP7.1"]),
     # --- status LEDs (R -> anode, cathode -> test pad of the same net)
     ("Net-(D5-A)", F, 0, ["R3.2", "D5.2"]),
     ("Net-(D6-A)", F, 0, ["R4.2", "D6.2"]),
     ("Net-(D4-A)", F, 0, ["R1.2", "D4.2"]),
-    ("GND", F, 0, ["D4.1", (LEDX - 3.2, LEDY[2] - 0.7875), "TP8.1"]),
+    # R03 HW-087 (REQ-25): +3V3 for TP2 and the LED resistors: B.Cu drop from the y 38.9 line (x 21.15) under VIN_F and
+    # the TP1 line to a via above TP2; from TP2 west (y 47.35, north of the D5 GPS_TX entry), down x 15.8 (between R6
+    # and R3) and east along y 53.75 below the LED row into R3.1 / R4.1 / R1.1 (the R -> anode links stay closed)
+    ("+3V3", B, 0, [(21.15, 38.9), (21.15, 44.2)]),
+    ("+3V3", F, 0, [(21.15, 44.2), "TP2.1"]),
+    ("+3V3", F, 0, ["TP2.1", (21.15, 47.35), (16.6, 47.35), (15.8, 48.15), (15.8, 53.0), (16.55, 53.75), (17.375, 53.75)]),
+    ("+3V3", F, 0, ["R3.1", (17.375, 53.75), (25.875, 53.75), (33.175, 53.75), "R1.1"]),
+    ("+3V3", F, 0, ["R4.1", (25.875, 53.75)]),
+    # R03 HW-087: RS232 port 2 (U2.7 / U2.8 -> J5 at the bottom edge). F.Cu down x 28.0 / 28.65 as before to vias
+    # north of VIN_F, then B.Cu 45 deg under the bottom strip into the J5 THT pins (keeps the F.Cu strip open for the
+    # TP / LED feeds; one crossing of VIN_F is unavoidable: U2 sits inside the VIN_RAW - F1 - VIN_F - D1 - VIN chain)
+    ("RS232_TX2", F, 0, ["U2.7", (28.0, 30.525), (28.0, 39.9)]),
+    ("RS232_TX2", B, 0, [(28.0, 39.9), (41.7, 53.6), "J5.1"]),
+    ("RS232_RX2", F, 0, ["U2.8", (28.65, 29.875), (28.65, 38.75), (29.2, 39.3)]),
+    ("RS232_RX2", B, 0, [(29.2, 39.3), (41.5, 51.6), (47.54, 51.6), "J5.2"]),
+    # R03 HW-087: R6.2 GND stub to a via north of the pad
+    ("GND", F, 0, ["R6.2", (14.05, 49.3)]),
     # --- chassis: J1 shell pads -> ring; single bond R6 (0.5 mm neck inside the R6 courtyard)
     ("CHASSIS_GND", F, 0, [(9.5, 12.29), (XL + 1.05, 12.29)]),
     ("CHASSIS_GND", F, 0, [(9.5, 45.61), (XL + 1.05, 45.61)]),
-    ("CHASSIS_GND", F, 0, [(XL + 1.05, 55.9), (14.05, 55.9)]),     # HW-055: R6 to the left ring (bottom edge moved)
-    ("CHASSIS_GND", F, 0.5, [(14.05, 55.9), "R6.1"]),
+    # R03 HW-086: R6 straight up from the bottom ring (1.5 mm ends 0.05 mm outside the R6 courtyard, then the 0.5 neck)
+    ("CHASSIS_GND", F, 0, [(14.05, H - 1.05), (14.05, 53.85)]),
+    ("CHASSIS_GND", F, 0.5, [(14.05, 53.85), "R6.1"]),
     # --- GND pad stubs to vias
 
     ("GND", F, 0, ["R8.2", (27.8, 11.325)]),
-    ("GND", F, 0, ["R6.2", (15.2, 52.775)]),
     ("GND", F, 0, ["D2.2", (35.4, 27.1)]),
 ]
 VIAS = [  # (net, x, y, diameter, drill)
     ("VIN", 28.0, 13.85, 0.8, 0.4), ("VIN", 30.0, 17.4375, 0.8, 0.4),
-    ("VIN", 29.6, 52.3, 0.8, 0.4), ("VIN", 27.0, 52.3, 0.8, 0.4),                       # R03 HW-079 TP1 branch hop
     ("Net-(U1-CB)", 26.0, 15.1625, 0.6, 0.3), ("Net-(U1-CB)", 23.85, 17.95, 0.6, 0.3),
     ("+3V3", 26.7, 28.95, 0.6, 0.3), ("+3V3", 26.7, 31.2, 0.6, 0.3), ("+3V3", 36.1, 28.95, 0.6, 0.3),
     ("+3V3", E3[0], E3[1], 0.6, 0.3),
-    ("+3V3", 20.35, 38.9, 0.6, 0.3), ("+3V3", 20.35, 57.6, 0.6, 0.3),           # R03 HW-079 TP2 drop
     ("+3V3", 30.72, 10.1, 0.6, 0.3),
     ("/RS232 & Modules/ESP_TX2", 35.825, 9.95, 0.6, 0.3), ("/RS232 & Modules/ESP_TX2", 35.825, 8.6, 0.6, 0.3),
     ("RADIO_RX_232", 13.4, 37.26, 0.6, 0.3),
+    # R03 HW-087: bottom strip (TP2 +3V3 drop, RS232 port-2 hops, R6.2 GND)
+    ("+3V3", 21.15, 38.9, 0.6, 0.3), ("+3V3", 21.15, 44.2, 0.6, 0.3),
+    ("RS232_TX2", 28.0, 39.9, 0.6, 0.3), ("RS232_RX2", 29.2, 39.3, 0.6, 0.3), ("GND", 14.05, 49.3, 0.6, 0.3),
     # buck GND: U1.1 thermal / local plane (4 vias west of U1.1, 1 at the under-body exit), input-cap row, output caps,
     # FB divider, TVS
     ("GND", 26.05, 16.35, 0.6, 0.3), ("GND", 26.05, 18.4375, 0.6, 0.3), ("GND", 25.0, 17.55, 0.6, 0.3),
@@ -626,11 +647,11 @@ VIAS = [  # (net, x, y, diameter, drill)
     # other pad GND vias
     ("GND", 17.975, 33.775, 0.6, 0.3), ("GND", 18.288, 36.4, 0.6, 0.3), ("GND", 25.3, 38.0, 0.6, 0.3),
     ("GND", 21.775, 26.4, 0.6, 0.3), ("GND", 34.86, 3.85, 0.6, 0.3),
-    ("GND", 15.2, 52.775, 0.6, 0.3), ("GND", LEDX - 3.2, LEDY[2] - 0.7875, 0.6, 0.3), ("GND", 49.2 + DX, 38.0, 0.8, 0.4),
+    ("GND", 49.2 + DX, 38.0, 0.8, 0.4),
     # X-09: stitch pour pockets that would otherwise be removed (west of U2, between the LED rows)
-    ("GND", 14.6, 36.0, 0.6, 0.3), ("GND", LEDX - 7.9, LEDY[0] + 2.3, 0.6, 0.3), ("GND", LEDX - 7.9, LEDY[1] + 2.3, 0.6, 0.3),
+    ("GND", 14.6, 36.0, 0.6, 0.3),
     # P1-08 (HW-033): second via on single-via GND pieces (west of U2, at C8, LED rows 1-2, above D1, J1 top, right of J2)
-    ("GND", 15.0, 38.6, 0.6, 0.3), ("GND", 24.0, 35.6, 0.6, 0.3), ("GND", LEDX - 3.2, LEDY[0] + 2.7, 0.6, 0.3),
+    ("GND", 15.0, 38.6, 0.6, 0.3), ("GND", 24.0, 35.6, 0.6, 0.3),
     ("GND", 40.0, 31.0, 0.6, 0.3), ("GND", 9.5, 16.6, 0.6, 0.3), ("GND", 46.0, 30.9, 0.6, 0.3),
 ]
 
@@ -761,7 +782,7 @@ R02_ORDER = ["+3V3", E_ + "ESP_D-", E_ + "ESP_D+", E_ + "ESP_EN", "Net-(U3-IO2)"
              M_ + "ESP_RX", M_ + "ESP_TX2", M_ + "ESP_RX2", M_ + "ESP_TX",
              E_ + "USB_ESD_D-", E_ + "USB_ESD_D+", E_ + "USB_D-", E_ + "USB_D+", "VBUS", "/Power/VBUS_D",
              "Net-(U3-TXD0{slash}IO21)", "Net-(U3-RXD0{slash}IO20)"]
-R02_REFS = {"U3", "U4", "U5", "U6", "J6", "J7", "D7", "D8", "SW1", "SW2", "L2", "TP10", "TP11", "TP12", "C11", "C12",
+R02_REFS = {"U3", "U4", "U5", "U6", "J6", "J7", "D7", "D8", "SW1", "SW2", "L2", "TP10", "TP11", "C11", "C12",
             "R2"} | {"C%d" % i for i in range(18, 28)} | {"R%d" % i for i in range(9, 23)} | {
             "R%d" % i for i in range(25, 34)} | {"FB1"}                      # R03: REQ-21 isolation parts
 FULL_CONNECT |= R02_REFS | {"J2"}
@@ -1526,51 +1547,44 @@ TEXTS = [
     ("USB takiliyken", 48.85 + DX, 25.2, 0, 0, False), ("telsizi kapat", 48.85 + DX, 27.0, 0, 0, False),
     # PCB-18 / PCB-21 board code, date, signature (bottom strip, right of the logo)
     # R03 HW-077: text block in the former OLED area (x 52.5): DOU logo, yATOLYE (REQ-22), board code, date, signature
-    ("yAT\u00d6LYE", 52.5, 48.3, 0, 0, False),
-    ("ASELGATE-4021-R03", 52.5, 50.3, 0, 0, False), (DATE, 52.5, 51.9, 0, 0, False),
-    ("TA2DOU - by Dogu", 52.5, 53.5, 0, 0, False),
+    # R03 HW-086: block 4.5 mm up (logo centre 41.5) above J5, the bottom edge moved up
+    ("yAT\u00d6LYE", 52.5, 43.8, 0, 0, False),
+    ("ASELGATE-4021-R03", 52.5, 45.8, 0, 0, False), (DATE, 52.5, 47.4, 0, 0, False),
+    ("TA2DOU - by Dogu", 52.5, 49.0, 0, 0, False),
     # R03 HW-077 (REQ-21): "REMOVE FOR MODULE" group labels next to each block (not under a plugged module)
     ("REMOVE FOR MODULE", 67.8, 24.25, 0, 0, False), ("ESP: R25-R31", 67.8, 25.75, 0, 0, False),
     # HW-083: GPS list right-aligned (justify 1) in the free strip left of the FB1 / R32 / R33 / R22 refs (4 lines, 1.3 mm pitch)
-    ("GPS: REMOVE", 61.15, 28.65, 0, 1, False), ("FOR MODULE", 61.15, 29.95, 0, 1, False),
-    ("FB1 R32", 61.15, 31.25, 0, 1, False), ("R33", 61.15, 32.55, 0, 1, False),
+    # HW-086 (HW084-D1 / HW085 D-1): x 60.65 = the board position of HW-083 (right edge 155.40); line 1 0.02 up
+    # (float rounding put lines 1 / 2 at 0.149999 < 0.15 mm silk clearance)
+    ("GPS: REMOVE", 60.65, 28.63, 0, 1, False), ("FOR MODULE", 60.65, 29.95, 0, 1, False),
+    ("FB1 R32", 60.65, 31.25, 0, 1, False), ("R33", 60.65, 32.55, 0, 1, False),
     ("RADIO DB15", 13.4, 25.0, 90, 0, False),     # J1 label along the J1 body rear (no 0 deg spot left of the module)
-    # LAY-06 / X-11 test groups, net label centred below each pad
-    ("GND", PLACE["TP9"][0], 55.2, 0, 0, False), ("RTX", PLACE["TP6"][0], 55.2, 0, 0, False),
-    ("RRX", PLACE["TP5"][0], 55.2, 0, 0, False),
-    # UART group: label left of each pad (below is the LED designator / label line)
-    # HW-060: UART TP labels 90 deg left of TP4 / TP7 / TP8 (clear of the OLED module outline)
-    ("GTX", LEDX - 8.1, LEDY[0] - 0.4875, 90, 0, False), ("ERX", LEDX - 8.1, LEDY[1] - 0.4875, 90, 0, False),
-    ("GND", LEDX - 8.1, LEDY[2] - 0.4875, 90, 0, False),
-    ("VIN", PLACE["TP1"][0], 60.9, 0, 0, False), ("3V3", PLACE["TP2"][0], 60.9, 0, 0, False),
-    ("GND", PLACE["TP3"][0], 60.9, 0, 0, False),        # HW-064: under TP3 like the other TP labels (was 49.25)
-    # R02 (HW-051): UART0 / 1PPS probe pads (TP3 = their GND), REQ-16 R20 warning between the J2/J3 rows
-    # HW-055: 3-letter labels (4 letters overlapped at the 3.7 mm pitch)
-    ("TX0", PLACE["TP10"][0], 60.9, 0, 0, False), ("RX0", PLACE["TP11"][0], 60.9, 0, 0, False),
-    ("PPS", PLACE["TP12"][0], 60.9, 0, 0, False),
+    # LAY-06 / X-11 test group (R03 HW-086, REQ-25: one group), net label centred below each pad
+    *[(lb, PLACE[tp][0], TPG_Y + 1.9, 0, 0, False) for tp, lb in
+      (("TP1", "VIN"), ("TP2", "3V3"), ("TP3", "GND"), ("TP10", "TX0"), ("TP11", "RX0"))],
     ("R20 only w/o ESP32", 50.0, 22.4, 0, 0, False),        # HW-055: one line inside the J2 module silk
-    ("RST", 66.9, 55.1, 0, 0, False), ("BOOT", 75.3, 55.1, 0, 0, False),    # R03: below the buttons, right of the ref
+    ("RST", 66.9, 52.1, 0, 0, False), ("BOOT", 75.3, 52.1, 0, 0, False),    # R03 (HW-086: 3 mm up): below the buttons
     # J5 pin names (PCB2-01: 1.0 / 0.15 mm) in one row above the pins; GND shifted 0.75 mm right (still over pin 3) and
     # TX 0.15 left for >= 1 mm gaps between the words
     ("TX", PLACE["J5"][0] - 0.15, PLACE["J5"][1] - 2.2, 0, 0, False),
     ("RX", PLACE["J5"][0] + 2.54, PLACE["J5"][1] - 2.2, 0, 0, False),
     ("GND", PLACE["J5"][0] + 5.88, PLACE["J5"][1] - 2.2, 0, 0, False),
     # X-08: inverse-contrast LED function labels below each LED (right-aligned to the LED), and the group marking
-    ("GPS", LEDX + 0.75, LEDY[0] + 2.35, 0, 1, True), ("RADIO", LEDX + 0.75, LEDY[1] + 2.35, 0, 1, True),
-    ("PWR", LEDX + 0.75, LEDY[2] + 2.35, 0, 1, True), ("DEBUG", LEDX - 3.15, LEDY[2] + 4.2, 0, 1, True),   # HW-036: under D4 / PWR, shifted left (>= 1 mm from H2 ref)
+    # R03 HW-086: LED row along the bottom edge; DEBUG group label on the label line right of PWR
+    *[(LEDLBL[d][0], x + 0.75, LEDROW_Y + 2.35, 0, 1, True) for d, x in LEDXS.items()],
+    ("DEBUG", LEDXS["D4"] + 2.1, LEDROW_Y + 2.35, 0, -1, True),
 ]
-LOGO_POS = (52.5, 46.0, 0)
+LOGO_POS = (52.5, 41.5, 0)                 # R03 HW-086: 4.5 mm up (was 46.0)
 REF_REPORT = []
 # fixed designator spots (X-07), each checked by DRC; all others are placed automatically (above -> below -> left)
 REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the resistor
              # HW-036 / PCB3-01: LED ref below its own LED, in one row with (1 mm left of) its own function label, so
              # ref + label sit together under the LED (above = previous LED label; right: no room before the ring)
-             **{d: (LEDX + 0.75 - w - 1.2 - 0.84, y + dy, "below, left of its own label")
-                for d, y, w, dy in zip(("D5", "D6", "D4"), LEDY, (2.95, 4.33, 3.09), (2.05, 2.05, 2.2))},
-             **{r: (LEDX - 2.8, y + 0.7875 - 1.29, "above") for r, y in zip(("R3", "R4", "R1"), LEDY)},
+             **{d: (x + 0.75 - LEDLBL[d][1] - 1.2 - 0.84, LEDROW_Y + LEDLBL[d][2], "below, left of its own label")
+                for d, x in LEDXS.items()},
+             **{LEDR[d]: (x - 2.8, LEDROW_Y + 0.7875 - 1.29, "above") for d, x in LEDXS.items()},
              # test-point refs above the pads (radio group: in the strip between F1 and the pads); J5 ref above its
              # pin-name row; H3 ref below H3 and J1 ref above the J1 board lock, stacked (no "H3J1" run-together)
-             **{t: (PLACE[t][0], 51.58, "above") for t in ("TP9", "TP6", "TP5")},
              "J5": (PLACE["J5"][0] - 2.19, PLACE["J5"][1] - 0.75, "left, 90 deg (above = pin names, below = board edge)"), "R8": (28.45, 10.05, "above (shifted left)"),
              # buck (HW-033 re-placement): no silk over vias, >= 1 mm between neighbouring refs
              "U1": (24.6, 14.25, "above (shifted left, between R7 and U1)"), "C17": (23.6, 21.95, "below"),
@@ -1578,16 +1592,18 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
              "C15": (36.9, 12.1, "above (raised, staggered against C16)"),
              # C7 / C8 (vertical, stacked): above/below would sit between the two caps, left is the U2 pin row
              "C7": (25.3, 34.2, "below (HW-060)"), "C8": (25.3, 38.6, "below (HW-060)"),
-             "H3": (9.25, 8.15, "below (HW-060)"), "J1": (9.0, 50.3, "below the J1 body (HW-060)"),
+             "H3": (9.25, 8.15, "below (HW-060)"),
+             "H1": (13.85, 49.25, "above-right of H1, right of the J1 silk end (HW-086: above = J1 silk / H1 mask)"),
+             "J1": (13.4, 31.2, "90 deg along the J1 body rear under RADIO DB15 (HW-086: H1 now below J1)"),
+             "F1": (19.85, 41.5, "right (HW-086)"),
              "J3": (42.0, 25.2, "below the J2 outline (HW-060)"),
-             "SW1": (63.1, 55.1, "below, left of its RST label (R03)"), "SW2": (71.5, 55.1, "below, left of its BOOT label (R03)"),
+             "SW1": (63.1, 52.1, "below, left of its RST label (R03)"), "SW2": (71.5, 52.1, "below, left of its BOOT label (R03)"),
              # R03 HW-077: U3 bottom-row isolation 0R at 2.05 mm pitch -> designators 90 deg directly below each part
              **{r: (x, 21.95, "below, 90 deg (2.05 mm pitch)") for r, x in
                 (("R31", 67.3), ("R27", 69.35), ("R28", 71.4), ("R29", 73.45), ("R30", 75.5))},
              "D8": (83.5, 24.52, "above, 1.0 mm left (HW-064: clear of the J6 ref)"), "R17": (75.6, 42.75, "below (HW-064)"), "C20": (61.35, 17.3, "below, shifted right (HW-079: clear of the J2 outline and the ESP_RX2 via)"), "R11": (63.07, 15.21, "below, shifted right (HW-079: clear of the C20.2 pad; above = R26 silk)"), "C26": (75.95, 38.35, "left-below (HW-061: above = RF line / fence)"), "C25": (82.54 + DXR, 35.56 + DU6, "below"),
-             "TP11": (16.65 + 4 * TPP, 55.95, "above (staggered against the TP10 / TP12 refs)"),
-             # R6: above, shifted left (clear of the TP9 designator by > 1 mm; its GND via sits right of R6.2)
-             "R6": (12.65, 51.15, "above-left (clear of F1 silk, R6.2 pad and the H1 pad)"),
+             # R6 (HW-086): right of R6, 90 deg (left = H1 pad, above = J1 lock / H1, below = bottom ring)
+             "R6": (15.55, 51.5, "right, 90 deg (HW-086)"),
              # HW-055: R02 parts whose "above" spot is off the board / taken (U3 antenna over the top edge, buttons
              # under the J2/J3 pin legends, J6 at the H4 corner)
              "U3": (80.3, 9.6, "right (R03: below = isolation row R27-R31)"),

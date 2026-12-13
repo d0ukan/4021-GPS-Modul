@@ -1458,129 +1458,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:TestPoint"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.762)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TP"
-				(at 0 6.858 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TestPoint"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "test point"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "test point tp"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Pin* Test*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TestPoint_0_1"
-				(circle
-					(center 0 3.302)
-					(radius 0.762)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TestPoint_1_1"
-				(pin passive line
-					(at 0 0 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "ASELGATE_4021:VIN"
 			(power global)
 			(pin_numbers
@@ -1706,6 +1583,129 @@
 					(at 0 0 90)
 					(length 0)
 					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2281,81 +2281,69 @@
 		(at 53.34 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "eeca4c17-24e3-4d87-aeb7-311fdb44de44")
-	)
-	(junction
-		(at 45.72 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "82d8ff64-112d-49ec-9627-c7512cb70606")
-	)
-	(junction
-		(at 50.8 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "31d1d3cd-5443-4177-8e58-74e10984f592")
+		(uuid "df93e0c3-1295-429d-ae6d-cee710a26f33")
 	)
 	(junction
 		(at 76.2 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9dfaacd0-2133-47e7-8785-02eca2406a8e")
+		(uuid "bff3acfc-6339-4c8d-b2f7-d8da34ede40b")
 	)
 	(junction
 		(at 86.36 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1e862e92-784e-4378-b522-9bccdc96c528")
+		(uuid "bf8d9d36-ca98-4be6-99c5-274670912806")
 	)
 	(junction
 		(at 86.36 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "358a7f27-e33c-4eda-aef0-8a1a41eb720a")
+		(uuid "9bf55dce-dec6-4025-8ce3-b5b1f697c1d8")
 	)
 	(no_connect
 		(at 68.58 96.52)
-		(uuid "e473cf7f-93bf-4316-a87a-de6c3d1249f8")
+		(uuid "ee2660ff-468b-49cf-ac13-c2e01690910b")
 	)
 	(no_connect
 		(at 68.58 91.44)
-		(uuid "fe8d6dda-be53-4aec-b0e6-b5999786a8b9")
+		(uuid "cfc387c6-b120-48cd-9f24-8940cafd9cb2")
 	)
 	(no_connect
 		(at 68.58 86.36)
-		(uuid "be1e3d4e-c95e-4588-a3a8-d0aefad3b645")
+		(uuid "e4456257-90af-4618-9ccf-f6a0e4b50810")
 	)
 	(no_connect
 		(at 68.58 81.28)
-		(uuid "8bcb17a5-72cd-4a22-972c-4da1ea96d886")
+		(uuid "b2143e5f-a967-4cf1-aa98-74bbdb46e954")
 	)
 	(no_connect
 		(at 68.58 71.12)
-		(uuid "2dbb0e6f-81b8-463b-9dcd-8a0db32797e6")
+		(uuid "41e27b81-624d-401e-bbf7-6da30ea90ba2")
 	)
 	(no_connect
 		(at 68.58 104.14)
-		(uuid "94470173-004b-4e60-af81-082dc6101d75")
+		(uuid "c337637a-a270-4c3e-a607-58799faec44e")
 	)
 	(no_connect
 		(at 68.58 99.06)
-		(uuid "ebef2eac-3ab0-418f-b3e3-6d053655fdbe")
+		(uuid "ac81f509-3080-4def-8a46-144a9d1dd0b9")
 	)
 	(no_connect
 		(at 68.58 93.98)
-		(uuid "301b13a2-5cc0-4443-83f8-99e5f5b3e536")
+		(uuid "f1352cda-ae9c-4392-a99f-ae5cf490a4ff")
 	)
 	(no_connect
 		(at 68.58 88.9)
-		(uuid "016aeb47-f86c-4ab3-b5c7-62d23bddc856")
+		(uuid "fca86c62-767c-47d1-85f9-6520a11296a3")
 	)
 	(no_connect
 		(at 68.58 83.82)
-		(uuid "afc935fc-9423-4c8b-8f25-62b97d9d5bf6")
+		(uuid "39f10fad-83e3-4b8a-8e6e-7a6c774bd09c")
 	)
 	(no_connect
 		(at 68.58 78.74)
-		(uuid "2ca8e336-8394-4d2a-ba4d-95a5ecd251db")
+		(uuid "e0bd5664-c3fc-4a41-bbe7-4bde6c57a0d5")
 	)
 	(wire
 		(pts
@@ -2366,7 +2354,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0a305227-0eb0-4238-b7c7-214a9ef029e7")
+		(uuid "3f82f2e0-68a3-40f5-a018-631085ebd06d")
 	)
 	(wire
 		(pts
@@ -2377,7 +2365,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0fd1e07d-52fe-430d-b81a-228a63b54b88")
+		(uuid "ce5b0af8-9cd2-4ec5-b3bc-9e47f9e94a40")
 	)
 	(wire
 		(pts
@@ -2388,7 +2376,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "edf9dabb-46de-4b3e-9e18-8e155f9799b8")
+		(uuid "a1556c1f-c56d-4f44-8ccd-7178fb31a8fc")
 	)
 	(wire
 		(pts
@@ -2399,7 +2387,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dfd6f9f2-7e19-426a-9d5b-6b16c28d78b7")
+		(uuid "002842c2-6b94-4434-b069-8b6ca6af8f13")
 	)
 	(wire
 		(pts
@@ -2410,29 +2398,18 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "48afc8d9-a689-4932-a709-ffed34c497fd")
+		(uuid "77af20ba-bf46-4d7b-88ee-b1ce6135b8a6")
 	)
 	(wire
 		(pts
 			(xy 68.58 76.2)
-			(xy 45.72 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ede6363-8fd7-4f71-97e3-9fcadc785f7f")
-	)
-	(wire
-		(pts
-			(xy 45.72 76.2)
 			(xy 30.48 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fee74e49-c06c-47e0-aad9-d1df31b32699")
+		(uuid "c178a994-2c63-4fc4-a564-fd470bd79b84")
 	)
 	(wire
 		(pts
@@ -2443,7 +2420,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6eb41579-023a-4a4d-b78f-61042a946b42")
+		(uuid "1027fe1b-bc77-4c60-8b81-9e3d366d7aa0")
 	)
 	(wire
 		(pts
@@ -2454,29 +2431,18 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "42656d75-17af-4ef7-8ef4-76ad6f2db85a")
+		(uuid "3bbf7b93-877f-4050-9496-892fe81f61e4")
 	)
 	(wire
 		(pts
 			(xy 60.96 68.58)
-			(xy 50.8 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df4c2f88-c1f9-44c2-bf7d-6db710004932")
-	)
-	(wire
-		(pts
-			(xy 50.8 68.58)
 			(xy 30.48 68.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "95beb225-404d-4864-a57e-baa4249751e4")
+		(uuid "6f13fa1b-5d97-405e-9869-b07fb5234e22")
 	)
 	(wire
 		(pts
@@ -2487,7 +2453,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "307da59a-47e2-479e-82c6-b00040978005")
+		(uuid "3a11d2dd-055f-4112-827a-b690384a6875")
 	)
 	(wire
 		(pts
@@ -2498,7 +2464,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "83b6769e-1dee-49d8-a8ad-01c03d88d79c")
+		(uuid "9949a81b-3762-422c-8c47-67afa1d77787")
 	)
 	(wire
 		(pts
@@ -2509,7 +2475,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b677302d-ea6f-4d37-bb13-c7e64c5c9f37")
+		(uuid "d2255560-15c7-4f9a-a6b0-62c9234c8582")
 	)
 	(wire
 		(pts
@@ -2520,7 +2486,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "133f9e22-87c5-4573-bda9-6e14ab4f3955")
+		(uuid "74c5761f-0f17-4ad8-8947-e512a3437f82")
 	)
 	(wire
 		(pts
@@ -2531,7 +2497,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "890c9511-53bf-4759-b13e-e49155947d73")
+		(uuid "b56e8604-af5a-4937-84d2-ac7975724455")
 	)
 	(wire
 		(pts
@@ -2542,7 +2508,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "367e3c46-afdc-4029-98e3-dd3b048bb673")
+		(uuid "506f733e-795e-4215-8265-efb83428c6f8")
 	)
 	(wire
 		(pts
@@ -2553,7 +2519,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e9239078-fb5b-4ced-8fa0-5cf6dced43ad")
+		(uuid "9167bd22-532b-4030-a0e2-68f4791ea256")
 	)
 	(wire
 		(pts
@@ -2564,29 +2530,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ab2266e4-1420-42dd-a992-4d13cd8562f4")
-	)
-	(wire
-		(pts
-			(xy 182.88 73.66)
-			(xy 182.88 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0bd7853f-3ada-47a1-b02f-cb60434b754e")
-	)
-	(wire
-		(pts
-			(xy 200.66 73.66)
-			(xy 200.66 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e82d8167-b192-4877-b4b9-0d610e826d79")
+		(uuid "c2b925f6-a0dd-4cc7-a99a-5126257f9f49")
 	)
 	(wire
 		(pts
@@ -2597,7 +2541,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a1e81555-863b-488e-b767-68a7d9b207f1")
+		(uuid "1d582adb-f17d-4b76-b3d3-25dc2fd2681f")
 	)
 	(wire
 		(pts
@@ -2608,7 +2552,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f70aa6ac-21e0-464b-a44e-56712c554d53")
+		(uuid "5a372cb7-2532-4f16-bfce-a2c143bc7c78")
 	)
 	(wire
 		(pts
@@ -2619,7 +2563,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a75ecba-fe90-49b4-9d79-422ecf84b5cb")
+		(uuid "3fb8168f-db3a-4846-b654-95c748b85ea7")
 	)
 	(wire
 		(pts
@@ -2630,7 +2574,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b856dded-fbf2-4d36-9b07-aed001df7820")
+		(uuid "f819b078-febc-49bb-8df2-a3e8559b6340")
 	)
 	(wire
 		(pts
@@ -2641,7 +2585,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc79b2c4-3946-4cf7-b6c8-41b7db8ea7d1")
+		(uuid "7df71642-b780-48c9-8a7e-8ab9ae2e3702")
 	)
 	(wire
 		(pts
@@ -2652,7 +2596,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "41b97fe8-50b0-4a90-b25a-f0d75acde7cc")
+		(uuid "7b858942-0e15-4625-86e7-37a12071c0de")
 	)
 	(wire
 		(pts
@@ -2663,7 +2607,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "06fcb2c9-c983-4215-9b0b-1a5452028ef1")
+		(uuid "dc17a987-83b9-41bd-8113-8e8b7ee6e321")
 	)
 	(hierarchical_label "RADIO_TX_232"
 		(shape output)
@@ -2674,7 +2618,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7705dab7-f652-4e81-bb5f-77c9d8cbf6f5")
+		(uuid "aab32561-272d-4f35-a77b-227b2d161afe")
 	)
 	(hierarchical_label "RADIO_RX_232"
 		(shape input)
@@ -2685,7 +2629,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d3d4bf05-ffeb-469a-a4bc-4781f85f802d")
+		(uuid "532bb258-999c-4af2-b608-49f4e752bf23")
 	)
 	(hierarchical_label "RS232_TX2"
 		(shape input)
@@ -2696,7 +2640,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8915bd8e-0d88-4fe7-a728-aa80e9fe3e90")
+		(uuid "0aad3a23-9159-4c7a-b22e-7009cc4b39ec")
 	)
 	(hierarchical_label "RS232_RX2"
 		(shape output)
@@ -2707,7 +2651,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ef5b8824-8762-407a-80ec-9111d5841589")
+		(uuid "87f1b162-c175-4173-82e8-7abade03cdc2")
 	)
 	(text "RADIO CONNECTOR J1 - DA-15 male (to radio option port via 1:1 M/F cable)"
 		(exclude_from_sim no)
@@ -2719,7 +2663,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "49a9aa17-dca9-4223-976b-e4b416f11929")
+		(uuid "bba02372-0421-480c-b2fc-8931aac677e2")
 	)
 	(text "TEST PADS"
 		(exclude_from_sim no)
@@ -2731,7 +2675,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "93d65ba8-9867-4b74-96ef-cf593f23cadf")
+		(uuid "2ed022d7-2d91-403b-849c-cc7e2160077a")
 	)
 	(text "MECHANICAL / USER-SUPPLIED MODULES"
 		(exclude_from_sim no)
@@ -2743,7 +2687,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "09297431-8456-43ad-965a-ca878c1ee63d")
+		(uuid "1817a3d9-a57a-433a-ae91-f89eeba298ee")
 	)
 	(text "RS232 PORT 2 - J5 (REQ-11)"
 		(exclude_from_sim no)
@@ -2755,7 +2699,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4e346e0c-8c68-4149-bf61-bff9ebe7a59e")
+		(uuid "cf70d78d-4bcf-482d-8834-03d2b33c0cf7")
 	)
 	(text "R6 = single-point GND-CHASSIS_GND bond near J1, removable"
 		(exclude_from_sim no)
@@ -2766,7 +2710,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7645c3bc-046a-4e3d-9bc3-33d416093375")
+		(uuid "110be4bf-8e49-408f-8a71-7bd535c16702")
 	)
 	(text "<- pin 2 = SW 13.2 V"
 		(exclude_from_sim no)
@@ -2777,7 +2721,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1f59212b-0f38-439c-a6f2-f8216a64db48")
+		(uuid "9f956399-5324-48d3-8994-b68c0b33e4e2")
 	)
 	(text "<- pin 7 = RS232 TX from radio"
 		(exclude_from_sim no)
@@ -2788,7 +2732,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "b200d52d-249a-4614-b705-2dc00c7ff4d7")
+		(uuid "a8f2c90f-4926-4d04-82f2-69c36153f213")
 	)
 	(text "<- pin 15 = RS232 RX into radio"
 		(exclude_from_sim no)
@@ -2799,9 +2743,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "a76172d2-bbc6-4490-ae67-e6b34182f410")
+		(uuid "60045767-de33-4b51-859d-4b5dc27e6bbe")
 	)
-	(text "GND pads: TP3 power group, TP8 UART group (TP4/TP7), TP9 radio group (TP5/TP6)"
+	(text "Test group: TP1 VIN, TP2 3V3, TP3 GND (GND of the group), TP10 TX0 / TP11 RX0 (ESP32 page)"
 		(exclude_from_sim no)
 		(at 129.54 83.82 0)
 		(effects
@@ -2810,7 +2754,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e4749bde-2082-4036-8957-5532860ae7fc")
+		(uuid "9b534116-c16a-40e5-a57e-1bbec50bf05f")
 	)
 	(text "1 TX out / 2 RX in / 3 GND (board side;\nPC needs null-modem TX<->RX crossover)"
 		(exclude_from_sim no)
@@ -2821,9 +2765,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "3ca6dbf7-9dcc-4f8e-89ea-66fbb79ae980")
+		(uuid "39bb8b90-6322-4881-a261-a98501cb99e3")
 	)
-	(text "NOTES\n1. J1 shell (SH) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1); R6 0R bonds it to GND at one point.\n2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n3. TP1-TP9: 1.5x1.5 mm SMD probe pads, top side, no BOM line. No probe pads on J5 lines (J5 pins are probe points).\n4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (GPSONLY_*). J5 TX/RX are board-side\n   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302)."
+	(text "NOTES\n1. J1 shell (SH) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1); R6 0R bonds it to GND at one point.\n2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n3. TP1-TP3, TP10, TP11 (REQ-25): 1.5x1.5 mm SMD probe pads, top side, no BOM line. J1 / J5 pins are the RS232 probe points.\n4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (GPSONLY_*). J5 TX/RX are board-side\n   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302)."
 		(exclude_from_sim no)
 		(at 15.24 147.32 0)
 		(effects
@@ -2832,7 +2776,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "55144535-5676-4e60-a47e-fef77d04e6f6")
+		(uuid "8a778bf6-0213-4979-b599-96a99ca41127")
 	)
 	(symbol
 		(lib_id "Connector:DA15_Pins_MountingHoles")
@@ -2988,52 +2932,52 @@
 			)
 		)
 		(pin "1"
-			(uuid "6293be01-8db6-47e2-b35f-b38d172776f3")
+			(uuid "186dc0e3-c671-405c-9d23-4531620d4f50")
 		)
 		(pin "2"
-			(uuid "019f8b07-1182-4295-986a-9d0c2721cd1f")
+			(uuid "91e00192-1d10-425a-9aa6-988e7670fbeb")
 		)
 		(pin "3"
-			(uuid "175a3b06-7ddd-4b6c-8407-c0a217c5b981")
+			(uuid "65e3629d-185e-4941-9c62-4790476997c8")
 		)
 		(pin "4"
-			(uuid "935fc9bb-d3db-4f2f-a91a-069fffc9bd01")
+			(uuid "480970c2-4641-4741-b12b-bec5eabc03e6")
 		)
 		(pin "5"
-			(uuid "655e5986-30f3-441d-a680-9e7448bd32db")
+			(uuid "d52fabee-e7db-4226-b859-54b5cb9829f3")
 		)
 		(pin "6"
-			(uuid "7f9a6bbc-dd7b-430f-96eb-362949615b88")
+			(uuid "bc4f351b-2a56-4922-9a52-cf9cddccd3bd")
 		)
 		(pin "7"
-			(uuid "8657dae4-39e8-482b-b5bb-7c68290e81c3")
+			(uuid "780b1812-17ac-4e96-9cf7-c606d85d2ba2")
 		)
 		(pin "8"
-			(uuid "636da400-06cc-4adb-8b88-1dfecae8fd8a")
+			(uuid "1aff4d48-ff02-41fb-adac-9dd2ed522e72")
 		)
 		(pin "9"
-			(uuid "1347e320-be18-4e84-a481-0c654b1f5895")
+			(uuid "bf7703ce-e981-4b14-97ba-161b0db3f0f7")
 		)
 		(pin "10"
-			(uuid "4b7f88eb-8414-46a5-a64c-608dd152e571")
+			(uuid "95db5cf9-d543-4966-b9cd-ea1de4f7ddc8")
 		)
 		(pin "11"
-			(uuid "e61f81fc-ad77-453d-a8c1-c72b5b9bcbbd")
+			(uuid "2fa6d892-4968-4211-bf12-c098d73c7f87")
 		)
 		(pin "12"
-			(uuid "f7dc868f-0081-47c6-b3ab-47c3827414bb")
+			(uuid "89274aa2-8d6b-4052-9f3c-7e9fc3596bda")
 		)
 		(pin "13"
-			(uuid "c3e3f201-0585-4d87-9273-c18adb3fd770")
+			(uuid "5b60de7b-e992-4409-8a8e-46e7fc4aeffe")
 		)
 		(pin "14"
-			(uuid "c6de81f6-2c23-4e86-adbb-d876b8e2d408")
+			(uuid "c382707a-3ff9-4fa3-920c-e4ce6721253b")
 		)
 		(pin "15"
-			(uuid "a696ef40-1981-481b-a0ad-3fc5db232326")
+			(uuid "97aad37d-1847-4086-af44-79b6b851acca")
 		)
 		(pin "SH"
-			(uuid "4c3384e1-0d99-40ff-8736-429e1674923b")
+			(uuid "d7957007-b2a4-43ba-9352-9328f5a06079")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3052,7 +2996,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1e1f84cd-e34d-4dd8-be96-5a7880ec9e81")
+		(uuid "b0e55fb7-9c1a-42d5-9d11-a5db5573cda3")
 		(property "Reference" "#PWR40"
 			(at 58.42 105.41 0)
 			(effects
@@ -3099,7 +3043,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b5eb5112-d37e-48ee-8676-a2b40ae7d108")
+			(uuid "280ef7bb-3fb6-44ef-a67d-7cd0a022d589")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3118,7 +3062,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2d331d33-abce-4ba4-b350-c8d45907006f")
+		(uuid "da3fe36a-19fb-48c8-b1f2-4842ee5805e5")
 		(property "Reference" "#PWR41"
 			(at 45.72 95.25 0)
 			(effects
@@ -3165,7 +3109,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "61a5622a-1590-4685-b4c5-3c5aa5fa93ea")
+			(uuid "9d712e44-fc33-4ff4-95ee-de4a2307c8ae")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3184,7 +3128,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "81a79047-9b3e-427f-8cdc-ec1968672660")
+		(uuid "f0a0bb25-d9e2-499d-89cd-d40338fe74fa")
 		(property "Reference" "#FLG42"
 			(at 55.88 95.25 0)
 			(effects
@@ -3231,7 +3175,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9761590f-f5a6-4564-836c-d990ed29f87e")
+			(uuid "f7e4f949-c715-4dcd-b123-aafaa99d6310")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3250,7 +3194,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7c2ad9ef-1f8f-422c-9380-c07d9df940cf")
+		(uuid "7cc75c4d-0457-4961-96da-57ea0ee3075f")
 		(property "Reference" "#PWR43"
 			(at 78.74 115.57 0)
 			(effects
@@ -3297,7 +3241,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c7bee8b-0057-4eab-8d17-06359e8c4bb8")
+			(uuid "3093e5dd-e1ae-416c-8531-34985dd973e5")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3462,10 +3406,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc0e6852-3865-49f9-91cf-bcbc50d97e81")
+			(uuid "c344932b-2263-4607-9bc8-49345b7f5e61")
 		)
 		(pin "2"
-			(uuid "9a2ee301-3921-43e2-a12b-183182bcd4f0")
+			(uuid "9d814d99-6a4b-4e50-8eab-951bfa0dadc5")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3484,7 +3428,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0bb67f8f-5200-48f0-963d-ae5fafca6ce4")
+		(uuid "927867cf-7cc9-4de6-9ffe-b9ff4de99ad4")
 		(property "Reference" "#PWR44"
 			(at 88.9 120.65 0)
 			(effects
@@ -3531,7 +3475,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9b9f946-00c7-4024-b289-03dc9f3ac302")
+			(uuid "8351c966-8bc5-49be-94b8-cfbdfbd8c76a")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3550,7 +3494,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3bfd1ad2-3744-40a4-a5ee-47fed83f76cd")
+		(uuid "b1a4b91d-5af1-4282-b774-1b4af3eff84b")
 		(property "Reference" "#FLG45"
 			(at 96.52 113.03 0)
 			(effects
@@ -3597,142 +3541,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b196f56f-7759-40c8-a948-beeadf358fd0")
+			(uuid "7f63bb39-5e5b-4137-acf4-fb31c28c6773")
 		)
 		(instances
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
 					(reference "#FLG45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 50.8 68.58 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "2e1d71ea-ff31-4010-8dca-98b298f4a0e8")
-		(property "Reference" "TP5"
-			(at 52.705 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "RADIO_RX"
-			(at 52.705 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.5x1.5mm"
-			(at 50.8 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "SMD probe pad 1.5x1.5 mm (no BOM part)"
-			(at 50.8 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e45b8699-b588-4df5-af58-40857fff8a1a")
-		)
-		(instances
-			(project "ASELGATE_4021"
-				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "TP5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 45.72 76.2 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "51d94fce-4b6b-4883-8427-5e95a8bdbbc4")
-		(property "Reference" "TP6"
-			(at 50.165 78.105 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "RADIO_TX"
-			(at 52.07 80.645 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.5x1.5mm"
-			(at 45.72 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 45.72 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "SMD probe pad 1.5x1.5 mm (no BOM part)"
-			(at 45.72 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fdfc67c7-352f-460b-a85a-dc6c8d368be4")
-		)
-		(instances
-			(project "ASELGATE_4021"
-				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -3746,7 +3560,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a703030e-d381-4fea-b6e1-7307f2b4bf63")
+		(uuid "e29fd930-95f3-4163-b104-a1246a0cfeaa")
 		(property "Reference" "#PWR46"
 			(at 132.08 67.31 0)
 			(effects
@@ -3793,7 +3607,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ca8ff18b-f40d-4010-804f-3615e280e344")
+			(uuid "8d91cb15-7353-4c45-93f6-d2126378a0b3")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3857,7 +3671,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed2ae6d1-599e-4488-8f4e-6078fc3b5a55")
+			(uuid "d284c182-c4ca-4aa6-8b69-ef4938f1f685")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3876,7 +3690,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0f1aecf4-464c-4dad-af0b-b8e6db45d20e")
+		(uuid "2cc9589c-b0f0-4692-bbe2-d5ff9e3d2d48")
 		(property "Reference" "#PWR47"
 			(at 149.86 67.31 0)
 			(effects
@@ -3923,7 +3737,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f36c8648-74a0-41e2-bc4e-2bff9cd21c50")
+			(uuid "76408522-50b6-4db5-9ac4-e0c267534a1e")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -3987,7 +3801,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fe3e36b1-3b35-4d1e-b24a-57bc3598684d")
+			(uuid "35978e39-3200-4ff7-8142-e828bbf645bf")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -4053,7 +3867,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "05dc62e2-807b-4497-b7f5-35e6816ef856")
+			(uuid "55866e94-536e-44fe-8754-a44d79e6128e")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -4072,7 +3886,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "15753198-e3b5-4820-8b74-6aac210302ef")
+		(uuid "8c23a55c-e320-40a6-9c5f-a671eb2cfab2")
 		(property "Reference" "#PWR48"
 			(at 167.64 74.93 0)
 			(effects
@@ -4119,276 +3933,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5bba298e-35ae-4696-9977-b581b2ebb88a")
+			(uuid "3f326ffd-b7cd-456d-9ffb-c710d42654b9")
 		)
 		(instances
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
 					(reference "#PWR48")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 182.88 73.66 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "a42070fa-f53e-419a-8dc4-d61382ac0bd2")
-		(property "Reference" "TP8"
-			(at 184.785 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 184.785 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.5x1.5mm"
-			(at 182.88 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "SMD probe pad 1.5x1.5 mm (no BOM part)"
-			(at 182.88 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "90144df3-a7f4-4ce5-91d0-f759098f2a62")
-		)
-		(instances
-			(project "ASELGATE_4021"
-				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "TP8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 182.88 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4d9304c6-ad45-47c3-ba84-3bac927aa66c")
-		(property "Reference" "#PWR49"
-			(at 185.42 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 182.88 80.264 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 182.88 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 182.88 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8cbd3161-1b04-4da1-acbb-b42f0d2ba81a")
-		)
-		(instances
-			(project "ASELGATE_4021"
-				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "#PWR49")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 200.66 73.66 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "6745956e-7e8a-4b59-9f62-6ef488e9fa48")
-		(property "Reference" "TP9"
-			(at 202.565 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 202.565 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.5x1.5mm"
-			(at 200.66 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "SMD probe pad 1.5x1.5 mm (no BOM part)"
-			(at 200.66 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "099ef211-1983-4f47-a934-5a37b9a97139")
-		)
-		(instances
-			(project "ASELGATE_4021"
-				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "TP9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 200.66 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e5e741b8-16c4-45d1-844a-4d938d5f225d")
-		(property "Reference" "#PWR50"
-			(at 203.2 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 200.66 80.264 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3e408d78-d01e-42f4-940e-796a1d41f00c")
-		)
-		(instances
-			(project "ASELGATE_4021"
-				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "#PWR50")
 					(unit 1)
 				)
 			)
@@ -4548,13 +4098,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "7a8630aa-6e90-4169-886e-00260a8b0a56")
+			(uuid "e37648f7-8e40-4943-8841-d37a5e93bd99")
 		)
 		(pin "2"
-			(uuid "2b6aebbf-8ab3-4683-a818-3b596dde890f")
+			(uuid "b6e04997-31af-4d54-9ac9-a9ef23939a83")
 		)
 		(pin "3"
-			(uuid "5a293556-b5ea-402e-a6b3-17cf923a0d65")
+			(uuid "658c38f2-bbc1-41ae-9698-45c782ae2920")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -4573,8 +4123,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cb16879e-e6c8-44bd-b3f1-0c9a219fec54")
-		(property "Reference" "#PWR51"
+		(uuid "02a6e1a7-ad45-4c8a-ac18-8e2fa7b091a3")
+		(property "Reference" "#PWR49"
 			(at 60.96 133.35 0)
 			(effects
 				(font
@@ -4620,12 +4170,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ad91b35e-7573-40e7-ac68-e3fe50642ae5")
+			(uuid "e4779b6e-4fc3-42f2-b9e4-1d3d5c48ad14")
 		)
 		(instances
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "#PWR51")
+					(reference "#PWR49")
 					(unit 1)
 				)
 			)
@@ -4686,7 +4236,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5ca95a56-c1d4-4742-8fd6-335df20a931f")
+			(uuid "c449c133-af8e-4a92-8a79-abc30d3a2871")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -4705,8 +4255,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8473cd78-8fe1-45d3-923a-5ab693ae7b8b")
-		(property "Reference" "#PWR52"
+		(uuid "b2f4a006-115f-485a-aa0e-a77c69c34b82")
+		(property "Reference" "#PWR50"
 			(at 116.84 110.49 0)
 			(effects
 				(font
@@ -4753,12 +4303,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f6876a77-fc78-4791-9cb3-b54a0288f4aa")
+			(uuid "595a8403-3c4d-44c2-8983-903ba2f77c94")
 		)
 		(instances
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "#PWR52")
+					(reference "#PWR50")
 					(unit 1)
 				)
 			)
@@ -4819,7 +4369,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "07f38c67-12c0-458d-8638-9e92d8a3c816")
+			(uuid "685374c0-f813-4512-a1b2-f76f7451f1cd")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -4838,8 +4388,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "65cac36e-605a-41b2-a81d-fe2c45bb715d")
-		(property "Reference" "#PWR53"
+		(uuid "c4f63ada-d9ab-4754-ab1a-54ba195c654d")
+		(property "Reference" "#PWR51"
 			(at 132.08 110.49 0)
 			(effects
 				(font
@@ -4886,12 +4436,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "56bdc95a-e012-4b55-b94f-3ba72de00499")
+			(uuid "3911b9cf-9d7f-43fc-9693-71d33c81cbbe")
 		)
 		(instances
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "#PWR53")
+					(reference "#PWR51")
 					(unit 1)
 				)
 			)
@@ -4952,7 +4502,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1842b251-fd22-4ff5-9c62-c6d236ca2ac9")
+			(uuid "4a4e3568-aa15-48e9-afdd-1df221a7b15c")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -4971,8 +4521,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7bba5e30-555c-41b3-bd25-781daa04dd76")
-		(property "Reference" "#PWR54"
+		(uuid "8e3c2bbb-0676-4755-886a-2d3e76bd9409")
+		(property "Reference" "#PWR52"
 			(at 147.32 110.49 0)
 			(effects
 				(font
@@ -5019,12 +4569,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b32423ed-99f0-4d8a-82c5-eb4d51d92c66")
+			(uuid "ad8d5f23-2332-4c16-8248-79f464b5bd83")
 		)
 		(instances
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "#PWR54")
+					(reference "#PWR52")
 					(unit 1)
 				)
 			)
@@ -5085,7 +4635,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d96bb0df-b637-4e7a-9cd6-0b4415911fc0")
+			(uuid "87506a32-4d6b-4149-85a9-4cfc0c7c6105")
 		)
 		(instances
 			(project "ASELGATE_4021"
@@ -5104,8 +4654,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "22231b34-b290-4786-ab0c-8bb76f8589a6")
-		(property "Reference" "#PWR55"
+		(uuid "1859b263-c731-41a3-b6c0-29d4645a47a1")
+		(property "Reference" "#PWR53"
 			(at 162.56 110.49 0)
 			(effects
 				(font
@@ -5152,12 +4702,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e3cf7ed9-2866-4da7-a4ec-24679982f809")
+			(uuid "d1ec3577-7d6e-491c-b1d9-8eaa2657483d")
 		)
 		(instances
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/3649cc2b-38ed-4a59-a9cd-c06a02ee5e18"
-					(reference "#PWR55")
+					(reference "#PWR53")
 					(unit 1)
 				)
 			)

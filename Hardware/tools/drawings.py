@@ -183,7 +183,7 @@ def assy():
             continue
         x, y, _ = v['pad1'][0]
         pg.pg.draw_circle(P(x, y), 0.32 * SC * PT, color=RED, fill=RED)
-    # user-supplied modules / hand-fitted fuse
+    # user-supplied modules (R03 HW-086/087: FC1 / fuse holder removed, F1 = SMD PTC placed by PCBA)
     j2, j4 = d['J2']['bbox'], d['J4']['bbox']
     for bb, tag, tx, ty in ((j2, 'M1', 144.7, 116.2), (j4, 'M2', 112.6, 101.9)):
         pg.pg.draw_rect(pymupdf.Rect(P(bb[0], bb[1]), P(bb[2], bb[3])), color=BLUE, width=0.35 * PT, dashes='[4 2] 0')
@@ -192,7 +192,6 @@ def assy():
         pg.text(P(tx, ty), tag, 2.6, BLUE, bold=True, center=True)
     pg.text(P(144.7, 119.6), 'USER-SUPPLIED / DNP', 1.9, BLUE, center=True)
     pg.text(P(144.7, 121.3), 'ESP32-C3 SuperMini', 1.9, BLUE, center=True)
-    pg.text(P(122.6, 148.2), 'FC1 fuse: hand-inserted (DNP)', 1.9, BLUE, center=True)
     # dimensions (board mm values from the outline)
     pg.dim_h(EX0, EX1, EY0, OY - 0.5 + 0.0, '%.2f' % (EX1 - EX0))
     pg.dim_v(EY0, EY1, EX1, OX + (EX1 - CLIP[0]) * SC + 7, '%.2f' % (EY1 - EY0))
@@ -219,13 +218,13 @@ def assy():
         ('1. Top-side assembly only. Bottom side has no components; no bottom view (not mirrored, not needed).', ''),
         ('Sadece üst yüz montaj. Alt yüzde parça yok; alt görünüş yok (aynalanmamış, gerekmez).', 'tr'),
         ('-', '-'),
-        ('2. PCBA (JLCPCB) places all SMD and THT parts of the BOM: 39 parts, incl. J1, J2-J5 sockets/header, F1 holder.', ''),
-        ('PCBA (JLCPCB) BOM\'daki tüm SMD ve THT parçaları yerleştirir: 39 parça (J1, J2-J5, F1 dahil).', 'tr'),
+        ('2. PCBA (JLCPCB) places all SMD and THT parts of the BOM: 39 parts, incl. J1, J2-J5 sockets/header, F1 PTC.', ''),
+        ('PCBA (JLCPCB) BOM\'daki tüm SMD ve THT parçaları yerleştirir: 39 parça (J1, J2-J5, F1 PTC dahil).', 'tr'),
         ('-', '-'),
         ('3. USER-SUPPLIED, hand-fitted after PCBA (DNP, not in PnP): M1 ESP32-C3 SuperMini on J2/J3, USB-C at the top '
-         'board edge; M2 GY-NEO6MV2 on J4, VCC = J4 pin 1; FC1 500 mA fast 5x20 fuse into F1.', ''),
+         'board edge; M2 GY-NEO6MV2 on J4, VCC = J4 pin 1.', ''),
         ('KULLANICI TEMİNİ, PCBA sonrası elle takılır (DNP, PnP\'de yok): M1 ESP32-C3 SuperMini J2/J3\'e, USB-C üst '
-         'kenarda; M2 GY-NEO6MV2 J4\'e, VCC = J4 pin 1; FC1 500 mA hızlı 5x20 sigorta F1\'e.', 'tr'),
+         'kenarda; M2 GY-NEO6MV2 J4\'e, VCC = J4 pin 1.', 'tr'),
         ('-', '-'),
         ('4. Variants: Full = M1 + M2; A (ASELGATE_4021-AV-R01) = M1 not fitted; B (ASELGATE_4021-BV-R01) = M2 not '
          'fitted. PCBA content is the same for all variants.', ''),

@@ -122,19 +122,23 @@ s.text("3V3 BUCK REGULATOR (TI LMR51420, 1.1 MHz synchronous)", 86, 22, 2, True)
 s.text("POWER LED", 178, 22, 2, True)
 s.pwr("VIN_RAW", 16, 36)
 s.wire((16, 36), (16, 40), (21, 40))
-s.add(PROJECT + ":BOM_Item", "FC1", "Fuse 500mA F", 24, 29, dnp=True, ref_at=(17, 26.4, "left"), val_at=(24, 29, "center"),
-      fields=P("", "5F.0500210000R1", "Xucheng Elec", "C3123", "Extended", "-", "", "JLC 4367",
-               "Glass fuse 5x20 mm 500 mA fast-acting (5F series) 250 V, I2t 0.676 A2s, for holder F1",
-               notes="HAND-INSERTED into F1 after PCBA (not placeable): order C3123 with the LCSC parts or locally; "
-                     "DNP for PCBA, not in PnP", dropin="no alternate checked"))
-F1 = s.add("Device:Fuse", "F1", "BLX-A 5x20 holder", 24, 40, 90, ref_at=(24, 36.5, "center"), val_at=(24, 43.5, "center"),
-           fields=P(PROJECT + ":Fuseholder_5x20mm_EATS_BLX-A_P22.30mm", "5X20 BLX-A", "EATS", "C55232906", "Extended",
-                    "BLX-A-B (XFCN) C41371862; JFH-BLX-A (JDT) C55141822", "C41371862", "JLC 450",
-                    "5x20 PCB fuse holder with cover, pitch 22.30 mm, body 28.14x9.80x13.30 mm, THT (EATS drawing)",
-                    notes="Holds fuse cartridge FC1. Footprint per EATS drawing C55232906 (pitch 22.30, pins centred, "
-                          "pin section not dimensioned -> drill 1.5 mm)",
-                    dropin="XFCN C41371862: drop-in likely (P=22.3 per LCSC, no drawing, unverified); "
-                           "JDT C55141822: not drop-in verified (drawing pitch 22.0+-0.5, body 9.5 wide)"))
+# R03 HW-086 (REQ-23): 5x20 glass fuse holder + FC1 cartridge replaced by one SMD resettable PPTC (JLC placed).
+# Jinrui datasheet (LCSC C720075): Ihold 0.50 A / Itrip 1.00 A @ 25 C, Vmax 30 V, Imax 100 A, Pd 0.6 W, trip <= 0.1 s
+# at 8 A, Ri 0.15-0.30 ohm, R1max 1.00 ohm; no derating table -> 1206 0.5 A series derating from the alternate's
+# datasheet (BHFUSE BSMD1206-050: 0.42 A @ 40 C, 0.35 A @ 60 C, 0.31 A @ 70 C, 0.25 A @ 85 C).
+# JLC 2026-12-14: C720075 Extended, stock 558415; C883126 Extended, stock 135696.
+F1 = s.add("Device:Polyfuse", "F1", "PTC 0.5A 30V", 24, 40, 90, ref_at=(24, 36.5, "center"), val_at=(24, 43.5, "center"),
+           fields=dict(P(PROJECT + ":Fuse_PTC_1206_3216Metric_JK-nSMD", "JK-nSMD050-30", "Jinrui", "C720075", "Extended",
+                         "BSMD1206-050-30V (BHFUSE)", "C883126", "JLC 558415",
+                         "PPTC resettable fuse 1206, Ihold 0.5 A, Itrip 1.0 A, 30 V, Imax 100 A, R1max 1.0 ohm",
+                         ds="https://www.lcsc.com/datasheet/lcsc_datasheet_2008122036_Jinrui-Electronic-Materials-Co-"
+                            "JK-NSMD050-30V_C720075.pdf",
+                         notes="REQ-23 input protection J1.2 -> F1 -> D1. Load <= 0.2 A at 11 V; Ihold derated 0.35 A "
+                               "@ 60 C / 0.31 A @ 70 C (>= 1.5x load); drop <= 0.2 V at 0.2 A (R1max 1.0 ohm); "
+                               "Vmax 30 V > 15 V + upstream of the SMAJ18A TVS",
+                         dropin="drop-in (BSMD1206-050-30V: same 1206 land pattern, 0.5 A / 1.0 A / 30 V, R1max "
+                                "0.85 ohm, Imax 40 A)"),
+                    Checked="2026-12-14"))
 D1 = s.add("Device:D_Schottky", "D1", "SS34", 36, 40, 180, ref_at=(36, 36.5, "center"), val_at=(36, 43.5, "center"),
            fields=dict(SS34, Notes="Reverse-polarity series diode, 0.2A typ input -> ~0.35V drop"))
 s.wire(F1.pin(2), D1.pin("A"))
@@ -229,13 +233,13 @@ s.wire(D4.pin("K"), (RAILX, 64))
 s.text("Unlabelled ground symbols = net GND.", 12, 64, 1.27)
 s.text(
     "NOTES (power) - buck designed per TI LMR51420 datasheet SLUSEF6C (Nov 2022); section / table / equation numbers given\n"
-    "1. F1 holder + FC1 fuse 500 mA fast 5x20: input ~0.19 A at 11 V (3V3 load <= 0.5 A peak, eta >= 80 %), 2.5x margin,\n"
-    "   below radio DB15-2 limit 1 A. Inrush 100uF/15V I2t ~0.02 A2s << fuse 0.68 A2s. FC1 is hand-inserted after PCBA.\n"
-    "2. D1 series Schottky = cheapest reverse-polarity protection (1 basic part). Drop ~0.35 V -> U1 VIN 10.65..14.65 V.\n"
+    "1. F1 resettable PTC 1206 (REQ-23): Ihold 0.5 A / Itrip 1.0 A @ 25 C, 30 V. Input ~0.19 A at 11 V (3V3 <= 0.5 A peak,\n"
+    "   eta >= 80 %); Ihold derated 0.35 A @ 60 C / 0.31 A @ 70 C; trips >= 1.0 A (radio DB15-2 limit 1 A); R1max 1 ohm.\n"
+    "2. D1 series Schottky = cheapest reverse-polarity protection (1 basic part). Drop ~0.35 V + F1 <= 0.2 V -> U1 VIN 10.45..14.65 V.\n"
     "3. D2 SMAJ18A input TVS (user decision 2026-11-30), pin 1 = K on VIN, after D1. 18 V standoff > 15 V max;\n"
     "   29.2 V clamp < U1 VIN 36 V operating / 38 V abs max (7.1, 7.3); C15/C16 50 V, C1 35 V.\n"
     "4. U1 LMR51420YDDCR (Y = 1.1 MHz, PFM at light load, Table 5). EN tied to VIN (Table 6-1, 8.3.3: allowed, EN <= VIN+0.3 V\n"
-    "   always met); no UVLO divider: internal UVLO 3.89..4.5 V (7.5) << 10.65 V min. CBOOT C17 100 nF X7R 50 V (8.3.5, 9.2.2.7).\n"
+    "   always met); no UVLO divider: internal UVLO 3.89..4.5 V (7.5) << 10.45 V min. CBOOT C17 100 nF X7R 50 V (8.3.5, 9.2.2.7).\n"
     "   CIN C15+C16 2x10 uF/50 V X5R (~4 uF each at 15 V) + C2 100 nF at U1 pins 3/1 (9.2.2.6: >= 4.7 uF, 2x Vin rating, +0.1 uF);\n"
     "   C1 100 uF electrolytic = bulk / cable damping (9.3). No feed-forward cap (internal compensation, none in the datasheet).\n"
     "5. FB divider (Eq. 3 / 9): VOUT = VREF x (1 + RFBT/RFBB) = 0.6 V x (1 + 120k/27k) = 3.267 V (R7/R8 1 % E24, JLC Basic).\n"
@@ -444,9 +448,7 @@ R2 = s.add("Device:R", "R2", "10k", 80, 58, ref_at=(82, 57, "left"), val_at=(82,
                                    "or is absent, and when no GPS feeds the R20 bypass (REQ-16)"))
 s.wire((80, 52), R2.pin(1))
 s.wire(R2.pin(2), (80, 62))
-s.add("Connector:TestPoint", "TP4", "GPS_TX", 58, 62, ref_at=(56.5, 57, "right"), val_at=(56.5, 59, "right"),
-      in_bom=False, fields={"Footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm",
-                            "Description": "SMD probe pad 1.5x1.5 mm (no BOM part)"})
+# R03 HW-086 (REQ-25): GPS_TX probe pad TP4 removed
 # ESP32 sockets
 J3 = s.add(PROJECT + ":ESP32C3_SuperMini_IORow", "J3", "SuperMini LEFT row (IO5..IO21)", 24, 92, ref_at=(18, 88.5, "left"), **V_ESP_SOCK,
            val_at=(18, 109.5, "left"), fields=dict(SOCK8, Footprint=PROJECT + ":ESP32-C3_SuperMini_Socket_IO-Row",
@@ -483,9 +485,7 @@ D6 = s.add("Device:LED", "D6", "RED RADIO", 55, 80, 180, ref_at=(55, 77.5, "cent
 s.wire((40, 76), (40, 80), R4.pin(1))
 s.wire(R4.pin(2), D6.pin("A"))
 s.wire(D6.pin("K"), (60, 80))
-s.add("Connector:TestPoint", "TP7", "ESP_RX", 44, 92, ref_at=(45.5, 88.3, "left"), val_at=(49.5, 88.3, "left"),
-      in_bom=False, fields={"Footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm",
-                            "Description": "SMD probe pad 1.5x1.5 mm (no BOM part)"})
+# R03 HW-086 (REQ-25): ESP_RX probe pad TP7 removed
 s.nc(J2.pin(1))
 s.wire(J2.pin(2), (32, 118))
 s.pwr("GND", 32, 118, 90)
@@ -574,10 +574,7 @@ s.text("<- pin 2 = SW 13.2 V", 64, 79.3, 1.27)
 s.text("<- pin 7 = RS232 TX from radio", 64, 59.3, 1.27)
 s.text("<- pin 15 = RS232 RX into radio", 64, 57.3, 1.27)
 TPF = {"Footprint": "TestPoint:TestPoint_Pad_1.5x1.5mm", "Description": "SMD probe pad 1.5x1.5 mm (no BOM part)"}
-s.add("Connector:TestPoint", "TP5", "RADIO_RX", 40, 54, ref_at=(41.5, 49, "left"), val_at=(41.5, 51, "left"),
-      in_bom=False, fields=TPF)
-s.add("Connector:TestPoint", "TP6", "RADIO_TX", 36, 60, 180, ref_at=(39.5, 61.5, "center"), val_at=(41, 63.5, "center"),
-      in_bom=False, fields=TPF)
+# R03 HW-086 (REQ-25): radio probe pads TP5 / TP6 (and their GND pad TP9) removed; J1 pins are the probe points
 s.pwr("VIN", 102, 54)
 s.wire((102, 54), (102, 58))
 s.add("Connector:TestPoint", "TP1", "VIN", 102, 58, 180, ref_at=(105, 59.5, "center"), val_at=(105, 61.5, "center"),
@@ -590,13 +587,8 @@ s.add("Connector:TestPoint", "TP3", "GND", 130, 58, ref_at=(131.5, 53, "left"), 
       in_bom=False, fields=TPF)
 s.wire((130, 58), (130, 60))
 s.pwr("GND", 130, 60)
-# HW-025 (LAY-06, X-11): one GND probe pad per PCB test group: TP3 power, TP8 logic UART (GTX/ERX), TP9 radio (RTX/RRX)
-for ref, x in (("TP8", 144), ("TP9", 158)):
-    s.add("Connector:TestPoint", ref, "GND", x, 58, ref_at=(x + 1.5, 53, "left"), val_at=(x + 1.5, 55, "left"),
-          in_bom=False, fields=TPF)
-    s.wire((x, 58), (x, 60))
-    s.pwr("GND", x, 60)
-s.text("GND pads: TP3 power group, TP8 UART group (TP4/TP7), TP9 radio group (TP5/TP6)", 102, 66, 1.27)
+# R03 HW-086 (REQ-25): TP4-TP9 / TP12 removed; one PCB test group TP1 VIN, TP2 3V3, TP3 GND, TP10 TX0, TP11 RX0
+s.text("Test group: TP1 VIN, TP2 3V3, TP3 GND (GND of the group), TP10 TX0 / TP11 RX0 (ESP32 page)", 102, 66, 1.27)
 J5 = s.add("Connector:Conn_01x03_Pin", "J5", "RS232 port 2", 36, 104, ref_at=(30, 100.2, "left"), val_at=(30, 109, "left"),
            fields=P("Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "2.54-1*3P", "BOOMELE", "C49257",
                     "Extended", "HX PZ2.54-1x3P ZZ (hanxia)", "C32713269", "JLC 412899",
@@ -635,7 +627,7 @@ s.text(
     "NOTES\n"
     "1. J1 shell (SH) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1); R6 0R bonds it to GND at one point.\n"
     "2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n"
-    "3. TP1-TP9: 1.5x1.5 mm SMD probe pads, top side, no BOM line. No probe pads on J5 lines (J5 pins are probe points).\n"
+    "3. TP1-TP3, TP10, TP11 (REQ-25): 1.5x1.5 mm SMD probe pads, top side, no BOM line. J1 / J5 pins are the RS232 probe points.\n"
     "4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n"
     "5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (GPSONLY_*). J5 TX/RX are board-side\n"
     "   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302).",
@@ -911,9 +903,7 @@ R22 = s.add("Device:R", "R22", "10k", 60, 65, ref_at=(58, 64, "right"), val_at=(
 s.pwr("+3V3_GNSS", 60, 59)
 s.wire((60, 59), R22.pin(1))
 s.wire(R22.pin(2), (60, 68))
-s.wire(U6.pin("1PPS"), (80, 70))
-s.add("Connector:TestPoint", "TP12", "1PPS", 80, 70, 90, ref_at=(74.0, 70, "right"), val_at=(69.5, 70, "right"),
-      in_bom=False, fields=TPF2)
+s.nc(U6.pin("1PPS"))                       # R03 HW-086 (REQ-25): 1PPS probe pad TP12 removed, pin left open
 s.wire(U6.pin("TXD"), (49, 72))
 s.label("U6_TXD", 51, 72)
 R32 = s.add("Device:R", "R32", "0R", 46, 72, 90, ref_at=(46, 73.9, "center"), val_at=(46, 75.6, "center"),
@@ -995,7 +985,7 @@ s.text(
     "   VBAT (pin 6) tied to VCC: no backup battery (REQ-14). Pin 7 reserved on the ATGM336H -> floating; R21 (DNP)\n"
     "   would feed VCC_IO for an unverified u-blox MAX-M10S alternate only. VCC 3.3 V +-10 % (ZKW 2.4).\n"
     "3. ON/OFF (pin 5, active-low shutdown) held high by R17; nRESET (pin 9) open (manual: leave floating if unused);\n"
-    "   1PPS on TP12. Pins 13/15/18 reserved, 16/17 = RXD1/TXD1 (2nd UART, unused) - all open.\n"
+    "   1PPS (pin 4) open (REQ-25, no probe pad). Pins 13/15/18 reserved, 16/17 = RXD1/TXD1 (2nd UART, unused) - all open.\n"
     "4. Antenna bias: module VCC_RF (pin 14, 3.3 V) has an internal 50 mA short-circuit limit and open/short\n"
     "   detection (GPTXT ANTENNA OK/OPEN/SHORT) - this is the REQ-14 limiter. R19 10R = bias enable / sense only\n"
     "   -> C27 bypass -> L2 27 nH choke -> antenna side of the RF line -> J7 centre pin. Passive antennas also work\n"
