@@ -1531,7 +1531,9 @@ TEXTS = [
     ("TA2DOU - by Dogu", 52.5, 53.5, 0, 0, False),
     # R03 HW-077 (REQ-21): "REMOVE FOR MODULE" group labels next to each block (not under a plugged module)
     ("REMOVE FOR MODULE", 67.8, 24.25, 0, 0, False), ("ESP: R25-R31", 67.8, 25.75, 0, 0, False),
-    ("REMOVE FOR MODULE", 68.5, 45.4, 0, 0, False), ("GPS: FB1 R32 R33", 68.5, 46.9, 0, 0, False),
+    # HW-083: GPS list right-aligned (justify 1) in the free strip left of the FB1 / R32 / R33 / R22 refs (4 lines, 1.3 mm pitch)
+    ("GPS: REMOVE", 61.15, 28.65, 0, 1, False), ("FOR MODULE", 61.15, 29.95, 0, 1, False),
+    ("FB1 R32", 61.15, 31.25, 0, 1, False), ("R33", 61.15, 32.55, 0, 1, False),
     ("RADIO DB15", 13.4, 25.0, 90, 0, False),     # J1 label along the J1 body rear (no 0 deg spot left of the module)
     # LAY-06 / X-11 test groups, net label centred below each pad
     ("GND", PLACE["TP9"][0], 55.2, 0, 0, False), ("RTX", PLACE["TP6"][0], 55.2, 0, 0, False),
@@ -1590,8 +1592,8 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
              # under the J2/J3 pin legends, J6 at the H4 corner)
              "U3": (80.3, 9.6, "right (R03: below = isolation row R27-R31)"),
              "U4": (81.05, 19.7, "right, 90 deg (R03)"), "U6": (76.0, 26.15, "above, shifted right (R03: clear of the ESP label)"), "R12": (60.4, 8.05, "left, 90 deg, shifted up so it ends at its own part (HW-078: 1.07 mm clear of the R26 ref)"),
-             "R26": (60.4, 11.75, "left, 90 deg, shifted down so it starts at its own part (HW-078)"), "R13": (80.95, 23.05, "right, 90 deg (R03)"),
-             "R14": (80.95, 26.15, "right, 90 deg (R03: left = ESP label)"), "R21": (64.0, 37.6, "left (R03)"), "C21": (67.4, 38.95, "above (R03)"), "U5": (63.6, 44.1, "below (R03)"),
+             "R26": (60.4, 11.75, "left, 90 deg, shifted down so it starts at its own part (HW-078)"), "R13": (80.9, 23.35, "right, 90 deg (HW-083: own part, >= 1 mm to the R14 ref)"),
+             "R14": (80.97, 27.5, "right, 90 deg, shifted down so it starts at its own part (HW-083)"), "D7": (59.6, 36.3, "right of the body, 90 deg (HW-083: clear of the GPS remove label)"), "R21": (64.0, 37.6, "left (R03)"), "C21": (67.4, 38.95, "above (R03)"), "U5": (63.6, 44.1, "below (R03)"),
 
              "C23": (71.9, 42.9, "below"), "R19": (77.55 + DXR, 30.25 + DU6, "below (above = D8)"),
              "C27": (80.09 + DXR, 28.31 + DU6, "above (HW-060)"), "J6": (81.8 + DXR, 19.2 + DYR, "below")}

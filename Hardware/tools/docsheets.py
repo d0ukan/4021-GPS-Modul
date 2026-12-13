@@ -27,6 +27,8 @@ REV_HISTORY = [  # (rev, date, task, change) - newest last
     ("R03", "2026-12-13", "HW-073", "REQ-18 OLED removed (p.9); REQ-19 default Full-assembled; REQ-21 R25-R33, FB1 isolation"),
     ("R03", "2026-12-13", "HW-074", "REQ-20: sockets J2/J3/J4 fitted (JLC) in the default Full-assembled variant"),
     ("R03", "2026-12-13", "HW-079", "PCB 84.75 x 64.00 mm routed (OLED area removed); cover: R03 3D render"),
+    ("R03", "2026-12-13", "HW-080", "yAT\u00d6LYE (REQ-22) in the schematic title blocks and on the cover"),
+    ("R03", "2026-12-13", "HW-083", "PCB silk only: R13 / R14 / D7 refs, REMOVE FOR MODULE labels; copper unchanged"),
 ]
 
 CONTENTS = [  # (page, sheet name, content)
@@ -53,7 +55,7 @@ def cover(cv, tb, repo, here):
     g.append(mtext("R03: ESP32-C3-MINI-1 + USB-C and ATGM336H-5N + u.FL assembled; module footprints kept, "
                    "removable isolation parts per block (REQ-21)", CX, Y0 + 71, 2.2, h="center", v="center"))
     # 3D render box 160 x 60 mm, centred, y 85..145 (HW-068: 3 mm clear of the 13-row + header revision table)
-    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 127.5   # HW-073 / HW-079: -4 / -3.5 mm for table rows 15 / 16
+    bx1, by1, bx2, by2 = CX - 80, Y0 + 75, CX + 80, Y0 + 120.5   # HW-073 / HW-079 / HW-083: -4 / -3.5 / -7 mm for table rows 15 / 16 / 17-18
     g.append(mrect(bx1, by1, bx2, by2))
     render = os.path.join(repo, "Review", "R03", "ASELGATE_4021-R03_PCB-3D-cover.png")       # HW-079
     img, (iw, ih) = mimage(render, CX, (by1 + by2) / 2, 156, by2 - by1 - 4)

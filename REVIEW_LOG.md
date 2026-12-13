@@ -1587,13 +1587,13 @@ Placement change (minimal, route impossible otherwise): **C20** (EN RC 1 uF) fro
 | GND | 1 connected component; 21 pour pieces, all >= 2 vias (X-09) |
 | B.Cu signal | 697 mm total; top: GPS_TX 93, ESP_RX 82, RXD0 80, +3V3 78, TXD0 67, 1PPS 52, ESP_BOOT 50, GPS_RX 41, ESP_TX2 41, ESP_EN 33 mm; **0 mm in the NO_B areas** (U6 + 0.25, RF line / J7 strip + fence, U3 top row, U3 centre); U3 antenna keep-out copper-free F + B |
 | REQ-21 | U3/U6-side stubs: R26 2.2, R27 3.4, R28 2.4, R29 2.3, R30 3.0, R31 3.8, R32 2.6, R33 5.2 mm (incl. R22 pull-up), no vias; +3V3_ESP reached only via R25, +3V3_GNSS only via FB1; C23/C24 next to U6 |
-| USB pair | D+ 9.98 mm / 2 vias, D- 8.77 mm / 2 vias (J6 pin order vs USBLC6 pins: one crossing), 0.3 mm, FS 12 Mbit/s |
+| USB pair | D+ 17.12 mm / 4 vias, D- 19.69 mm / 4 vias in total (J6-U4 9.98 / 8.77 mm with 2 vias each, U4-R15/R16 the rest; J6 pin order vs USBLC6 pins: one crossing), 0.3 mm, FS 12 Mbit/s (wording corrected in HW-083, HW081-03) |
 | Widths | constant per class; documented necks only (CC1 0.15 at J6, +3V3_ESP 0.3 in the J2 gap, CHASSIS ring necks) plus the pre-existing R01 U2 / U1 fan-out pieces (+3V3 / GND 0.3 at U2, VIN 0.5 at U1.5) |
 | Silk | no silk on pads, no silk overlap (DRC); R11 ref below-right, C20 ref below-right |
 | Schematic | `export.sh`: ERC 0 errors / 0 warnings; cover render = `Review/R03/ASELGATE_4021-R03_PCB-3D-cover.png`, revision row HW-079 |
 | Antenna BOM (coordinator) | M3 = Taoglas AA.162.301111 (Ulysses, 1.8-5.5 V, 5-23 mA, IP67, supplier DigiKey / Mouser, no distributor number guessed); W1 = Taoglas CAB.011 (U.FL -> SMA(F) bulkhead, 1.13 mm, 95 mm, DigiKey 931-1098-ND); both USER-SUPPLIED, DNP for PCBA, not in PnP; REQ-14 text updated; no netlist change |
 
-Deviations for user acceptance: (1) +3V3_ESP 0.3 mm neck ~2.4 mm in the J2.3/J2.4 gap; (2) C18/C19 stay between the J2/J3 rows, ~11 mm of 0.6 mm track to U3.3 (approved placement); (3) C20 moved east of J2; (4) USB D+/D- 2 vias each; (5) B.Cu used for 697 mm of signal outside the protected areas (dense channel x 63-68 under the U3 / U6 column, Wi-Fi/GNSS bench check).
+Deviations for user acceptance: (1) +3V3_ESP 0.3 mm neck ~2.4 mm in the J2.3/J2.4 gap; (2) C18/C19 stay between the J2/J3 rows, ~11 mm of 0.6 mm track to U3.3 (approved placement); (3) C20 moved east of J2; (4) USB D+/D- 4 vias each (17.12 / 19.69 mm; corrected in HW-083); (5) B.Cu used for 697 mm of signal outside the protected areas (dense channel x 63-68 under the U3 / U6 column, Wi-Fi/GNSS bench check).
 
 Images: `HW079_routed_top_FCu.png`, `HW079_routed_bottom_BCu.png`, `HW079_routed_both.png`, `HW079_3D_top.png`, `HW079_3D_iso.png`.
 
@@ -1608,3 +1608,92 @@ Title block company field set to "yATÖLYE" on all 8 sheets (build.py TB company
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Designer check | R03 working tree | ERC 0 errors / 0 warnings; netlist identical except the company field; PDF p.3 crop shows "yATÖLYE" with Ö in the title block (E:\Tools\work\ASELGATE_4021\hw080\tb.png) | Done |
+
+## HW-081 Reviewer 1 of 2 (independent): R03 PCB review + schematic delta at 73a0866 (base a50ab8f)
+
+Scope: `Hardware/ASELGATE_4021.kicad_pcb` at 73a0866 (PCB, High depth, reviewer 1 of 2) and schematic delta a50ab8f..73a0866. Design files not modified; no projectctl record. Work dir `E:\Tools\work\ASELGATE_4021\rev_pcb_r03_a\` (`git archive` of 73a0866 / a50ab8f / b84eaca, scripts in `scripts\`, renders `top.png`, `iso.png`, crops `c_*.png`). KiCad 10 kicad-cli + pcbnew python. The 5 user-accepted R03 deviations were not re-raised.
+
+Checks and evidence:
+- **DRC** `pcb drc --schematic-parity --severity-all`: 0 violations, 0 unconnected; only 8 excluded pth_inside_courtyard (J3 in J2, HW-010) and 5 parity warnings FC1/M1/M2/M3/W1 (BOM-only). Ignored-check list and DRU unchanged except the new `J2_GAP_NECK` rule and the J8 rule removed. `tools/check_via_in_pad.py`: PASS (U3.49 only). **ERC** 0.
+- **RF GCPW J7 -> R18 -> U6.11:** F.Cu 1.2 mm (3.15 + 2.18 mm), measured F.Cu GND gap 0.20-0.21 mm both sides along the line (wider only at the L2 / C25 / C26 shunt pads, inherent); B.Cu GND fill solid under the whole line (0 misses); fence vias both sides, max pitch 4.3 mm (< lambda/20). NO_B_SIGNAL_0..3: 0 signal tracks / signal vias (only GND fill). Antenna keep-outs U3 (F+B), J2 SuperMini, J7: 0 tracks / vias / fill.
+- **Buck:** U1 / L1 / C2-C5 / C15-C17 / R7 / R8 / D1 / D2 / C1 positions relative to U1 and all 66 tracks / vias within 10 mm identical to the released R02 board (b84eaca): reviewed loop unchanged.
+- **USB:** U4 right at J6; D+ 9.98 + 5.32 + 1.82 = 17.12 mm, D- 8.77 + 8.84 + 2.08 = 19.69 mm, 4 vias each (2 J6-U4, 2 U4-R15/R16), 0.3 mm class width; U3.27 = D+, U3.26 = D-. FS OK.
+- **Widths:** one width per class; only documented necks (+3V3 / GND 0.3 at U2, VIN 0.5 EN, CHASSIS 0.5 R6, CC1 0.15, +3V3_ESP 0.3 J2 gap, ring necks 0.9 / 0.6).
+- **CHASSIS:** ring 1.5 mm F+B, open mask lines on both layers, 54 x 0.8 mm stitching vias + 1 x 0.3 mm at the USB-end neck; gaps only at the U3 antenna (both layers) and J7 (F.Cu); R6 is the only footprint with CHASSIS_GND and GND pads (J1 GND pin 1 is a separate contact); copper-to-edge 0.30 mm.
+- **GND pour:** F.Cu 17 pieces, B.Cu 4; every piece has >= 2 vias / PTH GND connections (X-09); GND one connected net (DRC).
+- **REQ-21:** +3V3_ESP = {R25.2, U3.3, C18, C19, R9-R12} only, +3V3_GNSS = {FB1.2, U6.6/8, C23, C24, R17, R21, R22} only; U3_IO3/4/5/6/7/10 and U6_TXD/RXD each = {U3/U6 pin, isolation part (+ R22)} only, 0 vias, 2.2-5.2 mm; all 0603, 1.1 mm pad gap in the R27-R31 row (tweezers / iron OK).
+- **Variants:** DNP flags of the board footprints (default + 5 variants) = schematic for every reference (own parser, 0 mismatches); default DNP = C25, C26, R20, R21 (+ BOM-only FC1, M1, M2).
+- **Module clearance:** U3 / U6 are outside the J2 (SuperMini) and J4 (GY-NEO6MV2) module courtyards; under the plugged modules only low SMD parts (tallest L1 ~3 mm, D2 SMA) vs 8.5 mm socket height; J2 / J4 module outlines 1.2 mm apart.
+- **3D:** U3 model centre 108.29 = module fab centre 108.30 (offset 2.715), antenna end at the board edge; U6 body on the pad rows, pin-1 dot at pad 1; J6 / SW1 / SW2 / J7 models seated (render `top.png`, `iso.png`); STEP files present in `ASELGATE_4021.3dshapes/`.
+- **DFM (JLC std):** min track 0.15 (CC1 neck), clearance 0.2, via 0.3/0.6 (ring 0.15), all vias tented (CHASSIS vias exposed by the ring mask openings), silk 1.0/0.15; parts < 3 mm from the edge only J1, J2 (module USB end), J5, J6, J7, U3 (antenna end), H1-H4 (PCB-24 exceptions).
+- **Silk:** "yATÖLYE" = bytes `79 41 54 C3 96 4C 59 45` (U+00D6), 1.0 / 0.15 mm, under the DOU logo; "REMOVE FOR MODULE" + "ESP: R25-R31" / "GPS: FB1 R32 R33" correct lists; no silk on pads (DRC).
+- **Schematic delta:** kicad-cli XML netlists a50ab8f vs 73a0866: 105 nets, connectivity sets identical, no net renamed; field changes only FB1 Datasheet (LCSC PDF), M3 = Taoglas AA.162.301111, W1 = Taoglas CAB.011; company "yATÖLYE" on all 8 sheets; "fit ONE" titles gone; R26-R33 values shown; cover = R03 render.
+
+| Finding ID | Severity | Location | Evidence and issue | Expected fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| HW081-01 | MINOR | R13 / R14 refs (x 175.7) | Both refs 90 deg, stacked end to end (text bbox y 121.47-124.63 and 124.57-127.73, overlap) and read as one string "R14R13" (crop `c_u3.png`); the same readability problem the user raised for R12 / R26 (HW-078). | Gap >= 1 mm between the two refs or put one ref on the other side. | OPEN |
+| HW081-02 | MINOR | "REMOVE FOR MODULE" labels | GPS label (y 145.4-146.9) is 10-16 mm below FB1 / R32 / R33 (y 129.4-135.7), with U5 / C21-C24 between; the ESP label sits under R27-R31, but R25 / R26 are 13-19 mm away left of U3. REQ-21 / README: label next to the block. | Move the GPS label next to the FB1 / R32 / R33 column (or accept, user decision). | OPEN |
+| HW081-03 | INFO | README "As built R03", HW-079 | "USB D+/D- each have 2 vias" counts only J6-U4; measured 4 vias per line (2 + 2), D+ 17.12 mm / D- 19.69 mm in total. Acceptable for FS. | Fix the wording. | INFO |
+| HW081-04 | INFO | +3V3_ESP (accepted deviations 1 / 2) | Not re-raised; C18 / C19 sit behind the 0.3 mm J2-gap neck ~11 mm from U3.3. | Bring-up: scope U3.3 during Wi-Fi TX; add a local cap in a later revision if brown-outs show. | INFO |
+| HW081-05 | INFO | cover revision table | Last row HW-079; no row for the HW-080 title-block change. | Optional at the next doc change. | INFO |
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| PCB review #1 (High, reviewer 1 of 2) | R03 73a0866 | DRC / parity, via-in-pad, RF / keep-out / pour / CHASSIS / REQ-21 / variant / 3D / DFM scripts, renders | **PASS** (0 BLOCKER, 0 MAJOR, 2 MINOR, 3 INFO) |
+| Schematic delta review #1 | R03 a50ab8f -> 73a0866 | ERC 0, netlist connectivity identical, field diff, PDF cover / title block | **PASS** |
+
+## HW-082 Reviewer 2 of 2 (independent): R03 PCB review + schematic delta at 73a0866 (base a50ab8f)
+
+Scope: Hardware/ASELGATE_4021.kicad_pcb at HEAD 73a0866, depth High, clean context (Reviewer 1 entry not read before finishing). Work files `E:\Tools\work\ASELGATE_4021\rev_pcb_r03_b\`.
+
+| Check | Evidence | Result |
+| :--- | :--- | :--- |
+| DRC `--schematic-parity --severity-all` | 0 errors, 0 unconnected; 8 excluded pth_inside_courtyard (J3 in J2, HW-010), 5 missing_footprint (FC1/M1/M2/M3/W1, BOM-only) | PASS |
+| DRC strict (scratch copy: all severities error, exclusions removed, dru ignores removed, --all-track-errors --refill-zones) | 0 unconnected, 0 isolated_copper, 0 track_dangling, 0 clearance/annular/edge/hole; only stock/documented: J6/J7 stock silk at the board edge (5), J7 stock mask bridge (2), lib/courtyard items, courtyards_overlap J2/J4 vs low parts under the plugged module (31) | PASS |
+| Netlist REQ-21 (new.xml) | U3 non-GND nets leave only via R25 (+3V3_ESP) and R26-R31 (IO3/4/5/6/7/10); U6 only via FB1 (+3V3_GNSS), R32 (TXD), R33 (RXD); remaining U3/U6 nets are local (TP10/11/12, R9-R16, R17-R22). Silk lists "ESP: R25-R31", "GPS: FB1 R32 R33" match | PASS |
+| Silk | "yATÖLYE" bytes 79 41 54 D6 4C 59 45 (exact, U+00D6), 1.0 mm / 0.15 mm, F.Silkscreen; no silk-over-pad/overlap errors in strict DRC apart from stock J6/J7 | PASS |
+| DNP flags | board DNP: C25, C26, R20, R21 only; matches Full-assembled in Project-README; J2/J3/J4, R25-R33, FB1 fitted; M/W/FC not on board | PASS |
+| CHASSIS | net = H1-H4, J1.SH, R6.1; R6 only bond to GND; DRC no shorts/unconnected | PASS |
+| GND | zones F+B, 0 isolated copper, 0 unconnected | PASS |
+| Vias/DFM | 231 x 0.6/0.3, 9 x 0.8/0.4, 54 x 1.3/0.8; board tenting front+back yes; min clr 0.2, track 0.2, annular 0.15, copper-edge 0.3 clean | PASS |
+| RF | F.Cu 1.2 mm straight J7.1 -> U6.11 (y 135.6, ~6.9 mm), B.Cu NO_B rule areas present; U3 antenna keep-out (rule area F+B) no violation | PASS |
+| 3D | U3 / U6 / J6 / SW1 / SW2 / J7 models present in .3dshapes, offsets set (U3 y +2.715, J6 y -0.85 rot 180); top/bottom render show U6 package centred on pads, SW centred, J6 at edge, U3 antenna end at board edge | PASS (visual only, no STEP vs pad numeric check) |
+
+Schematic delta a50ab8f..73a0866: netlist (kicadxml) of old and new identical (105 nets, same pins); component differences only FB1 Datasheet URL, M3 (Taoglas AA.162.301111 fields), W1 (Taoglas CAB.011 fields); ERC 0 violations. Result PASS.
+
+Findings:
+
+| ID | Severity | Location | Finding / expected action |
+| :--- | :--- | :--- | :--- |
+| F-1 | MINOR | R27-R31 | 2.05 mm pitch row of 0603 isolation resistors between U3 and U4: hand removal is possible but tight; a hot-air/blob-bridge removal note in the bring-up text would help. No change required. |
+| F-2 | MINOR | silk REMOVE FOR MODULE | U6-block list omits R22 (10k pull-up on U6_RXD to +3V3_GNSS) - harmless (unpowered once FB1 is removed); no action. |
+| F-3 | MINOR | J2/J4 courtyard rules | DRU ignore lists for parts under J2/J4 module outlines (C20, R20 etc.) are an explicit part list; modules' underside clearance (socket height vs C1206/L1/D2 under J4) relies on README note (max 12.3 mm module, tall socket); verify with the real modules at bring-up. |
+
+No BLOCKER or MAJOR findings. Accepted deviations (5) not re-raised.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| PCB review (Reviewer 2) | 73a0866 | as above | PASS |
+| Schematic delta review (Reviewer 2) | 73a0866 | netlist identical, ERC 0 | PASS |
+
+## HW-083 Designer: R03 silkscreen / documentation fixes (HW081-01, HW081-02, HW081-03, HW081-05, HW082-F1/F2/F3)
+
+Scope: silk and documentation only on base 73a0866 (reviews HW-081 / HW-082 PASS). No part moved, no copper changed. Not committed. Work files / images `E:\Tools\work\ASELGATE_4021\hw083\`. The board was edited as text (3 footprint property offsets + 4 `gr_text`), not regenerated; `pcb_build.py` holds the same silk spots.
+
+| Finding | Change |
+| :--- | :--- |
+| HW081-01 R13 / R14 refs | R13 ref (175.65, 123.35) and R14 ref (175.72, 127.50), both 90 deg right of their own part; ref-to-ref gap 1.2 mm (was overlapping); R13 x centred between the R13.2 pad and the J6 A1 / B12 pads (0.15 mm silk clearance, DRC clean) |
+| HW081-02 REMOVE labels | ESP label unchanged: directly under the R27-R31 row (5 of 7 parts; R25 / R26 sit left of U3 between the J2 row and U3 pads, no free silk spot there, listed in the text). GPS label moved from 10-16 mm below to the free strip directly left of the FB1 / R32 / R33 / R22 refs (right edge x 155.4, y 128.65-132.55, 4 lines "GPS: REMOVE / FOR MODULE / FB1 R32 / R33"); the single long text did not fit (C1 ref / "+" / chamfer at the left); D7 ref moved to the right of the D7 body (90 deg, x 154.35, y 136.3) to free the strip |
+| HW082-F2 | GPS list text keeps no R22 (as instructed) |
+| HW081-03 | README "As built R03" and the HW-079 entry corrected: USB D+/D- have 4 vias each, 17.12 / 19.69 mm in total |
+| HW081-05 | cover revision table rows HW-080 and HW-083 added (`docsheets.py`; render box 7 mm shorter); only `cover.kicad_sch` regenerated in a scratch copy and taken over (the other sheets untouched, no UUID churn there) |
+| HW082-F1 / HW081-04 / HW082-F3 | README "R03 bring-up notes": remove R27-R31 with a fine tip (2.05 mm pitch), scope U3.3 during Wi-Fi TX, check module height clearance under J4 / J2 with the real modules |
+
+| Check | Result |
+| :--- | :--- |
+| Copper identical to 73a0866 | `git diff` of the board: only `(property "Reference")` offsets of R13, R14, D7 and the `gr_text` GPS label; 0 track / via / zone / footprint-position / pad lines changed |
+| DRC `pcb drc --schematic-parity --severity-all` | 0 violations apart from the 8 documented pth_inside_courtyard (J3 in J2), 0 unconnected, 5 parity (FC1 / M1 / M2 / M3 / W1 BOM-only) |
+| ERC | 0 errors, 0 warnings |
+| Images | `top_silk_full.png`, `top_silk_right.png`, `c_r13r14.png`, `c_gps_label.png`, `c_esp_label.png` (3D top render + crops), cover `cover-p1.png` |
+
+Open: SCH.pdf under `Review/R03/` not regenerated (cover table changed; Manager decision with the next review).
