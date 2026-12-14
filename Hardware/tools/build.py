@@ -134,7 +134,7 @@ F1 = s.add("Device:Polyfuse", "F1", "PTC 0.5A 30V", 24, 40, 90, ref_at=(24, 36.5
                          ds="https://www.lcsc.com/datasheet/lcsc_datasheet_2008122036_Jinrui-Electronic-Materials-Co-"
                             "JK-NSMD050-30V_C720075.pdf",
                          notes="REQ-23 input protection J1.2 -> F1 -> D1. Load <= 0.2 A at 11 V; Ihold derating 0.35 A "
-                               "@ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C (>= 1.5x load) is from the alternate BHFUSE "
+                               "@ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C (>= 1.5x load up to 70 C, 1.25x at 85 C) is from the alternate BHFUSE "
                                "BSMD1206-050-30V (C883126) datasheet (Jinrui: 25 C data only); drop <= 0.2 V at 0.2 A (R1max 1.0 ohm); "
                                "Vmax 30 V > 15 V + upstream of the SMAJ18A TVS",
                          dropin="drop-in (BSMD1206-050-30V: same 1206 land pattern, 0.5 A / 1.0 A / 30 V, R1max "
@@ -629,7 +629,8 @@ s.add(PROJECT + ":Module_UserSupplied", "M2", "GY-NEO6MV2", 126, 106, dnp=True, 
                     dropin="-")))
 s.text(
     "NOTES\n"
-    "1. J1 shell (SH) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1); R6 0R bonds it to GND at one point.\n"
+    "1. J1 shell (SH), J6 USB-C shell (ESP32 sheet, HW-093) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1);\n"
+    "   R6 0R bonds it to GND at one point (the only GND-CHASSIS_GND bond).\n"
     "2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n"
     "3. TP1-TP3, TP10, TP11 (REQ-25): 1.5x1.5 mm SMD probe pads, top side, no BOM line. J1 / J5 pins are the RS232 probe points.\n"
     "4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n"
@@ -769,8 +770,9 @@ J6 = s.add("Connector:USB_C_Receptacle_USB2.0_16P", "J6", "USB-C", 46, 68, ref_a
                     "C165948", "Extended", "USB-TYPE-C-018 (DEALON)", "C2927038", "JLC 382071",
                     "USB Type-C receptacle 16P, USB 2.0, SMD + 4 THT shell tabs, right angle, 7.35 mm",
                     ds="https://www.lcsc.com/datasheet/C165948.pdf",
-                    notes="Shell (SH) on GND (HRO footprint: shell tab 0.27 mm from the GND pads < 0.5 mm Chassis "
-                          "clearance); keep the CHASSIS ring >= 0.5 mm from the shell tabs; VBUS powers the option",
+                    notes="Shell (SH) on CHASSIS_GND = ring (HW-093, user 2026-12-14; USB shield to chassis, GND only via R6); "
+                          "GND pins A1/A12/B1/B12 on GND. HRO footprint: shell tab 0.27 mm from the GND pads (documented DRC "
+                          "exception); VBUS powers the option",
                     dropin="not drop-in verified (DEALON C2927038 footprint not compared)"), **V_ESP)
 assert J6.pin("A4") == (58, 56) and J6.pin("A7") == (58, 66) and J6.pin("B6") == (58, 72), J6.pin("A4")
 s.wire((58, 56), (58, 50), (72, 50))
@@ -792,7 +794,11 @@ s.nc(J6.pin("A8"))
 s.nc(J6.pin("B8"))
 s.wire(J6.pin("A1"), (46, 88))
 s.pwr("GND", 46, 88)
-s.wire(J6.pin("SH"), (40, 86), (46, 86))
+# HW-093 (user 2026-12-14): J6 shell (SH) on CHASSIS_GND - the CHASSIS ring continues under J6 on F.Cu and B.Cu and
+# touches the shell tabs; R6 stays the only GND-CHASSIS_GND bond. (Board file: this symbol is #PWR83, added by a
+# direct edit; a full regeneration renumbers the later #PWR references.)
+s.wire(J6.pin("SH"), (40, 88))
+s.pwr("CHASSIS_GND", 40, 88, va=(40, 93.5, "center"))
 U4 = s.add("Power_Protection:USBLC6-2SC6", "U4", "USBLC6-2SC6", 72, 68, ref_at=(74, 62.5, "left"), val_at=(74, 76.5, "left"),
            fields=P("Package_TO_SOT_SMD:SOT-23-6", "USBLC6-2SC6", "STMicroelectronics", "C7519", "Extended",
                     "USBLC6-2SC6 (UMW)", "C2687116", "JLC 37651",
@@ -834,7 +840,7 @@ s.text(
     "   (must be 1 for download); GPIO2 R12 10k pull-up (recommended). EN: R9 10k + C20 1 uF (DS 9) + SW1 RESET.\n"
     "3. Programming / debug: native USB-Serial-JTAG on GPIO18 (D-) / GPIO19 (D+) via J6 USB-C; hold BOOT, tap RESET\n"
     "   for download mode. U0TXD/U0RXD (boot log) on TP10/TP11. CC1/CC2 5.1k Rd each = USB device, 5 V only.\n"
-    "4. U4 USBLC6-2SC6 at the connector (ESD on D+/D-/VBUS); J6 shell on GND (shell tabs 0.27 mm from GND pads).\n"
+    "4. U4 USBLC6-2SC6 at the connector (ESD on D+/D-/VBUS); J6 shell (SH) on CHASSIS_GND (ring; GND only via R6, HW-093).\n"
     "   USB pair segments USB_D+/-, USB_ESD_D+/-, ESP_D+/- = net class USB (diff pair, 90 ohm nominal).\n"
     "5. VBUS powers the board through D7 + U5 LDO (+ D8 TVS) on the Power sheet (REQ-13, notes 11-16 there); radio\n"
     "   and USB may be connected together (no back-feed beyond D7 leakage).\n"

@@ -15,6 +15,172 @@
 		(comment 4 "TA2DOU - Dogu")
 	)
 	(lib_symbols
+		(symbol "ASELGATE_4021:CHASSIS_GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "CHASSIS_GND"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"CHASSIS_GND\" (J1 shell, M3 holes, perimeter ring)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global ground gnd clean"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "CHASSIS_GND_0_1"
+				(polyline
+					(pts
+						(xy -0.635 -4.445)
+						(xy 0.635 -4.445)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.127 -5.08)
+						(xy 0.127 -5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -3.81)
+						(xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -3.81)
+					(radius 2.54)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -3.81)
+						(xy -1.27 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "CHASSIS_GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "ASELGATE_4021:ESP32-C3-MINI-1"
 			(pin_names
 				(offset 1.016)
@@ -3637,18 +3803,6 @@
 		(color 0 0 0 0)
 		(uuid "6e3c16df-403e-48a2-bdd1-12206e4591bb")
 	)
-	(junction
-		(at 58.42 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "36e30f4e-c1ff-4876-a832-fdbe5a6ad7d1")
-	)
-	(junction
-		(at 50.8 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a359ced0-a5e4-4b51-8ec3-524e8b694084")
-	)
 	(no_connect
 		(at 137.16 68.58)
 		(uuid "aa7615d1-1cac-4644-93d1-72ece4dfc13d")
@@ -4460,24 +4614,13 @@
 	(wire
 		(pts
 			(xy 50.8 109.22)
-			(xy 50.8 109.22)
+			(xy 50.8 111.76)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "13ccef2f-32a3-4b7d-909f-9af9b73ee9ac")
-	)
-	(wire
-		(pts
-			(xy 50.8 109.22)
-			(xy 58.42 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "45a8b8a6-626f-4be8-8c6d-35554f8f848d")
 	)
 	(wire
 		(pts
@@ -5013,7 +5156,7 @@
 		)
 		(uuid "2db08741-d5d6-488d-bd59-1930a2fdd468")
 	)
-	(text "NOTES (assembled ESP32, REQ-12/REQ-13) - ESP32-C3-MINI-1 datasheet v2.2 (Espressif)\n1. U3 fitted in the default Full-assembled and ESP_ASM; SuperMini sockets J2/J3 in FULL_MOD / GPS_ASM\n   (or by hand after removing R25-R31, REQ-20/21); no ESP32 in GPSONLY_*.\n   U3 uses the SuperMini GPIOs: GPIO5 = UART RX from R1OUT (ESP_RX), GPIO6/7 = port 2 TX2/RX2\n   (REQ-11), GPIO4 = UART RX from the GPS (GPS_TX), GPIO3 = UART TX -> T1IN radio RX (ESP_TX), GPIO10 = GPS RX\n   (GPS_RX, REQ-16). 3 serial links on 2 HW UARTs -> one is a software UART (9600). GPIO20/21 free (boot log).\n   U3 reaches the shared nets only through R26-R31 and +3V3 only through R25 (REQ-21). GPIO0/GPIO1 unused (NC).\n2. Strapping (DS 4, Table 4-3): GPIO9 R10 10k pull-up + SW2 BOOT to GND (0 = download); GPIO8 R11 10k pull-up\n   (must be 1 for download); GPIO2 R12 10k pull-up (recommended). EN: R9 10k + C20 1 uF (DS 9) + SW1 RESET.\n3. Programming / debug: native USB-Serial-JTAG on GPIO18 (D-) / GPIO19 (D+) via J6 USB-C; hold BOOT, tap RESET\n   for download mode. U0TXD/U0RXD (boot log) on TP10/TP11. CC1/CC2 5.1k Rd each = USB device, 5 V only.\n4. U4 USBLC6-2SC6 at the connector (ESD on D+/D-/VBUS); J6 shell on GND (shell tabs 0.27 mm from GND pads).\n   USB pair segments USB_D+/-, USB_ESD_D+/-, ESP_D+/- = net class USB (diff pair, 90 ohm nominal).\n5. VBUS powers the board through D7 + U5 LDO (+ D8 TVS) on the Power sheet (REQ-13, notes 11-16 there); radio\n   and USB may be connected together (no back-feed beyond D7 leakage).\n6. Antenna: U3 antenna end at a board edge, copper keep-out both layers (footprint zone), no parts/traces\n   under the antenna; RS232 and buck away from the antenna (RF-B, PCB notes)."
+	(text "NOTES (assembled ESP32, REQ-12/REQ-13) - ESP32-C3-MINI-1 datasheet v2.2 (Espressif)\n1. U3 fitted in the default Full-assembled and ESP_ASM; SuperMini sockets J2/J3 in FULL_MOD / GPS_ASM\n   (or by hand after removing R25-R31, REQ-20/21); no ESP32 in GPSONLY_*.\n   U3 uses the SuperMini GPIOs: GPIO5 = UART RX from R1OUT (ESP_RX), GPIO6/7 = port 2 TX2/RX2\n   (REQ-11), GPIO4 = UART RX from the GPS (GPS_TX), GPIO3 = UART TX -> T1IN radio RX (ESP_TX), GPIO10 = GPS RX\n   (GPS_RX, REQ-16). 3 serial links on 2 HW UARTs -> one is a software UART (9600). GPIO20/21 free (boot log).\n   U3 reaches the shared nets only through R26-R31 and +3V3 only through R25 (REQ-21). GPIO0/GPIO1 unused (NC).\n2. Strapping (DS 4, Table 4-3): GPIO9 R10 10k pull-up + SW2 BOOT to GND (0 = download); GPIO8 R11 10k pull-up\n   (must be 1 for download); GPIO2 R12 10k pull-up (recommended). EN: R9 10k + C20 1 uF (DS 9) + SW1 RESET.\n3. Programming / debug: native USB-Serial-JTAG on GPIO18 (D-) / GPIO19 (D+) via J6 USB-C; hold BOOT, tap RESET\n   for download mode. U0TXD/U0RXD (boot log) on TP10/TP11. CC1/CC2 5.1k Rd each = USB device, 5 V only.\n4. U4 USBLC6-2SC6 at the connector (ESD on D+/D-/VBUS); J6 shell (SH) on CHASSIS_GND (ring; GND only via R6, HW-093).\n   USB pair segments USB_D+/-, USB_ESD_D+/-, ESP_D+/- = net class USB (diff pair, 90 ohm nominal).\n5. VBUS powers the board through D7 + U5 LDO (+ D8 TVS) on the Power sheet (REQ-13, notes 11-16 there); radio\n   and USB may be connected together (no back-feed beyond D7 leakage).\n6. Antenna: U3 antenna end at a board edge, copper keep-out both layers (footprint zone), no parts/traces\n   under the antenna; RS232 and buck away from the antenna (RF-B, PCB notes)."
 		(exclude_from_sim no)
 		(at 15.24 129.54 0)
 		(effects
@@ -9349,7 +9492,7 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "Shell (SH) on GND (HRO footprint: shell tab 0.27 mm from the GND pads < 0.5 mm Chassis clearance); keep the CHASSIS ring >= 0.5 mm from the shell tabs; VBUS powers the option"
+		(property "Notes" "Shell (SH) on CHASSIS_GND = ring (HW-093, user 2026-12-14; USB shield to chassis, GND only via R6); GND pins A1/A12/B1/B12 on GND. HRO footprint: shell tab 0.27 mm from the GND pads (documented DRC exception); VBUS powers the option"
 			(at 58.42 86.36 0)
 			(effects
 				(font
@@ -9990,6 +10133,72 @@
 			(project "ASELGATE_4021"
 				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/6deb71f4-7434-4976-bfff-41e0a33341b5"
 					(reference "#PWR70")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ASELGATE_4021:CHASSIS_GND")
+		(at 50.8 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7ad91489-16ec-585d-a37a-a1f554921ff9")
+		(property "Reference" "#PWR83"
+			(at 53.34 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 50.8 118.745 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0a9af1d3-b281-5fb0-a434-a1873a05825e")
+		)
+		(instances
+			(project "ASELGATE_4021"
+				(path "/9c8356e5-074c-457d-ab1a-73db22d635b2/6deb71f4-7434-4976-bfff-41e0a33341b5"
+					(reference "#PWR83")
 					(unit 1)
 				)
 			)

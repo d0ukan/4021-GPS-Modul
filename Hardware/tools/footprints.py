@@ -179,7 +179,7 @@ def supermini():
     s += line(xr + o, -0.6, xr + o, bot + o, "F.SilkS")
     s += line(xl - o, bot + o, xr + o, bot + o, "F.SilkS")
     s += text("USB", cx, 0, "F.SilkS", 1.0, 0.15)    # HW-036: pin-1 row, >= 1 mm from the C11 ref
-    s += text("5V", -2.4, 0, "F.SilkS", 1.0, 0.15)   # inside the module outline
+    s += text("5V", -2.65, 0, "F.SilkS", 1.0, 0.15)  # inside the module outline; HW-093: >= 0.3 mm off the fitted socket body
     m = 0.5
     s += poly([(cx - SM_UW / 2 - m, utop - m), (cx + SM_UW / 2 + m, utop - m), (cx + SM_UW / 2 + m, top - m),
                (xr + m, top - m), (xr + m, bot + 5.0), (xl - m, bot + 5.0), (xl - m, top - m),
@@ -246,7 +246,7 @@ def supermini_io_row():
                "ESP32-C3 SuperMini socket", (0, -2.2), (0, 20.0))
     for i in range(8):
         s += pad(str(i + 1), 0, i * 2.54, 1.7, 1.0, "rect" if i == 0 else "circle")
-    s += text("IO5", 2.6, 0, "F.SilkS", 1.0, 0.15)  # inside the module outline (J2 courtyard)
+    s += text("IO5", 2.9, 0, "F.SilkS", 1.0, 0.15)  # inside the module outline (J2 courtyard); HW-093: clear of the socket body
     s += rect(-1.27, -1.27, 1.27, 19.05, "F.Fab")
     s += text("${REFERENCE}", 0, 9.0, "F.Fab", 0.8, 0.12)
     return name, s + end("${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step")  # 8.5 mm socket (LAY-34)

@@ -20,7 +20,7 @@
 	(pad "6" thru_hole circle (at 0 12.7) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "71e7cff1-5630-444a-a659-5d4023713dad"))
 	(pad "7" thru_hole circle (at 0 15.24) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "1c1811e2-cce6-4fe4-9f28-f711ea08691b"))
 	(pad "8" thru_hole circle (at 0 17.78) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "116642ba-d9a6-4d9e-9ca9-b7dcaab6d8d2"))
-	(fp_text user "IO5" (at 2.6 0 0) (layer "F.SilkS") (uuid "81670018-ed44-4b28-94be-6130471cd6be")
+	(fp_text user "IO5" (at 2.9 0 0) (layer "F.SilkS") (uuid "81670018-ed44-4b28-94be-6130471cd6be")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(fp_rect (start -1.27 -1.27) (end 1.27 19.05) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "1cc720d3-0911-45de-96c9-45ac33b35988"))

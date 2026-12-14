@@ -2767,7 +2767,7 @@
 		)
 		(uuid "39bb8b90-6322-4881-a261-a98501cb99e3")
 	)
-	(text "NOTES\n1. J1 shell (SH) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1); R6 0R bonds it to GND at one point.\n2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n3. TP1-TP3, TP10, TP11 (REQ-25): 1.5x1.5 mm SMD probe pads, top side, no BOM line. J1 / J5 pins are the RS232 probe points.\n4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (GPSONLY_*). J5 TX/RX are board-side\n   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302)."
+	(text "NOTES\n1. J1 shell (SH), J6 USB-C shell (ESP32 sheet, HW-093) and H1-H4 (M3 PTH) on CHASSIS_GND = perimeter ring (G0.5 PCB-1);\n   R6 0R bonds it to GND at one point (the only GND-CHASSIS_GND bond).\n2. Unused DB15 pins 3-6, 8-14 not connected. VIN_RAW = DB15-2 before fuse (power symbol, PWR_FLAG here).\n3. TP1-TP3, TP10, TP11 (REQ-25): 1.5x1.5 mm SMD probe pads, top side, no BOM line. J1 / J5 pins are the RS232 probe points.\n4. M1/M2 are BOM-only placeholders for the user-supplied modules (variants FULL_MOD / GPS_ASM / ESP_ASM / GPSONLY_MOD).\n5. J5 RS232 levels (+-5.5 V); port 2 idles at mark when ESP32 absent (GPSONLY_*). J5 TX/RX are board-side\n   names: a PC / USB-RS232 adapter needs a null-modem (TX<->RX crossover) cable (F-302)."
 		(exclude_from_sim no)
 		(at 15.24 147.32 0)
 		(effects

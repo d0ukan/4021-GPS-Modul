@@ -66,9 +66,9 @@
   (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_USB')")
   (constraint track_width (min 0.6mm) (max 0.6mm)))
 
-(rule "Neck ring at J6 CHASSIS_GND 0.6"
-  (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_J6')")
-  (constraint track_width (min 0.6mm) (max 0.6mm)))
+(rule "Neck J6 shell link CHASSIS_GND 0.5"
+  (condition "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.Layer == 'B.Cu' && A.intersectsArea('J6_SHELL_NECK')")
+  (constraint track_width (min 0.5mm) (max 0.5mm)))
 
 (rule "Neck J6.A5 CC1 0.15"
   (condition "A.Type == 'track' && A.NetName == 'Net-(J6-CC1)' && A.intersectsArea('CC1_NECK')")
@@ -77,6 +77,12 @@
 (rule "Neck J2 gap +3V3_ESP 0.3"
   (condition "A.Type == 'track' && A.NetName == '+3V3_ESP' && A.intersectsArea('J2_GAP_NECK')")
   (constraint track_width (min 0.3mm) (max 0.3mm)))
+
+# HW-093: J6 shell (SH, CHASSIS_GND) - the HRO TYPE-C-31-M-12 land pattern puts the shell tabs 0.27 mm from the
+# A1/B12 and A12/B1 GND pads (fixed by the footprint, < 0.5 mm Chassis clearance); only these pad pairs, 0.25 mm
+(rule "J6 shell tab to own GND pads"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J6') && B.memberOfFootprint('J6') && (A.NetName == 'CHASSIS_GND' || B.NetName == 'CHASSIS_GND')")
+  (constraint clearance (min 0.25mm)))
 
 # R02 HW-051: stock Hirose U.FL footprint carries its own F.Mask rectangle next to pad 1 (by design)
 (rule "J7 U.FL stock mask opening"
@@ -89,6 +95,13 @@
 (rule "J6 J7 stock silk at the board edge"
   (severity ignore)
   (condition "(A.memberOfFootprint('J6') || A.memberOfFootprint('J7')) && B.Layer == 'Edge.Cuts'")
+  (constraint silk_clearance))
+
+# HW-093: stock J6 silk (shell outline, x >= 88.35) crosses the open-mask CHASSIS ring that now runs under J6;
+# fabrication clips silk at mask openings (same handling as the board-edge rule above)
+(rule "J6 stock silk over the CHASSIS ring opening"
+  (severity ignore)
+  (condition "A.memberOfFootprint('J6') && A.Layer == 'F.Silkscreen' && A.Type == 'Graphic'")
   (constraint silk_clearance))
 
 # PCB-23 Medium density (G0.5, user PCB-2): >= 0.5 mm between courtyards

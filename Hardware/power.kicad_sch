@@ -4097,7 +4097,7 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "REQ-23 input protection J1.2 -> F1 -> D1. Load <= 0.2 A at 11 V; Ihold derating 0.35 A @ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C (>= 1.5x load) is from the alternate BHFUSE BSMD1206-050-30V (C883126) datasheet (Jinrui: 25 C data only); drop <= 0.2 V at 0.2 A (R1max 1.0 ohm); Vmax 30 V > 15 V + upstream of the SMAJ18A TVS"
+		(property "Notes" "REQ-23 input protection J1.2 -> F1 -> D1. Load <= 0.2 A at 11 V; Ihold derating 0.35 A @ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C (>= 1.5x load up to 70 C, 1.25x at 85 C) is from the alternate BHFUSE BSMD1206-050-30V (C883126) datasheet (Jinrui: 25 C data only); drop <= 0.2 V at 0.2 A (R1max 1.0 ohm); Vmax 30 V > 15 V + upstream of the SMAJ18A TVS"
 			(at 30.48 50.8 0)
 			(effects
 				(font

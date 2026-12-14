@@ -1877,3 +1877,72 @@ Checks: `kicad-cli pcb drc --schematic-parity --severity-all` 0 errors, 0 unconn
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Designer check | R03 working tree (9a73716 + HW-090, not committed) | DRC / ERC / netlist above | Minor fixes applied, D-3 partial (accepted by Manager), HW089-02 done |
+
+## HW-091 Reviewer 1 of 2 (independent, depth High): R03 delta review 9a73716..740fc66 (HW-090)
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_d090_a\` (DRC / ERC json, netlists, pcbnew scripts in `scr\`). No design file changed.
+
+| Check | Evidence | Result |
+| :--- | :--- | :--- |
+| Scope | `git diff 9a73716..740fc66 -- Hardware`: PCB = 3 GND vias added, via (173.35, 121.6) removed, F1 Notes field; power.kicad_sch = power note 1 + F1 Notes; build.py = same texts; drawings.py = NOT_PLACED only. Nothing else | PASS |
+| ERC / netlist | ERC `--severity-all` 0; kicadxml netlist 9a73716 vs 740fc66: only F1 Notes field differs (plus source / date) | PASS |
+| DRC | `pcb drc --schematic-parity --severity-all`: 0 unconnected; only 8 pth_inside_courtyard (J3 in J2, excluded) + 4 parity M1/M2/M3/W1 (BOM-only); identical to the 9a73716 run; same result with `--refill-zones` | PASS |
+| New vias | (132.5, 154.2), (146.2, 131.0), (142.1, 109.6) sheet = (32.5, 54.2), (46.2, 31.0), (42.1, 9.6) board: net GND, 0.6 / 0.3, tenting = board default (tented both sides); each inside the GND fill on F.Cu and B.Cu; fill re-computed = stored fill (GND F.Cu 13 pieces 2101.7 mm2, B.Cu 5 pieces 2979.9 mm2). Nearest other-net copper 0.80 mm (CHASSIS ring), 0.41 mm (+3V3 F.Cu), 0.50 mm (GPS_RX B.Cu) / 0.52 mm (C11.1). No pad overlap. Not in any rule area: J2 ESP32_ANT_KEEPOUT ends at y 29.0 (via at 31.0, edge 1.7 mm clear), U3 antenna keep-out, NO_B_SIGNAL_0..3 (x >= 59.4) and corner areas all clear. (142.1, 109.6) lies under the J2 SuperMini socket outline (11 GND vias already there, tented, socketed module) | PASS |
+| U4.2 | via (173.35, 121.6) removed; U4.2 (GND) still tied by the 0.5 mm F.Cu stub to GND via (173.35, 119.75) + the F.Cu pour; DRC 0 unconnected | PASS |
+| drawings.py | NOT_PLACED = {TP1, TP2, TP3, TP10, TP11, H1-H4, LOGO1} = board exclude-from-pos set exactly; board TPs are TP1-TP3, TP10, TP11 | PASS |
+| Note wording | Power note 1 / README REQ-23: source of the derating (BHFUSE alternate) and slow trip near 1 A stated correctly; trip <= 0.1 s @ 8 A matches the datasheet value recorded in HW-087/088 | PASS, see HW091-01 |
+
+Findings:
+- **HW091-01 (Minor, documentation)** F1 `Notes` field (power.kicad_sch, PCB F1 footprint, build.py): "0.35 A @ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C (>= 1.5x load)". 0.25 A is only 1.25x the 0.2 A load, so ">= 1.5x" is not true for the 85 C point. Function unaffected (0.25 A > 0.2 A, no nuisance trip; temperature range still TBD in Project-README). Fix: "(>= 1.5x load up to 70 C, 1.25x at 85 C)" or move the 85 C figure out of the bracket; may be done at the next design change.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Review 1 of 2 (delta) | R03 740fc66 | Schematic delta: ERC / netlist / text above | **PASS** (HW091-01 Minor, non-blocking) |
+| Review 1 of 2 (delta) | R03 740fc66 | PCB delta: DRC / via / fill / U4.2 / NOT_PLACED above | **PASS** |
+
+## HW-092 Reviewer 2 of 2 (independent, depth High): R03 delta review 9a73716..740fc66 (HW-090)
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_d090_b\` (drc.json, erc.json, old.xml / new.xml, chk.py). No design file changed.
+
+Diff scope (git diff 9a73716..740fc66 -- Hardware): PCB = F1 Notes field, 3 vias added (sheet coords 132.5/154.2, 146.2/131.0, 142.1/109.6 = board 32.5/54.2, 46.2/31.0, 42.1/9.6), U4.2 via (173.35, 121.6) removed; power.kicad_sch = note 1 + F1 Notes; drawings.py NOT_PLACED; build.py note text. Nothing else.
+
+Checks: ERC `--severity-all` 0. DRC `--schematic-parity --severity-all` 0 unconnected; only 8 pth_inside_courtyard (J3 in J2, excluded) and 4 parity missing_footprint (M1/M2/M3/W1). kicadxml netlist old vs new: only the F1 Notes field differs. New vias: net GND, 0.6 / 0.3, board tenting default front+back yes, each inside GND fill on F.Cu and B.Cu; not inside any rule area (keep-out / NO_B / antenna); nearest non-GND copper after via edge 0.41 mm (+3V3), 0.5 mm (C11.1), 0.8 mm (CHASSIS_GND), all >= 0.2 mm. U4.2 pad net GND, escape via (173.35, 119.75) still present, DRC 0 unconnected. exclude-from-pos set on board = H1-H4, LOGO1, TP1, TP2, TP3, TP10, TP11 = drawings.py NOT_PLACED.
+
+Notes wording: derating figures attributed to the BHFUSE sheet, Jinrui 25 C only; trip behaviour statement and radio-protection caveat technically correct.
+
+| ID | Severity | Location | Finding |
+| :--- | :--- | :--- | :--- |
+| HW092-01 | MINOR | F1 Notes (sch + PCB) | "(>= 1.5x load)" now follows the list incl. 0.25 A @ 85 C, which is only 1.25x the 0.2 A load (0.35 / 0.31 A give 1.75x / 1.55x). Wording only; 85 C is outside the 70 C design ambient. Suggest "(>= 1.5x load up to 70 C)". |
+
+No BLOCKER or MAJOR.
+
+| Stage | Revision | Result |
+| :--- | :--- | :--- |
+| Schematic delta (Reviewer 2) | 740fc66 | PASS |
+| PCB delta (Reviewer 2) | 740fc66 | PASS |
+
+## HW-093 Designer: J6 USB-C shell on CHASSIS_GND, ring under J6 on F.Cu; F1 note wording (HW091-01 / HW092-01); silk under fitted socket bodies
+
+R03 working tree on base 740fc66, not committed. Work files `E:\Tools\work\ASELGATE_4021\hw093\` (scripts in `scr\`, drc.json, erc.json, old.xml / new.xml, images).
+
+| Item | Change |
+| :--- | :--- |
+| Schematic (user 2026-12-14) | esp32.kicad_sch: J6 SH -> CHASSIS_GND power symbol (#PWR83, direct edit: SH->GND wire and 2 junctions removed, zero-length wire re-used, no other UUID touched); J6 Notes and ESP32 note 4 updated. A1/A12/B1/B12 USB GND, U4 USBLC6 and D8 TVS stay on GND (nothing in the USB path used the shell as GND). connector.kicad_sch note 1: J6 shell added, R6 = only bond. build.py mirrors it |
+| F1 note (HW091-01 / HW092-01) | "(>= 1.5x load)" -> "(>= 1.5x load up to 70 C, 1.25x at 85 C)" in power.kicad_sch, PCB F1 field, build.py |
+| Ring under J6 | F.Cu + B.Cu 1.5 mm ring (88.95, 12.5..25.35 generator coords), F.Mask / B.Mask open; 3 CHASSIS vias 1.3/0.8 at y 15.71 / 18.93 / 22.14 (3.2 mm pitch); HW-060 B.Cu 0.6 mm neck, rule area RING_NECK_J6 and its DRU rule removed |
+| J6 shell tabs | SH pads = CHASSIS_GND. Front tabs on the ring (F + B stubs 1.5 mm); top rear tab -> front tab 1.5 mm F.Cu (y 14.38); bottom rear tab -> top rear tab 0.5 mm B.Cu (x 82.75, rule area J6_SHELL_NECK, neck rule; no 1.5 mm room between the CC2 lane and the NPTH pegs) |
+| Old GND shell copper | GND ties A1 / A12 -> rear tabs removed; A12/B1 GND escape re-made from the pad outer end (81.75, 15.45) -> via (81.15, 15.4), via (81.65, 14.7) + stubs removed; 5 GND vias under the shell removed; F.Cu GND fill kept out of the shell outline (rule area J6_SHELL_NO_GND): GND F.Cu fill inside the shell rectangle 0.000 mm2 (B.Cu GND stays, not touching the shell) |
+| Clearance to CHASSIS 0.5 mm | IO21 B.Cu re-routed (x 84.95, 45 deg bottom leg on x+y = 108.5): 0.53 mm to the rear tabs (was 0.24 / 0.26); VBUS F.Cu vertical x 84.75 -> 84.95: 0.53 mm to the bottom rear tab (was 0.31 / 0.33) |
+| DRU (documented) | "J6 shell tab to own GND pads" clearance 0.25 mm only between J6 pads when one is CHASSIS_GND (HRO land pattern: tab 0.27 mm from A1/B12, A12/B1); "J6 stock silk over the CHASSIS ring opening" silk_clearance ignored for J6 silk graphics (the stock shell-outline lines x >= 88.35 cross the open ring; fab clips; footprint left stock = no lib mismatch) |
+| Silk (sockets fitted) | J4 GND/TX/RX/VCC legends 0.75 mm lower: start 0.33 mm below the 1x04 socket body (were 0.42 mm under it); J3 IO5 +0.3 mm, J2 5V -0.25 mm (now >= 0.3 mm from the socket bodies, library .kicad_mod + footprints.py too); J5 TX/RX/GND 0.25 mm up (0.33 mm from the header body, 0.45 mm to "TA2DOU - by Dogu"). J1 / J6 / J7 / SW legends already outside their bodies |
+| pcb_build.py | ring segments (gap closed, no J6 neck), J6 rule areas, NECKS entry, DRU rule writer, CHASSIS shell-tab fixed copper, A12 GND stub, GND_ESC_SKIP without J6 A1/B12, J4_LEGEND +1.6, J5 name offsets. Routing re-work (IO21 / VBUS / removed vias) is board-level (the .kicad_pcb is the routing source of truth, HW-060) |
+
+| Check | Evidence | Result |
+| :--- | :--- | :--- |
+| ERC `--severity-all` | 0 (build.py regenerated into a scratch dir: netlist pin-for-pin equal to the edited files) | PASS |
+| Netlist kicadxml 740fc66 vs working tree | only J6.SH GND -> CHASSIS_GND; fields: F1 Notes, J6 Notes | PASS |
+| DRC `--schematic-parity --severity-all` (also `--refill-zones`) | 0 errors, 0 unconnected; only the known 8 pth_inside_courtyard (J3 in J2, excluded) + 4 parity missing_footprint (M1/M2/M3/W1 BOM-only) | PASS |
+| Single bond | parts with pads on both nets: R6 (bond), J1 and J6 (connector GND pins and shell on separate pins, no copper between); CHASSIS pads = H1-H4, J1.SH, J6.SH, R6.1; DRC 0 shorts; no GND fill under the J6 shell on F.Cu | PASS - R6 is the only GND-CHASSIS_GND bond |
+| Images | `J6_copper_top.png`, `J6_copper_top_before.png`, `J6_copper_bottom.png`, `J6_3D_top.png`, `J6_3D_bottom.png`, `J6_3D_iso.png`, `J4_3D_top.png`, `J4_3D_tilt.png`, `J2J3_3D_top.png`, `J2J3_3D_tilt.png`, `J5_3D_top.png`, `sch_j6_shield.png`, `sch_conn_notes.png` | done |
+
+Notes: with a USB cable plugged the host / cable may tie shield and GND externally (normal USB practice, outside this board). Physically the receptacle shell still lies over masked VBUS / D+ tracks on F.Cu (unchanged from R02). Needs a new schematic + PCB delta review (depth High: 2 Reviewers) before commit / G1.

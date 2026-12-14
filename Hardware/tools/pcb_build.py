@@ -417,7 +417,9 @@ NECKS = [
     # HW-030 / X-12: CHASSIS ring along the left edge between the J1 board locks (J1 front pin row 2.13 mm from edge)
     ("Neck ring at J1 CHASSIS_GND 0.9", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK')", 0.9),
     ("Neck ring at USB end CHASSIS_GND 0.6", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_USB')", 0.6),
-    ("Neck ring at J6 CHASSIS_GND 0.6", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.intersectsArea('RING_NECK_J6')", 0.6),
+    # HW-093: J6 shell (SH) on CHASSIS_GND; bottom rear shell tab -> top rear tab on B.Cu between the CC2 lane and the
+    # NPTH pegs (no room for 1.5 mm) - the only CHASSIS copper in J6_SHELL_NECK (RING_NECK_J6 of HW-060 removed)
+    ("Neck J6 shell link CHASSIS_GND 0.5", "A.Type == 'track' && A.NetName == 'CHASSIS_GND' && A.Layer == 'B.Cu' && A.intersectsArea('J6_SHELL_NECK')", 0.5),
     # HW-061: J6.A5 CC1 escape between the D- loop and SBU2 (0.5 mm pad pitch, USB pair fan-out on both sides):
     # 0.15 mm from the pad to (81.0, 20.99), then 0.3 mm (Default) to R13 - the only CC1 copper in CC1_NECK
     ("Neck J6.A5 CC1 0.15", "A.Type == 'track' && A.NetName == 'Net-(J6-CC1)' && A.intersectsArea('CC1_NECK')", 0.15),
@@ -459,6 +461,11 @@ def write_dru():
     for nm, cond, w in NECKS:
         lines += ['', '(rule "%s"' % nm, '  (condition "%s")' % cond,
                   "  (constraint track_width (min %smm) (max %smm)))" % (w, w)]
+    lines += ['', '# HW-093: J6 shell (SH, CHASSIS_GND) - the HRO TYPE-C-31-M-12 land pattern puts the shell tabs 0.27 mm from the',
+              '# A1/B12 and A12/B1 GND pads (fixed by the footprint, < 0.5 mm Chassis clearance); only these pad pairs, 0.25 mm',
+              '(rule "J6 shell tab to own GND pads"',
+              "  (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J6') && B.memberOfFootprint('J6') && (A.NetName == 'CHASSIS_GND' || B.NetName == 'CHASSIS_GND')\")",
+              '  (constraint clearance (min 0.25mm)))']
     lines += ['', '# R02 HW-051: stock Hirose U.FL footprint carries its own F.Mask rectangle next to pad 1 (by design)',
               '(rule "J7 U.FL stock mask opening"', '  (severity ignore)',
               "  (condition \"A.memberOfFootprint('J7') || B.memberOfFootprint('J7')\")",
@@ -467,6 +474,11 @@ def write_dru():
               '# design); fabrication clips silk at the outline',
               '(rule "J6 J7 stock silk at the board edge"', '  (severity ignore)',
               "  (condition \"(A.memberOfFootprint('J6') || A.memberOfFootprint('J7')) && B.Layer == 'Edge.Cuts'\")",
+              '  (constraint silk_clearance))']
+    lines += ['', '# HW-093: stock J6 silk (shell outline, x >= 88.35) crosses the open-mask CHASSIS ring that now runs under J6;',
+              '# fabrication clips silk at mask openings (same handling as the board-edge rule above)',
+              '(rule "J6 stock silk over the CHASSIS ring opening"', '  (severity ignore)',
+              "  (condition \"A.memberOfFootprint('J6') && A.Layer == 'F.Silkscreen' && A.Type == 'Graphic'\")",
               '  (constraint silk_clearance))']
     lines += ['', '# PCB-23 Medium density (G0.5, user PCB-2): >= 0.5 mm between courtyards',
               '(rule "Medium density courtyard gap"', '  (constraint courtyard_clearance (min 0.5mm)))']
@@ -683,8 +695,15 @@ R02_ROUTES += [
 ]
 R02_ROUTES += [
     # J6 GND pads to the neighbouring shell tabs (THT, both pours); U4 GND (middle of the connector-side row) to a via
-    ("GND", F, 0, ["J6.A1", _j6([(-4.32, -3.13)])[0]]),
-    ("GND", F, 0, ["J6.A12", _j6([(4.32, -3.13)])[0]]),
+    # HW-093: J6 shell (SH) on CHASSIS_GND - the R02 GND ties A1 / A12 -> rear shell tabs removed. Shell tabs: top
+    # rear tab -> front tab -> ring on F.Cu (1.5 mm), front tabs -> ring on B.Cu, bottom rear tab -> top rear tab on
+    # B.Cu (0.5 mm, J6_SHELL_NECK); A12/B1 GND leaves its pad on the outer end to the escape via (>= 0.5 mm to the tab)
+    ("CHASSIS_GND", F, 0, [(J6X - 2.25, J6Y - 4.32), (W - 1.05, J6Y - 4.32)]),
+    ("CHASSIS_GND", F, 0, [(J6X + 1.05, J6Y + 4.32), (W - 1.05, J6Y + 4.32)]),
+    ("CHASSIS_GND", B, 0, [(J6X + 1.05, J6Y - 4.32), (W - 1.05, J6Y - 4.32)]),
+    ("CHASSIS_GND", B, 0, [(J6X + 1.05, J6Y + 4.32), (W - 1.05, J6Y + 4.32)]),
+    ("CHASSIS_GND", B, 0.5, [(J6X - 3.6, J6Y - 4.32), (J6X - 3.6, J6Y + 4.32)]),
+    ("GND", F, 0, [(J6X - 4.6, J6Y - 3.25), (J6X - 5.2, J6Y - 3.3)]),
     # R03 HW-079: U4.2 GND gets its router escape via under the U4 body (the R02 stub south of U4.2 would block the
     # CC1 lane to R13 below U4)
 ]
@@ -750,7 +769,7 @@ R02_ROUTES += [
     ("GND", F, 0, [(78.6, 19.75), "U4.2"]),
     ("GND", F, 0, [(79.0, 23.65), "R13.2"]),
 ]
-GND_ESC_SKIP = {("J6", "A1"), ("J6", "B12"), ("R13", "2"), ("U4", "2"), ("C20", "2")}   # HW-079: tied by fixed copper (J6 SH tab, R14.2)
+GND_ESC_SKIP = {("R13", "2"), ("U4", "2"), ("C20", "2")}   # HW-079: tied by fixed copper (R14.2); HW-093: J6 A1/B12 no longer tied to the SH tab
 R02_VIAS = [("GND", 74.2 + DXR, 16.8, 0.6, 0.3), ("Net-(J6-CC2)", 81.2, 16.95, 0.6, 0.3),
             ("Net-(J6-CC2)", 77.35, 24.35, 0.6, 0.3), ("+3V3", 48.65, 7.268, 0.6, 0.3), ("+3V3", 64.0, 33.926, 0.6, 0.3),
             (DP_, 80.55, 17.7, 0.6, 0.3), (DP_, 79.85, 19.8, 0.6, 0.3), (DM_, 80.45, 19.0, 0.6, 0.3), (DM_, 77.35, 19.8, 0.6, 0.3),
@@ -1263,14 +1282,15 @@ def outline_and_ring(board, fps, net):
     n0, n1, nc = RING_NECK_Y[0], RING_NECK_Y[1], L + c
     u0, u1 = RING_USB
     g = RING_RIGHT_GAPS
+    # HW-093 (user): J6 shell on CHASSIS_GND -> the ring runs on through the former J6 gap g[0] (F.Cu + B.Cu, open mask)
     segs = [((L + r, c), (u0, c)), ((RING_GAP[1], c), (W - r, c)), ((W - c, r), (W - c, g[0][0])),
-            ((W - c, g[0][1]), (W - c, g[1][0])), ((W - c, g[1][1]), (W - c, H - r)),
+            ((W - c, g[0][0]), (W - c, g[0][1])), ((W - c, g[0][1]), (W - c, g[1][0])), ((W - c, g[1][1]), (W - c, H - r)),
             ((W - r, H - c), (L + r, H - c)), ((L + c, H - r), (L + c, n1)), ((L + c, n0), (L + c, r))]
     # B.Cu (R02): the gaps over U3 and at J7 are F-only (SMD); only the J6 shell tabs (THT) cut both layers, so the
     # B.Cu ring keeps every F.Cu piece tied to the rest through the stitching vias
     # HW-056: B.Cu also gapped along the U3 antenna keep-out
     segs_b = [((L + r, c), (u0, c)), ((RING_GAP[1], c), (W - r, c)), ((W - c, r), (W - c, g[0][0])),
-              ((W - c, g[0][1]), (W - c, H - r)),
+              ((W - c, g[0][0]), (W - c, g[0][1])), ((W - c, g[0][1]), (W - c, H - r)),
               ((W - r, H - c), (L + r, H - c)), ((L + c, H - r), (L + c, n1)), ((L + c, n0), (L + c, r))]
     kx0 = kx1 = None
     arcs = [((L + c, r), (L + r - m, r - m), (L + r, c)), ((W - r, c), (W - r + m, r - m), (W - c, r)),
@@ -1282,8 +1302,7 @@ def outline_and_ring(board, fps, net):
         add_track(board, ch, layer, 0.9, (nc, n0), (nc, n1))               # shares the full-width ring end points
         # HW-057 (user): ring continues under J6 as a 0.6 mm neck 0.2 mm outboard of the ring centre line (>= 0.65 mm
         # to the J6 front shell tabs, 0.55 mm to the edge), solder-mask covered (J6 silk crosses it)
-        if layer == B:                     # HW-060 (HW058-06): B.Cu only - no CHASSIS copper under the J6 shell
-            add_track(board, ch, layer, 0.6, (W - c + 0.2, g[0][0]), (W - c + 0.2, g[0][1]))
+        # (HW-060 B.Cu-only 0.6 mm neck under J6 removed in HW-093: full ring on both layers)
         gshape(board, mask, 0.9, (nc, n0), (nc, n1))
         for a, b in (segs if layer == F else segs_b):
             add_track(board, ch, layer, w, a, b)
@@ -1346,10 +1365,14 @@ def pours(board, net):
     ru = poly_zone(board, [(RING_USB[0] + 0.9, 0.85), (RING_GAP[0] - 0.9, 0.85), (RING_GAP[0] - 0.9, 1.25),
                            (RING_USB[0] + 0.9, 1.25)], [F, B], rule=True)
     ru.SetDoNotAllowZoneFills(False); ru.SetDoNotAllowVias(False); ru.SetZoneName("RING_NECK_USB")
-    g0, g1 = RING_RIGHT_GAPS[0]
-    rj = poly_zone(board, [(W - 1.0, g0 + 0.9), (W - 0.7, g0 + 0.9), (W - 0.7, g1 - 0.9), (W - 1.0, g1 - 0.9)],
-                   [F, B], rule=True)
-    rj.SetDoNotAllowZoneFills(False); rj.SetDoNotAllowVias(False); rj.SetZoneName("RING_NECK_J6")
+    # HW-093: J6 shell on CHASSIS_GND. DRC-only area of the 0.5 mm B.Cu shell-tab link; no GND fill on F.Cu under the
+    # metal shell (shell on CHASSIS, only solder mask between) - R6 stays the only GND-CHASSIS bond
+    sn = poly_zone(board, [(J6X - 3.9, J6Y - 3.5), (J6X - 3.3, J6Y - 3.5), (J6X - 3.3, J6Y + 3.5), (J6X - 3.9, J6Y + 3.5)],
+                   [B], rule=True)
+    sn.SetDoNotAllowZoneFills(False); sn.SetDoNotAllowVias(False); sn.SetZoneName("J6_SHELL_NECK")
+    sg = poly_zone(board, [(J6X - 3.7, J6Y - 4.52), (J6X + 3.7, J6Y - 4.52), (J6X + 3.7, J6Y + 4.52), (J6X - 3.7, J6Y + 4.52)],
+                   [F], rule=True)
+    sg.SetDoNotAllowVias(False); sg.SetZoneName("J6_SHELL_NO_GND")
     cn = poly_zone(board, [(J6X - 5.35, J6Y + 1.05), (J6X - 3.45, J6Y + 1.05), (J6X - 3.45, J6Y + 2.0),
                            (J6X - 5.35, J6Y + 2.0)], [F], rule=True)
     cn.SetDoNotAllowTracks(False); cn.SetDoNotAllowVias(False); cn.SetDoNotAllowPads(False)
@@ -1566,9 +1589,10 @@ TEXTS = [
     ("RST", 66.9, 52.1, 0, 0, False), ("BOOT", 75.3, 52.1, 0, 0, False),    # R03 (HW-086: 3 mm up): below the buttons
     # J5 pin names (PCB2-01: 1.0 / 0.15 mm) in one row above the pins; GND shifted 0.75 mm right (still over pin 3) and
     # TX 0.15 left for >= 1 mm gaps between the words
-    ("TX", PLACE["J5"][0] - 0.15, PLACE["J5"][1] - 2.2, 0, 0, False),
-    ("RX", PLACE["J5"][0] + 2.54, PLACE["J5"][1] - 2.2, 0, 0, False),
-    ("GND", PLACE["J5"][0] + 5.88, PLACE["J5"][1] - 2.2, 0, 0, False),
+    # HW-093: 0.25 mm up -> >= 0.3 mm from the J5 header body (was 0.08)
+    ("TX", PLACE["J5"][0] - 0.15, PLACE["J5"][1] - 2.45, 0, 0, False),
+    ("RX", PLACE["J5"][0] + 2.54, PLACE["J5"][1] - 2.45, 0, 0, False),
+    ("GND", PLACE["J5"][0] + 5.88, PLACE["J5"][1] - 2.45, 0, 0, False),
     # X-08: inverse-contrast LED function labels below each LED (right-aligned to the LED), and the group marking
     # R03 HW-086: LED row along the bottom edge; DEBUG group label on the label line right of PWR
     *[(LEDLBL[d][0], x + 0.75, LEDROW_Y + 2.35, 0, 1, True) for d, x in LEDXS.items()],
@@ -1616,7 +1640,8 @@ REF_FORCE = {# PCB2-02 / P1-07: LED refs above the LED, resistor refs above the 
 # J4 pin legends (footprint rotated 270, PCB2-02): 2.54 mm pitch leaves no 1 mm gap at 0 deg -> 90 deg (X-07), each
 # directly below its pin (inside the module outline, over the masked lanes, no via under them), reading upwards and
 # ending 0.2 mm below the pad (no room above: CHASSIS ring opening 1.8 mm from the edge)
-J4_LEGEND = {n: (PLACE["J4"][0] - 2.54 * i, PLACE["J4"][1] + 0.85) for i, n in enumerate(("VCC", "RX", "TX", "GND"))}
+# HW-093 (user): sockets are fitted - legends start 0.33 mm below the 1x04 socket body (pin line + 1.27), not under it
+J4_LEGEND = {n: (PLACE["J4"][0] - 2.54 * i, PLACE["J4"][1] + 1.6) for i, n in enumerate(("VCC", "RX", "TX", "GND"))}
 
 
 def _box(item, grow=0.0):

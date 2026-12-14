@@ -48,7 +48,7 @@
 	(fp_text user "USB" (at -7.62 0 0) (layer "F.SilkS") (uuid "9c818f13-2a09-469a-8efe-50e40d9450cc")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(fp_text user "5V" (at -2.4 0 0) (layer "F.SilkS") (uuid "79efbdd3-1f2c-428f-aeeb-a5f4e11fbb5a")
+	(fp_text user "5V" (at -2.65 0 0) (layer "F.SilkS") (uuid "79efbdd3-1f2c-428f-aeeb-a5f4e11fbb5a")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
 	(fp_poly (pts (xy -12.62 -3.25) (xy -2.62 -3.25) (xy -2.62 -1.95) (xy 1.88 -1.95) (xy 1.88 26.25) (xy -17.12 26.25) (xy -17.12 -1.95) (xy -12.62 -1.95)) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "ecf27e88-6a48-44cd-b1c4-0d555518792d"))
