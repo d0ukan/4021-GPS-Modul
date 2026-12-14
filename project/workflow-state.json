@@ -49,14 +49,14 @@
     },
     "manufacturing": {
       "status": "PASS",
-      "revision": "R02",
-      "evidence": "REVIEW_LOG.md#HW-072: delta review for 605ffcd, only SCH.pdf+manifest changed, 16/16 hashes, SCH.pdf matches schematic, other outputs valid; HW067-01 MINOR open",
-      "recorded_on": "2026-12-09",
-      "recorded_by": "Reviewer (independent agent)",
-      "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
-      "manifest_sha256": "3887c7815fb2464d024731f08b7e669f651aa5cc3696274e0b7c240b8b71e560",
-      "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
-      "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
+      "revision": "R03",
+      "evidence": "REVIEW_LOG HW-097: R03 Manufacturing/R03 PASS, 0 blocker/major, 2 minor 2 info",
+      "recorded_on": "2026-12-14",
+      "recorded_by": "hardware-reviewer (Opus) HW-097",
+      "commit": "15462731ad68b2e2aa80348b98b529feaa2b9ece",
+      "manifest_sha256": "98f2b443ab012045dd58fba574b27b399f25f3b897625939eccbefb66cc2bc6c",
+      "schematic_sha256": "8a01f3221ce0882481b7dfc99a2e571de237333b187d6947ad451f8ecec0673e",
+      "design_sha256": "24fb46b63326a9b88cc478756a09e8283a3f46e206658d10876ab9831bd3352c"
     },
     "schematic_2": {
       "status": "PASS",

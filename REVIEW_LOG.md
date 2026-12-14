@@ -1994,3 +1994,82 @@ Findings:
 - HW094-03 (info, ESD / EMC): ESD on the J6 shell now goes to the ring and the M3 holes (enclosure, if metal and earthed) and reaches board GND only through the ring + R6 at J1 (~80-110 mm of ring, tens of nH); the D+ / D- / VBUS clamp current of U4 / D8 still returns locally on GND to the cable GND pins. With a plastic enclosure a shell discharge can couple into GND at the 0.27 mm tab-to-GND-pad gap inside J6 (acts as a spark gap) or via R6. Consistent with the user decision (single bond at J1); if EMC / ESD testing shows issues, a DNP RC footprint (e.g. 1 M || 4.7 nF, 250 V) shell-to-GND next to J6 would be the usual tuning option (would be a second AC bond: user decision).
 
 Verdict at c1650ed: schematic delta PASS; PCB delta PASS. 0 blocker, 0 major, 2 minor, 1 info.
+
+## HW-096 Designer: R03 manufacturing outputs, variant Full-assembled (design commit c1650ed, records 1546273)
+
+Scope: G1 (user 2026-12-14) for c1650ed, `check-export` = EXPORT READY, deliverables BOM PnP Gerber SCH ASSY FAB STEP. Exported from the committed design only (`git archive c1650ed Hardware` into `E:\Tools\work\ASELGATE_4021\hw096\Hardware`; `git diff c1650ed HEAD -- Hardware` empty); build.py / pcb_build.py not run, `Hardware/` not changed. Same tooling / format as R02 (R02rel scripts adapted in `hw096\scr\`: `bom_r03.py`, `drawings_r03.py`, `make_rows_r03.py`, `pads_r03.py`, `fpinfo.py`, `gerb_render.py`, `chk_gerber.py`). Not committed.
+
+Outputs `Manufacturing/R03/` (16 files + `MANIFEST.sha256`): `_SCH.pdf` (8 pages, page order checked with `Hardware/tools/pdf_pages.py`: 1..8, title blocks R03 / Full-assembled), `_Gerber.zip` (F/B Cu, F/B Mask, F/B Silk (B empty), F.Paste, Edge.Cuts, PTH / NPTH Excellon mm; X2, 4.6, silk minus mask = R02 settings; F.Paste from a scratch board without the DNP footprints as in R02), `_BOM.csv/.xlsx/.pdf`, `_BOM_JLC.csv`, `_BOM_Supplier.csv/.xlsx`, `_PnP.csv/.txt/.xlsx/.pdf`, `_ASSY.pdf`, `_FAB.pdf`, `_FAB.md`, `_STEP.step`.
+
+| Item | Evidence | Result |
+| :--- | :--- | :--- |
+| ERC | `kicad-cli sch erc --severity-all` on c1650ed: 0 errors, 0 warnings | PASS |
+| BOM | `kicad-cli sch export bom` (default variant) -> 43 lines: 36 fitted / 80 parts (all with LCSC + MPN; F1 Jinrui JK-nSMD050-30 C720075, alt BHFUSE BSMD1206-050-30V C883126 in Alternate + Notes; FB1 Sunlord GZ1608D601TF C1002, alt C85833), 7 DNP lines: C25/C26, R20, R21, M1, M2 (optional, user-supplied) and M3 Taoglas AA.162.301111 / W1 Taoglas CAB.011 as USER-SUPPLIED BOM-only lines (DNP for PCBA, DFM-16). J1 / J6 / J7 / U6 carry "No alternate (none verified drop-in)" + candidate. `_BOM_JLC.csv` 36 lines / 80 parts | PASS |
+| PnP vs BOM | `_PnP.csv` 80 rows = BOM fitted qty 80 = `kicad-cli pcb export pos` footprints without exclude-from-pos minus DNP (84 - 4); TP1-3/10/11, H1-H4, LOGO1 excluded (exclude-from-pos); C25/C26/R20/R21 absent; all Top; rotation = KiCad mod 360 | PASS |
+| HW067-01 THT origin | J1-J5 Mid X/Y = pad-pattern centre instead of the pin-1 footprint origin (J1 (104.25, -128.95), J2 (152.37, -111.64), J3 (137.13, -111.64), J4 (121.66, -105.55), J5 (144.29, -153.60)); stated in `_PnP.xlsx` / `.pdf` footer and `_FAB.md`. SMD origins: pad-pattern centre = origin except J6 (pad centre -1.50 mm in x from the origin, shell tabs) and J7 (-0.76 mm, u.FL ground pads); KiCad origin kept for SMD, JLC preview check stated | FIXED (documented) |
+| Gerber render | own RS-274X / Excellon rasterizer (`gerb_render.py`, 20 px/mm): F.Cu, B.Cu, top composite (Cu / mask / paste / silk / drills), bottom composite, mask + silk; board, ring, keep-outs, silk text R03 / yATÖLYE as in the design. kicad-cli has no Gerber viewer command | PASS (visual) |
+| Gerber / drill checks | Edge.Cuts 100.00..184.75 x 100.00..157.10 = 84.75 x 57.10 mm, 8 arc segments (R2 corners). Drill hits = board holes per size: PTH 0.30 x 205, 0.40 x 7, 0.50 x 32, 0.60 x 4 (J6 G85 slots), 0.80 x 51, 1.00 x 23, 1.10 x 15, 3.20 x 6; NPTH 0.65 x 2. F.Paste: 269 openings, 0 fitted pad without opening, 0 opening on C25/C26/R20/R21, 0 orphan. F/B.Mask: 52 / 52 CHASSIS vias inside the ring opening | PASS |
+| STEP | `kicad-cli pcb export step --no-dnp --subst-models`: top assembly = PCB + 80 parts = PnP set (no C25/C26/R20/R21, no module envelopes; J2/J3/J4 carry only the socket models) | PASS |
+| ASSY / FAB | drawings from the R02 scripts, R03 frame (title block R03 / Full-assembled / yATÖLYE, drill marks off on the frame), scale 1.5:1; ASSY: pin 1 / polarity dots (U, J, D, C1), DNP parts red + X, optional M1 / M2 outlines, bilingual notes (80 parts / 36 lines, DNP list, M3 / W1 BOM-only, REQ-21 removal before plugging modules); FAB: 84.75 x 57.10, H1-H2 76.75 / H3-H1 49.10, ring OPEN MASK callout, stack-up, PTC note, drill table from the release drill files | PASS |
+| check-bom / manifest | `projectctl.py check-bom` = "BOM OK."; `projectctl.py manifest` = 16 files hashed (last step); `check-export` = EXPORT READY | PASS |
+
+Open / for the Reviewer and Manager:
+- HW096-01 (info): exposed vias besides the ring stitching: 1 x 0.30 CHASSIS via inside the ring opening at the top edge (156.85, 101.05) and 1 x 0.30 GND via-in-pad in the U3 EPAD (166.15, 111.0; documented via-in-pad, U3 now fitted). Stated in FAB.md / FAB.pdf; no via filling ordered (solder wicking into the EPAD via is a small risk, JLC standard process). Manager / user decision if via-in-pad filling should be ordered.
+- HW096-02 (info): rotations are KiCad (CCW, top) without a JLC offset table (as R02, HW067-09); the user checks the JLC placement preview (pin 1 / polarity per `_ASSY.pdf`), especially U1-U6, J1-J7, D1/D2/D4-D8, C1, SW1/SW2.
+- HW096-03 (info): J5 MPN kept in the LCSC listing spelling "2.54-1*3PPin" (R02 MPN_FIX, schematic field "2.54-1*3P", HW067-06); prices not fetched (stated in the BOM note, as R02).
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer manufacturing export | R03 c1650ed, variant Full-assembled | check-bom BOM OK, manifest 16 files, PnP 80 = BOM 80, Gerber render + drill / paste / outline / mask scripts, STEP product list | Outputs ready for the independent manufacturing review (REL-04) |
+
+## HW-098 Reviewer 2 of 2 (independent): R03 manufacturing review of HW-096 outputs (design c1650ed)
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_mfg_b\`. Re-exported from `git archive c1650ed Hardware` with kicad-cli 10.0.8 and compared with `Manufacturing/R03/`.
+
+| Item | Evidence | Result |
+| :--- | :--- | :--- |
+| MANIFEST | `sha256sum -c MANIFEST.sha256`: 16 / 16 OK; `projectctl.py check-bom` = BOM OK | PASS |
+| Gerber set | zip = F/B Cu, F/B Mask, F/B Silk, F.Paste, Edge.Cuts, PTH, NPTH (JLC 2-layer complete). Own re-plot (same options, `--subtract-soldermask`): F.Cu, B.Cu, F.Mask, B.Mask, F/B Silk, Edge.Cuts byte-identical (ignoring timestamps); drill hits identical to own `pcb export drill` (only Excellon header formatting differs); Edge.Cuts arcs R2, 84.75 x 57.10; NPTH 0.65 x 2 | PASS |
+| Paste | F.Paste differs from design-plot only by DNP removal: 269 flashes, 0 fitted SMD pad without opening (269 / 269), 0 opening at C25 / C26 / R20 / R21 (8 pads) | PASS |
+| Mask / ring | F/B.Mask identical to the design plot (open CHASSIS ring and stitching vias come from the design, PCB PASS x2) | PASS |
+| BOM vs schematic | own `sch export bom`: all 88 refs present, MPN / LCSC / DNP agree (only J5 MPN spelling "2.54-1*3PPin" = documented LCSC listing, HW096-03; DNP column uses "Yes" vs schematic "Monte Etme" text); footprints consistent; F1 C720075 + alt C883126, FB1 C1002 present; DNP set C25 C26 R20 R21 M1 M2 M3 W1; M3 / W1 user-supplied, BOM-only, not in JLC BOM / PnP. LCSC numbers / stock not re-verified online (no network check done by me; relies on the Designer's Checked / Stock columns) | PASS (LCSC online check not independent) |
+| JLC BOM / CPL | headers `Comment,Designator,Footprint,LCSC Part #` and `Designator,Mid X,Mid Y,Layer,Rotation`; BOM_JLC 36 lines / 80 designators = PnP 80 designators, set difference empty; all Top | PASS |
+| PnP vs own pos export | own `pcb export pos --exclude-dnp`: 80 rows, positions and rotations (mod 360) identical for all except J1-J5, which differ exactly as documented (pad-pattern centre; I recomputed from pcbnew pad extents: J1 104.25 / 128.95, J2 152.37 / 111.64, J3 137.13 / 111.64, J4 121.66 / 105.55, J5 144.29 / 153.60, Y sign flipped in CPL) | PASS |
+| SCH PDF | own `sch export pdf` text vs release PDF: same 8 pages, identical text apart from page order (cover first) and one header line; R03 | PASS |
+| ASSY / FAB | text and notes read: R03 / Full-assembled, 84.75 x 57.10 x 1.6, H1-H2 76.75 / H3-H1 49.10, DNP list, M3 / W1 BOM-only, stack-up 35 / 1.51 / 35, via treatment, drill table = design drill counts; ASSY / FAB not visually pixel-checked beyond text | PASS |
+| STEP | no product for C25 / C26 / R20 / R21 / M1 / M2; models for J1 (DSUB), J2-J5, J6, U3, U6, F1 present | PASS |
+
+Findings:
+- HW096-01 (minor, DFM; agree with Designer "info", I rate minor): U3 EPAD has 1 x 0.30 mm GND via-in-pad (166.15, 111.0) with mask open (via is inside the pad opening, not tented) and the F.Paste aperture over it: solder can wick into the via, possible small paste loss / void under the module ground pad. Low electrical / mechanical risk with one 0.3 mm hole in a large EPAD, JLC standard process accepts it; no filling needed for function. Optional: order "via in pad / resin filled" is not worth the cost; alternative in a later revision: move the via out of the paste area or tent it. The 0.30 mm CHASSIS via at (156.85, 101.05) inside the open-mask ring is harmless (copper is exposed anyway). Not a blocker; document accepted risk (already in FAB.md).
+- HW096-02 (minor, process; Designer says info): rotations are raw KiCad values with no JLC offset table. I cannot verify the JLC library zero orientation offline; JLC commonly needs corrections for SOT-23-x, TSSOP / SOIC, D_SMA, LED, polarised C, USB-C / u.FL and modules, so some of C1, D1, D2, D4-D8, U1, U2, U4, U5, U3, U6, J6 will likely show wrong in the JLC preview. Also J6 (pad centre -1.50 mm in x from origin) and J7 (-0.76 mm) have origin != pad-pattern centre; JLC places by its library centre, so check position as well as rotation. Mitigation exists (FAB.md and ASSY ask for the preview check, JLC engineering review), hence not a blocker, but make it a mandatory hold point before the order is confirmed (compare each polarised part with `_ASSY.pdf` pin 1 / K marks, J6 and J7 especially), not an optional note.
+- HW098-01 (info): PnP, drawings and BOM are consistent with each other; BOM DNP text for C25 etc. differs from schematic wording ("Yes" vs "Monte Etme"), cosmetic.
+
+Verdict manufacturing at R03 (c1650ed): PASS (Reviewer 2). 0 blocker, 0 major, 2 minor (HW096-01, HW096-02 as hold-point), 1 info. Not covered: online LCSC validity / stock, JLC preview.
+
+## HW-097 Reviewer 1 of 2 (independent): R03 manufacturing review of HW-096 outputs (design c1650ed)
+
+Scope: `Manufacturing/R03/` (16 files + MANIFEST, uncommitted) against `git archive c1650ed Hardware` (`git diff c1650ed HEAD -- Hardware` empty). Re-exports with kicad-cli 10.0.8 / KiCad python in `E:\Tools\work\ASELGATE_4021\rev_mfg_a\`. Design and manufacturing files not changed.
+
+| Item | Evidence | Result |
+| :--- | :--- | :--- |
+| MANIFEST | `sha256sum -c MANIFEST.sha256`: 16/16 OK; 17 files in folder | PASS |
+| check-bom / check-export | `projectctl.py check-bom` = BOM OK.; `check-export` = EXPORT READY | PASS |
+| Gerber zip | 10 files: F/B Cu, F/B Mask, F/B Silk, F.Paste, Edge.Cuts, PTH.drl, NPTH.drl (no B.Paste: no bottom parts, OK). Own re-export (`--board-plot-params`) vs zip, timestamps masked: F/B Cu, F/B Mask, Edge.Cuts, PTH, NPTH byte-identical; silk = re-export + mask-subtraction (LPC) part only; B silk contains only LPC clear regions (= empty) | PASS |
+| Outline / drill | Edge.Cuts 100.00..184.75 x 100.00..157.10 = 84.75 x 57.10, 4 x R2 arcs; PTH T1..T8 (0.30/0.40/0.50/0.60 slots/0.80/1.00/1.10/3.20), NPTH 2 x 0.65 (J6 pegs) | PASS |
+| Paste | pcbnew pad check vs F.Paste flashes: 277 paste pads in design, all fitted pads have an opening, missing only C25/C26/R20/R21 (2 pads each), 0 orphan flashes; TP1-3/10/11 and H1-H4 have no paste | PASS |
+| Mask | F/B.Mask identical to design; ring opening visible both sides; vias tented (setup tenting F/B yes) except via inside ring / EPAD openings | PASS |
+| BOM vs schematic | own `sch export bom` 88 refs = BOM.csv refs (no missing/extra); LCSC per footprint field = BOM_JLC for all 80 fitted; DNP set C25/C26/R20/R21/M1/M2 + M3/W1 BOM-only; differing Comment = MPN (intended). LCSC pages checked: C720075 = Jinrui JK-nSMD050-30 1206 0.5 A hold / 1 A trip / 30 V; C883126 = BHFUSE BSMD1206-050-30V, same ratings; C1002 = Sunlord GZ1608D601TF 0603 600 R@100 MHz 200 mA (JLC Basic) | PASS |
+| JLC BOM / CPL | BOM_JLC header Comment,Designator,Footprint,LCSC Part # (36 lines / 80 refs, 0 dups); PnP Designator,Mid X,Mid Y,Layer,Rotation, 80 rows = BOM_JLC refs = kicad-cli pos (exclude DNP) refs; all Top; Y in Gerber frame | PASS |
+| PnP positions | all SMD = KiCad origin and rotation; only J1-J5 differ, each exactly = pad-pattern bbox centre (0.000 mm) | PASS |
+| Rotations (spot) | pin 1 / cathode from pcbnew: U2 TSSOP 180, U1/U4 SOT-23-6 90, U5 SOT-23-5 0, U3/U6 0, D1/D2 SMA 270, D7 90, D4-D6 270, C1 270, J6 90, J7 0; consistent with ASSY pin-1 marks. JLC library zero offsets not applied (HW096-02) | see HW097-02 |
+| ASSY / FAB | rendered (pdftoppm): R03 title block, 84.75 x 57.10, 4.00 / 76.75 / 49.10, J1 overhang 5.25 / 11.25, DNP red X on C25/C26/R20/R21, M1/M2 outlines, stack-up 1.6 mm 2L 1 oz HASL, drill table = drill files, PTC / via notes | PASS |
+| STEP | 80 NAUO instances = PnP set exactly (no C25/C26/R20/R21, no M1/M2/M3/W1) | PASS |
+| SCH PDF | own `sch export pdf`: 8 pages, text of each page = delivered page (order cover/contents/top first, as pdf_pages.py) | PASS |
+
+Findings:
+- HW097-01 (minor, DFM, = HW096-01): U3 EPAD GND via (166.15, 111.0, 0.30/0.60, unfilled, B side tented) lies under the centre paste window (F.Paste D45 flash at 166.15,-111.0 of the 3x3 EPAD grid). Solder wicks into the via, trapped by the bottom tent: possible small void / bump on the bottom tent; electrical and thermal risk low (EPAD is GND/thermal, 8 other windows). Not a release blocker; via filling not required. Options for the order / next rev: JLC "via-in-pad epoxy filled + capped" (cost), or drop the centre paste window. The 0.30 CHASSIS via inside the open ring (156.85, 101.05) has no paste: info only.
+- HW097-02 (minor, assembly, = HW096-02): rotations are KiCad CCW without JLC library offsets. Typical JLC zero-orientation differences are on U2 (TSSOP-16), U1/U4/U5 (SOT-23), D1/D2/D7 (SMA), C1 (electrolytic), J6. Mitigated by documented preview check and JLC's own placement confirmation; user must check pin 1 / polarity of these parts on the JLC preview against `_ASSY.pdf` before paying. Not a release blocker.
+- HW097-03 (info): FAB note 6 says ring mask "OPEN ... continuous (also under J6)"; the F.Mask render shows the ring copper continuous but the mask opening interrupted along J6 (mask over the ring under the shell). Gerber is correct; note wording only.
+- HW097-04 (info): `_BOM.csv` is UTF-8 without BOM ("–", "ü" in the USER-SUPPLIED supplier notes); Excel opening the .csv directly may show mojibake. Use the `.xlsx` / `.pdf` copies (not checked for this); the JLC upload file `_BOM_JLC.csv` is ASCII.
+
+Verdict at R03 c1650ed: manufacturing PASS. 0 blocker, 0 major, 2 minor, 2 info.
