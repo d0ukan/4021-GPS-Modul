@@ -1946,3 +1946,51 @@ R03 working tree on base 740fc66, not committed. Work files `E:\Tools\work\ASELG
 | Images | `J6_copper_top.png`, `J6_copper_top_before.png`, `J6_copper_bottom.png`, `J6_3D_top.png`, `J6_3D_bottom.png`, `J6_3D_iso.png`, `J4_3D_top.png`, `J4_3D_tilt.png`, `J2J3_3D_top.png`, `J2J3_3D_tilt.png`, `J5_3D_top.png`, `sch_j6_shield.png`, `sch_conn_notes.png` | done |
 
 Notes: with a USB cable plugged the host / cable may tie shield and GND externally (normal USB practice, outside this board). Physically the receptacle shell still lies over masked VBUS / D+ tracks on F.Cu (unchanged from R02). Needs a new schematic + PCB delta review (depth High: 2 Reviewers) before commit / G1.
+
+## HW-095 Reviewer 2 of 2 (independent, depth High): R03 delta review 740fc66..c1650ed (HW-093, J6 shell on CHASSIS_GND)
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_d093_b\` (git archive of both revisions, scripts a-e.py, drc/erc json, renders). Id chosen as HW-095 to leave HW-094 to Reviewer 1 (parallel).
+
+| Check | Evidence | Result |
+| :--- | :--- | :--- |
+| ERC `--severity-all` c1650ed | 0 violations (740fc66: 0) | PASS |
+| DRC `--schematic-parity --severity-all`, also `--refill-zones` | both: 0 clearance/short errors, 0 unconnected; only 8 pth_inside_courtyard (J3 in J2, known) + 4 parity missing_footprint (M1/M2/M3/W1 BOM-only); identical to 740fc66 | PASS |
+| Netlist (kicadxml) diff | only J6.SH moved GND -> CHASSIS_GND; F1 and J6 Notes text | PASS |
+| Single bond | pcbnew: no pour/via/track joins GND and CHASSIS_GND (DRC 0 shorts); R6 pads CHASSIS_GND / GND; J6 SH all 4 = CHASSIS_GND, A1/A12/B1/B12 = GND | PASS |
+| USB GND return | A12/B1: track to via (175.9,115.4) + big F.Cu GND fill (194 mm2); A1/B12: F.Cu GND fill piece 16.6 mm2 with vias (173.75,123.65) and (175.3,125.6); U4.2 via (173.35,119.75) and D8.2 via (179.9,126.4) unchanged; D+/D-/CC/VBUS tracks unchanged apart from VBUS re-route | PASS |
+| Track/via diff 740fc66..c1650ed | removed: old shell GND tracks, 6 GND vias, B.Cu 0.6 neck, old IO21 / VBUS segments; added: CHASSIS F/B ring segments, 3 CHASSIS vias, A12 GND stub, re-routed IO21 / VBUS. Footprints: no moves, only J6 SH nets | PASS |
+| DRU exception 1 (shell tab to own GND pads, 0.25) | re-ran with 0.5 mm: exactly 4 errors (SH tab vs A1, B12, A12, B1, all 0.27 mm, HRO land pattern); no other pad pair affected | narrow, justified |
+| DRU exception 2 (J6 stock silk, ignore) | with it set to warning: +4 silk_over_copper and +3 silk_overlap (stock shell-outline lines over open-mask ring / CHASSIS tracks); remaining silk warnings identical to 740fc66 | justified (fab clips) but applies to all J6 F.Silk graphics (see M-1) |
+| Ring / mask | top render: ring continuous under J6 on F.Cu, open mask; B.Cu ring + 0.5 mm neck x 177.5 between rear tabs; 3 vias 1.3/0.8 | PASS |
+| Silk legends | top render: J4 GND/TX/RX/VCC below socket body, J2/J3 IO5/USB/5V, J5 TX/RX/GND readable and clear of bodies | PASS |
+| Other changes | git diff: only tools, README, workflow-state, REVIEW_LOG, .kicad_mod x2 (silk only) besides the above | PASS |
+
+Findings
+- HW093-R2-M1 (minor): "J6 stock silk over the CHASSIS ring opening" ignores silk_clearance for every J6 F.Silkscreen graphic, not only the ring crossing. Acceptable now (only stock shell lines); could be scoped by area. No action required.
+- HW093-R2-I1 (info): J6 shell ESD / shield current now reaches GND only through R6 (0R, next to J1, board far end); no TVS shell-to-GND. Consequence of the user decision; note for bench ESD test, and that a plugged cable may tie shield and GND externally.
+- HW093-R2-I2 (info): A1/B12 GND relies on a 16.6 mm2 F.Cu fill piece with 2 vias (3-4 mm away) after the shell-side vias were removed; adequate for USB 2.0 FS / 5 V 0.5 A.
+
+Verdict at c1650ed: schematic delta PASS; PCB delta PASS. 0 blocker, 0 major, 1 minor, 2 info.
+
+## HW-094 Reviewer 1 of 2 (independent, depth High): R03 delta review 740fc66..c1650ed (HW-093, J6 shell on CHASSIS_GND)
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_d093_a\` (git archive of both commits, ERC / DRC json, kicadxml netlists, pcbnew scripts in `scr\`). No design file changed.
+
+| Check | Evidence | Result |
+| :--- | :--- | :--- |
+| Scope | `git diff 740fc66..c1650ed`: esp32.kicad_sch (CHASSIS_GND lib symbol + #PWR83 on J6 SH, SH->GND wire / 2 junctions removed, note 4, J6 Notes), connector / power sheet notes, .kicad_dru (2 new rules, RING_NECK_J6 rule replaced), 2 library .kicad_mod text moves, footprints.py / build.py / pcb_build.py mirrors, README, workflow-state. Board object diff (tracks / vias / zones / drawings / footprints, scripted): only J6 area copper, rule areas, ring mask, J4 / J2 / J3 / J5 legends. Nothing else | PASS |
+| ERC / netlist | ERC `--severity-all` 0 (both commits). kicadxml 740fc66 vs c1650ed: only J6.SH node moved GND -> CHASSIS_GND; fields F1 Notes, J6 Notes. #PWR83 unique | PASS |
+| DRC | `--schematic-parity --severity-all`: 0 unconnected, only 8 pth_inside_courtyard (excluded, J3 in J2) + 4 parity M1/M2/M3/W1 (BOM-only); identical with `--refill-zones` | PASS |
+| Single bond | parts with pads on both nets: R6 (bond), J1 and J6 (separate pins only). CHASSIS pads = H1-H4, J1.SH, J6.SH, R6.1. DRC 0 shorts; min CHASSIS copper to GND fill 0.50 mm both layers; no GND fill on F.Cu in J6_SHELL_NO_GND | PASS |
+| Clearances at J6 | SH tab to A1/B12/A12/B1 0.272 mm (footprint-fixed); SH to IO21 (B.Cu) 0.53, to VBUS (F.Cu) 0.53 / 0.595; B.Cu shell link x 177.5 to CC2 0.55; SH to VBUS / CC / D+- pads >= 0.6; NPTH peg holes to CHASSIS copper 0.40 / 0.43 | PASS |
+| Ring / mask | F.Cu + B.Cu 1.5 mm at x 183.7, 3 new 1.3/0.8 vias (pitch 3.2), F.Mask + B.Mask openings 182.95..184.45 continuous with the existing ring openings; old 0.6 mm B.Cu neck removed | PASS |
+| USB integrity | D+ / D- / CC1 / CC2 / U4 / D8 copper unchanged (scripted diff); VBUS only x 179.5 -> 179.7, IO21 only x 179.43 -> 179.7 (stacked F / B, no issue). U4.2 (2 vias) and D8.2 (3 vias) GND unchanged; A12/B1 -> 0.5 mm track to via (175.9, 115.4) + F.Cu piece with 7 vias | PASS (see HW094-01) |
+| Dead copper | every GND fill piece has >= 1 via / pad; the F.Cu GND main piece is now split at J6 into 769 mm2 (58 vias) + 194.6 mm2 (7 vias), both stitched; no new islands | PASS |
+| Silk | J4 legends 0.33 mm below the socket body (pin line + 1.27), J2 "5V" 0.35 mm, J3 "IO5" ~0.27 mm (bbox) from the socket body, J5 TX/RX/GND 0.33 mm above the header body and 0.45 mm below "TA2DOU - by Dogu"; DRC no silk overlap | PASS |
+
+Findings:
+- HW094-01 (minor, PCB): J6 A1/B12 GND (cable GND return for VBUS current and for the U4 / D8 ESD clamp current) now reaches GND only through the F.Cu fill piece 7 (16.6 mm2; R13.2, R14.2, A1, B12) entering the pad through a ~0.5-1.3 mm wide neck between the VBUS stub and the SH-tab clearance arc, with 2 vias 3.8 / 4.0 mm away ((175.30, 125.60), (173.75, 123.65)); before HW-093 it also had the 0.5 mm tie to the GND rear tab (stitched). Electrically adequate for USB 2.0 FS and 0.4 A; optional improvement in a later revision: one GND via closer to A1/B12 if the 0.5 mm Chassis clearance permits.
+- HW094-02 (minor, DRU): rule "J6 shell tab to own GND pads" condition covers every J6 pad pair with CHASSIS_GND (also VBUS / CC / D+- pads), wider than its comment "only these pad pairs". Today only the GND pads are below 0.5 mm (others >= 0.6), so no hidden violation; expected fix: add `&& (A.NetName == 'GND' || B.NetName == 'GND')`. Same for "J6 stock silk over the CHASSIS ring opening": it ignores silk_clearance for all J6 silk graphics, not only over the ring (fab clips anyway; low risk).
+- HW094-03 (info, ESD / EMC): ESD on the J6 shell now goes to the ring and the M3 holes (enclosure, if metal and earthed) and reaches board GND only through the ring + R6 at J1 (~80-110 mm of ring, tens of nH); the D+ / D- / VBUS clamp current of U4 / D8 still returns locally on GND to the cable GND pins. With a plastic enclosure a shell discharge can couple into GND at the 0.27 mm tab-to-GND-pad gap inside J6 (acts as a spark gap) or via R6. Consistent with the user decision (single bond at J1); if EMC / ESD testing shows issues, a DNP RC footprint (e.g. 1 M || 4.7 nF, 250 V) shell-to-GND next to J6 would be the usual tuning option (would be a second AC bond: user decision).
+
+Verdict at c1650ed: schematic delta PASS; PCB delta PASS. 0 blocker, 0 major, 2 minor, 1 info.

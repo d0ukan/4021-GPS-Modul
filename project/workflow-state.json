@@ -30,22 +30,22 @@
     "schematic": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-091: R03 schematic delta 740fc66 vs 9a73716 PASS (HW-090), 1 minor wording",
+      "evidence": "REVIEW_LOG HW-094: R03 schematic delta c1650ed vs 740fc66 PASS (HW-093), 2 minor 1 info",
       "recorded_on": "2026-12-14",
-      "recorded_by": "hardware-reviewer (Opus) HW-091",
-      "commit": "740fc6624398fd6ad498247037e800b0c944040d",
-      "schematic_sha256": "c753cabba22c0bd6d29015484010e8261e12a6261bcc48293a814f3b0f549d95",
-      "design_sha256": "f59cece0587292d42ae43140938399e2116c7bb6539fa45fabaf21f6a2f643e9"
+      "recorded_by": "hardware-reviewer (Opus) HW-094",
+      "commit": "c1650ed30162952b76198484a3da83b5b9508351",
+      "schematic_sha256": "8a01f3221ce0882481b7dfc99a2e571de237333b187d6947ad451f8ecec0673e",
+      "design_sha256": "24fb46b63326a9b88cc478756a09e8283a3f46e206658d10876ab9831bd3352c"
     },
     "pcb": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-091: R03 pcb delta 740fc66 vs 9a73716 PASS (HW-090), 1 minor wording",
+      "evidence": "REVIEW_LOG HW-094: R03 pcb delta c1650ed vs 740fc66 PASS (HW-093), 2 minor 1 info",
       "recorded_on": "2026-12-14",
-      "recorded_by": "hardware-reviewer (Opus) HW-091",
-      "commit": "740fc6624398fd6ad498247037e800b0c944040d",
-      "schematic_sha256": "c753cabba22c0bd6d29015484010e8261e12a6261bcc48293a814f3b0f549d95",
-      "design_sha256": "f59cece0587292d42ae43140938399e2116c7bb6539fa45fabaf21f6a2f643e9"
+      "recorded_by": "hardware-reviewer (Opus) HW-094",
+      "commit": "c1650ed30162952b76198484a3da83b5b9508351",
+      "schematic_sha256": "8a01f3221ce0882481b7dfc99a2e571de237333b187d6947ad451f8ecec0673e",
+      "design_sha256": "24fb46b63326a9b88cc478756a09e8283a3f46e206658d10876ab9831bd3352c"
     },
     "manufacturing": {
       "status": "PASS",
@@ -61,33 +61,33 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-092: R03 schematic delta 740fc66 vs 9a73716 PASS (HW-090), 1 minor wording",
+      "evidence": "REVIEW_LOG HW-095: R03 schematic delta c1650ed vs 740fc66 PASS (HW-093), 1 minor 2 info",
       "recorded_on": "2026-12-14",
-      "recorded_by": "hardware-reviewer (Sonnet) HW-092",
-      "commit": "740fc6624398fd6ad498247037e800b0c944040d",
-      "schematic_sha256": "c753cabba22c0bd6d29015484010e8261e12a6261bcc48293a814f3b0f549d95",
-      "design_sha256": "f59cece0587292d42ae43140938399e2116c7bb6539fa45fabaf21f6a2f643e9"
+      "recorded_by": "hardware-reviewer (Sonnet) HW-095",
+      "commit": "c1650ed30162952b76198484a3da83b5b9508351",
+      "schematic_sha256": "8a01f3221ce0882481b7dfc99a2e571de237333b187d6947ad451f8ecec0673e",
+      "design_sha256": "24fb46b63326a9b88cc478756a09e8283a3f46e206658d10876ab9831bd3352c"
     },
     "pcb_2": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-092: R03 pcb delta 740fc66 vs 9a73716 PASS (HW-090), 1 minor wording",
+      "evidence": "REVIEW_LOG HW-095: R03 pcb delta c1650ed vs 740fc66 PASS (HW-093), 1 minor 2 info",
       "recorded_on": "2026-12-14",
-      "recorded_by": "hardware-reviewer (Sonnet) HW-092",
-      "commit": "740fc6624398fd6ad498247037e800b0c944040d",
-      "schematic_sha256": "c753cabba22c0bd6d29015484010e8261e12a6261bcc48293a814f3b0f549d95",
-      "design_sha256": "f59cece0587292d42ae43140938399e2116c7bb6539fa45fabaf21f6a2f643e9"
+      "recorded_by": "hardware-reviewer (Sonnet) HW-095",
+      "commit": "c1650ed30162952b76198484a3da83b5b9508351",
+      "schematic_sha256": "8a01f3221ce0882481b7dfc99a2e571de237333b187d6947ad451f8ecec0673e",
+      "design_sha256": "24fb46b63326a9b88cc478756a09e8283a3f46e206658d10876ab9831bd3352c"
     }
   },
   "export_approval": {
     "status": "APPROVED",
-    "revision": "R02",
-    "evidence": "User approved G1 in chat 2026-12-09 for commit 605ffcd (HW-068 doc fix); schematic+PCB PASS x2 HW-069/HW-070",
-    "recorded_on": "2026-12-09",
-    "recorded_by": "DOU",
-    "commit": "605ffcd3e43875bf3bda2dca50661c67ce3d9bc8",
-    "schematic_sha256": "c7b96d24dd7051cc7b5cd5702a78b7f95be33b906d8b54629c774ace19a2cad8",
-    "design_sha256": "5258b94c3cda05fd567b0157141f7c47f9ca050ea86f820fca1112fb5c469ce4"
+    "revision": "R03",
+    "evidence": "User chat 2026-12-14: 'G1 approve' after HW-094/095 PASS x2 at c1650ed",
+    "recorded_on": "2026-12-14",
+    "recorded_by": null,
+    "commit": "c1650ed30162952b76198484a3da83b5b9508351",
+    "schematic_sha256": "8a01f3221ce0882481b7dfc99a2e571de237333b187d6947ad451f8ecec0673e",
+    "design_sha256": "24fb46b63326a9b88cc478756a09e8283a3f46e206658d10876ab9831bd3352c"
   },
   "blocking_issues": [],
   "deliverables": [
