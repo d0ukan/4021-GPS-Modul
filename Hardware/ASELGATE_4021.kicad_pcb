@@ -18954,7 +18954,7 @@
 				)
 			)
 		)
-		(property "Notes" "REQ-23 input protection J1.2 -> F1 -> D1. Load <= 0.2 A at 11 V; Ihold derated 0.35 A @ 60 C / 0.31 A @ 70 C (>= 1.5x load); drop <= 0.2 V at 0.2 A (R1max 1.0 ohm); Vmax 30 V > 15 V + upstream of the SMAJ18A TVS"
+		(property "Notes" "REQ-23 input protection J1.2 -> F1 -> D1. Load <= 0.2 A at 11 V; Ihold derating 0.35 A @ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C (>= 1.5x load) is from the alternate BHFUSE BSMD1206-050-30V (C883126) datasheet (Jinrui: 25 C data only); drop <= 0.2 V at 0.2 A (R1max 1.0 ohm); Vmax 30 V > 15 V + upstream of the SMAJ18A TVS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33719,6 +33719,14 @@
 		(uuid "04ce3dc6-6190-4190-962a-7b9e6b02b08c")
 	)
 	(via
+		(at 142.1 109.6)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "06335117-56e4-4fb7-b48f-0b0c60c3912a")
+	)
+	(via
 		(at 124.4 134.9)
 		(size 0.6)
 		(drill 0.3)
@@ -33895,14 +33903,6 @@
 		(uuid "1fef0eac-cb97-4749-a51c-edbef8b84cec")
 	)
 	(via
-		(at 173.35 121.6)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "24b6551e-f521-4a8f-97f0-749c4822e73c")
-	)
-	(via
 		(at 117.4 124.4)
 		(size 0.6)
 		(drill 0.3)
@@ -33965,6 +33965,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "30471b78-0a7f-4858-b970-fa2d7f152f57")
+	)
+	(via
+		(at 132.5 154.2)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "30ce0438-2daf-4a97-aab7-e3b7630d904c")
 	)
 	(via
 		(at 121.45 126)
@@ -34197,6 +34205,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "5e29ffb8-5b86-456b-9896-4d2436bdd5dc")
+	)
+	(via
+		(at 146.2 131)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "5eb8e27b-56c1-48bd-b036-6a72b4d9b8fd")
 	)
 	(via
 		(at 108.8 149.3)

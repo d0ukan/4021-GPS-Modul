@@ -144,7 +144,7 @@ PLACED_BY_HAND = {'J1': (99.0, 146.5, 0), 'J2': (150.4, 113.0, 90), 'J3': (139.3
                   # HW-041 MFG40-02: clear of the M2 module outline / mounting-hole circles, with leader lines
                   'C10': (113.9, 135.95, 0, 1.8, True), 'C13': (128.2, 101.55, 0, 1.8, True),
                   'C14': (131.2, 101.55, 0, 1.8, True), 'U1': (119.4, 116.1, 0, 2.2, False)}
-NOT_PLACED = {'TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6', 'TP7', 'TP8', 'TP9', 'H1', 'H2', 'H3', 'H4', 'LOGO1'}
+NOT_PLACED = {'TP1', 'TP2', 'TP3', 'TP10', 'TP11', 'H1', 'H2', 'H3', 'H4', 'LOGO1'}
 POL_NOTE = {'D1': 'K', 'D2': 'K', 'D4': 'K', 'D5': 'K', 'D6': 'K', 'C1': '+'}
 
 

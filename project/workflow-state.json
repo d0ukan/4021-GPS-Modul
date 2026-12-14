@@ -30,22 +30,22 @@
     "schematic": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-084: R03 schematic delta ce89807 vs 73a0866 PASS (silk/cover only, copper+netlist identical, DRC/ERC unchanged)",
-      "recorded_on": "2026-12-13",
-      "recorded_by": "hardware-reviewer (Opus) HW-084",
-      "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
-      "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
-      "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
+      "evidence": "REVIEW_LOG HW-088: R03 schematic at 9a73716 PASS, 0 blocker/major, 4 minor (D-1..D-4)",
+      "recorded_on": "2026-12-14",
+      "recorded_by": "hardware-reviewer (Opus) HW-088",
+      "commit": "9a7371679176f623b92cca2dff08749f48e74965",
+      "schematic_sha256": "5797ab5db1e87ac07381819f94d469acf78c262736ec52974d51f870dc4a7049",
+      "design_sha256": "c33b8b19e3cf27558373a1e9b223ae756e04543e4dbf011a759fbac57d378e81"
     },
     "pcb": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-084: R03 pcb delta ce89807 vs 73a0866 PASS (silk/cover only, copper+netlist identical, DRC/ERC unchanged)",
-      "recorded_on": "2026-12-13",
-      "recorded_by": "hardware-reviewer (Opus) HW-084",
-      "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
-      "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
-      "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
+      "evidence": "REVIEW_LOG HW-088: R03 pcb at 9a73716 PASS, 0 blocker/major, 4 minor (D-1..D-4)",
+      "recorded_on": "2026-12-14",
+      "recorded_by": "hardware-reviewer (Opus) HW-088",
+      "commit": "9a7371679176f623b92cca2dff08749f48e74965",
+      "schematic_sha256": "5797ab5db1e87ac07381819f94d469acf78c262736ec52974d51f870dc4a7049",
+      "design_sha256": "c33b8b19e3cf27558373a1e9b223ae756e04543e4dbf011a759fbac57d378e81"
     },
     "manufacturing": {
       "status": "PASS",
@@ -61,22 +61,22 @@
     "schematic_2": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-085: R03 schematic delta ce89807 vs 73a0866 PASS (silk/cover only, copper+netlist identical, DRC/ERC unchanged)",
-      "recorded_on": "2026-12-13",
-      "recorded_by": "hardware-reviewer (Sonnet) HW-085",
-      "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
-      "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
-      "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
+      "evidence": "REVIEW_LOG HW-089: R03 schematic at 9a73716 PASS, 0 blocker/major, 3 minor",
+      "recorded_on": "2026-12-14",
+      "recorded_by": "hardware-reviewer (Sonnet) HW-089",
+      "commit": "9a7371679176f623b92cca2dff08749f48e74965",
+      "schematic_sha256": "5797ab5db1e87ac07381819f94d469acf78c262736ec52974d51f870dc4a7049",
+      "design_sha256": "c33b8b19e3cf27558373a1e9b223ae756e04543e4dbf011a759fbac57d378e81"
     },
     "pcb_2": {
       "status": "PASS",
       "revision": "R03",
-      "evidence": "REVIEW_LOG HW-085: R03 pcb delta ce89807 vs 73a0866 PASS (silk/cover only, copper+netlist identical, DRC/ERC unchanged)",
-      "recorded_on": "2026-12-13",
-      "recorded_by": "hardware-reviewer (Sonnet) HW-085",
-      "commit": "ce898075a940c461e53e98b5ceb29e6f49369a1c",
-      "schematic_sha256": "3006a7ffe4d87ed0e7c921e55c8d7912ee9f2d4ad2fe11e797158bd353254219",
-      "design_sha256": "9fb96f43e60f41a1a427fbf73eb6dcb3562af19b05a713da87471a781b207e0d"
+      "evidence": "REVIEW_LOG HW-089: R03 pcb at 9a73716 PASS, 0 blocker/major, 3 minor",
+      "recorded_on": "2026-12-14",
+      "recorded_by": "hardware-reviewer (Sonnet) HW-089",
+      "commit": "9a7371679176f623b92cca2dff08749f48e74965",
+      "schematic_sha256": "5797ab5db1e87ac07381819f94d469acf78c262736ec52974d51f870dc4a7049",
+      "design_sha256": "c33b8b19e3cf27558373a1e9b223ae756e04543e4dbf011a759fbac57d378e81"
     }
   },
   "export_approval": {

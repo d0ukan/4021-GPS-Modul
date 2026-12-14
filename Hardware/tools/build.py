@@ -133,8 +133,9 @@ F1 = s.add("Device:Polyfuse", "F1", "PTC 0.5A 30V", 24, 40, 90, ref_at=(24, 36.5
                          "PPTC resettable fuse 1206, Ihold 0.5 A, Itrip 1.0 A, 30 V, Imax 100 A, R1max 1.0 ohm",
                          ds="https://www.lcsc.com/datasheet/lcsc_datasheet_2008122036_Jinrui-Electronic-Materials-Co-"
                             "JK-NSMD050-30V_C720075.pdf",
-                         notes="REQ-23 input protection J1.2 -> F1 -> D1. Load <= 0.2 A at 11 V; Ihold derated 0.35 A "
-                               "@ 60 C / 0.31 A @ 70 C (>= 1.5x load); drop <= 0.2 V at 0.2 A (R1max 1.0 ohm); "
+                         notes="REQ-23 input protection J1.2 -> F1 -> D1. Load <= 0.2 A at 11 V; Ihold derating 0.35 A "
+                               "@ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C (>= 1.5x load) is from the alternate BHFUSE "
+                               "BSMD1206-050-30V (C883126) datasheet (Jinrui: 25 C data only); drop <= 0.2 V at 0.2 A (R1max 1.0 ohm); "
                                "Vmax 30 V > 15 V + upstream of the SMAJ18A TVS",
                          dropin="drop-in (BSMD1206-050-30V: same 1206 land pattern, 0.5 A / 1.0 A / 30 V, R1max "
                                 "0.85 ohm, Imax 40 A)"),
@@ -233,8 +234,11 @@ s.wire(D4.pin("K"), (RAILX, 64))
 s.text("Unlabelled ground symbols = net GND.", 12, 64, 1.27)
 s.text(
     "NOTES (power) - buck designed per TI LMR51420 datasheet SLUSEF6C (Nov 2022); section / table / equation numbers given\n"
-    "1. F1 resettable PTC 1206 (REQ-23): Ihold 0.5 A / Itrip 1.0 A @ 25 C, 30 V. Input ~0.19 A at 11 V (3V3 <= 0.5 A peak,\n"
-    "   eta >= 80 %); Ihold derated 0.35 A @ 60 C / 0.31 A @ 70 C; trips >= 1.0 A (radio DB15-2 limit 1 A); R1max 1 ohm.\n"
+    "1. F1 resettable PTC 1206 (REQ-23): Ihold 0.5 A / Itrip 1.0 A @ 25 C, 30 V (Jinrui datasheet: 25 C data only).\n"
+    "   Input ~0.19 A at 11 V (3V3 <= 0.5 A peak, eta >= 80 %). Derating 0.35 A @ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C\n"
+    "   is from the alternate BHFUSE BSMD1206-050-30V (C883126) datasheet. Not a fast trip: seconds to minutes near 1 A\n"
+    "   (<= 0.1 s only at 8 A); it protects the board / cable against shorts. The radio's 1 A output limit (DB15-2)\n"
+    "   relies on the radio's own protection. R1max 1 ohm.\n"
     "2. D1 series Schottky = cheapest reverse-polarity protection (1 basic part). Drop ~0.35 V + F1 <= 0.2 V -> U1 VIN 10.45..14.65 V.\n"
     "3. D2 SMAJ18A input TVS (user decision 2026-11-30), pin 1 = K on VIN, after D1. 18 V standoff > 15 V max;\n"
     "   29.2 V clamp < U1 VIN 36 V operating / 38 V abs max (7.1, 7.3); C15/C16 50 V, C1 35 V.\n"

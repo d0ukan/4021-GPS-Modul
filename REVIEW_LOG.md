@@ -1800,3 +1800,80 @@ Images: `routed_both.png`, `routed_top_FCu.png`, `routed_bottom_BCu.png`, `3D_to
 | Stage | Revision | Check / evidence | Result |
 | :--- | :--- | :--- | :--- |
 | Designer check | R03 working tree (base ce89807 + HW-086, not committed) | DRC / via-in-pad / X-09 / B.Cu / width / REQ-21 scripts above, ERC 0/0 | Routed, ready for the user check and the independent PCB review |
+
+## HW-088 Reviewer 1 of 2 (independent, depth High): R03 schematic delta ce89807..9a73716 + full PCB review at 9a73716
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_r03c_a\` (KiCad 10.0 kicad-cli / pcbnew python, `git archive ce89807` in `old\`, scripts `scripts\a1..a5.py`, renders `top.png` / `bot.png`). Not coordinated with Reviewer 2. Datasheets read from `hw086\ds\` (Jinrui JK-nSMD050-30 p1/p2, BHFUSE BSMD1206 text).
+
+| Check | Evidence | Result |
+| :--- | :--- | :--- |
+| ERC `--severity-all` | `erc.rpt`: 0 violations | PASS |
+| Netlist ce89807 vs 9a73716 (kicadxml) | removed only FC1, TP4-TP9, TP12; changed only F1 (value / footprint / fields); only net change Net-(U6-1PPS) -> unconnected-(U6-1PPS-Pad4) (old net = U6.4 + TP only, no other consumer); all other 104 nets identical node sets | PASS |
+| F1 PTC electrical | Jinrui: Vmax 30 V, Imax 100 A, Ihold 0.50 / Itrip 1.00 A @ 25 C, R1max 1.00 ohm, -40..85 C. Input <= 15 V, PTC upstream of D1 (series Schottky blocks reverse) and D2 SMAJ18A (VBR >= 20 V): post-trip PTC voltage <= supply, < 30 V for any input up to 30 V. Load 0.5 A x 3.3 V / 0.8 / 10.45 V = 0.20 A; drop <= 0.2 V at R1max. BHFUSE derating 0.35 A @ 60 C / 0.31 @ 70 C / 0.25 @ 85 C | PASS (see D-1, D-2) |
+| F1 land pattern | footprint pads 1.1 x 1.9 at +-1.45 (gap 1.8, span 4.0); Jinrui body A 3.0-3.5 / B 1.5-1.8, pads 1.0 x 1.9 gap 2.0; BHFUSE 1.0 x 1.8 gap 1.8: covers both, terminals D >= 0.15 land on pads | PASS |
+| Variant / DNP flags | schematic base (direct `dnp` props): R20, C25, C26, R21 DNP (+ M1 / M2 BOM-only) = PCB DNP flags exactly; H1-H4 / TP / LOGO excluded from BOM + POS on the board | PASS |
+| DRC `--schematic-parity --severity-all` (`drc.json`) | 0 unconnected; 8 pth_inside_courtyard J3-in-J2 (excluded, HW-010); 4 parity missing_footprint M1 / M2 / M3 / W1 (BOM-only) | PASS |
+| RF / USB fixed copper vs ce89807 | GNSS_RF_IN, VCC_RF, fence: identical; USB D+/D-: same geometry (segment split / 0.04 mm end snap only); +3V3_GNSS feed re-routed (new strip), +3V3_ESP end re-shaped | PASS |
+| NO_B areas / antenna | 4 B.Cu track-keepout rule areas (U6 + 0.25, RF / J7 strip, U3 top row, U3 centre) enforced by DRC, 0 hits; U3 footprint keep-out F+B (tracks / vias / pour / pads) 0 hits, top + bottom render copper-free | PASS |
+| Buck block B.Cu | only fixed +3V3 / VIN / CB hops (documented) + GPS_TX 4.6 mm at the block's north edge (y 7.2-10.6, x 26.8-31.9, outside U1 / L1 / SW) | PASS |
+| Input chain | VIN_RAW J1.2 -> x 4.25 pin-row channel -> F1.1, 0.6 mm (accepted dev. 9); VIN_F F1.2 -> D1.2 0.8 mm; F1 pads on tracks only (no pour thermal mass -> datasheet-like trip behaviour) | PASS |
+| CHASSIS | only footprints with CHASSIS_GND pads: J1 (shell), H1-H4, R6; R6 the only part with GND + CHASSIS_GND; ring continuous with documented necks / J7 gap / antenna gap | PASS |
+| REQ-21 | U3_IO3/4/5/6/7/10 2.16 / 3.35 / 2.41 / 2.26 / 3.00 / 3.80 mm, U6_TXD 2.64, U6_RXD 5.15 mm, 0 vias; netlist: +3V3_ESP only via R25, +3V3_GNSS only via FB1, U3 / U6 signal nets reach shared nets only through R26-R31 / R32-R33 (ESP_D+/- go to J6 only) | PASS |
+| GND pour (X-09) | F.Cu 13 / B.Cu 5 pieces, each >= 2 GND vias; GND one net, DRC 0 unconnected. Max distance from any pour point to a GND via / PTH: B.Cu strip (54.2, 29.5) 10.1 mm, (40.1, 16.0) 9.3 mm, (58.0, 12.8) 8.4 mm; F/B bottom edge (32.5, 54.3) 12.6 mm | PASS (D-3) |
+| Edge distances (PCB-24) | min courtyard-to-edge: J1 / J2 / J6 / J7 / U3 / H1-H4 / J5 (exempt by design); next C13 / D8 3.06, R1 / R3 / R4 3.94, D4-D6 3.98 mm | PASS |
+| Silk / 3D (render) | yATÖLYE present; REMOVE FOR MODULE ESP: R25-R31 / GPS: FB1 R32 R33; inverse GPS / RADIO / PWR / DEBUG; TP labels VIN 3V3 GND TX0 RX0; refs readable; silk DRC 0; every placed part has a 3D model (F1 stock Fuse_1206) | PASS |
+| JLC DFM | min track 0.2 / clr 0.2 / via 0.6 / drill 0.3 / annular 0.15 / edge 0.3 / silk 1.0 x 0.15 (board setup + DRC) | PASS |
+
+Findings:
+- **D-1 MINOR (doc):** F1 `Notes` field and power note 1 quote "Ihold derated 0.35 A @ 60 C / 0.31 A @ 70 C" for the primary part, but those numbers are the BHFUSE alternate's table; the Jinrui JK-nSMD050-30 datasheet has no derating data. Expected fix: say "derating per BSMD1206 (alt); Jinrui typical, not specified" or bring-up check of F1 temperature / no trip at 70 C ambient if relevant.
+- **D-2 MINOR (doc):** power note 1 "trips >= 1.0 A (radio DB15-2 limit 1 A)": Itrip 1.0 A is the 25 C value with a slow trip (only 8 A <= 0.1 s specified); at cold or near 1 A the PTC can take seconds-minutes and will not enforce the radio's 1 A limit like the old 500 mA fast glass fuse. Expected fix: reword the note (protection against hard faults, not a 1 A limiter) or confirm with the user.
+- **D-3 MINOR (Wi-Fi coexistence, accepted dev. 8):** B.Cu GND strips cut by GPS_TX / ESP_RX are stitched, but strip tips stay 8-10 mm from the nearest GND via near U3 / the SuperMini area ((58.0, 12.8) under U3's left edge, (54.2, 29.5), (40.1, 16.0)); > lambda/10 at 2.4 GHz (~6 mm in FR-4). Suggest 1 GND via at each tip (and one on the bottom edge near (32.5, 54)). Not a blocker; bench Wi-Fi / GNSS check covers it.
+- **D-4 MINOR (release tooling):** `Hardware/tools/drawings.py` line 147 `NOT_PLACED` still lists TP4-TP9 and not TP10 / TP11 (board: TP10 / TP11 excluded from POS). Fix before the release stage.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Schematic review (delta) | R03 9a73716 | ERC 0, netlist diff only as expected, PTC datasheets, fields; D-1 / D-2 MINOR | **PASS** |
+| PCB review (full) | R03 9a73716 | DRC parity 0 / 0 unconnected (documented items only), RF / NO_B / antenna / buck / CHASSIS / REQ-21 / X-09 / edge / silk / DFM scripts + renders; D-3 / D-4 MINOR | **PASS** |
+
+## HW-089 Reviewer 2 of 2 (independent, depth High): R03 schematic delta ce89807..9a73716 + full PCB review at 9a73716
+
+Work files `E:\Tools\work\ASELGATE_4021\rev_r03c_b\` (drc.json, erc.json, old/new netlists, a1..a15.py scripts, top.png, bot.png). No design file changed.
+
+Schematic delta: ERC `--severity-all` 0; kicadxml netlist ce89807 vs 9a73716: removed only FC1, TP4-TP9, TP12; changed only F1 (value / footprint / fields); only net change Net-(U6-1PPS) -> unconnected-(U6-1PPS-Pad4); 105 nets. PTC chain J1.2 -> F1 -> D1 (SS34 reverse diode) -> VIN with C1, D2 SMAJ18A: F1 sits upstream of the TVS; with reverse polarity D1 blocks, so F1 sees no reverse voltage; Vmax 30 V (Jinrui and BHFUSE sheets) > 15 V supply; at an over-voltage the TVS clamps near 20-29 V, still < 30 V. Load <= 0.2 A at 11 V; BHFUSE derating table verified in the PDF (0.35 A @ 60 C, 0.31 A @ 70 C, 0.25 A @ 85 C), drop <= 0.2 V (R1max 1.0 ohm). Footprint pads 1.1 x 1.9 at +-1.45 (gap 1.8, outer 2.0) vs Jinrui p.3 pad layout 1.0 x 1.9 gap 2.0 +-0.1 and BHFUSE 1.0 x 1.8 gap 1.8: inside the tolerance of both. DNP flags schematic = PCB (C25, C26, R20, R21; M1/M2 BOM-only).
+
+PCB: DRC `--schematic-parity --severity-all`: 0 errors, 0 unconnected, 0 warnings (no isolated copper / dangling / sliver); only 8 pth_inside_courtyard (J3 in J2, excluded) and 4 parity M1/M2/M3/W1. Board 84.75 x 57.10 mm. RF line, fence vias, USB-C CC, buck fixed copper unchanged vs ce89807 (track-set compare). NO_B areas: 0 non-GND B.Cu tracks / vias. Buck block B.Cu: only the documented +3V3 / VIN / CB hops. GND: 13 F.Cu + 5 B.Cu pour pieces, every piece >= 2 GND vias (smallest strips: B.Cu 18 / 71 / 89 mm2 with 2 vias each). CHASSIS: ring 1.5 mm, 0.30 mm from the edge, only J1 and R6 carry both nets, single R6 bond. REQ-21: +3V3_ESP only via R25, +3V3_GNSS only via FB1, no vias on the isolation stubs (2.2-5.2 mm), U6 side no vias. Input chain widths 0.6 (VIN_RAW 24 mm) / 0.8 (VIN_F 27 mm), F1 pads connected only to its two tracks. Silk: all text >= 1.0 / 0.15, yATOLYE spelled correctly, REMOVE lists, inverse LED labels, refs readable in the 3D render; DRC no silk on pads.
+
+Findings:
+
+| ID | Severity | Location | Finding |
+| :--- | :--- | :--- | :--- |
+| HW089-01 | MINOR | F1 BOM Notes / README | The derating numbers (0.35 A @ 60 C) come from the alternate BHFUSE sheet; the primary Jinrui JK-nSMD050-30 sheet has no derating table (25 C only). Notes read as if valid for the primary part. Fix: add "(BHFUSE table; Jinrui: no data, typical PPTC about 0.65 x at 60 C)" or choose C883126 as primary. Margin still ok (load 0.2 A vs 0.5 A). |
+| HW089-02 | Manager decision: redundant U4.2 GND via (173.35, 121.6) DELETED (moving it south would break the 0.2 mm clearance to the CC1 track). U4.2 stays tied by the escape via (173.35, 119.75) + stub; no track ended at the removed via (no dead stub); zones refilled, fill areas unchanged, DRC 0 / 0 | Done |
+| HW089-03 | MINOR (info) | Net-(U3-IO8) | R11 - U3.22 pull-up net is routed 14.4 mm F.Cu + 14.5 mm B.Cu with 4 vias (autorouter detour, strap line, no function impact). Optional clean-up only. |
+
+No BLOCKER or MAJOR.
+
+| Stage | Revision | Result |
+| :--- | :--- | :--- |
+| Schematic delta (Reviewer 2) | 9a73716 | PASS |
+| PCB full (Reviewer 2) | 9a73716 | PASS (3 MINOR) |
+
+## HW-090 Designer: R03 minor fixes after HW-088 / HW-089 (working tree on 9a73716, not committed)
+
+Work files `E:\Tools\work\ASELGATE_4021\hw090\` (scripts, DRC / ERC reports, via closeups in `img\`). Small fixes only, no part moved, no track changed.
+
+| Item | Change | Result |
+| :--- | :--- | :--- |
+| D-1 / HW089-01 | F1 `Notes` (schematic power.kicad_sch, PCB footprint field, build.py) and power note 1: derating 0.35 A @ 60 C / 0.31 A @ 70 C / 0.25 A @ 85 C stated as coming from the alternate BHFUSE BSMD1206-050-30V (C883126) datasheet; Jinrui gives 25 C data only | Done |
+| D-2 | Power note 1 (power.kicad_sch + build.py) reworded: Itrip 1.0 A @ 25 C is not a fast trip (seconds-minutes near 1 A, <= 0.1 s only at 8 A), protects board / cable against shorts, radio 1 A limit relies on the radio's own protection; same text appended to Project-README REQ-23 (requirement not rewritten) | Done |
+| D-3 | 3 GND stitching vias 0.6 / 0.3 (both pours, tented), board coordinates: (32.5, 54.2) bottom edge, (46.2, 31.0) and (42.1, 9.6). Tip distance to nearest GND via: bottom edge 12.6 -> 0.1 mm; (54.2, 29.5) 10.1 -> 8.1 mm; (40.1, 16.0) 9.3 -> 6.7 mm. Tips (58.0, 12.8) not stitched: no legal site | PARTIAL, see below (Manager: keep all 3 vias, (58.0, 12.8) stays as is) |
+| HW089-02 | U4.2 via (173.35, 121.6) NOT moved: the CC1 track (173.35..174.6, 122.25, 0.3 wide) is 0.2 mm south of the via, so any southward move violates the 0.2 mm clearance; the escape via (173.35, 119.75) + stub already ties U4.2 to GND. Option: delete the redundant via (needs a Manager decision) | NOT DONE |
+| D-4 | `Hardware/tools/drawings.py` NOT_PLACED = TP1-TP3, TP10, TP11, H1-H4, LOGO1 (= board exclude-from-pos set). No other release script lists TP4-TP12 / FC1 (footprints.py holds only the unused library fuse-holder footprint text) | Done |
+
+D-3 limits: a stitching via needs GND pour on both layers around it (tented, through pour). Near (54.2, 29.5), (40.1, 16.0) and (58.0, 12.8) F.Cu carries no GND pour (signal tracks / J2 and U3 keep-outs / VBUS), the J2 antenna keep-out forbids vias north of y 29.0; the only legal sites in the same B.Cu piece are 6.7-8.1 mm away (best effort vias above) or, for (58.0, 12.8), 10 mm away (not placed; a via at (61.4, 11.2) is in a different B.Cu piece and would not help). Closing these tips to <= 5 mm needs a track / part move (out of HW-090 scope). Bench Wi-Fi / GNSS check stays the acceptance.
+
+Checks: `kicad-cli pcb drc --schematic-parity --severity-all` 0 errors, 0 unconnected, 0 warnings other than 8 pth_inside_courtyard J3-in-J2 (excluded) and 4 parity missing_footprint M1 / M2 / M3 / W1 (BOM-only); ERC `--severity-all` 0; kicadxml netlist 9a73716 vs working tree identical except the F1 Notes field; zone fill areas unchanged by the new vias (GND F.Cu 13 pieces, B.Cu 5 pieces); PCB diff = 3 vias added, U4.2 via (173.35, 121.6) removed, F1 Notes field. The new vias are board-only (the R03 routed copper is not generator-owned), pcb_build.py unchanged.
+
+| Stage | Revision | Check / evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Designer check | R03 working tree (9a73716 + HW-090, not committed) | DRC / ERC / netlist above | Minor fixes applied, D-3 partial (accepted by Manager), HW089-02 done |
